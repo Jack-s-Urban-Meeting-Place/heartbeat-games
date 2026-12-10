@@ -1,7 +1,16 @@
 ; ============================================================================
 ; Heartbeat Games launcher
 ; ----------------------------------------------------------------------------
-; Gets everything running from one shortcut:
+; Gets everything running from one shortcut. Two ways to play, chosen by "controls" in config.js:
+;
+; CAMERA (controls: "camera"): the Orbbec Astra 2 depth camera watches the players' arms.
+;   1. Starts the depth helper (tools\depth-bridge, a small Python program, hidden) and waits for it
+;   2. Opens the games from the helper (http://localhost:8791/heartbeat-games.html?camera=depth, so the body
+;      tracker loads from this folder, with no internet) in Chrome, full screen, in its own profile
+;   (If the helper can't start, e.g. the camera isn't plugged in, the games open anyway and wait for it:
+;   plug it in and press Ctrl + Alt + Shift + R.)
+;
+; SENSORS (controls: "sensors"): the Polar wrist sensors, over Bluetooth:
 ;   1. Opens heartbeat-games.html in Chrome, full screen, in its own profile
 ;   2. Asks the page to connect Player 1, then Player 2 (retrying if needed)
 ;   3. Watches the page the whole time. Whenever a player is connecting, at
@@ -18,8 +27,8 @@
 ;   (UIA.ahk is downloaded separately: see GET-UIA.txt)
 ;
 ; Staff shortcuts:
-;   Ctrl + Alt + Shift + R   connect any player that isn't connected
-;   Ctrl + Alt + Shift + X   closing time: disconnect sensors, close Chrome, quit
+;   Ctrl + Alt + Shift + R   sensors: connect any player that isn't connected; camera: restart the depth helper
+;   Ctrl + Alt + Shift + X   closing time: disconnect sensors (or stop the depth helper), close Chrome, quit
 ;   Alt + F4 (on the games)  the same tidy close
 ;   Ctrl + Alt + Shift + P   pause or resume the popup helper
 ;   Ctrl + Alt + Shift + D   save the Pairing window's contents to the log
@@ -31,8 +40,13 @@
 ; stop there. Send that kind of warning to the debugger instead (DebugView shows it), so the message below shows.
 #Warn VarUnset, OutputDebug
 
+CONTROLS := ReadControls()         ; "camera" or "sensors", from config.js
+CAMERA := (CONTROLS = "camera")
+DEPTH := CAMERA && ReadDepthCamera()   ; camera: use its depth (the depth helper), or the colour camera alone (Chrome reads it)
+
 ; UIA.ahk is a free library from another project (UIA-v2), downloaded separately: see GET-UIA.txt.
-if !FileExist(A_ScriptDir "\UIA.ahk") {
+; (Only the sensors need it: it clicks through Windows' Bluetooth pairing popups.)
+if !CAMERA && !FileExist(A_ScriptDir "\UIA.ahk") {
     MsgBox("Heartbeat Games can't start: the file UIA.ahk is missing.`n`n"
         . "Download it from:`nhttps://raw.githubusercontent.com/Descolada/UIA-v2/main/Lib/UIA.ahk`n`n"
         . "and put it in this folder, next to heartbeat-launcher.ahk:`n" A_ScriptDir "`n`n"
@@ -54,6 +68,9 @@ PAIRING_TIMEOUT := 140000          ; longest wait for Windows to finish pairing 
 LATE_PAIRING_WAIT := 12000         ; wait this long (ms) for a Pairing window before assuming none is coming
 KEEP_AWAKE := true                 ; stop the laptop sleeping (and the screen turning off) while the games run
 HIDE_SYSTEM_WINDOWS := true        ; keep the Pairing and Settings windows out of sight
+HELPER_DIR := A_ScriptDir "\tools\depth-bridge"   ; camera: the depth helper
+HELPER_URL := "http://localhost:8791/heartbeat-games.html"   ; ...where it serves the games once it's running (no internet needed)
+HELPER_WAIT := 25000               ; camera: longest wait (ms) for the depth helper to start (the camera takes a few seconds)
 ; ---------------------------------------------------------------------------
 
 ; Windows hides its pairing prompt from scripts without administrator rights.
@@ -65,7 +82,9 @@ if !A_IsAdmin {
 
 SetTitleMatchMode(2)
 PLAYER_SENSOR := Map()             ; player number -> sensor ID, filled from config.js
-APPROVED_SENSORS := ReadSensorIds()
+APPROVED_SENSORS := CAMERA ? [] : ReadSensorIds()
+helperPid := 0                     ; camera: the depth helper's process, once started
+splashWindow := 0, splashText := 0, splashBar := 0   ; camera: the loading window (ShowSplash), while it's up
 paused := false
 connectingNow := false             ; true while the page reports a player connecting
 settingsBefore := []               ; Settings windows already open before this connection
@@ -76,18 +95,37 @@ pairSensor := ""                   ; the sensor the Pairing window is pairing, i
 lastNote := ""                     ; the page's last problem report, already logged
 gamesHwnd := 0                     ; the games window, once found
 
-WriteLog("=== Launcher started. Approved sensors: " JoinList(APPROVED_SENSORS) " ===")
+WriteLog("=== Launcher started. " (CAMERA ? "Controls: camera (Orbbec depth helper)" : "Approved sensors: " JoinList(APPROVED_SENSORS)) " ===")
 ; Sleep switches Bluetooth off and drops both sensors, so ask Windows to stay awake,
 ; the way a video player does. No settings change: normal sleep returns when the launcher quits.
 if KEEP_AWAKE
     DllCall("SetThreadExecutionState", "UInt", 0x80000003)   ; continuous + system + display required
-SetTimer(WatchPopups, 300)
-SetTimer(Monitor, 250)
+if !CAMERA {                       ; (the camera needs no pairing popups watched)
+    SetTimer(WatchPopups, 300)
+    SetTimer(Monitor, 250)
+}
+OnExit((*) => StopDepthHelper())
 StartGames()
 
 ; ============================================================================
 ; Settings from config.js
 ; ============================================================================
+; How players control the games: "camera" or "sensors" (controls: "..." in config.js; "sensors" if it isn't there).
+ReadControls() {
+    try text := FileRead(A_ScriptDir "\config.js", "UTF-8")
+    catch
+        return "sensors"
+    return RegExMatch(text, 'm)^\s*controls\s*:\s*"(\w+)"', &m) ? StrLower(m[1]) : "sensors"
+}
+
+; depthCamera: true/false in config.js ("true" if it isn't there).
+ReadDepthCamera() {
+    try text := FileRead(A_ScriptDir "\config.js", "UTF-8")
+    catch
+        return true
+    return !RegExMatch(text, 'm)^\s*depthCamera\s*:\s*false')
+}
+
 ReadSensorIds() {
     ids := []
     try text := FileRead(CONFIG_FILE, "UTF-8")
@@ -119,25 +157,140 @@ StartGames() {
         ExitApp()
     }
     if !GamesWindow() {
+        if CAMERA
+            ShowSplash("Getting ready…", 5)
         chrome := FindChrome()
         if !chrome {
             MsgBox("Google Chrome isn't installed on this computer.", "Heartbeat Games", "Icon!")
             ExitApp()
         }
+        url := FileUrl(PAGE_FILE)
+        if CAMERA                                    ; (from the helper if it's running: no internet needed)
+            url := StartDepthHelper() ? HELPER_URL (DEPTH ? "?camera=depth" : "?camera=colour") : url (DEPTH ? "?camera=depth" : "?camera=colour")
         profile := A_ScriptDir "\chrome-profile"
-        Run('"' chrome '" --kiosk --user-data-dir="' profile '" --no-first-run --no-default-browser-check "' FileUrl(PAGE_FILE) '"')
-        deadline := A_TickCount + 60000
+        ; (camera: --use-fake-ui-for-media-stream answers Chrome's "use your camera?" question by itself, in case the
+        ; games fall back to the colour camera alone; only this profile's kiosk window is started this way)
+        extra := CAMERA ? " --use-fake-ui-for-media-stream" : ""
+        Run('"' chrome '" --kiosk --user-data-dir="' profile '" --no-first-run --no-default-browser-check' extra ' "' url '"')
+        deadline := A_TickCount + 60000, opened := A_TickCount
         while !GamesWindow() {
             if (A_TickCount > deadline) {
+                HideSplash()
                 MsgBox("Chrome didn't open the games page. Close Chrome and try the shortcut again.", "Heartbeat Games", "Icon!")
                 return
             }
-            Sleep(500)
+            if CAMERA
+                ShowSplash("Opening the games…", 65 + Min(30, (A_TickCount - opened) / 300))
+            Sleep(300)
         }
         WriteLog("Games window opened")
-        Sleep(2500)
+        if CAMERA {
+            ShowSplash("Ready!", 100)
+            Sleep(600)
+            HideSplash()
+        } else
+            Sleep(2500)
     }
-    ConnectAll()
+    if !CAMERA
+        ConnectAll()
+}
+
+; ============================================================================
+; Camera: the depth helper (tools\depth-bridge\depth_bridge.py)
+; ============================================================================
+; Starts it hidden, with its own Python (tools\depth-bridge\python, a complete copy kept in that folder; or a .venv set
+; up by start-depth-helper.bat), and waits until it answers. If neither is there, runs start-depth-helper.bat in a
+; window instead (it sets itself up, then runs).
+StartDepthHelper() {
+    global helperPid
+    if HelperUp()
+        return true                                   ; (already running)
+    ; (python.exe with its window hidden, not pythonw.exe: with no console at all, the helper stopped as Orbbec's SDK started)
+    python := HELPER_DIR "\python\python.exe"
+    if !FileExist(python)
+        python := HELPER_DIR "\.venv\Scripts\python.exe"
+    if FileExist(python) {
+        Run('"' python '" depth_bridge.py' (DEPTH ? "" : " --serve-only"), HELPER_DIR, "Hide", &helperPid)
+        WriteLog("Camera: started the depth helper" (DEPTH ? "" : " (serving the games only: colour camera alone, no depth)"))
+    } else {
+        Run('"' HELPER_DIR '\start-depth-helper.bat"', HELPER_DIR, , &helperPid)
+        WriteLog("Camera: the depth helper isn't set up yet; running start-depth-helper.bat (first-time setup)")
+        TrayTip("Setting up the depth camera helper for the first time. This takes a few minutes, once.", "Heartbeat Games")
+    }
+    deadline := A_TickCount + (FileExist(python) ? HELPER_WAIT : 600000), started := A_TickCount
+    while (A_TickCount < deadline) {
+        if HelperUp() {
+            WriteLog("Camera: the depth helper is ready")
+            return true
+        }
+        ShowSplash("Starting the depth camera…", 10 + Min(50, (A_TickCount - started) / 200))   ; (usually about 10 seconds)
+        Sleep(300)
+    }
+    WriteLog("Camera: the depth helper didn't start (is the Orbbec camera plugged in?)")
+    TrayTip("The depth camera didn't start. Check it's plugged in, then press Ctrl + Alt + Shift + R.", "Heartbeat Games", "Icon!")
+    return false
+}
+
+; ---- The loading window (camera mode) -----------------------------------------
+; A small window from the double-click until the games are on screen (about 20 seconds), so nobody thinks nothing's
+; happening: "Starting the depth camera…", then "Opening the games…", with a bar that fills as it goes.
+ShowSplash(text, percent) {
+    global splashWindow, splashText, splashBar
+    if !splashWindow {
+        splashWindow := Gui("+AlwaysOnTop -Caption +ToolWindow +Border", "Heartbeat Games")
+        splashWindow.BackColor := "F3EFE8"
+        splashWindow.SetFont("s24 bold c1F1A24", "Segoe UI")
+        splashWindow.Add("Text", "x30 y28 w540 Center", "Heartbeat Games")
+        splashWindow.SetFont("s13 norm c1F1A24", "Segoe UI")
+        splashText := splashWindow.Add("Text", "x30 y+14 w540 Center", text)
+        splashBar := splashWindow.Add("Progress", "x70 y+18 w460 h18 cE0662B BackgroundDDD5CA", percent)
+        splashWindow.SetFont("s10 norm c6C6472", "Segoe UI")
+        splashWindow.Add("Text", "x30 y+14 w540 Center", "This takes about 20 seconds.")
+        splashWindow.Show("w600 h215 NoActivate")
+    }
+    splashText.Value := text
+    splashBar.Value := Round(percent)
+}
+
+HideSplash() {
+    global splashWindow
+    if splashWindow {
+        splashWindow.Destroy()
+        splashWindow := 0
+    }
+}
+
+; Is the depth helper answering? (It serves the games page once it's running.)
+HelperUp() {
+    try {
+        http := ComObject("WinHttp.WinHttpRequest.5.1")
+        http.SetTimeouts(1000, 1000, 2000, 2000)       ; (patient: it can be busy for a moment while the camera starts)
+        http.Open("GET", HELPER_URL, false)
+        http.Send()
+        return true
+    } catch {
+        return false                                  ; nothing listening yet
+    }
+}
+
+StopDepthHelper() {
+    global helperPid
+    for name in ["python.exe", "pythonw.exe"] {       ; (any helper left running from this folder, including helperPid)
+        for proc in ComObjGet("winmgmts:").ExecQuery("SELECT ProcessId, CommandLine FROM Win32_Process WHERE Name='" name "'") {
+            if InStr(proc.CommandLine, "depth_bridge.py")
+                try ProcessClose(proc.ProcessId)
+        }
+    }
+    helperPid := 0
+}
+
+; Ctrl + Alt + Shift + R in camera mode: start the helper again (the games reconnect to it by themselves).
+RestartDepthHelper() {
+    WriteLog("Camera: restarting the depth helper")
+    StopDepthHelper()
+    Sleep(1500)
+    if StartDepthHelper()
+        TrayTip("The depth camera is running again.", "Heartbeat Games")
 }
 
 ConnectAll() {
@@ -594,19 +747,24 @@ WriteLog(message) {
 
 CloseGames() {
     if (w := GamesWindow()) {
-        WriteLog("Closing: returning sensors to normal mode")
-        ActivateGames()
-        Send("^!+{F4}")              ; page returns both sensors to normal mode
-        Sleep(3000)
+        if CAMERA {
+            WriteLog("Closing: stopping the depth helper")
+        } else {
+            WriteLog("Closing: returning sensors to normal mode")
+            ActivateGames()
+            Send("^!+{F4}")              ; page returns both sensors to normal mode
+            Sleep(3000)
+        }
         try WinClose(w)
     }
+    StopDepthHelper()
     ExitApp()
 }
 
 ; ============================================================================
 ; Staff shortcuts
 ; ============================================================================
-^!+r:: ConnectAll()
+^!+r:: CAMERA ? RestartDepthHelper() : ConnectAll()
 ^!+x:: CloseGames()
 
 #HotIf GamesActive()

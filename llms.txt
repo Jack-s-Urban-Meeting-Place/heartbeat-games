@@ -16,6 +16,8 @@ Start with AGENTS.md: it's the project's memory, written for AI assistants and p
 
 ## Code
 
+- [js/camera-mode.js](js/camera-mode.js): camera mode (an experiment): a camera and Google's MediaPipe body tracker read the players' arms instead of sensors (js/pose/)
+- [tools/depth-bridge/README.md](tools/depth-bridge/README.md): the depth helper (Python, Orbbec SDK): finds people in the play zone by depth for camera mode; js/depth-source.js is the game side
 - [js/keyboard.js](js/keyboard.js): keyboard mode, the "play online" version on GitHub Pages: keys pretend to be the sensors
 - [index.html](index.html): opens the games in keyboard mode (the GitHub Pages front door)
 - [js/app.js](js/app.js): the shell (setup, menu, controller buttons, reconnection, game runner) and the game contract (top of file)

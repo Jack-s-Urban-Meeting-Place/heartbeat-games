@@ -1,0 +1,13 @@
+Google MediaPipe: the body tracker camera mode uses, kept here so the games need no internet.
+
+  vision_bundle.mjs, wasm/   @mediapipe/tasks-vision 0.10.14 (from npm), Apache License 2.0
+  models/                    Pose Landmarker models (BlazePose GHUM 3D), lite and full, float16, version 1,
+                             from https://storage.googleapis.com/mediapipe-models/pose_landmarker/... , Apache License 2.0
+  LICENSE                    the Apache License 2.0 text (from github.com/google-ai-edge/mediapipe)
+
+Copyright Google LLC. Unchanged copies. MediaPipe: https://ai.google.dev/edge/mediapipe
+BlazePose: Bazarevsky et al., "BlazePose: On-device Real-time Body Pose tracking" (arXiv:2006.10204);
+GHUM: Xu et al., "GHUM & GHUML: Generative 3D Human Shape and Articulated Pose Models" (CVPR 2020).
+Google's model card says the models aren't meant for surveillance or identifying people; camera mode only
+reads arm positions, keeps no pictures, and sends nothing anywhere.
+Used by js/pose/pose-finder.js when the page comes from a web address (the depth helper, or GitHub Pages).

@@ -1,6 +1,6 @@
 # Heartbeat Games: the whole project in one file
 
-Version 2.30.0, bundled 2026-11-17 by `tools/make-ai-bundle.mjs`.
+Version 2.35.4, bundled 2026-12-10 by `tools/make-ai-bundle.mjs`.
 This is a snapshot for AI tools and readers: if it disagrees with the real files, the real files win.
 Start with AGENTS.md (the first file below). Each file appears under a heading with its path.
 
@@ -21,8 +21,21 @@ Start with AGENTS.md (the first file below). Each file appears under a heading w
 - config.js
 - heartbeat-games.html
 - index.html
+- camera.html
 - js/app.js
 - js/keyboard.js
+- js/camera-mode.js
+- js/depth-source.js
+- js/pose/pose-settings.js
+- js/pose/pose-finder.js
+- js/pose/pose-controls.js
+- js/pose/player-tracker.js
+- js/pose/pretend-people.js
+- tools/depth-bridge/README.md
+- tools/depth-bridge/depth_bridge.py
+- tools/depth-bridge/people.py
+- tools/depth-bridge/astra.py
+- tools/depth-bridge/settings.py
 - js/sensor.js
 - games/fly-together.js
 - games/lib/flight.js
@@ -74,10 +87,14 @@ Start with AGENTS.md (the first file below). Each file appears under a heading w
 - games/examples/valley-flight.js
 - images/download-button.svg
 - images/play-online-button.svg
+- tools/depth-bridge/camera-calibration.json
+- tools/depth-bridge/depth-helper-log.txt
+- tools/depth-bridge/requirements.txt
+- tools/depth-bridge/start-depth-helper.bat
 
 ## Not included as text
 
-- **Pictures** (look at them in the project folder): blender/textures/cat_body.png, blender/textures/cat_eye.png, blender/textures/cat_fur_bump.png, blender/textures/cat_head.png, blender/textures/cat_leg.png, blender/textures/cat_tail.png, blender/textures/cat_tuft.png, blender/textures/cham_eye.png, blender/textures/cham_head.png, blender/textures/cham_head_bump.png, blender/textures/cham_limb.png, blender/textures/cham_limb_bump.png, blender/textures/cham_skin.png, blender/textures/cham_skin_bump.png, blender/textures/cham_tail.png, blender/textures/cham_tail_bump.png, blender/textures/crow_covert.png, blender/textures/crow_feather.png, blender/textures/crow_plumage.png, climb-2.18-preview.png, climb-2.18.1-hearts.png, climb-2.18.2-finale.png, climb-2.18.3-right-step.png, climb-2.19-room-light.png, climb-2.20-alley-light.png, climb-2.21-roof-rocks-light.png, climb-2.22-golden-hour.png, climb-2.23-end.png, climb-2.24-creases.png, climb-2.25-glow.png, fly-2.27-light.png, fly-2.27.1-shadows.png, game-lab-2.29-arch.png, game-lab-2.29-highlighter.png, game-lab-2.29-whole-climb.png, games/art/climb-together-menu.jpg, games/art/fly-together-menu.jpg, menu-2.28-other-pictures.png, menu-2.28.png, storyboards/climb-together/All_levels_zoom_out.jpg, storyboards/climb-together/All_levels_zoom_out_marked_rocks_tree.jpg, storyboards/climb-together/All_levels_zoom_out_marked_window_boxes.jpg, storyboards/climb-together/Base_Geometry_Cham_Game.jpg, storyboards/climb-together/Bend_up_at_right_angle.jpg, storyboards/climb-together/Bend_up_at_right_angle_animation.jpg, storyboards/climb-together/Cat_jumping.jpg, storyboards/climb-together/Cat_walking.jpg, storyboards/climb-together/Cham_climbing.jpg, storyboards/climb-together/In_Game_geo_populated.jpg, storyboards/climb-together/Level_001.jpg, storyboards/climb-together/Level_002.jpg, storyboards/climb-together/Level_003.jpg, storyboards/climb-together/Level_004.jpg, storyboards/climb-together/Player_actions.jpg, storyboards/climb-together/climb_over_ledge_animation.jpg, storyboards/climb-together/zoom_thru_open_window_001.jpg, storyboards/climb-together/zoom_thru_open_window_002.jpg, storyboards/climb-together/zoom_thru_open_window_003.jpg, storyboards/fly-together/Base_geometry.jpg, storyboards/fly-together/Bird_flying_through_canyon.jpg, storyboards/fly-together/End_screen_concept.png, storyboards/fly-together/Player_wearable.jpg, storyboards/fly-together/Ready_in_nest.jpg, storyboards/fly-together/Simple_mountains_and_bird.jpg, storyboards/fly-together/Transition_to_canyon.jpg, streamdeck/back.png, streamdeck/game-1.png, streamdeck/game-2.png, streamdeck/start.png.
+- **Pictures** (look at them in the project folder): blender/textures/cat_body.png, blender/textures/cat_eye.png, blender/textures/cat_fur_bump.png, blender/textures/cat_head.png, blender/textures/cat_leg.png, blender/textures/cat_tail.png, blender/textures/cat_tuft.png, blender/textures/cham_eye.png, blender/textures/cham_head.png, blender/textures/cham_head_bump.png, blender/textures/cham_limb.png, blender/textures/cham_limb_bump.png, blender/textures/cham_skin.png, blender/textures/cham_skin_bump.png, blender/textures/cham_tail.png, blender/textures/cham_tail_bump.png, blender/textures/crow_covert.png, blender/textures/crow_feather.png, blender/textures/crow_plumage.png, camera-mode-2.31-flying.png, camera-mode-2.31-menu.png, climb-2.18-preview.png, climb-2.18.1-hearts.png, climb-2.18.2-finale.png, climb-2.18.3-right-step.png, climb-2.19-room-light.png, climb-2.20-alley-light.png, climb-2.21-roof-rocks-light.png, climb-2.22-golden-hour.png, climb-2.23-end.png, climb-2.24-creases.png, climb-2.25-glow.png, fly-2.27-light.png, fly-2.27.1-shadows.png, game-lab-2.29-arch.png, game-lab-2.29-highlighter.png, game-lab-2.29-whole-climb.png, games/art/climb-together-menu.jpg, games/art/fly-together-menu.jpg, menu-2.28-other-pictures.png, menu-2.28.png, storyboards/climb-together/All_levels_zoom_out.jpg, storyboards/climb-together/All_levels_zoom_out_marked_rocks_tree.jpg, storyboards/climb-together/All_levels_zoom_out_marked_window_boxes.jpg, storyboards/climb-together/Base_Geometry_Cham_Game.jpg, storyboards/climb-together/Bend_up_at_right_angle.jpg, storyboards/climb-together/Bend_up_at_right_angle_animation.jpg, storyboards/climb-together/Cat_jumping.jpg, storyboards/climb-together/Cat_walking.jpg, storyboards/climb-together/Cham_climbing.jpg, storyboards/climb-together/In_Game_geo_populated.jpg, storyboards/climb-together/Level_001.jpg, storyboards/climb-together/Level_002.jpg, storyboards/climb-together/Level_003.jpg, storyboards/climb-together/Level_004.jpg, storyboards/climb-together/Player_actions.jpg, storyboards/climb-together/climb_over_ledge_animation.jpg, storyboards/climb-together/zoom_thru_open_window_001.jpg, storyboards/climb-together/zoom_thru_open_window_002.jpg, storyboards/climb-together/zoom_thru_open_window_003.jpg, storyboards/fly-together/Base_geometry.jpg, storyboards/fly-together/Bird_flying_through_canyon.jpg, storyboards/fly-together/End_screen_concept.png, storyboards/fly-together/Player_wearable.jpg, storyboards/fly-together/Ready_in_nest.jpg, storyboards/fly-together/Simple_mountains_and_bird.jpg, storyboards/fly-together/Transition_to_canyon.jpg, streamdeck/back.png, streamdeck/game-1.png, streamdeck/game-2.png, streamdeck/start.png.
 - **Licences:** `LICENSE` is the MIT License (the code); `LICENSE-ART.txt` is CC BY-SA 4.0 (art, storyboards, docs).
 - **Third-party and large files:** `js/vendor/three.min.js` (three.js r158, MIT) and `UIA.ahk` (downloaded separately).
 - **By name only** (troubleshooting tools, see tools/ABOUT-TOOLS.txt; and the animals' generated model data): blender/cat-skeleton.json, blender/chameleon-skeleton.json, blender/crow-skeleton.json, games/lib/cat-model.js, games/lib/chameleon-model.js, games/lib/crow-model.js, tools/auto-allow-polar-pairing.ahk, tools/fast-motion.html, tools/heart-rate-test.html, tools/motion-test.html, tools/motion-viewer.html, tools/polar-auto-pair.ahk, tools/popup-inspector.ahk, tools/popup-logger.ahk, tools/two-player-motion.html.
@@ -143,8 +160,10 @@ wear a **Polar Verity Sense** optical sensor on the wrist; a Windows laptop runs
 the games full screen in Chrome; a **Stream Deck MK.2** is the controller. It must
 be simple enough for a **volunteer** to start: turn on laptop, turn on sensors,
 double-click "Start Heartbeat Games", wait for "All set!".
+**Since 2.33.0 the studio is moving to the Orbbec Astra 2 depth camera** (`controls: "camera"` in config.js; see
+"Camera mode" below): turn on the laptop, double-click "Start Heartbeat Games", and players hold their arms out to join.
 
-Current version: **2.30.0** (shown bottom-right on screen; set in `js/app.js`).
+Current version: **2.35.4** (shown bottom-right on screen; set in `js/app.js`).
 
 ## Folder layout
 
@@ -159,11 +178,19 @@ index.html              the "play online" front door (GitHub Pages opens it): op
 .nojekyll               tells GitHub Pages to serve the files as they are
 images/                 the README's buttons (play-online-button.svg, download-button.svg)
 config.js               SETTINGS: sensor IDs, sample rate, default round length
+camera.html             opens heartbeat-games.html?camera (camera mode)
+js/camera-mode.js       camera mode (an experiment): a camera watches the players' arms instead of the sensors
+js/pose/                camera mode's body tracking: pose-settings.js (every setting), pose-finder.js (MediaPipe Pose),
+                        pose-controls.js (skeleton → arms out, tilt, climbing; the pretend wrist sensor),
+                        player-tracker.js (who's who, joining), pretend-people.js (made-up players for testing)
+js/depth-source.js      camera mode with the Orbbec depth helper: each person tracked on their own cut-out
 js/keyboard.js          keyboard mode (the "play online" version): keys pretend to be the sensors
 js/sensor.js            Polar Bluetooth connection + accelerometer decoding (proven; change rarely)
 js/app.js               shell: setup screen, menu, controller buttons, reconnection, game runner,
                         and THE GAME CONTRACT (documented at the top of the file)
 js/vendor/three.min.js  three.js r158 (last version with a classic single-file build; MIT)
+js/vendor/mediapipe/    camera mode's body tracker, kept so no internet is needed: @mediapipe/tasks-vision 0.10.14 (vision_bundle.mjs,
+                        wasm/) and the pose models (models/: lite, full), Apache 2.0 (LICENSE, ABOUT.txt there)
 games/lib/flight.js     flying-game gameplay: valley shape, Wings calibration, Launch (nest) sequence
 games/lib/flight3d.js   flying-game 3D world: terrain, ecosystems, river, plants, rocks, arches, sky, birds, nest, camera
 games/lib/glow.js       the soft glow round the brightest things and the darker corners (HG.glow; both 3D games)
@@ -205,6 +232,9 @@ storyboards/<game>/     the designer's whiteboard storyboard photos, one folder 
                         crow-model/references/ hold photo-based or stock pictures: kept locally, never published.
 heartbeat-launcher.ahk  AutoHotkey v2: opens Chrome kiosk, connects players, clicks pairing popups
 setup.bat / setup.ps1   one-time install: Task Scheduler task (runs launcher as admin) + desktop shortcut
+tools/depth-bridge/     the depth helper (Python + Orbbec's SDK): finds people in the play zone by depth and sends
+                        them to camera mode (README.md there); its own Python is in python/ (not published)
+third-party/            NOT published: Orbbec's SDK source and examples (pyorbbecsdk, OrbbecSDK_v2), for reference
 tools/                  Game-Lab.html (every 3D piece and both whole levels, to look at and mark up; its parts in
                         tools/game-lab/; see "Game Lab" below), try-game.mjs (simulated-sensor test runs),
                         make-ai-bundle.mjs, crow-skeleton.cjs (joint positions for Blender), and sensor test pages
@@ -313,6 +343,95 @@ root; `.nojekyll` serves the files as they are). `index.html` opens `heartbeat-g
 - **Tested** by serving the folder over http (like Pages) in the hidden test browser and pressing the keys: both games'
   starts, flying, steering ("In sync!"), and Climb's whole escape and climbing together, with no errors. Real speed depends on
   the visitor's computer (the 3D needs a reasonable graphics chip).
+
+## Camera mode: playing without sensors (since 2.31.0, an experiment)
+
+The designer got an **Orbbec Astra 2** depth camera (mounted about 81" up, above a 72" TV) and wanted Fly Together
+driven by body tracking. **Orbbec has no body tracking for the Astra 2** (2026-12 research: Orbbec SDK v2 is depth/colour/IR
+only; the K4A wrapper with Microsoft's body tracking is for Femto cameras only; the old Astra SDK tracker's licences are
+dead; the only option found, Nuitrack, is paid and in beta for the Astra 2). So camera mode reads its **colour camera**
+(standard UVC: it shows up as a webcam) with Google's free **MediaPipe Pose** in the browser. Depth isn't needed: Fly Together
+only needs the slope of each player's arms.
+- **Where it came from:** the body tracking (`js/pose/`) was built and tested with pretend players in JUMP's Detection Games
+  project (`pose/`), designed for this; copied here (both MIT JUMP projects). Changes there may be worth bringing here.
+- **How it works** (`js/camera-mode.js`, `?camera` or `camera.html`): MediaPipe finds up to 4 skeletons (`maxPeople`) once per
+  camera picture; `PlayerTracker` follows who's who, ignores people too small (far away, `minShoulderWidth`), and gives a spot
+  to whoever holds arms out like wings for `joinSeconds` (Player 1 on the left of the mirrored picture, Player 2 on the right),
+  freeing it after `leaveSeconds` gone. `BodyControls` reads arms out, tilt (the wrist-to-wrist line, + = leaning left, as
+  keyboard mode's A), climbing (hands up, reaching alternately) and flapping, in shoulder widths. `PretendSensor` turns them into
+  Polar-like readings with keyboard.js's recipe, fed to `player.addSamples()`: **the games aren't changed**, and the nest's
+  "hold your wings out" / "tilt to the left" calibration learns the camera like a sensor. A free spot sends "a sensor on a
+  table" readings (`idleNoise`), which the games already leave out (solo).
+- **The camera:** one whose name matches `preferCamera` (Orbbec/Astra) and not `avoidCamera` (depth/IR), else the usual one;
+  `?camera=<part of a name>` picks another; `?camera=pretend` uses `PretendPeople` (a Fly round: stand, wings level, lean left,
+  level, then bank both ways). The console says which camera it uses and lists them all.
+- **On screen:** a little picture (`.camera-preview`, `previewWidth`) of the dimmed, mirrored camera with stick figures in the
+  players' colours, "Player 1/2" labels, and "Arms out to join!" with a filling ring; bottom-left during play, top-right on the
+  menu. `showCameraPicture: false` shows stick figures only. A menu card says how to join; number keys are the buttons
+  (1, 2 games; 0 Start; 9 Back), as in keyboard mode. The player chips hide (the picture shows who's playing).
+- **No internet needed (since 2.34.0)** when the page comes from a web address: the tracker and its lite and full models are kept in
+  `js/vendor/mediapipe/` (Apache 2.0, unchanged copies: npm `@mediapipe/tasks-vision` 0.10.14 and Google's storage; the lite
+  model's SHA-256 matches Hugging Face's listing; the full model's differs from that listing but is the file the games always used),
+  and pose-finder.js uses them when `location.protocol` is http(s). The depth helper serves the games folder at
+  http://localhost:8791 (`GAMES_PORT`; ThreadingHTTPServer, this computer only, .mjs/.wasm types set), and the launcher opens
+  `http://localhost:8791/heartbeat-games.html?camera=depth` (falls back to the folder if the helper can't run). Checked with every
+  non-localhost request blocked: all three trackers loaded (only the Google font failed, which falls back). The helper now starts
+  its two servers first and waits for the camera (`CAMERA_RETRY`), and reconnects if it's unplugged (not tried: unplugging).
+- Opened straight from the folder (file://), it still needs the internet: MediaPipe 0.10.14 from jsDelivr and its model from Google's storage, as in Detection
+  Games), so it isn't offline-safe yet; vendoring the files would fix that. Chrome asks for the camera (from file://, each time).
+- **Tested** (hidden test browser): with pretend players, joining, the whole nest start, take-off, each player steering their own
+  bird both ways, "In sync!"; with Chrome's test camera, the camera opening and MediaPipe loading, no errors. **Not yet tried with
+  real people or the Astra.** Things to watch then: the steep view from 81" up (tilting the camera down ~20-25°, or mounting lower,
+  may help), `armsOutSpan` and `tiltMaxDegrees` for kids, and the tracker's lag. Climb Together should work too (climbing is read)
+  but hasn't been tried.
+
+### The depth helper (since 2.32.0): keeping overlapping players apart
+
+The designer saw occlusion trouble (overlapping players' skeletons merging or swapping) and asked to use the Astra's depth,
+keeping in mind that a real session can be a chaotic room full of waiting people (so no "empty room" baseline).
+- **tools/depth-bridge/** (Python 3.13/3.14, `pyorbbecsdk2` 2.1.3, OpenCV, websockets; `start-depth-helper.bat` sets up a
+  `.venv` the first time). It reads **only the Astra's depth camera** (800x600 Y16 at 30 fps; since 2.35.4 Chrome reads the colour camera: they share it fine),
+  lined up with the colour picture by astra.py itself (depth → 3D → the colour camera's view, with the camera's calibration, read at
+  the start with colour on and kept in `camera-calibration.json` for restarts while Chrome has the colour camera; ~2 ms),
+  worked on at a quarter size (320x180). Per picture (`people.py`): find the floor by itself (RANSAC on the lower part of the
+  picture, refreshed every `FLOOR_EVERY` s; measured 1.99-2.05 m camera height on the real mount, matching 81"); keep points
+  inside the **play zone** (`ZONE_NEAR`-`ZONE_FAR` along the floor, ±`ZONE_HALF_WIDTH`, `PERSON_LOWEST`-`PERSON_HIGHEST` above
+  it); cut at **depth jumps** over `DEPTH_EDGE` (separates people one behind the other); leave out spots **unchanged for
+  `STILL_SECONDS`** (furniture, learned as the room goes on; tolerance `STILL_TOLERANCE` per metre, as the jitter grows with
+  distance; people the game confirmed are never learned); connected pieces tall (`MIN_PERSON_HEIGHT`) and big
+  (`MIN_PERSON_AREA`) enough are people, nearest `MAX_PEOPLE`; ids kept by **floor position** (`MATCH_DISTANCE`,
+  `KEEP_SECONDS`). Sends one binary WebSocket message per depth picture on ws://localhost:8790 (JSON people list + a
+  320x180 "who's where" label map; format at the top of depth_bridge.py). `--show` opens a setup window; `--save-debug`.
+- **Skeletons (since 2.35.4):** Chrome finds them in its own colour picture, exactly as with the colour camera alone (one MediaPipe
+  tracker, `maxPeople` bodies). **js/depth-source.js** (`HG.DepthSource.assign()`) then gives each skeleton the depth person under
+  its shoulders, hips, chest and belly (votes on the label map) as `trackId`, which `PlayerTracker` matches on first (by position
+  only for someone re-found under a new id; two skeletons on one depth person: the id goes to the surer one); **leaves out**
+  skeletons with nobody under them once the floor is known (outside the play zone); and marks **unseen** any joint landing on a
+  person nearer the camera (hidden behind them). The page waits for the helper's first map before opening the colour camera (the
+  helper reads the calibration with colour on at its start), asks for each map (`{next: true}`), and sends `{confirmed: [ids]}` at
+  least twice a second (the helper forgets after 1 s). (2.32-2.34: the page ran a tracker per person on cut-outs of pictures sent by
+  the helper; 2.35.0-2.35.3: the helper did that in Python: both slower to feel. Per-person cut-outs could come back in the page if
+  overlapping skeletons still merge.)
+- **Tested on the real Astra (no players):** floor found, 30 fps, the near furniture learned and dropped after ~20 s, the far
+  furniture after the distance-based tolerance fix; the game connected, showed the Astra's picture, and confirmed a person
+  walking through the room (helper id → their own tracker). **Not yet tried:** two players overlapping, joining and flying.
+  Not handled yet: two people touching side by side at the same distance (one blob: one of them is tracked); a crowd at the
+  front of the zone (the nearest `MAX_PEOPLE` blobs are sent). Ideas: split wide blobs; pick players by arms-out among more
+  candidates; record real sessions to tune `DEPTH_EDGE`, `STILL_SECONDS` and the zone.
+- **The desktop shortcut does it all (since 2.33.0, for the studio docent):** `controls` in config.js ("camera" or
+  "sensors"; the address's `?sensors`, `?keys` or `?camera` overrides it, and tools/try-game.mjs uses `?sensors`). With
+  "camera", heartbeat-launcher.ahk: skips UIA.ahk, sensor IDs and the pairing-popup watchers; starts the helper hidden
+  (`tools\depth-bridge\python\python.exe depth_bridge.py`, window hidden, else a .venv's, else start-depth-helper.bat in a window
+  for a first-time setup); waits until
+  it answers at `HELPER_URL` (WinHttp; ~13 s on the real camera; `HELPER_WAIT` 25 s); opens Chrome's kiosk at
+  `heartbeat-games.html?camera=depth` (with `--use-fake-ui-for-media-stream`); Ctrl+Alt+Shift+R restarts the helper; Alt+F4 /
+  Ctrl+Alt+Shift+X close Chrome and stop the helper (also on the launcher's exit). With `?camera=depth` the page waits for
+  the helper (retrying every few seconds) instead of falling back to the colour camera, and if the helper stops, it
+  reconnects by itself. setup.ps1 skips UIA.ahk with "camera". Checked: the launcher loads (`AutoHotkey64.exe /ErrorStdOut
+  /iLib nul` loads without running: the way to syntax-check), its helper start/check/stop code on the real camera, and the page
+  waiting then connecting. **Not yet run end to end:** the desktop shortcut itself (it asks for admin and opens a kiosk).
+- **Order matters (when starting by hand):** start the helper before opening camera.html (it owns the camera; camera mode falls back to the colour
+  camera, i.e. the Astra itself, if the helper isn't found).
 
 ## Getting ready in the background (since 2.26.0)
 
@@ -892,6 +1011,66 @@ were all made in October 2026. The sections above say more about each.
 
 | Version | Date | What changed |
 |---|---|---|
+| 2.35.4 | 2026-12-10 | **Chrome reads colour, the helper reads depth.** After 2.35.3 the designer found depth mode usable but still
+  not as snappy as colour alone, and said small depth pictures are fine, as depth is for basic things like who's behind whom. The
+  earlier "the SDK takes the whole camera" (2.35.0) turned out to be the depth-camera-first bug of 2.35.2: checked now, the helper
+  streaming depth and Chrome streaming colour run side by side at a steady 30 fps each (20 s test; also restarting the helper while
+  Chrome streams). So: the helper reads depth only (astra.py; calibration saved in `camera-calibration.json`, gitignored) and sends
+  the people and the label map, no pictures (`poses.py` and the preview removed; mediapipe dropped from requirements.txt);
+  camera-mode.js finds the skeletons in Chrome's picture as in colour-only and `HG.DepthSource.assign()` adds who's who, who's in front
+  and who's outside the zone. Checked on the Astra: Chrome's and the SDK's 1280x720 colour pictures are identical (feature match: scale
+  1, shift 0), so the lining up holds; a seated person got their depth id; tracker 21 ms (colour alone: 19), the depth map 38 ms old.
+  Also: a test Chrome left open by a crashed test held the camera ("Device in use"): if the camera won't open, look for leftovers. |
+| 2.35.3 | 2026-12-10 | **Found the depth delay.** Colour alone (2.35.2) felt snappy to the designer, so the delay was in the depth path.
+  Measured on the Astra: the SDK paired each colour picture with a depth picture and **held the pair until both had arrived: 90-210 ms**,
+  different at each start (the camera's own timestamps are all the same number, 4294967296, so it can't really match them by time;
+  earlier delay measurements used the colour picture's arrival time and so missed the wait). And the 1600x1200 depth (RLE, the default)
+  waited ~60 ms to be unpacked. Now: frame sync off (`disable_frame_sync`), 800x600 Y16 depth (`DEPTH_WIDTH`, `DEPTH_HEIGHT`,
+  `DEPTH_STEP` in settings.py; ~22 ms), the skeleton uses each colour picture the moment it arrives, and the newest depth (a frame or so
+  older: fine for who's where) is lined up with it by astra.py's own code instead of the SDK's `AlignFilter` (which needs a pair).
+  Measured: colour reaches the helper ~7 ms after arriving; camera picture → game **15 ms median, 90% under 31 ms** (with two real people
+  and their skeletons). Checked the lining up on a real person walking by. config.js is back to `depthCamera: true`. |
+| 2.35.2 | 2026-12-10 | At the designer's request, to find where the delay comes from: **`depthCamera` in config.js** (true: the depth
+  helper as before; false: the colour camera alone, read by Chrome, as in the first camera version). With false, the launcher starts
+  the helper with `--serve-only` (it only serves the games, so no internet is needed, and doesn't touch the camera) and opens
+  `?camera=colour`. **Fix:** Chrome's first-choice camera was the Astra's depth camera, which times out ("Timeout starting video
+  source"); camera-mode.js now picks the camera by name (straight away if Chrome already knows the names). The delay readout shows
+  "colour only · tracker N ms". Checked on the real Astra: its colour camera opens, tracker ~19 ms. Set to false for the test. |
+| 2.35.1 | 2026-12-10 | At the designer's request: **a loading window** after the double-click (camera mode; the ~20 s start felt like nothing
+  was happening): `ShowSplash()` / `HideSplash()` in the launcher, an always-on-top window with "Getting ready…", "Starting the depth
+  camera…", "Opening the games…" and a bar, closed when the games window appears (shown in a 4 s test; the camera-mode start also
+  skips the sensors' 2.5 s wait). **The corner camera picture lagged:** depth-source.js dropped each decoded preview if a newer
+  update had arrived meanwhile (most of them, at 30 a second); now the newest decoded one is shown (measured: 30 changes a second). |
+| 2.35.0 | 2026-12-10 | **Snappier: the helper finds the skeletons itself.** The designer still felt more delay than the first colour-only
+  version. Sending whole pictures to the page (pack, send, unpack, then track) was the cost. Sharing the camera (Chrome colour + SDK depth)
+  isn't possible: the SDK takes the whole camera ("Device in use"). So now `tools/depth-bridge/poses.py` runs MediaPipe Pose in Python
+  (`mediapipe` 1.3.0 from pip, the same .task models as js/vendor/mediapipe/models; measured on this laptop's processor: 10-14 ms a
+  person, lite or full) on each person's cut-out with others greyed out, rejects joints on other labels, and the helper sends only the
+  points (33 [x, y, seen] per person) plus a 384-wide preview JPEG; `js/depth-source.js` just turns them into bodies (no tracker in the
+  page in this mode, so the game draws more smoothly too). astra.py now takes the camera's frames through a callback that keeps only the
+  newest (no queue). Measured: updates reach the game ~46 ms after the camera picture reaches the computer, 30 a second; in the slow test
+  browser during a round, 29 ms median when used. Settings moved to tools/depth-bridge/settings.py (`POSE_MODEL`, `POSE_TRACKERS`,
+  `CROP_PAD`, `PREVIEW_WIDTH`). Checked: a skeleton found on a real person (shoulders where they are). Not yet tried: real players. |
+| 2.34.0 | 2026-12-10 | **Delay (the designer found camera mode laggier than before):** measured on the Astra, the helper's work is small
+  (per picture: ~13 ms waiting for the camera, ~10 ms lining depth up with colour, ~10 ms finding people and making the JPEG; it keeps
+  up with 30 fps), but it **pushed every picture whether or not the game was ready, so they piled up** on the way (seconds behind in
+  the slow test browser). Now the game asks for each picture (`{"next": true}` once it has decoded the last) and the helper sends its
+  newest: nothing piles up. **showDelay** (pose-settings.js, or `&delay` in the address; on while testing) shows on the little
+  picture how old the camera picture is when the game uses it (from when it reached the computer: the helper sends `captured`, the
+  colour frame's system timestamp) and the game's frame time: 77 ms on the menu in the test browser. Next steps if it's still felt:
+  the `lite` model, a smaller colour picture, or hardware alignment (not yet working: the 1600x1200 profile it offered gave a
+  mismatched buffer). |
+| 2.34.0 | 2026-12-10 | **Fix, found by the designer's first double-click:** the helper's Python (.venv) had been built on a Python kept
+  in the Claude desktop app's private storage (packaged apps' AppData is redirected), which other programs can't see, so the
+  launcher's helper never started ("Python venv launcher ... did not find executable"). The helper now has its own complete Python in
+  `tools/depth-bridge/python/` (a copy of python-build-standalone 3.13.9 with its packages; its EXTERNALLY-MANAGED marker removed;
+  not published), started as python.exe with its window hidden (pythonw.exe stopped as the SDK started), and writes
+  `depth-helper-log.txt`. The launcher's "is it up?" check waits up to 2 s (the helper is busy for a moment while the camera
+  starts). **Lesson:** never point anything the launcher runs at the Claude app's own AppData (uv's Pythons live there). |
+| 2.34.0 | 2026-12-10 | No internet needed for camera mode: the body tracker and its models are kept in `js/vendor/mediapipe/` (Apache 2.0, credited), the depth helper serves the games at http://localhost:8791 and the launcher opens them from there. The helper waits for the camera (and reconnects if it's unplugged) instead of stopping. |
+| 2.33.0 | 2026-12-10 | The desktop shortcut starts everything for camera mode: `controls: "camera"` in config.js (now the studio's setting); the launcher starts the depth helper hidden, waits for it, opens the games (which wait for the depth camera and reconnect by themselves), restarts it with Ctrl+Alt+Shift+R and stops it at closing time. No UIA.ahk or sensor IDs needed for the camera. Volunteer steps in READ ME FIRST. |
+| 2.32.0 | 2026-12-10 | The depth helper (`tools/depth-bridge/`, Python + Orbbec's SDK) and `js/depth-source.js`: camera mode uses the Astra 2's depth to find people in a play zone (floor found automatically, furniture learned, no empty-room photo), cut apart people at different distances, and track each person with their own body tracker on a cut-out of them, so overlapping players stay apart. Credit: Claude Code 2.1.341. |
+| 2.31.0 | 2026-12-09 | Camera mode (an experiment, `camera.html` / `?camera`): the Orbbec Astra 2's colour camera (or any webcam) and Google's MediaPipe Pose read the players' arms instead of sensors, using the body tracking from JUMP's Detection Games project (`js/pose/`). Join with arms out; Player 1 left, Player 2 right; a little camera picture with stick figures. Credit: Claude Code 2.1.341. |
 | 2.30.0 | 2026-11-17 | Play online: keyboard mode (`js/keyboard.js`, `index.html`) and GitHub Pages. Keys pretend to be the sensors (P1 A/D/W, P2 ←/→/↑), number keys are the Stream Deck (1, 2 games; 0 Start; 9 Back), key hints and key pictures on screen. README: Play online and To install buttons (`images/`). Credit: Claude Code 2.1.321. |
 | 2.29.0 | 2026-11-10 | The Game Lab (`tools/Game-Lab.html`) replaces the creature and bird labs: every 3D piece and both whole levels, a side menu, drag to turn and scroll to zoom, and a 3D highlighter (paint, numbered pins, notes) that saves a picture and a notes file for Claude into `lab-notes/`. Small hooks in climb3d.js and flight3d.js for it (named parts and materials, the lab's camera); the games themselves are unchanged. |
 | 2.28.1 | 2026-11-04 | Brought up to JUMP's project standard: code now under the MIT License (art and docs stay CC BY-SA 4.0); open-source credit footer on the setup and menu screens; one-line `CLAUDE.md`; this History; published on GitHub. Clear help for getting `UIA.ahk` (not included): `GET-UIA.txt`, the README and READ ME FIRST give the link and where to put it, `setup.bat` offers to download it, and the launcher shows a message if it's missing. |
@@ -931,6 +1110,13 @@ Play both games in your web browser on a computer, with no sensors: the keyboard
 
 Link to share: **https://jack-s-urban-meeting-place.github.io/heartbeat-games/**
 
+**With a camera instead (an experiment):** open [`camera.html`](camera.html) (online: <https://jack-s-urban-meeting-place.github.io/heartbeat-games/camera.html>).
+A webcam, or a depth camera's colour camera such as the Orbbec Astra 2, watches the players: hold your arms out like wings to
+join (Player 1 on the left, Player 2 on the right), and tilt to steer. It uses Google's free MediaPipe body tracker, which
+downloads the first time; only skeleton points are used, and no picture of anyone is kept.
+With an Orbbec Astra 2, start the [depth helper](tools/depth-bridge/README.md) first: it uses the depth camera to keep
+players who overlap or stand close apart, and to ignore people outside the play zone.
+
 ## To install
 
 [![Download Heartbeat Games](images/download-button.svg)](https://github.com/Jack-s-Urban-Meeting-Place/heartbeat-games/archive/refs/heads/main.zip)
@@ -956,7 +1142,10 @@ Link to share: **https://jack-s-urban-meeting-place.github.io/heartbeat-games/**
 
 ## What you need
 
-- **Sensors:** two Polar Verity Sense optical sensors, worn on top of the wrist.
+- **Sensors:** two Polar Verity Sense optical sensors, worn on top of the wrist. **Or, instead (since 2.33.0):** an
+  **Orbbec Astra 2** depth camera above the screen, which watches the players' arms (no wristbands). Set `controls: "camera"`
+  in [`config.js`](config.js), and the desktop shortcut also starts the [depth helper](tools/depth-bridge/README.md), which
+  needs Python 3.13 or 3.14 the first time. With the camera, `UIA.ahk` and the sensor IDs below aren't needed.
 - **A Windows laptop** with Bluetooth, and **Google Chrome** (the page uses Web Bluetooth).
 - **[AutoHotkey v2](https://www.autohotkey.com)**, plus **`UIA.ahk`**, a free library from the [UIA-v2 project](https://github.com/Descolada/UIA-v2) (MIT License). These drive the launcher that clicks through Windows' Bluetooth pairing popups. **`UIA.ahk` isn't in this download, and the launcher won't run without it:** see step 2 below.
 - **Optional:** an Elgato **Stream Deck** as the controller. Key pictures are in [`streamdeck/`](streamdeck/). Any keyboard works too: every button is Ctrl + Alt + Shift + a key (see below).
@@ -1076,6 +1265,9 @@ The project is set up so that any AI model can get up to speed quickly:
 - [three.js](https://threejs.org), MIT licence (`js/vendor/three-LICENSE.txt`).
 - [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), SIL Open Font Licence, loaded from Google Fonts (falls back to a system font offline).
 - [UIA-v2](https://github.com/Descolada/UIA-v2) by Descolada, used by the launcher and downloaded separately (see its licence there).
+- [MediaPipe](https://ai.google.dev/edge/mediapipe) Pose Landmarker (Google), the body tracker in camera mode: `@mediapipe/tasks-vision` 0.10.14 and the
+  BlazePose GHUM lite and full models, Apache License 2.0, kept in `js/vendor/mediapipe/` (licence and notes there) so no internet is needed.
+- [Orbbec SDK](https://github.com/orbbec/pyorbbecsdk) (`pyorbbecsdk2`), Apache License 2.0, installed by the depth helper (not included).
 - Sensor protocol details from Polar's [polar-ble-sdk](https://github.com/polarofficial/polar-ble-sdk) documentation.
 
 ## Licence
@@ -1092,7 +1284,7 @@ licences, one for code and one for everything else:
   including commercially, as long as you **give credit** to Heartbeat Games and **share what you make
   from them under the same terms**.
 
-Built with Claude Code 2.1.321 (model: Claude Opus 5.5).
+Built with Claude Code 2.1.341 (model: Claude Opus 5.5).
 
 The third-party parts keep their own licences: three.js (MIT, `js/vendor/three-LICENSE.txt`),
 Bricolage Grotesque (SIL Open Font Licence) and UIA-v2 (downloaded separately; see its own licence).
@@ -1103,10 +1295,21 @@ Bricolage Grotesque (SIL Open Font Licence) and UIA-v2 (downloaded separately; s
 ## File: READ ME FIRST.txt
 
 ```text
-HEARTBEAT GAMES  (version 2.30.0; the version also shows in the corner of the screen)
+HEARTBEAT GAMES  (version 2.35.4; the version also shows in the corner of the screen)
 =================================================================================
 
-FOR THE VOLUNTEER
+FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
+  1. Turn on the laptop. Check the depth camera (above the TV) is plugged in.
+  2. Double-click "Start Heartbeat Games" on the desktop.
+  3. A small "Heartbeat Games" window shows it starting up, then the games open by themselves
+     (about 20 seconds in all). No wristbands needed.
+  4. Players stand in the taped play area and HOLD THEIR ARMS OUT LIKE WINGS to join:
+     Player 1 on the left, Player 2 on the right. Tilt to steer.
+  If the screen says "Waiting for the depth camera", check its cable, then press
+  Ctrl + Alt + Shift + R.
+  At closing time: press Alt + F4.
+
+FOR THE VOLUNTEER (with the wrist sensors: config.js says controls: "sensors")
   1. Turn on the laptop.
   2. Turn on both sensors (blue side light).
   3. Double-click "Start Heartbeat Games" on the desktop.
@@ -1129,6 +1332,10 @@ INSTALLING ON A NEW LAPTOP (once)
 WHAT'S IN THE FOLDER
   heartbeat-games.html    the games page (layout and styling)
   index.html              the "play online" version: the same games played with the keyboard, no sensors
+  camera.html             camera mode (an experiment): a camera watches the players' arms instead of the sensors.
+                            Hold your arms out like wings to join. No internet needed with the depth camera.
+                            With the Orbbec Astra 2: first double-click tools\depth-bridge\start-depth-helper.bat
+                            (keeps players who overlap apart; see the README in that folder).
                             (also on the web: https://jack-s-urban-meeting-place.github.io/heartbeat-games/)
   config.js               SETTINGS: sensor IDs, sample rate, round length
   js\sensor.js            connecting to the sensors (proven; change rarely)
@@ -1151,7 +1358,8 @@ WHAT'S IN THE FOLDER
   games\art\              pictures the games show, e.g. Fly Together's "how to stand" picture
   games\examples\         example games that aren't loaded, handy as templates
   storyboards\            the whiteboard storyboard photos each game was made from (not needed to run)
-  heartbeat-launcher.ahk  opens everything and clicks through the pairing popups
+  heartbeat-launcher.ahk  opens everything: with the camera, the depth helper and the games;
+                            with the sensors, the games, and it clicks through the pairing popups
   GET-UIA.txt             where to get UIA.ahk (the launcher needs it) and where to put it
   setup.bat / setup.ps1   one-time setup
   tools\                  test pages and older scripts, for troubleshooting
@@ -1163,9 +1371,10 @@ WHAT'S IN THE FOLDER
 
 CONTROLLER BUTTONS (Stream Deck sends Ctrl + Alt + Shift + key)
   1, 2         open a game        S  start        B  back (twice during a round)
+  With the camera, the number keys work too: 1, 2 open a game, 0 starts, 9 goes back.
 
 STAFF SHORTCUTS
-  Ctrl + Alt + Shift + R   connect a sensor that never connected
+  Ctrl + Alt + Shift + R   camera: restart the depth camera helper; sensors: connect a sensor that never connected
   Ctrl + Alt + Shift + X   closing time (same as Alt + F4 on the games)
   Ctrl + Alt + Shift + F9  demo mode: simulated sensors, for testing without hardware
   Sensors that drop out (a child wanders off) reconnect by themselves when they
@@ -1207,6 +1416,8 @@ Start with AGENTS.md: it's the project's memory, written for AI assistants and p
 
 ## Code
 
+- [js/camera-mode.js](js/camera-mode.js): camera mode (an experiment): a camera and Google's MediaPipe body tracker read the players' arms instead of sensors (js/pose/)
+- [tools/depth-bridge/README.md](tools/depth-bridge/README.md): the depth helper (Python, Orbbec SDK): finds people in the play zone by depth for camera mode; js/depth-source.js is the game side
 - [js/keyboard.js](js/keyboard.js): keyboard mode, the "play online" version on GitHub Pages: keys pretend to be the sensors
 - [index.html](index.html): opens the games in keyboard mode (the GitHub Pages front door)
 - [js/app.js](js/app.js): the shell (setup, menu, controller buttons, reconnection, game runner) and the game contract (top of file)
@@ -1823,7 +2034,18 @@ The pictures are drawn by Claude Code; ask for a new one when game 3 arrives.
 // ============================================================================
 
 window.HG_CONFIG = {
-  // The ID printed on each sensor, shown after "Polar Sense" (8 characters).
+  // How players control the games:
+  //   "camera"   the Orbbec Astra 2 depth camera watches the players' arms (no wristbands). The desktop
+  //              shortcut also starts the depth helper (tools\depth-bridge). Players join by holding their
+  //              arms out like wings: Player 1 on the left, Player 2 on the right.
+  //   "sensors"  the Polar wrist sensors below, connected over Bluetooth by the launcher.
+  controls: "camera",
+
+  // With "camera": use the Astra's depth to keep players who overlap apart (true), or the colour camera alone, read
+  // by Chrome itself, as in the first camera version (false: for comparing, e.g. how quick it feels).
+  depthCamera: true,
+
+  // The ID printed on each sensor, shown after "Polar Sense" (8 characters). (Only used with "sensors".)
   sensors: { 1: "22B4EA3A", 2: "22B27C35" },
 
   // Motion samples per second in fast motion mode: 52, 104, 208 or 416.
@@ -1901,9 +2123,14 @@ window.HG_CONFIG = {
   #menu { gap: 3vh; }
   /* Keyboard mode (the "play online" version): the keys card on the menu */
   .keys-help { display: none; }
-  .keys .keys-help { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.4vw; font-size: clamp(.95rem, 1.6vw, 1.3rem); }
+  .keys .keys-help:not(.camera-help), .camera .camera-help { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.4vw; font-size: clamp(.95rem, 1.6vw, 1.3rem); }
   .keys-help .who { background: var(--panel); border: 2px solid var(--line); border-radius: 999px; padding: .35rem 1rem; }
-  .keys-help .p1 b { color: var(--p1); } .keys-help .p2 b { color: var(--p2); }
+  .keys-help .p1 b, .p1c { color: var(--p1); } .keys-help .p2 b, .p2c { color: var(--p2); }
+  /* Camera mode: the little camera picture (stick figures of who's playing), bottom left, over everything */
+  .camera-preview { position: fixed; left: 1.2vw; bottom: 1.6vh; width: 24vw; border-radius: 14px; z-index: 6;
+                    box-shadow: 0 6px 24px rgba(0,0,0,.35); pointer-events: none; }
+  .camera .chips { visibility: hidden; }
+  .camera:has(#menu.active) .camera-preview { top: 2vh; bottom: auto; left: auto; right: 1.5vw; width: 18vw !important; }   /* (on the menu: top right, clear of the tiles) */   /* (the camera picture shows who's playing instead) */
   .tiles { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; align-items: stretch; }
   .tile { border-radius: 28px; padding: 3vh 2vw; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
           background: var(--tile); box-shadow: 0 10px 0 color-mix(in srgb, var(--tile) 65%, #000); }
@@ -2024,6 +2251,12 @@ window.HG_CONFIG = {
     <div class="who p2"><b>Player 2</b> <span class="key">←</span> <span class="key">→</span> tilt · <span class="key">↑</span> climb</div>
     <div class="who">Start <span class="key">0</span> · Back <span class="key">9</span> · Full screen <span class="key">F11</span></div>
   </div>
+  <!-- Camera mode only: how to join -->
+  <div class="keys-help camera-help">
+    <div class="who">🕊️ Hold your arms out like wings to join</div>
+    <div class="who"><b class="p1c">Player 1</b> on the left · <b class="p2c">Player 2</b> on the right</div>
+    <div class="who">Start <span class="key">0</span> · Back <span class="key">9</span></div>
+  </div>
   <div class="tiles" id="tiles"></div>
   <div class="footer"><div class="chips" id="chips"></div><div class="hint"></div></div>
 </section>
@@ -2057,7 +2290,7 @@ window.HG_CONFIG = {
 <div class="notice" id="notice" role="status"></div>
 <div class="demo-badge">DEMO: simulated sensors</div>
 <div class="version"><span class="credit">Free and open source under the <a href="LICENSE">MIT License</a>
-  · Built with Claude Code 2.1.321 (model: Claude Opus 5.5) · </span><span id="version"></span></div>
+  · Built with Claude Code 2.1.341 (model: Claude Opus 5.5) · </span><span id="version"></span></div>
 <ol id="log"></ol>
 
 <template id="setupCardTemplate">
@@ -2077,6 +2310,14 @@ window.HG_CONFIG = {
 <script src="js/sensor.js"></script>
 <script src="js/app.js"></script>
 <script src="js/keyboard.js"></script>    <!-- keyboard mode (the "play online" version): keys pretend to be the sensors -->
+<!-- Camera mode (?camera): a camera watches the players' arms instead of the sensors -->
+<script src="js/pose/pose-settings.js"></script>   <!-- its settings -->
+<script src="js/pose/pose-finder.js"></script>     <!-- finds skeletons (Google MediaPipe Pose, loaded when needed) -->
+<script src="js/pose/pose-controls.js"></script>   <!-- skeleton → arms out, tilt, climbing; and the pretend wrist sensor -->
+<script src="js/pose/player-tracker.js"></script>  <!-- who's who, joining with arms out, Player 1 left / Player 2 right -->
+<script src="js/pose/pretend-people.js"></script>  <!-- made-up players for testing (?camera=pretend) -->
+<script src="js/depth-source.js"></script>    <!-- with the Orbbec depth helper: each person tracked on their own -->
+<script src="js/camera-mode.js"></script>
 
 <!-- Games: one file each. To add a game, put its file in the games folder and add a line here. -->
 <script src="js/vendor/three.min.js"></script>   <!-- the 3D library (three.js r158, MIT licence) -->
@@ -2134,6 +2375,39 @@ window.HG_CONFIG = {
 
 ---
 
+## File: camera.html
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heartbeat Games: camera mode</title>
+<!--
+  Opens the games in camera mode: a camera (the Orbbec Astra 2's colour camera, or any webcam) watches the
+  players' arms instead of the wrist sensors. Players join by holding their arms out like wings; Player 1 on the
+  left, Player 2 on the right. Number keys are the buttons: 1 and 2 pick a game, 0 starts, 9 goes back.
+  Opened straight from the folder, the body tracker comes from the internet (the browser won't load its files from a folder);
+  the desktop shortcut opens the games from the depth helper instead, which needs no internet. The browser asks to use the camera.
+  See js/camera-mode.js.
+-->
+<meta http-equiv="refresh" content="0; url=heartbeat-games.html?camera">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3efe8; color: #1f1a24;
+         font: 1.2rem/1.4 "Segoe UI", system-ui, sans-serif; text-align: center; }
+  a { color: #7a4fd6; font-weight: 700; }
+</style>
+</head>
+<body>
+  <p>Opening Heartbeat Games with the camera…<br>If nothing happens, <a href="heartbeat-games.html?camera">click here</a>.</p>
+  <script>location.replace("heartbeat-games.html?camera");</script>
+</body>
+</html>
+```
+
+---
+
 ## File: js/app.js
 
 ```js
@@ -2145,12 +2419,18 @@ window.HG_CONFIG = {
 // games through the game contract below. Games live in the games/ folder.
 // ============================================================================
 
-const VERSION = "2.30.0";
+const VERSION = "2.35.4";
 const CONFIG = Object.assign({ sensors: { 1: "", 2: "" }, sampleRate: 416, roundSeconds: 30 }, window.HG_CONFIG || {});
 // Keyboard mode (the "play online" version, since 2.30.0): keys instead of sensors (js/keyboard.js), and number
 // keys instead of the Stream Deck: 1 and 2 open the games, 0 is START, 9 is BACK. On when the address has ?keys.
-const KEYBOARD = new URLSearchParams(location.search).has("keys") || CONFIG.controls === "keyboard";
-const START_KEY = KEYBOARD ? "0" : "START", BACK_KEY = KEYBOARD ? "9" : "BACK";   // (the names shown on screen)
+// (config.js's "controls" picks the studio's way to play; ?sensors, ?keys or ?camera in the address overrides it)
+const ADDRESS = new URLSearchParams(location.search), SENSORS_ASKED = ADDRESS.has("sensors");
+const KEYBOARD = ADDRESS.has("keys") || !SENSORS_ASKED && CONFIG.controls === "keyboard";
+// Camera mode (since 2.31.0): a camera watches the players' arms instead of wrist sensors (js/camera-mode.js).
+// On when the address has ?camera (camera.html adds it). It uses the number keys as the buttons too.
+const CAMERA = !KEYBOARD && (ADDRESS.has("camera") || !SENSORS_ASKED && CONFIG.controls === "camera");
+const NUMBER_BUTTONS = KEYBOARD || CAMERA;
+const START_KEY = NUMBER_BUTTONS ? "0" : "START", BACK_KEY = NUMBER_BUTTONS ? "9" : "BACK";   // (the names shown on screen)
 
 // ============================================================================
 // The game contract
@@ -2211,6 +2491,7 @@ const START_KEY = KEYBOARD ? "0" : "START", BACK_KEY = KEYBOARD ? "9" : "BACK"; 
 // ============================================================================
 const HG = {
   keyboardMode: KEYBOARD,
+  cameraMode: CAMERA,
   games: [],
   problems: [],
   registerGame(game) {
@@ -2638,7 +2919,7 @@ function tickGame(now, dt) {
 // ============================================================================
 document.addEventListener("keydown", (e) => {
   let code = e.code;
-  if (KEYBOARD && !e.ctrlKey && !e.altKey && !e.metaKey) {
+  if (NUMBER_BUTTONS && !e.ctrlKey && !e.altKey && !e.metaKey) {
     const plain = { Digit0: "KeyS", Numpad0: "KeyS", Digit9: "KeyB", Numpad9: "KeyB", Escape: "KeyB" }[code]
       || (/^(Digit|Numpad)[1-8]$/.test(code) ? "Digit" + code.slice(-1) : null);
     if (!plain) return;
@@ -2837,19 +3118,21 @@ HG.start = function () {
   updateTitle();
   for (const message of HG.problems) showNotice(message);
   requestAnimationFrame(frame);
-  if (KEYBOARD) startKeyboard();
+  if (NUMBER_BUTTONS) startWithoutSensors();
   warmUpGames();
 };
 
-// Keyboard mode: keys pretend to be the sensors (js/keyboard.js), so there's nothing to connect: straight to the menu,
-// with the words on screen naming the keys.
-function startKeyboard() {
-  document.body.classList.add("keys");
-  HG.keys.start(players);
+// Keyboard mode (keys pretend to be the sensors, js/keyboard.js) and camera mode (a camera watches the players' arms,
+// js/camera-mode.js): there's nothing to connect, so straight to the menu, with the words on screen naming the keys.
+function startWithoutSensors() {
+  document.body.classList.add(CAMERA ? "camera" : "keys");
+  if (CAMERA) HG.cameraMode.start(players, new URLSearchParams(location.search).get("camera"));
+  else HG.keys.start(players);
   document.querySelectorAll(".key").forEach((k) => { if (k.textContent === "START") k.textContent = START_KEY; });
-  document.querySelector("#menu .sub").textContent = "Press 1 or 2 on your keyboard to pick a game.";
+  document.querySelector("#menu .sub").textContent = CAMERA ? "Press 1 or 2 to pick a game. Then hold your arms out like wings to join in!"
+    : "Press 1 or 2 on your keyboard to pick a game.";
   show("menu");
-  if (matchMedia("(hover: none)").matches) showNotice("These games are played with a keyboard: try them on a computer.", 12000);
+  if (KEYBOARD && matchMedia("(hover: none)").matches) showNotice("These games are played with a keyboard: try them on a computer.", 12000);
 }
 ```
 
@@ -2923,6 +3206,1561 @@ HG.keys = (function () {
 
   return { start, KEYS };
 })();
+```
+
+---
+
+## File: js/camera-mode.js
+
+```js
+// ============================================================================
+// camera-mode.js: playing with a camera instead of wrist sensors (camera mode)
+// ----------------------------------------------------------------------------
+// A camera (the Orbbec Astra 2's colour camera, or any webcam) watches the players. Google's free
+// MediaPipe Pose tracker finds their skeletons (js/pose/pose-finder.js); each player joins by holding
+// their arms out like wings for a moment, on the left for Player 1 or the right for Player 2
+// (js/pose/player-tracker.js); and their arms are turned into pretend wrist-sensor readings
+// (js/pose/pose-controls.js), the same kind js/keyboard.js makes. So the games, their calibration
+// and their tuning work unchanged: holding wings out, tilting, and (in Climb Together) climbing.
+// A free player spot sends readings like a sensor lying on a table, which the games leave out.
+//
+// With the Orbbec depth helper running (tools/depth-bridge/), it also uses depth to tell people apart, see who's in
+// front, and ignore people outside the play zone: see js/depth-source.js. Without it, the colour camera alone.
+//
+// Turned on by ?camera in the page's address (camera.html adds it). ?camera=<part of a camera's
+// name> picks a camera (and skips the depth helper); ?camera=pretend plays made-up players instead (for testing).
+// Only skeleton points are used: no picture of anyone is stored or sent anywhere. The tracker's
+// files are kept in js/vendor/mediapipe/; they load from there when the page comes from a web address (the depth
+// helper serves it at http://localhost:8791, so no internet is needed), else from the internet.
+// All the settings are in js/pose/pose-settings.js.
+// ============================================================================
+
+HG.cameraMode = (function () {
+  const S = window.POSE_SETTINGS;
+  let video = null, finder = null, tracker = null, pretend = null, canvas = null, status = "", depth = null;
+  let trackerTime = 0, frameTime = 16, players = [], lastTime = 0, lastVideoTime = -1, bodies = [], idleLeftover = 0, started = 0;
+
+  async function start(gamePlayers, wanted) {
+    players = gamePlayers;
+    for (const p of players) { p.rate = S.sensorRate; p.setStep("ready"); p.setState("ready"); }
+    tracker = new PlayerTracker(S);
+    makePreview();
+    started = performance.now();
+    requestAnimationFrame(frame);
+    if (wanted === "pretend") { pretend = new PretendPeople(); status = "Pretend players (no camera)"; return; }
+    // The depth helper, if it's running (unless a particular camera was asked for)
+    if (!wanted || wanted === "1" || wanted === "depth") {          // (?camera=colour: skip the depth helper)
+      status = "Looking for the depth helper…";
+      depth = await HG.DepthSource.connect(S.depthUrl, S.depthWaitMs);
+      if (!depth && wanted === "depth") {                         // (the launcher asks for the depth camera: wait for it)
+        status = "Waiting for the depth camera… (staff: Ctrl + Alt + Shift + R)";
+        while (!depth) depth = await HG.DepthSource.connect(S.depthUrl, S.depthWaitMs) || await new Promise((r) => setTimeout(() => r(null), 3000));
+      }
+      if (depth) {
+        console.log("[heartbeat] camera mode is using the Orbbec depth helper");
+        // (the helper reads the camera's calibration with the colour camera at its start: let it finish before Chrome
+        // takes the colour camera)
+        status = "Waiting for the depth camera…";
+        await depth.ready(S.depthWaitMs * 10);
+      }
+    }
+    try {
+      status = "Starting the camera…";
+      for (let tries = 1; !video; tries++) {                       // (the camera can be busy for a moment: try again)
+        try { video = await openCamera(wanted); }
+        catch (error) { if (tries >= 5 || error.name === "NotAllowedError") throw error; await new Promise((r) => setTimeout(r, 1500)); }
+      }
+      status = "Loading the body tracker…";
+      finder = new PoseFinder();
+      await finder.load(S.model, (text) => { status = text; }, S.maxPeople);
+      status = "";
+    } catch (error) {
+      console.error("[heartbeat] camera mode:", error);
+      status = error.name === "NotAllowedError" ? "The camera wasn’t allowed. Allow it, then reload the page."
+        : "Couldn’t start the camera or tracker: " + error.message;
+      showNotice(status, 15000);
+    }
+  }
+
+  // The camera: one whose name matches ?camera=..., or the Orbbec Astra if plugged in, or the usual one.
+  // (Cameras' names are only shown after the camera has been allowed once, so: open one, look, switch if needed.
+  // Chrome's first choice can be the Astra's depth camera, which won't open as a picture: then it times out, and
+  // we look at the names and open the right one directly.)
+  async function openCamera(wanted) {
+    const size = { width: { ideal: S.cameraWidth }, height: { ideal: S.cameraHeight } };
+    let stream = null;
+    const known = (await navigator.mediaDevices.enumerateDevices()).some((d) => d.kind === "videoinput" && d.label);
+    if (!known) {                                  // (names known already, e.g. in the studio's kiosk: skip this step)
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: size }); }
+      catch (e) { console.log("[heartbeat] the first camera didn't open (" + e.name + "); choosing one by name"); }
+    }
+    const cameras = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    const named = wanted && !["1", "", "colour", "depth"].includes(wanted);
+    const want = named ? (c) => c.label.toLowerCase().includes(wanted.toLowerCase())
+      : (c) => S.preferCamera.test(c.label) && !S.avoidCamera.test(c.label);
+    const choice = cameras.find(want) || (!stream && cameras.find((c) => !S.avoidCamera.test(c.label)));
+    const current = stream && stream.getVideoTracks()[0].getSettings().deviceId;
+    if (!choice && !stream) throw new Error("no camera would open");
+    if (choice && choice.deviceId !== current) {
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { ...size, deviceId: { exact: choice.deviceId } } });
+    }
+    console.log("[heartbeat] camera mode is using:", stream.getVideoTracks()[0].label, "· cameras:", cameras.map((c) => c.label).join(" | "));
+    const v = document.createElement("video");
+    v.srcObject = stream; v.muted = true; v.playsInline = true;
+    await v.play();
+    return v;
+  }
+
+  // Each frame: find skeletons (once per new camera picture), follow who's who, feed the pretend sensors.
+  function frame(now) {
+    const dt = Math.min(0.1, (now - (lastTime || now)) / 1000); lastTime = now;
+    frameTime += (dt * 1000 - frameTime) * 0.1;                            // (the game's frame time, smoothed: for showDelay)
+    let aspect = 16 / 9;
+    if (pretend) bodies = pretend.poses((now - started) / 1000);
+    else if (finder && video && video.currentTime !== lastVideoTime) {
+      lastVideoTime = video.currentTime;
+      const started = performance.now();
+      bodies = finder.detect(video, now);
+      if (depth) bodies = depth.assign(bodies);                            // (who's who, who's in front: depth-source.js)
+      trackerTime += (performance.now() - started - trackerTime) * 0.1;   // (how long the tracker takes: for showDelay)
+    }
+    if (depth) {
+      if (finder) status = depth.status;
+      if (depth.closed && now - (depth.retried || 0) > 3000) {         // the helper stopped (or was restarted): find it again
+        depth.retried = now;
+        HG.DepthSource.connect(S.depthUrl, S.depthWaitMs).then((again) => { if (again) depth = again; });
+      }
+    }
+    if (video && video.videoWidth) aspect = video.videoWidth / video.videoHeight;
+    if (tracker) {
+      const people = tracker.update(bodies, dt, aspect);
+      // A free spot: readings like a sensor lying on a table, so the games see it but leave it out.
+      idleLeftover += dt * S.sensorRate;
+      const idleCount = Math.floor(idleLeftover); idleLeftover -= idleCount;
+      players.forEach((p, slot) => {
+        const person = tracker.player(slot);
+        const samples = person ? person.samples : Array.from({ length: idleCount }, () => [0, 0, 1000].map((v) => v + (Math.random() - 0.5) * S.idleNoise));
+        if (samples.length) p.addSamples(samples);
+      });
+      draw(people, aspect);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---- The little camera picture: who's playing, and who's joining ----
+  function makePreview() {
+    canvas = document.createElement("canvas");
+    canvas.className = "camera-preview";
+    canvas.style.width = S.previewWidth * 100 + "vw";
+    document.body.appendChild(canvas);
+  }
+  function draw(people, aspect) {
+    const w = Math.round(innerWidth * S.previewWidth * devicePixelRatio), h = Math.round(w / aspect);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const g = canvas.getContext("2d"), scale = w / 320;
+    g.save();
+    const picture = video && video.videoWidth ? video : null;
+    if (S.showCameraPicture && picture) {
+      if (S.mirror) { g.translate(w, 0); g.scale(-1, 1); }
+      g.drawImage(picture, 0, 0, w, h);
+      g.restore(); g.save();
+      g.fillStyle = "rgba(20,16,26,.35)"; g.fillRect(0, 0, w, h);     // (dimmed, so the stick figures stand out)
+    } else { g.fillStyle = "#2a2430"; g.fillRect(0, 0, w, h); }
+    for (const person of people) {
+      if (person.missing > 0) continue;
+      const colour = person.slot !== null ? S.playerColors[person.slot] : S.bystanderColor;
+      const head = stickFigure(g, person.points, w, h, colour, person.slot === null ? 0.5 : 1);
+      let text = person.slot !== null ? "Player " + (person.slot + 1) : person.tooFar ? "" : "Arms out to join!";
+      if (text) label(g, head.x, head.y, text, colour, person.slot === null ? person.joinTime / S.joinSeconds : null, scale);
+    }
+    if (S.showDelay || /[?&]delay\b/.test(location.search)) {             // (for checking delay: see showDelay in pose-settings.js)
+      const text = (finder ? (depth ? "" : "colour only · ") + "tracker " + Math.round(trackerTime) + " ms · " : "")
+        + (depth && depth.age != null ? "depth map " + Math.round(depth.age) + " ms old · " : "") + "frame " + Math.round(frameTime) + " ms";
+      g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, 0, w, 24 * scale);
+      g.fillStyle = "#fff"; g.font = `600 ${13 * scale}px system-ui, sans-serif`; g.textAlign = "left"; g.fillText(text, 8 * scale, 17 * scale);
+    }
+    if (status) {
+      g.fillStyle = "rgba(0,0,0,.6)"; g.fillRect(0, h - 30 * scale, w, 30 * scale);
+      g.fillStyle = "#fff"; g.font = `600 ${13 * scale}px system-ui, sans-serif`; g.textAlign = "center";
+      g.fillText(status, w / 2, h - 10 * scale);
+    }
+    g.restore();
+  }
+  function stickFigure(g, points, w, h, colour, alpha) {
+    const X = (p) => (S.mirror ? 1 - p.x : p.x) * w, Y = (p) => p.y * h;
+    const shoulders = Math.hypot((points[BODY.leftShoulder].x - points[BODY.rightShoulder].x) * w, (points[BODY.leftShoulder].y - points[BODY.rightShoulder].y) * h);
+    g.globalAlpha = alpha; g.lineCap = "round"; g.strokeStyle = g.fillStyle = colour; g.lineWidth = Math.max(2, shoulders * 0.14);
+    for (const [a, b] of BONES) {
+      if (points[a].v < 0.3 || points[b].v < 0.3) continue;
+      g.beginPath(); g.moveTo(X(points[a]), Y(points[a])); g.lineTo(X(points[b]), Y(points[b])); g.stroke();
+    }
+    g.beginPath(); g.arc(X(points[BODY.nose]), Y(points[BODY.nose]), shoulders * 0.4, 0, Math.PI * 2); g.stroke();
+    for (const i of [BODY.leftWrist, BODY.rightWrist]) { g.beginPath(); g.arc(X(points[i]), Y(points[i]), g.lineWidth * 1.2, 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = 1;
+    return { x: X(points[BODY.nose]), y: Y(points[BODY.nose]) - shoulders * 0.6 };
+  }
+  // A label over someone's head; while they're joining, a ring that fills up.
+  function label(g, x, y, text, colour, progress, scale) {
+    g.font = `700 ${13 * scale}px system-ui, sans-serif`;
+    const ring = progress !== null, w = g.measureText(text).width + 16 * scale + (ring ? 20 * scale : 0), hgt = 22 * scale;
+    y = Math.max(y, hgt + 4 * scale);                                  // (kept inside the picture when a head is near its top)
+    g.fillStyle = "rgba(0,0,0,.7)"; g.beginPath(); g.roundRect(x - w / 2, y - hgt, w, hgt, hgt / 2); g.fill();
+    g.fillStyle = colour; g.textAlign = "left"; g.fillText(text, x - w / 2 + 8 * scale + (ring ? 20 * scale : 0), y - 7 * scale);
+    if (ring) {
+      const cx = x - w / 2 + 16 * scale, cy = y - hgt / 2, r = 6 * scale;
+      g.lineWidth = 2.5 * scale;
+      g.strokeStyle = "rgba(255,255,255,.3)"; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = colour; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.min(1, progress) * Math.PI * 2); g.stroke();
+    }
+  }
+
+  return { start, get tracker() { return tracker; }, get depth() { return depth; }, get video() { return video; } };
+})();
+```
+
+---
+
+## File: js/depth-source.js
+
+```js
+// ============================================================================
+// depth-source.js: camera mode with the Orbbec Astra 2's depth (through the depth helper)
+// ----------------------------------------------------------------------------
+// Two parts work together (since 2.35.4):
+//   - Chrome reads the Astra's COLOUR camera and finds the skeletons in it, exactly as with the colour camera alone
+//     (camera-mode.js). That's the quickest way: the players' moves show without delay.
+//   - The depth helper (tools/depth-bridge/, a small Python program) reads the Astra's DEPTH camera. It finds the
+//     people in the play zone, gives each an id that stays the same while they move about, and sends a small
+//     "who's where" map lined up with the colour picture: each person's spots hold their label number.
+// Here they meet (assign()). For each skeleton:
+//   - who is it? The depth person under its chest and hips. Their id travels with it (trackId), so Player 1 and
+//     Player 2 are kept by depth, even when they cross or overlap.
+//   - a skeleton with nobody under it is outside the play zone (at the side, walking past behind): it's left out.
+//   - a joint that lands on someone NEARER the camera is hidden behind them: marked unseen, so it can't steer.
+// The map is a frame or so older than the colour picture: fine, as who-is-where changes slowly.
+// (2.32-2.35.3 sent the colour picture through the helper too, or found the skeletons there: each way was slower.)
+// ============================================================================
+
+HG.DepthSource = class {
+  // Connects to the helper. Resolves to a DepthSource, or null if the helper isn't running.
+  static connect(url, timeoutMs) {
+    return new Promise((resolve) => {
+      let socket;
+      try { socket = new WebSocket(url); } catch (e) { resolve(null); return; }
+      socket.binaryType = "arraybuffer";
+      const timer = setTimeout(() => { socket.close(); resolve(null); }, timeoutMs);
+      socket.onopen = () => { clearTimeout(timer); resolve(new HG.DepthSource(socket)); };
+      socket.onerror = () => { clearTimeout(timer); resolve(null); };
+    });
+  }
+
+  constructor(socket) {
+    this.socket = socket;
+    this.latest = null;            // { info, labels }
+    this.closed = false;
+    this.confirmed = "";
+    socket.onmessage = (event) => this.receive(event.data);
+    socket.onclose = () => { this.closed = true; };
+  }
+
+  // Resolves once the depth camera is running (its first map has arrived), or after timeoutMs.
+  ready(timeoutMs) {
+    const until = performance.now() + timeoutMs;
+    return new Promise((resolve) => {
+      const check = () => (this.latest || this.closed || performance.now() > until) ? resolve(!!this.latest) : setTimeout(check, 100);
+      check();
+    });
+  }
+
+  // One message: [JSON length][JSON][the map] (see tools/depth-bridge/depth_bridge.py).
+  receive(data) {
+    const textLength = new DataView(data).getUint32(0, true);
+    const info = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, textLength)));
+    this.latest = { info, labels: new Uint8Array(data, 4 + textLength, info.labelWidth * info.labelHeight) };
+    // Ready for the next one: the helper only sends when asked, always its newest, so nothing piles up on the way.
+    if (this.socket.readyState === 1) this.socket.send(JSON.stringify({ next: true }));
+  }
+
+  get status() {
+    if (this.closed) return "The depth camera stopped. Trying again… (staff: Ctrl + Alt + Shift + R)";
+    if (!this.latest) return "Waiting for the depth camera…";
+    return this.latest.info.cameraHeight ? "" : "Depth camera: looking for the floor…";
+  }
+
+  // How old the newest map is now (from the depth picture reaching the computer): shown with showDelay.
+  get age() { return this.latest ? Date.now() - this.latest.info.captured * 1000 : null; }
+
+  // The label number at a point (x, y from 0 to 1 across and down the picture): 0 = nobody.
+  labelAt(x, y) {
+    const { info, labels } = this.latest;
+    const col = Math.floor(x * info.labelWidth), row = Math.floor(y * info.labelHeight);
+    if (col < 0 || row < 0 || col >= info.labelWidth || row >= info.labelHeight) return 0;
+    return labels[row * info.labelWidth + col];
+  }
+
+  // Gives each skeleton (from the colour picture) its depth person: see the top of this file. Returns the bodies to use.
+  assign(bodies) {
+    if (!this.latest) return bodies;
+    const people = new Map(this.latest.info.people.map((p) => [p.label, p]));
+    const zoneKnown = !!this.latest.info.cameraHeight;
+    const torso = [11, 12, 23, 24];                                  // shoulders and hips
+    const found = bodies.map((points) => {
+      const votes = new Map();
+      const vote = (x, y) => { const l = this.labelAt(x, y); if (l && people.has(l)) votes.set(l, (votes.get(l) || 0) + 1); };
+      for (const i of torso) if (points[i].v > 0.3) vote(points[i].x, points[i].y);
+      const [a, b, c, d] = torso.map((i) => points[i]);          // (and the middle of the chest and of the belly)
+      vote((a.x + b.x) / 2, (a.y + b.y) / 2); vote((a.x + b.x + c.x + d.x) / 4, (a.y + b.y + c.y + d.y) / 4);
+      let best = 0, most = 0;
+      for (const [l, n] of votes) if (n > most) { best = l; most = n; }
+      return { points, label: best, votes: most };
+    });
+    // Two skeletons on one depth person (two people touching, side by side): the id goes to the surer one.
+    const owner = new Map();
+    for (const f of found) if (f.label && (!owner.has(f.label) || owner.get(f.label).votes < f.votes)) owner.set(f.label, f);
+    const kept = [];
+    for (const f of found) {
+      if (!f.label && zoneKnown) continue;                           // (outside the play zone: left out)
+      const me = people.get(f.label);
+      f.points.trackId = f.label && owner.get(f.label) === f ? me.id : null;
+      if (me) for (const p of f.points) {                            // joints hidden behind someone nearer: unseen
+        const l = this.labelAt(p.x, p.y), other = l && l !== f.label && people.get(l);
+        if (other && other.depth < me.depth) p.v = 0;
+      }
+      kept.push(f.points);
+    }
+    // The ids with a skeleton are people for sure: the helper never learns them as furniture. (It forgets after a
+    // second, so they're sent again often: on any change, and at least twice a second.)
+    const ids = kept.map((p) => p.trackId).filter((id) => id != null).sort().join(",");
+    const now = performance.now();
+    if ((ids !== this.confirmed || now - (this.sentAt || 0) > 500) && this.socket.readyState === 1) {
+      this.confirmed = ids; this.sentAt = now;
+      this.socket.send(JSON.stringify({ confirmed: ids ? ids.split(",").map(Number) : [] }));
+    }
+    return kept;
+  }
+};
+```
+
+---
+
+## File: js/pose/pose-settings.js
+
+```js
+// pose-settings.js: every setting for camera mode's skeleton tracking, in one place.
+// (Camera mode: a camera watches the players instead of wrist sensors. See js/camera-mode.js.)
+// "Shoulder widths" are the measuring stick for body movements, so the same numbers work
+// for a small child near the camera and an adult further away.
+// (Started from the same file in JUMP's Detection Games project; the camera and look settings are new here.)
+
+window.POSE_SETTINGS = {
+  // ---- The camera ----
+  preferCamera: /orbbec|astra/i,  // use a camera whose name matches this if one is plugged in (the Orbbec Astra 2),
+                                  // else the computer's usual camera. "?camera=<part of a name>" in the address picks another.
+  avoidCamera: /depth|\bir\b|infrared/i,   // ...but not its depth or infrared picture
+  cameraWidth: 1280,              // a bigger picture helps find people further away
+  cameraHeight: 720,
+  mirror: true,                   // show it like a mirror (natural for a screen facing the players)
+
+  // ---- The Orbbec depth helper (tools/depth-bridge/): used when it's running, else the colour camera alone ----
+  depthUrl: "ws://localhost:8790",   // where the helper is (this computer only)
+  depthWaitMs: 1500,              // how long to look for it when camera mode starts
+  // (the helper finds the skeletons itself: its settings, e.g. which model, are in tools/depth-bridge/settings.py)
+
+  // ---- The tracker (Google MediaPipe Pose, runs in the browser) ----
+  model: "full",                  // "lite" = fastest, "full" = balanced, "heavy" = most accurate but slow
+  maxPeople: 4,                   // how many bodies to look for at once (players AND people walking past)
+
+  // ---- Who counts as a player ----
+  maxPlayers: 2,
+  minShoulderWidth: 0.035,        // people smaller than this (share of picture width) are too far away to play
+  joinWithArmsOut: true,          // hold your arms out like a bird to become a player
+  joinSeconds: 1.0,               // ...for this long
+  leaveSeconds: 2.0,              // a player who disappears this long gives up their spot
+  matchDistance: 0.15,            // how far a body can move between frames and still be "the same person"
+
+  // ---- Reading the movements ----
+  armsOutSpan: 2.4,               // wrist-to-wrist distance (in shoulder widths) that counts as "arms out"
+  armsOutMaxRaise: 1.0,           // wrists must be within this many shoulder widths above/below the shoulders
+  tiltMaxDegrees: 40,             // tilt is capped here
+  tiltSmoothing: 0.3,             // 0-1: lower = smoother but slower to react
+  climbThreshold: 1.0,            // hand speed (shoulder widths per second) that counts as climbing
+  climbSmoothing: 0.15,           // 0-1: lower = smoother
+  flapThreshold: 1.5,             // both hands moving up and down together this fast = a flap
+
+  // ---- The pretend wrist sensor (what the games receive, as from a real Polar sensor) ----
+  sensorRate: 52,                 // readings a second, like the Polar sensor
+  climbSwingDegrees: 35,          // how far the pretend arm swings while climbing (as in keyboard.js)
+  sensorNoise: 20,                // small constant jiggle, like a real sensor (milli-G)
+  idleNoise: 3,                   // a free player spot sends "a sensor lying on a table" (the games leave it out)
+
+  // ---- The little camera picture in the corner ----
+  showDelay: true,                // (on while testing; set false for the public) true (or "&delay" in the page's address) = show how old the camera picture is when the
+                                  // game uses it, and the game's frame time, on the little picture (for checking delay)
+  previewWidth: 0.24,             // its width, as a share of the screen's width
+  showCameraPicture: true,        // false = stick figures only, on a dark background (no picture of anyone shown)
+  playerColors: ["#e0662b", "#7a4fd6"],   // Player 1 orange, Player 2 purple (the games' colours)
+  bystanderColor: "#c8c2bb"
+};
+```
+
+---
+
+## File: js/pose/pose-finder.js
+
+```js
+// pose-finder.js — finds people's skeletons in the camera picture using Google's
+// free MediaPipe Pose tracker (downloaded the first time, then cached).
+//
+// Each body comes back as 33 points ("landmarks"): nose, shoulders, elbows,
+// wrists, hips, knees, ankles and more. x and y go from 0 to 1 across and down
+// the picture (NOT mirrored); "v" is how sure the tracker is that point is visible.
+// Only these points are used: no picture of anyone is kept.
+//
+// (Copied from JUMP's Detection Games project, pose/ folder, where it was made and tested for the Heartbeat
+// Games' camera mode. Both are MIT-licensed JUMP projects. A fix here may be worth making there too.)
+
+// (In the Heartbeat Games: a copy of the tracker and its lite and full models is kept in js/vendor/mediapipe/, so no
+// internet is needed when the page comes from a web address (the depth helper serves it at http://localhost:8791, and
+// GitHub Pages online). Opened straight from the folder (file://), the browser won't load those files, so it uses the internet.)
+const POSE_LOCAL = /^https?:$/.test(location.protocol);
+const POSE_MEDIAPIPE_URL = POSE_LOCAL ? new URL("js/vendor/mediapipe", location.href).href : "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const POSE_MODEL_URLS = POSE_LOCAL ? {
+  lite: new URL("js/vendor/mediapipe/models/pose_landmarker_lite.task", location.href).href,
+  full: new URL("js/vendor/mediapipe/models/pose_landmarker_full.task", location.href).href
+} : {
+  lite: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+  full: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",
+  heavy: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task"
+};
+
+// The landmark numbers we use (MediaPipe's numbering). "Left" means the PERSON's left.
+const BODY = {
+  nose: 0,
+  leftShoulder: 11, rightShoulder: 12,
+  leftElbow: 13, rightElbow: 14,
+  leftWrist: 15, rightWrist: 16,
+  leftHip: 23, rightHip: 24,
+  leftKnee: 25, rightKnee: 26,
+  leftAnkle: 27, rightAnkle: 28
+};
+
+// Lines to draw for a stick figure.
+const BONES = [
+  [11, 12], [11, 13], [13, 15], [12, 14], [14, 16],
+  [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]
+];
+
+class PoseFinder {
+  constructor() {
+    this.landmarker = null;
+    this.lastTime = 0;
+  }
+
+  // maxPeople: how many bodies to look for (defaults to the pose test page's setting).
+  async load(modelName, onStatus = () => {}, maxPeople = window.POSE_SETTINGS.maxPeople) {
+    onStatus("Loading the pose tracker…");
+    const vision = await import(`${POSE_MEDIAPIPE_URL}/vision_bundle.mjs`);
+    const files = await vision.FilesetResolver.forVisionTasks(`${POSE_MEDIAPIPE_URL}/wasm`);
+    for (const delegate of ["GPU", "CPU"]) {   // graphics card first, plain processor if that fails
+      try {
+        this.landmarker = await vision.PoseLandmarker.createFromOptions(files, {
+          baseOptions: { modelAssetPath: POSE_MODEL_URLS[modelName] || POSE_MODEL_URLS.full, delegate },
+          runningMode: "VIDEO",
+          numPoses: maxPeople,
+          minPoseDetectionConfidence: 0.5,
+          minPosePresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5
+        });
+        this.delegate = delegate;
+        break;
+      } catch (error) {
+        console.warn(`Pose tracker could not use ${delegate}:`, error);
+      }
+    }
+    if (!this.landmarker) throw new Error("The pose tracker could not start.");
+    onStatus(`Pose tracker ready (${this.delegate === "GPU" ? "graphics card" : "processor"}, ${modelName} model).`);
+  }
+
+  // Returns a list of bodies; each body is a list of 33 points { x, y, z, v }.
+  // (video can also be a canvas: the depth helper's cut-out of one person, see js/depth-source.js)
+  detect(video, timeMs) {
+    if (!this.landmarker || !(video.videoWidth || video.width)) return [];
+    // MediaPipe needs the time to always go up
+    const time = Math.max(timeMs, this.lastTime + 1);
+    this.lastTime = time;
+    const result = this.landmarker.detectForVideo(video, time);
+    return result.landmarks.map((points) =>
+      points.map((p) => ({ x: p.x, y: p.y, z: p.z, v: p.visibility ?? 1 }))
+    );
+  }
+}
+```
+
+---
+
+## File: js/pose/pose-controls.js
+
+```js
+// pose-controls.js — turns one person's skeleton into game controls.
+//
+//   armsOut   holding both arms out sideways like a bird (also the "join" pose)
+//   tilt      leaning like a bird banking: degrees, + = leaning LEFT (left hand lower).
+//             Same sign as the Heartbeat Games' keyboard mode (A / ← = left = +).
+//             With arms out it follows the wrist-to-wrist line; otherwise the shoulders.
+//   climbing  hands above the shoulders, reaching up one after the other
+//   flapping  arms out, both hands going up and down together
+//
+// Everything is measured in SHOULDER WIDTHS, so it works the same for a small
+// child near the camera and an adult further away.
+//
+// Also here: PretendSensor, which turns these controls into readings like a Polar
+// wrist sensor's, using exactly the same recipe as HeartbeatGames/js/keyboard.js.
+// That's what lets the games run on skeletons without changing the games.
+//
+// (Copied from JUMP's Detection Games project, pose/ folder, where it was made and tested for the Heartbeat
+// Games' camera mode. Both are MIT-licensed JUMP projects. A fix here may be worth making there too.)
+
+class BodyControls {
+  constructor(settings) {
+    this.settings = settings;
+    this.tilt = 0;
+    this.armsOutAmount = 0;
+    this.armsOut = false;
+    this.climbSpeed = 0;
+    this.climbing = false;
+    this.flapSpeed = 0;
+    this.flapping = false;
+    this.handsUp = false;
+    this.shoulderWidth = 0;
+    this.previous = null;
+  }
+
+  // points: the 33 landmarks; dt: seconds since last update; aspect: picture width / height.
+  update(points, dt, aspect) {
+    const s = this.settings;
+    // Work in "picture heights" both ways, so angles come out right on a wide picture.
+    const at = (i) => ({ x: points[i].x * aspect, y: points[i].y, v: points[i].v });
+    const leftShoulder = at(BODY.leftShoulder);
+    const rightShoulder = at(BODY.rightShoulder);
+    const leftWrist = at(BODY.leftWrist);
+    const rightWrist = at(BODY.rightWrist);
+    const width = Math.max(1e-3, Math.hypot(leftShoulder.x - rightShoulder.x, leftShoulder.y - rightShoulder.y));
+    this.shoulderWidth = width / aspect;          // as a share of the picture's width (for "too far away")
+    const shoulderY = (leftShoulder.y + rightShoulder.y) / 2;
+    const wristsSeen = leftWrist.v > 0.5 && rightWrist.v > 0.5;
+
+    // ---- arms out like a bird ----
+    const span = Math.hypot(leftWrist.x - rightWrist.x, leftWrist.y - rightWrist.y) / width;
+    const leftRaise = (shoulderY - leftWrist.y) / width;    // + = above the shoulders
+    const rightRaise = (shoulderY - rightWrist.y) / width;
+    const armsOutNow = wristsSeen && span > s.armsOutSpan &&
+      Math.abs(leftRaise) < s.armsOutMaxRaise && Math.abs(rightRaise) < s.armsOutMaxRaise;
+    this.armsOutAmount += ((armsOutNow ? 1 : 0) - this.armsOutAmount) * 0.3;
+    this.armsOut = this.armsOutAmount > 0.5;
+    this.span = span;
+
+    // ---- tilt: the line from the person's right side to their left side ----
+    const from = this.armsOut ? rightWrist : rightShoulder;
+    const to = this.armsOut ? leftWrist : leftShoulder;
+    let rawTilt = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+    rawTilt = Math.max(-s.tiltMaxDegrees, Math.min(s.tiltMaxDegrees, rawTilt));
+    this.tilt += (rawTilt - this.tilt) * s.tiltSmoothing;
+
+    // ---- hand speeds (shoulder widths per second, + = moving down) ----
+    let leftSpeed = 0;
+    let rightSpeed = 0;
+    if (this.previous && dt > 0 && dt < 0.5) {
+      leftSpeed = (leftWrist.y - this.previous.leftY) / width / dt;
+      rightSpeed = (rightWrist.y - this.previous.rightY) / width / dt;
+    }
+    this.previous = { leftY: leftWrist.y, rightY: rightWrist.y };
+
+    // ---- climbing: hands up, moving in opposite directions ----
+    this.handsUp = wristsSeen && leftRaise > 0.3 && rightRaise > 0.3;
+    const opposite = leftSpeed * rightSpeed < 0;
+    const climbNow = this.handsUp ? ((Math.abs(leftSpeed) + Math.abs(rightSpeed)) / 2) * (opposite ? 1 : 0.4) : 0;
+    this.climbSpeed += (climbNow - this.climbSpeed) * s.climbSmoothing;
+    this.climbing = this.climbSpeed > s.climbThreshold;
+
+    // ---- flapping: arms out, both hands moving the same way ----
+    const together = leftSpeed * rightSpeed > 0;
+    const flapNow = this.armsOut && together ? (Math.abs(leftSpeed) + Math.abs(rightSpeed)) / 2 : 0;
+    this.flapSpeed += (flapNow - this.flapSpeed) * 0.2;
+    this.flapping = this.flapSpeed > s.flapThreshold;
+  }
+
+  // What the person is doing, in a few words (for labels).
+  describe() {
+    if (this.climbing) return "climbing";
+    if (this.armsOut) {
+      const side = Math.abs(this.tilt) < 5 ? "level" : this.tilt > 0 ? "leaning left" : "leaning right";
+      return `flying, ${side}${this.flapping ? ", flapping" : ""}`;
+    }
+    if (this.handsUp) return "hands up";
+    return "standing";
+  }
+}
+
+// Turns controls into accelerometer readings like a Polar wrist sensor's:
+// [x, y, z] in milli-G. Same recipe as HeartbeatGames/js/keyboard.js, so the
+// games' own calibration ("tilt to the left") learns these the same way.
+class PretendSensor {
+  constructor(settings) {
+    this.settings = settings;
+    this.leftover = 0;     // part-readings carried to the next frame
+    this.swing = 0;        // time spent climbing (drives the arm swing)
+    this.history = [];     // the last few seconds, for the little graph
+  }
+
+  makeSamples(controls, dt) {
+    const s = this.settings;
+    this.leftover += dt * s.sensorRate;
+    const count = Math.floor(this.leftover);
+    this.leftover -= count;
+    const samples = [];
+    const roll = (controls.tilt * Math.PI) / 180;
+    for (let i = 0; i < count; i++) {
+      this.swing = controls.climbing ? this.swing + 1 / s.sensorRate : 0;
+      const pitch = controls.climbing
+        ? ((s.climbSwingDegrees * Math.PI) / 180) * (0.5 + 0.5 * Math.sin(this.swing * 2 * Math.PI * 1.2))
+        : 0;
+      const jiggle = () => (Math.random() - 0.5) * (s.sensorNoise + (controls.climbing ? 250 : 0));
+      samples.push([
+        1000 * Math.sin(pitch) + jiggle(),
+        1000 * Math.cos(pitch) * Math.sin(roll) + jiggle(),
+        1000 * Math.cos(pitch) * Math.cos(roll) + jiggle()
+      ]);
+    }
+    this.history.push(...samples);
+    const keep = s.sensorRate * 3;
+    if (this.history.length > keep) this.history.splice(0, this.history.length - keep);
+    return samples;
+  }
+}
+```
+
+---
+
+## File: js/pose/player-tracker.js
+
+```js
+// player-tracker.js — keeps track of who is who, and who is playing.
+//
+// Every frame the pose tracker just says "here are some bodies". This file:
+//   - matches each body to the same person as last frame (closest shoulders),
+//   - ignores people too far away (walking past in the background),
+//   - lets someone JOIN by holding their arms out like a bird for a moment,
+//   - gives them Player 1 (left side of the screen) or Player 2 (right side),
+//   - frees their spot when they've been gone for a couple of seconds.
+// Each player gets a pretend wrist sensor fed from their body's movements.
+//
+// (Copied from JUMP's Detection Games project, pose/ folder, where it was made and tested for the Heartbeat
+// Games' camera mode. Both are MIT-licensed JUMP projects. A fix here may be worth making there too.)
+
+class PlayerTracker {
+  constructor(settings) {
+    this.settings = settings;
+    this.people = [];
+    this.nextId = 1;
+    this.slots = new Array(settings.maxPlayers).fill(null);   // slots[0] = Player 1's person id
+  }
+
+  update(bodies, dt, aspect) {
+    const s = this.settings;
+    const centreOf = (points) => ({
+      x: (points[BODY.leftShoulder].x + points[BODY.rightShoulder].x) / 2,
+      y: (points[BODY.leftShoulder].y + points[BODY.rightShoulder].y) / 2
+    });
+
+    // 1. Match bodies to people we already know, closest pairs first.
+    const centres = bodies.map(centreOf);
+    const pairs = [];
+    this.people.forEach((person, pi) => centres.forEach((c, bi) => {
+      const d = Math.hypot(person.centre.x - c.x, person.centre.y - c.y);
+      if (d < s.matchDistance) pairs.push({ pi, bi, d });
+    }));
+    pairs.sort((a, b) => a.d - b.d);
+    const usedPeople = new Set();
+    const usedBodies = new Set();
+    // (With the depth helper, each body carries the helper's id for that person: match on that first.
+    // Someone the helper lost and found again under a new id is matched by position below.)
+    bodies.forEach((points, bi) => {
+      if (points.trackId == null) return;
+      const pi = this.people.findIndex((person) => person.trackId === points.trackId);
+      if (pi < 0 || usedPeople.has(pi)) return;
+      usedPeople.add(pi);
+      usedBodies.add(bi);
+      Object.assign(this.people[pi], { points, centre: centres[bi], missing: 0 });
+    });
+    for (const { pi, bi } of pairs) {
+      if (usedPeople.has(pi) || usedBodies.has(bi)) continue;
+      usedPeople.add(pi);
+      usedBodies.add(bi);
+      Object.assign(this.people[pi], { points: bodies[bi], centre: centres[bi], missing: 0, trackId: bodies[bi].trackId ?? this.people[pi].trackId });
+    }
+    this.people.forEach((person, pi) => { if (!usedPeople.has(pi)) person.missing += dt; });
+    bodies.forEach((points, bi) => {
+      if (!usedBodies.has(bi)) this.people.push(Object.assign(this.makePerson(points, centres[bi]), { trackId: points.trackId ?? null }));
+    });
+
+    // 2. Forget people who have been gone too long (and free their player spot).
+    this.people = this.people.filter((person) => {
+      if (person.missing <= s.leaveSeconds) return true;
+      if (person.slot !== null) this.slots[person.slot] = null;
+      return false;
+    });
+
+    // 3. Read movements, handle joining, feed pretend sensors.
+    for (const person of this.people) {
+      if (person.missing === 0) person.controls.update(person.points, dt, aspect);
+      person.tooFar = person.controls.shoulderWidth < s.minShoulderWidth;
+      if (person.slot === null) {
+        const wantsToJoin = !person.tooFar && (person.controls.armsOut || !s.joinWithArmsOut) && person.missing === 0;
+        person.joinTime = wantsToJoin ? person.joinTime + dt : Math.max(0, person.joinTime - dt * 2);
+        if (person.joinTime >= s.joinSeconds) this.giveSlot(person);
+      } else {
+        person.samples = person.sensor.makeSamples(person.controls, dt);
+      }
+    }
+    return this.people;
+  }
+
+  makePerson(points, centre) {
+    return {
+      id: this.nextId++,
+      points,
+      centre,
+      missing: 0,
+      slot: null,           // 0 = Player 1, 1 = Player 2, null = not playing
+      joinTime: 0,
+      tooFar: false,
+      samples: [],
+      controls: new BodyControls(this.settings),
+      sensor: new PretendSensor(this.settings)
+    };
+  }
+
+  // Player 1 is whoever joins on the left of the SCREEN, Player 2 on the right
+  // (if their side is taken, they get any free spot).
+  giveSlot(person) {
+    const screenX = this.settings.mirror ? 1 - person.centre.x : person.centre.x;
+    const preferred = this.slots.length > 1 && screenX >= 0.5 ? 1 : 0;
+    const free = this.slots[preferred] === null ? preferred : this.slots.indexOf(null);
+    if (free === -1) return;
+    this.slots[free] = person.id;
+    person.slot = free;
+    person.joinedAt = performance.now();
+  }
+
+  player(slot) {
+    const id = this.slots[slot];
+    return id === null ? null : this.people.find((p) => p.id === id) || null;
+  }
+}
+```
+
+---
+
+## File: js/pose/pretend-people.js
+
+```js
+// pretend-people.js — made-up skeletons for testing without a camera.
+// Two "players" take turns standing still, flying (arms out, leaning left and
+// right) and climbing (hands up, reaching one after the other), and a smaller
+// person walks past in the background (too far away to be a player).
+// Each body is 33 points in the same form the real tracker gives.
+//
+// (Copied from JUMP's Detection Games project, pose/ folder, where it was made and tested for the Heartbeat
+// Games' camera mode. Both are MIT-licensed JUMP projects. A fix here may be worth making there too.)
+
+class PretendPeople {
+  constructor() {
+    // A short "script" for each player: [seconds, what they do]
+    // (In the Heartbeat Games: a Fly Together round. Stand, hold wings out level (joins, and the nest's first
+    // step), lean left (the nest's second step), level again (3, 2, 1), then fly, banking both ways. The plans repeat.)
+    this.scripts = [
+      { x: 0.3, scale: 0.09, plan: [[2, "still"], [6, "level"], [5, "left"], [8, "level"], [60, "fly"]] },
+      { x: 0.7, scale: 0.085, plan: [[2.5, "still"], [5.5, "level"], [5, "left"], [8, "level"], [60, "fly"]] }
+    ];
+  }
+
+  poses(t) {
+    const bodies = [];
+    this.scripts.forEach((script, i) => {
+      const action = this.actionAt(script.plan, t);
+      if (action.name === "gone") return;
+      bodies.push(makeSkeleton({
+        cx: script.x + 0.03 * Math.sin(t * 0.4 + i),
+        shoulderY: 0.3,
+        scale: script.scale,
+        action: action.name,
+        time: action.time,
+        speed: i === 0 ? 1 : 0.8
+      }));
+    });
+    // someone walking past far behind (small)
+    const walkX = ((t * 0.05) % 1.3) - 0.15;
+    bodies.push(makeSkeleton({ cx: walkX, shoulderY: 0.42, scale: 0.03, action: "still", time: t, speed: 1 }));
+    return bodies;
+  }
+
+  actionAt(plan, t) {
+    const total = plan.reduce((sum, [seconds]) => sum + seconds, 0);
+    let left = t % total;
+    for (const [seconds, name] of plan) {
+      if (left < seconds) return { name, time: left };
+      left -= seconds;
+    }
+    return { name: "still", time: 0 };
+  }
+}
+
+// Builds a stick figure facing the camera. The person's LEFT side is on the
+// picture's RIGHT (higher x), just like a real camera picture before mirroring.
+// The body is designed in SHOULDER WIDTHS around the middle of the shoulders
+// (dx right, dy down), then placed in the picture. The picture is 16:9, so a
+// step down is scaled by 16/9 to keep the body's proportions right.
+const PRETEND_PICTURE_ASPECT = 16 / 9;
+
+function makeSkeleton({ cx, shoulderY, scale: s, action, time, speed }) {
+  const place = (dx, dy) => ({ x: cx + dx * s, y: shoulderY + dy * s * PRETEND_PICTURE_ASPECT, z: 0, v: 0.99 });
+  const points = Array.from({ length: 33 }, () => place(0, -0.8));   // face points sit near the nose
+  const set = (i, [dx, dy]) => { points[i] = place(dx, dy); };
+  set(0, [0, -0.9]);                       // nose
+  set(11, [0.5, 0]);                       // left shoulder
+  set(12, [-0.5, 0]);                      // right shoulder
+  set(23, [0.35, 1.6]);                    // hips
+  set(24, [-0.35, 1.6]);
+  set(25, [0.35, 2.5]);                    // knees
+  set(26, [-0.35, 2.5]);
+  set(27, [0.35, 3.3]);                    // ankles
+  set(28, [-0.35, 3.3]);
+
+  let leftWrist, rightWrist;
+  if (action === "level" || action === "left") {
+    // arms out and still: level, or leaning left (left hand lower), as the nest's checklist asks
+    const lean = action === "left" ? 0.4 : 0, reach = 1.6;
+    leftWrist = [0.5 + reach * Math.cos(lean), reach * Math.sin(lean)];
+    rightWrist = [-0.5 - reach * Math.cos(lean), -reach * Math.sin(lean)];
+  } else if (action === "fly") {
+    // arms out, leaning left and right like a bird banking
+    const lean = 0.45 * Math.sin(time * 0.9 * speed);     // radians, + = left hand lower
+    const reach = 1.6;
+    const flap = 0.15 * Math.sin(time * 6);
+    leftWrist = [0.5 + reach * Math.cos(lean), reach * Math.sin(lean) + flap];
+    rightWrist = [-0.5 - reach * Math.cos(lean), -reach * Math.sin(lean) + flap];
+  } else if (action === "climb") {
+    // hands up, reaching one after the other
+    const phase = time * 2 * Math.PI * 1.1 * speed;
+    leftWrist = [0.35, -(1.2 + 0.45 * Math.sin(phase))];
+    rightWrist = [-0.35, -(1.2 + 0.45 * Math.sin(phase + Math.PI))];
+  } else {
+    // arms down by their sides
+    leftWrist = [0.6, 1.4];
+    rightWrist = [-0.6, 1.4];
+  }
+  set(15, leftWrist);
+  set(16, rightWrist);
+  set(13, [(0.5 + leftWrist[0]) / 2, leftWrist[1] / 2 + 0.1]);     // elbows halfway
+  set(14, [(-0.5 + rightWrist[0]) / 2, rightWrist[1] / 2 + 0.1]);
+  for (const i of [17, 19, 21]) set(i, leftWrist);                  // hand points
+  for (const i of [18, 20, 22]) set(i, rightWrist);
+  return points;
+}
+```
+
+---
+
+## File: tools/depth-bridge/README.md
+
+```markdown
+# The depth helper (Orbbec Astra 2)
+
+A small program that lets the games' **camera mode** use the **Orbbec Astra 2**'s depth camera, so players who
+overlap or stand close together don't get mixed up. Camera mode works without it (colour camera only); with it,
+each player is tracked on their own.
+
+## How to use it
+
+1. Plug the Astra 2 into the computer.
+2. Double-click **`start-depth-helper.bat`** (in this folder) and leave its window open.
+   - It uses its own Python, kept in the `python` folder here (Orbbec's SDK and the rest already installed), so nothing
+     else needs installing. Without that folder, the first time it sets itself up (needs **Python 3.13 or 3.14** from
+     python.org, and the internet).
+   - What it says goes into `depth-helper-log.txt` here too (handy when the desktop shortcut started it, hidden).
+3. Then open **http://localhost:8791/heartbeat-games.html?camera=depth** in Chrome (the helper serves the games, so no
+   internet is needed). The desktop shortcut does steps 2 and 3 by itself when `config.js` says `controls: "camera"`.
+4. To see what the helper sees, run it with **`--show`**: a window shows the play zone and the people it finds,
+   each with a number. Useful when setting up.
+
+## What it does
+
+Each time the camera sends a picture (30 a second):
+
+1. **Finds the floor by itself**, then keeps only what's inside the **play zone**: above the floor, over the
+   patch of floor in front of the screen. People waiting further back or walking past are left out.
+   Mark the zone on the floor with tape, so players know where to stand.
+2. **Cuts wherever the depth jumps**, so two people one behind the other come apart even where they overlap
+   in the picture. Each remaining piece that's tall and big enough is a person.
+3. **Leaves out what never moves.** A spot whose depth hasn't changed for 20 seconds, like furniture, is learned
+   and ignored. So even a busy room needs no "empty room" photo. People always move a little, and anyone the
+   game has found a skeleton on is never learned.
+4. **Keeps track of who's who** by where each person stands on the floor, so ids stay the same as people move.
+5. **Serves the games themselves** at `http://localhost:8791` (this computer only), so the games' body tracker loads from
+   the games folder: **no internet needed**. (A page opened straight from the folder can't load the tracker's files.)
+   It starts this, and the connection for the games, first, then waits for the camera, trying again every few
+   seconds if it isn't plugged in, or comes unplugged.
+6. **Sends the games** the list of people and a small "who's where" map each time they ask (always the newest, so nothing
+   piles up on the way), over a WebSocket on this computer only (`ws://localhost:8790`). Nothing goes over the internet,
+   and nothing is saved.
+
+**It reads only the depth camera.** Chrome reads the Astra's colour camera itself and finds the skeletons there, the
+quickest way (the two can share the camera). The games then use the "who's where" map to tell people apart, to ignore
+joints hidden behind someone nearer, and to leave out people outside the play zone. The camera's calibration (how the
+depth and colour cameras sit) is read once at the start, before Chrome takes the colour camera, and saved in
+`camera-calibration.json` for restarts.
+
+## Settings
+
+All in **`settings.py`**, with plain comments: the play zone's size, how big a jump in depth separates people,
+how long before still things count as furniture, and more.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `start-depth-helper.bat` | Starts it (and sets it up the first time). |
+| `depth_bridge.py` | The main program: camera → people → games. |
+| `astra.py` | Opens the Astra 2's depth camera with Orbbec's SDK and lines depth up with the colour picture. |
+| `people.py` | Finds the floor, the play zone and the people in it, and who's who. |
+| `settings.py` | Every setting. |
+| `requirements.txt` | What it needs from Python's package index: Orbbec's SDK (`pyorbbecsdk2`, Apache 2.0), NumPy, OpenCV, websockets. |
+
+Orbbec's SDK source and example programs are a good reference: <https://github.com/orbbec/pyorbbecsdk>.
+```
+
+---
+
+## File: tools/depth-bridge/depth_bridge.py
+
+```python
+# depth_bridge.py: the depth helper. Run it on the computer the Orbbec Astra 2 is plugged into, and leave it
+# running while the games are open in camera mode (camera.html). Start it with start-depth-helper.bat.
+#
+# It reads only the Astra's DEPTH camera (astra.py). Each time a depth picture arrives, it:
+#   - finds the people in the play zone (people.py), each with an id that stays the same,
+#   - sends the games the list of people and a small "who's where" map (each person's spots hold their label number),
+#     lined up with the colour picture, over a WebSocket on this computer only (ws://localhost:8790).
+# Chrome reads the colour camera itself and finds the skeletons there (the quickest way); the games use this to tell
+# people apart, to leave out joints hidden behind someone in front, and to ignore people outside the play zone.
+# (2.32-2.35.3 sent pictures, then skeletons found here, from the SDK's colour picture: each way was slower to feel.)
+#
+# It also serves the games folder itself at http://localhost:8791 (this computer only), so the games and their body
+# tracker load with no internet (a page opened straight from the folder can't load the tracker's files). The launcher
+# opens http://localhost:8791/heartbeat-games.html?camera=depth. Both start first; then it waits for the camera, trying
+# again every few seconds if it isn't plugged in or comes unplugged.
+#
+# Options:  --serve-only      only serve the games (no camera, no depth): for camera mode with the colour camera alone,
+#                             read by Chrome itself (config.js: depthCamera: false)
+#           --show            a window showing the play zone and the people found (to set the zone up)
+#           --save-debug FILE save one such picture after a few seconds (--save-after N: after N seconds), then carry on
+#
+# One message per depth picture, all in one binary block (numbers little-endian):
+#   4 bytes: length of the JSON text  |  the JSON text  |  the "who's where" map: one byte per spot, labelWidth x labelHeight
+# The JSON: {t, captured, width, height, labelWidth, labelHeight, people: [{id, label, box, floor, depth, top, area}],
+# cameraHeight, fps}. box is in the colour picture's pixels (width x height); the map covers the same picture.
+
+import argparse, asyncio, functools, http.server, json, os, struct, sys, threading, time
+import numpy as np
+import cv2
+import websockets
+
+# Everything it says also goes into depth-helper-log.txt here, so a problem is visible even when the launcher starts it
+# with its window hidden. (Kept short: started afresh each time.)
+LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "depth-helper-log.txt")
+
+
+class Log:
+    def __init__(self, screen):
+        self.screen, self.file = screen, open(LOG_PATH, "w", encoding="utf-8", buffering=1)
+
+    def write(self, text):
+        self.file.write(text)
+        if self.screen:
+            try: self.screen.write(text)
+            except Exception: pass
+
+    def flush(self):
+        self.file.flush()
+        if self.screen:
+            try: self.screen.flush()
+            except Exception: pass
+
+
+sys.stdout = Log(sys.stdout)
+sys.stderr = sys.stdout
+
+import settings
+from astra import Astra
+from people import PeopleFinder
+
+latest = {"packet": None, "number": 0}           # the newest message, shared with the WebSocket side
+new_packet = None                                 # an asyncio.Event, set when a new message is ready
+server_loop = None
+
+
+finder = None                                     # the PeopleFinder (the game tells it who it confirmed)
+
+
+# What a game sends back: {"confirmed": [ids]}, the people it found a skeleton on.
+# ... and {"next": true} when it's ready for another picture. Pictures are only sent when asked for, and always the
+# newest one, so they never pile up on the way (they did: a busy game fell seconds behind the camera).
+async def listen(socket, wants_next):
+    async for message in socket:
+        try:
+            note = json.loads(message)
+            if finder and "confirmed" in note:
+                finder.confirm(note["confirmed"])
+            if note.get("next"):
+                wants_next.set()
+        except (ValueError, AttributeError):
+            pass
+
+
+async def serve_client(socket):
+    sent = 0
+    wants_next = asyncio.Event()
+    wants_next.set()                              # (the first picture goes straight away)
+    print("A game connected.", flush=True)
+    asyncio.ensure_future(listen(socket, wants_next))
+    try:
+        while True:
+            await wants_next.wait()
+            while latest["number"] == sent:       # (wait for a picture newer than the last one sent)
+                await asyncio.sleep(0.003)
+            wants_next.clear()
+            sent = latest["number"]
+            await socket.send(latest["packet"])
+    except websockets.ConnectionClosed:
+        print("A game disconnected.", flush=True)
+
+
+def run_server():
+    global new_packet, server_loop
+    async def main():
+        global new_packet
+        new_packet = asyncio.Event()
+        async with websockets.serve(serve_client, "localhost", settings.PORT, max_size=None, compression=None):
+            await asyncio.Future()
+    server_loop = asyncio.new_event_loop()
+    server_loop.run_until_complete(main())
+
+
+# The games folder (two folders up from here), served to this computer only.
+GAMES_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+class QuietFiles(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
+                      ".task": "application/octet-stream", ".svg": "image/svg+xml"}
+
+    def log_message(self, *args):                 # (no line printed for every file)
+        pass
+
+
+def run_games_server():
+    handler = functools.partial(QuietFiles, directory=GAMES_FOLDER)
+    http.server.ThreadingHTTPServer(("localhost", settings.GAMES_PORT), handler).serve_forever()
+
+
+def publish(packet):
+    latest["packet"], latest["number"] = packet, latest["number"] + 1
+    if server_loop and new_packet:
+        server_loop.call_soon_threadsafe(lambda: (new_packet.set(), new_packet.clear()))
+
+
+def debug_picture(depth_mm, people, labels, finder):
+    near = np.clip(255 - depth_mm / 20, 0, 255).astype(np.uint8)       # (nearer is lighter; 5 m and more, black)
+    near[depth_mm <= 0] = 0
+    view = cv2.cvtColor(cv2.resize(near, (finder.w * 2, finder.h * 2), interpolation=cv2.INTER_NEAREST), cv2.COLOR_GRAY2BGR)
+    tint = np.zeros_like(view)
+    big = cv2.resize(labels, (view.shape[1], view.shape[0]), interpolation=cv2.INTER_NEAREST)
+    palette = [(0, 0, 0), (43, 102, 224), (214, 79, 122), (90, 180, 90), (200, 160, 40)]
+    for label in range(1, 5):
+        tint[big == label] = palette[label]
+    view = cv2.addWeighted(view, 1, tint, 0.6, 0)
+    for p in people:
+        x, y, w, h = [v * 2 // settings.WORK_SCALE for v in p["box"]]
+        cv2.rectangle(view, (x, y), (x + w, y + h), palette[p["label"] % 5], 2)
+        cv2.putText(view, f"#{p['id']} {p['floor'][1]:.1f}m", (x, max(14, y - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+    height = finder.camera_height()
+    cv2.putText(view, f"camera {height} m above the floor" if height else "looking for the floor...", (8, view.shape[0] - 10),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+    return view
+
+
+def main():
+    options = argparse.ArgumentParser(description="Finds people with the Orbbec Astra 2 and sends them to the games.")
+    options.add_argument("--serve-only", action="store_true", help="only serve the games: no camera, no depth")
+    options.add_argument("--show", action="store_true")
+    options.add_argument("--save-debug")
+    options.add_argument("--save-after", type=float, default=4, help="seconds to wait before --save-debug saves")
+    args = options.parse_args()
+
+    global finder
+    if args.serve_only:                           # (the colour camera alone: Chrome reads it; we only serve the games)
+        threading.Thread(target=run_games_server, daemon=True).start()
+        print(f"Serving the games only (no depth): http://localhost:{settings.GAMES_PORT}/heartbeat-games.html?camera=colour", flush=True)
+        try:
+            while True:
+                time.sleep(3600)
+        except KeyboardInterrupt:
+            return
+    threading.Thread(target=run_server, daemon=True).start()
+    threading.Thread(target=run_games_server, daemon=True).start()
+    print(f"Depth helper running. Games: http://localhost:{settings.GAMES_PORT}/heartbeat-games.html?camera=depth  (Ctrl+C to stop)", flush=True)
+    camera = None
+    started, frames, rate_time, fps, saved = time.time(), 0, time.time(), 0.0, False
+    try:
+        while True:
+            if camera is None:                    # (waiting for the camera: try again every few seconds)
+                try:
+                    camera = Astra()
+                    finder = PeopleFinder(camera.lens, camera.size)
+                    print("The depth camera is running.", flush=True)
+                except Exception as error:
+                    print("Waiting for the depth camera:", error, flush=True)
+                    time.sleep(settings.CAMERA_RETRY)
+                    continue
+            try:
+                pair = camera.next()
+            except Exception as error:            # (it came unplugged, say)
+                print("Lost the depth camera:", error, flush=True)
+                try: camera.close()
+                except Exception: pass
+                camera = None
+                continue
+            if pair is None:
+                continue
+            depth_mm, captured = pair
+            people, labels = finder.find(depth_mm)
+            frames += 1
+            if time.time() - rate_time > 1:
+                fps, frames, rate_time = frames / (time.time() - rate_time), 0, time.time()
+            info = {"t": time.time(), "captured": captured, "width": camera.size[0], "height": camera.size[1],
+                    "labelWidth": finder.w, "labelHeight": finder.h, "people": people,
+                    "cameraHeight": finder.camera_height(), "fps": round(fps, 1)}
+            text = json.dumps(info).encode()
+            publish(struct.pack("<I", len(text)) + text + labels.tobytes())
+            if args.show or (args.save_debug and not saved and time.time() - started > args.save_after):
+                view = debug_picture(depth_mm, people, labels, finder)
+                if args.save_debug and not saved:
+                    cv2.imwrite(args.save_debug, view)
+                    saved = True
+                    print("Saved", args.save_debug, "| people:", [(p["id"], p["floor"], p["top"]) for p in people],
+                          "| camera height:", finder.camera_height(), "| fps:", round(fps, 1), flush=True)
+                if args.show:
+                    cv2.imshow("Depth helper: the play zone (press Q to close the window)", view)
+                    if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
+                        cv2.destroyAllWindows(); args.show = False
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if camera:
+            camera.close()
+
+
+if __name__ == "__main__":
+    main()
+```
+
+---
+
+## File: tools/depth-bridge/people.py
+
+```python
+# people.py: finds the people standing in the play zone, using depth, and keeps track of who's who.
+#
+# Built for a busy room, so no photo of the empty room is needed:
+#   1. Find the floor by itself: the biggest flat surface low in the picture (refreshed every few seconds).
+#   2. Keep only what's inside the PLAY ZONE: above the floor, and over the patch of floor in front of the screen.
+#      People waiting further back, walking past, or sitting at the sides are left out.
+#   3. Cut wherever the depth jumps (DEPTH_EDGE): two people one behind the other are different distances away,
+#      so they come apart even where they overlap in the colour picture. Then each connected piece is a candidate.
+#   3b. Leave out whatever hasn't moved for a while (STILL_SECONDS): furniture is learned as the room goes on, so
+#      even a busy room needs no "empty room" photo. People always move a little, so they're never learned.
+#   4. Keep pieces tall and big enough to be a person.
+#   5. Match each person to last time's by where they stand on the floor, so ids stay the same through crossings.
+# Everything is done on a small copy of the depth (a quarter size): plenty for finding people, and fast.
+
+import time
+import numpy as np
+import cv2
+
+import settings
+
+
+class PeopleFinder:
+    def __init__(self, lens, colour_size):
+        s = settings.WORK_SCALE
+        self.w, self.h = colour_size[0] // s, colour_size[1] // s
+        # Each small pixel's direction from the camera (x right, y down, z forward), from the colour camera's lens.
+        u = (np.arange(self.w) + 0.5) * s
+        v = (np.arange(self.h) + 0.5) * s
+        self.ray_x = ((u - lens["cx"]) / lens["fx"])[None, :].repeat(self.h, 0)
+        self.ray_y = ((v - lens["cy"]) / lens["fy"])[:, None].repeat(self.w, 1)
+        self.pixel_size = s / lens["fx"]          # one small pixel's width, per metre of distance
+        self.floor = None                         # (up, offset, forward, side): the floor and its directions
+        self.floor_checked = 0
+        self.tracks = []                          # people seen recently: {id, x, z, seen}
+        self.next_id = 1
+        self.still_depth = np.zeros((self.h, self.w), np.float32)   # each spot's depth when it last changed
+        self.still_since = np.zeros((self.h, self.w), np.float64)   # ...and when that was
+        self.confirmed = {}                       # id -> when the game last found a skeleton on that person
+        self.last_pieces, self.last_ids = None, {}
+
+    # depth_mm: the full-size depth lined up with the colour picture. Returns (people, labels):
+    # people = [{id, label, box, floor, depth, top, area}] (box in colour pixels: x, y, width, height),
+    # labels = a small picture where each person's pixels hold their label number (0 = nobody).
+    def find(self, depth_mm):
+        now = time.time()
+        z = cv2.resize(depth_mm, (self.w, self.h), interpolation=cv2.INTER_NEAREST) / 1000.0
+        valid = z > 0.3
+        points = np.stack([self.ray_x * z, self.ray_y * z, z], axis=-1)
+        if self.floor is None or now - self.floor_checked > settings.FLOOR_EVERY:
+            self.floor_checked = now
+            found = find_floor(points[valid & (np.arange(self.h)[:, None] > self.h * 0.45)])
+            if found is not None:
+                self.floor = found
+        if self.floor is None:
+            return [], np.zeros((self.h, self.w), np.uint8)
+        up, offset, forward, side = self.floor
+        height = points @ up + offset
+        along = points @ forward
+        across = points @ side
+
+        # 2. the play zone
+        inside = (valid & (height > settings.PERSON_LOWEST) & (height < settings.PERSON_HIGHEST)
+                  & (along > settings.ZONE_NEAR) & (along < settings.ZONE_FAR) & (np.abs(across) < settings.ZONE_HALF_WIDTH))
+        # 3. cut where the depth jumps (between neighbours right and below)
+        jump = np.zeros_like(inside)
+        jump[:, 1:] |= np.abs(np.diff(z, axis=1)) > settings.DEPTH_EDGE
+        jump[1:, :] |= np.abs(np.diff(z, axis=0)) > settings.DEPTH_EDGE
+        # 3b. leave out what hasn't moved for STILL_SECONDS (its depth has stayed within STILL_TOLERANCE)
+        # (spots with no reading this time are skipped; the wobble allowed grows with distance, like the camera's jitter)
+        changed = valid & (np.abs(z - self.still_depth) > settings.STILL_TOLERANCE * np.maximum(z, 1.0))
+        self.still_depth[changed] = z[changed]
+        self.still_since[changed] = now
+        # (a person the game has confirmed, by finding their skeleton, is never learned as furniture, however still)
+        if self.last_pieces is not None:
+            for piece, pid in self.last_ids.items():
+                if now - self.confirmed.get(pid, 0) < 1.0:
+                    self.still_since[self.last_pieces == piece] = now
+        furniture = (now - self.still_since > settings.STILL_SECONDS) & valid
+        mask = (inside & ~jump & ~furniture).astype(np.uint8)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        count, pieces, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=4)
+
+        # 4. pieces big and tall enough to be a person
+        found = []
+        for k in range(1, count):
+            if stats[k, cv2.CC_STAT_AREA] < 20:
+                continue
+            here = pieces == k
+            depth = float(np.median(z[here]))
+            area = float(np.sum((z[here] * self.pixel_size) ** 2))
+            top = float(np.percentile(height[here], 98))
+            if top < settings.MIN_PERSON_HEIGHT or area < settings.MIN_PERSON_AREA:
+                continue
+            s = settings.WORK_SCALE
+            box = [int(stats[k, i] * s) for i in (cv2.CC_STAT_LEFT, cv2.CC_STAT_TOP, cv2.CC_STAT_WIDTH, cv2.CC_STAT_HEIGHT)]
+            found.append({"piece": k, "x": float(np.median(across[here])), "z": float(np.median(along[here])),
+                          "depth": round(depth, 3), "top": round(top, 2), "area": round(area, 2), "box": box})
+        found.sort(key=lambda p: p["z"])                  # nearest first
+        found = found[:settings.MAX_PEOPLE]
+
+        # 5. who's who: match to recent people by floor position, nearest pairs first
+        self.match(found, now)
+        self.last_pieces, self.last_ids = pieces, {p["piece"]: p["id"] for p in found}
+        labels = np.zeros((self.h, self.w), np.uint8)
+        people = []
+        for label, p in enumerate(found, start=1):
+            labels[pieces == p["piece"]] = label
+            people.append({"id": p["id"], "label": label, "box": p["box"], "floor": [round(p["x"], 2), round(p["z"], 2)],
+                           "depth": p["depth"], "top": p["top"], "area": p["area"]})
+        return people, labels
+
+    def match(self, found, now):
+        pairs = sorted(((np.hypot(t["x"] - p["x"], t["z"] - p["z"]), ti, pi)
+                        for ti, t in enumerate(self.tracks) for pi, p in enumerate(found)))
+        used_t, used_p = set(), set()
+        for d, ti, pi in pairs:
+            if d > settings.MATCH_DISTANCE or ti in used_t or pi in used_p:
+                continue
+            used_t.add(ti); used_p.add(pi)
+            t, p = self.tracks[ti], found[pi]
+            k = settings.SMOOTHING
+            t["x"] += (p["x"] - t["x"]) * k; t["z"] += (p["z"] - t["z"]) * k; t["seen"] = now
+            p["id"] = t["id"]; p["x"], p["z"] = t["x"], t["z"]
+        for pi, p in enumerate(found):
+            if pi not in used_p:
+                self.tracks.append({"id": self.next_id, "x": p["x"], "z": p["z"], "seen": now})
+                p["id"] = self.next_id
+                self.next_id += 1
+        self.tracks = [t for t in self.tracks if now - t["seen"] < settings.KEEP_SECONDS]
+
+    # The game says which people it found a skeleton on (so they're never learned as furniture).
+    def confirm(self, ids):
+        now = time.time()
+        for pid in ids:
+            self.confirmed[pid] = now
+
+    # The camera's height above the floor (metres), once the floor is found.
+    def camera_height(self):
+        return None if self.floor is None else round(float(self.floor[1]), 2)
+
+
+# Finds the floor among 3D points (x right, y down, z forward, metres): the flat surface most points lie on,
+# facing up. Tries many random three-point planes ("RANSAC"), keeps the best, then fits it to all its points.
+# Returns (up, offset, forward, side): a point's height above the floor is point·up + offset; forward and
+# side are directions along the floor (away from the camera, and to its right).
+def find_floor(points, tries=150):
+    if len(points) < 200:
+        return None
+    rng = np.random.default_rng()
+    sample = points[rng.choice(len(points), min(len(points), 4000), replace=False)]
+    best, best_count = None, 0
+    for _ in range(tries):
+        a, b, c = sample[rng.choice(len(sample), 3, replace=False)]
+        n = np.cross(b - a, c - a)
+        length = np.linalg.norm(n)
+        if length < 1e-6:
+            continue
+        n /= length
+        if n[1] > 0:
+            n = -n                                         # make it point up (y is down in the camera)
+        if -n[1] < 0.5:
+            continue                                       # not floor-like: tilted more than 60 degrees
+        offset = -n @ a
+        count = np.sum(np.abs(sample @ n + offset) < settings.FLOOR_TOLERANCE)
+        if count > best_count:
+            best, best_count = (n, offset), count
+    if best is None or best_count < len(sample) * 0.15:
+        return None
+    n, offset = best
+    near = sample[np.abs(sample @ n + offset) < settings.FLOOR_TOLERANCE]
+    centre = near.mean(axis=0)
+    n = np.linalg.svd(near - centre)[2][2]               # the best-fitting plane through all of them
+    if n[1] > 0:
+        n = -n
+    offset = -n @ centre
+    if not 0.3 < offset < 5:
+        return None                                        # the camera must be above it
+    forward = np.array([0, 0, 1.0]) - n[2] * n
+    forward /= np.linalg.norm(forward)
+    side = np.cross(forward, n)                            # to the camera's right (x), along the floor
+    if side[0] < 0:
+        side = -side
+    return n, offset, forward, side
+```
+
+---
+
+## File: tools/depth-bridge/astra.py
+
+```python
+# astra.py: opens the Orbbec Astra 2's DEPTH camera and hands out the newest depth picture, lined up with the colour
+# camera's view.
+#
+# Uses Orbbec's own SDK (pyorbbecsdk, Apache 2.0). Depth is in millimetres; 0 means "no reading" (too near, too far,
+# shiny or dark surfaces).
+#
+# Why depth only (since 2.35.4): the colour picture is read by Chrome itself (the quickest way: in tests, colour through
+# the SDK was held back 90-210 ms waiting to be paired with depth, and even unpaired it never felt as snappy). The two
+# can share the camera: Chrome takes the colour camera, this takes the depth camera (checked: both steady at 30 a
+# second together). The games find the skeletons in Chrome's colour picture, and use what this sends (who is where, and
+# who's in front) to tell people apart.
+#
+# Lining depth up with colour: the two cameras sit side by side and see slightly differently, so each depth point is
+# turned into a 3D point, moved into the colour camera's view (the camera's own calibration numbers) and drawn onto a
+# small grid the size people.py works at (the colour picture's size / WORK_SCALE), keeping the nearest where several
+# land. The calibration numbers can only be read while the colour camera is running too, so they're read once at the
+# start (before Chrome takes the colour camera) and kept in camera-calibration.json for when that isn't possible.
+#
+# Always the NEWEST: the camera hands each picture to a little function here as it arrives, which keeps only the latest
+# one. If the helper is ever slower than the camera for a moment, old pictures are skipped, never queued.
+
+import json
+import os
+import threading
+import time
+import numpy as np
+from pyorbbecsdk import Pipeline, Config, OBSensorType, OBFormat
+
+import settings
+
+CALIBRATION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "camera-calibration.json")
+
+
+def depth_profile(pipe):
+    return pipe.get_stream_profile_list(OBSensorType.DEPTH_SENSOR).get_video_stream_profile(
+        settings.DEPTH_WIDTH, settings.DEPTH_HEIGHT, OBFormat.Y16, 30)
+
+
+# The calibration: both cameras' lens numbers and how the depth camera sits relative to the colour one.
+def read_calibration():
+    try:
+        pipe = Pipeline()
+        config = Config()
+        colour = pipe.get_stream_profile_list(OBSensorType.COLOR_SENSOR).get_video_stream_profile(
+            settings.COLOUR_WIDTH, settings.COLOUR_HEIGHT, OBFormat.RGB, 30)
+        config.enable_stream(depth_profile(pipe))
+        config.enable_stream(colour)
+        pipe.start(config)
+        try:
+            cam = pipe.get_camera_param()
+            lens = lambda i: {"fx": float(i.fx), "fy": float(i.fy), "cx": float(i.cx), "cy": float(i.cy),
+                              "width": int(i.width), "height": int(i.height)}
+            calibration = {"depth": lens(cam.depth_intrinsic), "colour": lens(cam.rgb_intrinsic),
+                           "rot": np.asarray(cam.transform.rot, dtype=float).ravel().tolist(),
+                           "move": np.asarray(cam.transform.transform, dtype=float).ravel().tolist()}
+        finally:
+            pipe.stop()
+            time.sleep(0.3)
+        text = json.dumps(calibration, indent=1)        # (made in full first, so a problem never leaves half a file)
+        with open(CALIBRATION_FILE, "w") as f:
+            f.write(text)
+        return calibration
+    except Exception as error:                   # (the colour camera is busy: Chrome has it) - use the saved numbers
+        if os.path.exists(CALIBRATION_FILE):
+            with open(CALIBRATION_FILE) as f:
+                return json.load(f)
+        raise RuntimeError(f"couldn't read the camera's calibration ({error}), and none is saved yet")
+
+
+class Astra:
+    def __init__(self):
+        calibration = read_calibration()
+        self.pipe = Pipeline()
+        config = Config()
+        config.enable_stream(depth_profile(self.pipe))
+        self.depth_frame, self.arrived = None, threading.Event()
+        self.pipe.start(config, self.keep_newest)
+        # The colour camera's lens numbers (focal length and centre, in pixels), to turn depth into 3D points.
+        c = calibration["colour"]
+        self.lens = {k: c[k] for k in ("fx", "fy", "cx", "cy")}
+        self.size = (settings.COLOUR_WIDTH, settings.COLOUR_HEIGHT)
+        self.prepare_lining_up(calibration)
+
+    # Called by the camera with each new depth picture: keep it (replacing any not yet used).
+    def keep_newest(self, frames):
+        d = frames.get_depth_frame()
+        if d:
+            self.depth_frame = d
+            self.arrived.set()
+
+    # Works out once, for every depth pixel we use, its direction from the depth camera.
+    def prepare_lining_up(self, cal):
+        step, di, ci = settings.DEPTH_STEP, cal["depth"], cal["colour"]
+        u, v = np.meshgrid(np.arange(0, di["width"], step), np.arange(0, di["height"], step))
+        self.ray_x = ((u - di["cx"]) / di["fx"]).astype(np.float32).ravel()
+        self.ray_y = ((v - di["cy"]) / di["fy"]).astype(np.float32).ravel()
+        self.rot = np.array(cal["rot"], dtype=np.float32).reshape(3, 3)
+        self.move = np.array(cal["move"], dtype=np.float32)        # millimetres
+        s = settings.WORK_SCALE
+        self.small = (settings.COLOUR_WIDTH // s, settings.COLOUR_HEIGHT // s)
+        self.cfx, self.cfy, self.ccx, self.ccy = ci["fx"] / s, ci["fy"] / s, ci["cx"] / s, ci["cy"] / s
+
+    # One depth picture -> distances in millimetres on the small grid that matches the colour picture (0: no reading).
+    def line_up(self, d):
+        step = settings.DEPTH_STEP
+        raw = np.frombuffer(d.get_data(), dtype=np.uint16).reshape(d.get_height(), d.get_width())
+        z = raw[::step, ::step].ravel().astype(np.float32) * d.get_depth_scale()
+        keep = z > 0
+        z, rx, ry = z[keep], self.ray_x[keep], self.ray_y[keep]
+        x, y = rx * z, ry * z
+        r, m = self.rot, self.move
+        X = r[0, 0] * x + r[0, 1] * y + r[0, 2] * z + m[0]
+        Y = r[1, 0] * x + r[1, 1] * y + r[1, 2] * z + m[1]
+        Z = r[2, 0] * x + r[2, 1] * y + r[2, 2] * z + m[2]
+        w, h = self.small
+        col = np.round(X / Z * self.cfx + self.ccx).astype(np.int32)
+        row = np.round(Y / Z * self.cfy + self.ccy).astype(np.int32)
+        inside = (col >= 0) & (col < w) & (row >= 0) & (row < h) & (Z > 0)
+        grid = np.full(w * h, np.inf, dtype=np.float32)
+        np.minimum.at(grid, row[inside] * w + col[inside], Z[inside])
+        grid[np.isinf(grid)] = 0
+        return grid.reshape(h, w)
+
+    # Waits for the next depth picture: (depth in millimetres on the small grid, when it reached the computer in
+    # seconds since 1970), or None if none came.
+    def next(self, timeout_ms=500):
+        if not self.arrived.wait(timeout_ms / 1000):
+            return None
+        self.arrived.clear()
+        d = self.depth_frame
+        if not d:
+            return None
+        return self.line_up(d), d.get_system_timestamp() / 1000.0
+
+    def close(self):
+        self.pipe.stop()
+```
+
+---
+
+## File: tools/depth-bridge/settings.py
+
+```python
+# settings.py: every setting for the depth helper, in one place. Distances are in metres.
+#
+# The depth helper finds people with the Orbbec Astra 2's depth camera and passes them, with the colour
+# picture, to the games' camera mode (see README.md here). It's built for a busy room: it doesn't need a
+# photo of the empty room. It finds the floor by itself, and only looks for people inside the PLAY ZONE,
+# a patch of floor in front of the screen (mark it with tape so players know where to stand).
+
+# ---- The play zone: the patch of floor where players stand ----
+ZONE_NEAR = 1.2          # its front edge, measured along the floor from below the camera
+ZONE_FAR = 4.0           # its back edge (people further back, e.g. waiting in line, are ignored)
+ZONE_HALF_WIDTH = 1.8    # how far it reaches to each side of the camera's middle
+PERSON_LOWEST = 0.25     # only parts of people at least this high above the floor count (feet and floor clutter don't)
+PERSON_HIGHEST = 2.4     # ...and no higher than this
+
+# ---- Leaving out things that never move (furniture, bins, a box someone left) ----
+STILL_SECONDS = 20       # a spot whose depth hasn't changed for this long is "furniture", and left out. People always move a
+                         # little, so they're never learned; and when someone stands in front of furniture, they're found again.
+STILL_TOLERANCE = 0.02   # how much a spot's depth may wobble and still count as unchanged, per metre away (the camera's own
+                         # jitter grows with distance: 0.02 = 4 cm at 2 m, 8 cm at 4 m)
+
+# ---- Telling people apart ----
+DEPTH_EDGE = 0.18        # neighbouring points further apart in depth than this are different things (two people one
+                         # behind the other are cut apart here, even where they overlap in the picture)
+MIN_PERSON_HEIGHT = 0.8  # a blob counts as a person if its top is at least this high (a small child is about 1 m)
+MIN_PERSON_AREA = 0.12   # ...and it covers at least this much (square metres, seen from the front)
+MAX_PEOPLE = 4           # send at most this many people (the nearest), players and anyone else in the zone
+
+# ---- Keeping track of who's who (by where they stand on the floor) ----
+MATCH_DISTANCE = 0.6     # a person can move this far between pictures and still be "the same person"
+KEEP_SECONDS = 1.0       # someone not seen for this long is forgotten (gives the tracker time through overlaps)
+SMOOTHING = 0.5          # 0-1: how much each new floor position counts (lower = steadier, slower)
+
+# ---- Finding the floor (automatic, refreshed now and then) ----
+FLOOR_EVERY = 5.0        # seconds between floor checks (the camera might get bumped)
+FLOOR_TOLERANCE = 0.04   # points within this of the floor's plane count as floor
+
+# ---- The camera and what's sent to the games ----
+COLOUR_WIDTH, COLOUR_HEIGHT = 1280, 720   # the colour picture (a mode the Astra 2 offers at 30 fps)
+WORK_SCALE = 4           # the depth is worked on at a quarter of that size (320 x 180): plenty for finding people
+DEPTH_WIDTH = 800        # the depth picture's size: 800 x 600 reaches the computer quickest (the 1600 x 1200 one, packed
+DEPTH_HEIGHT = 600       #   small to travel, waited ~60 ms to be unpacked; measured 2026-12-10)
+DEPTH_STEP = 2           # use every 2nd depth pixel across and down (plenty for finding people; quicker)
+
+PORT = 8790              # the games connect to ws://localhost:8790 (only this computer can)
+GAMES_PORT = 8791        # the helper also serves the games themselves at http://localhost:8791 (this computer only), so the
+                         # body tracker loads from the games folder: no internet needed
+CAMERA_RETRY = 3.0       # seconds between tries when the camera isn't plugged in (or comes unplugged)
 ```
 
 ---
@@ -11115,7 +12953,16 @@ The shape and colour numbers are at the top of the build script.
 ; ============================================================================
 ; Heartbeat Games launcher
 ; ----------------------------------------------------------------------------
-; Gets everything running from one shortcut:
+; Gets everything running from one shortcut. Two ways to play, chosen by "controls" in config.js:
+;
+; CAMERA (controls: "camera"): the Orbbec Astra 2 depth camera watches the players' arms.
+;   1. Starts the depth helper (tools\depth-bridge, a small Python program, hidden) and waits for it
+;   2. Opens the games from the helper (http://localhost:8791/heartbeat-games.html?camera=depth, so the body
+;      tracker loads from this folder, with no internet) in Chrome, full screen, in its own profile
+;   (If the helper can't start, e.g. the camera isn't plugged in, the games open anyway and wait for it:
+;   plug it in and press Ctrl + Alt + Shift + R.)
+;
+; SENSORS (controls: "sensors"): the Polar wrist sensors, over Bluetooth:
 ;   1. Opens heartbeat-games.html in Chrome, full screen, in its own profile
 ;   2. Asks the page to connect Player 1, then Player 2 (retrying if needed)
 ;   3. Watches the page the whole time. Whenever a player is connecting, at
@@ -11132,8 +12979,8 @@ The shape and colour numbers are at the top of the build script.
 ;   (UIA.ahk is downloaded separately: see GET-UIA.txt)
 ;
 ; Staff shortcuts:
-;   Ctrl + Alt + Shift + R   connect any player that isn't connected
-;   Ctrl + Alt + Shift + X   closing time: disconnect sensors, close Chrome, quit
+;   Ctrl + Alt + Shift + R   sensors: connect any player that isn't connected; camera: restart the depth helper
+;   Ctrl + Alt + Shift + X   closing time: disconnect sensors (or stop the depth helper), close Chrome, quit
 ;   Alt + F4 (on the games)  the same tidy close
 ;   Ctrl + Alt + Shift + P   pause or resume the popup helper
 ;   Ctrl + Alt + Shift + D   save the Pairing window's contents to the log
@@ -11145,8 +12992,13 @@ The shape and colour numbers are at the top of the build script.
 ; stop there. Send that kind of warning to the debugger instead (DebugView shows it), so the message below shows.
 #Warn VarUnset, OutputDebug
 
+CONTROLS := ReadControls()         ; "camera" or "sensors", from config.js
+CAMERA := (CONTROLS = "camera")
+DEPTH := CAMERA && ReadDepthCamera()   ; camera: use its depth (the depth helper), or the colour camera alone (Chrome reads it)
+
 ; UIA.ahk is a free library from another project (UIA-v2), downloaded separately: see GET-UIA.txt.
-if !FileExist(A_ScriptDir "\UIA.ahk") {
+; (Only the sensors need it: it clicks through Windows' Bluetooth pairing popups.)
+if !CAMERA && !FileExist(A_ScriptDir "\UIA.ahk") {
     MsgBox("Heartbeat Games can't start: the file UIA.ahk is missing.`n`n"
         . "Download it from:`nhttps://raw.githubusercontent.com/Descolada/UIA-v2/main/Lib/UIA.ahk`n`n"
         . "and put it in this folder, next to heartbeat-launcher.ahk:`n" A_ScriptDir "`n`n"
@@ -11168,6 +13020,9 @@ PAIRING_TIMEOUT := 140000          ; longest wait for Windows to finish pairing 
 LATE_PAIRING_WAIT := 12000         ; wait this long (ms) for a Pairing window before assuming none is coming
 KEEP_AWAKE := true                 ; stop the laptop sleeping (and the screen turning off) while the games run
 HIDE_SYSTEM_WINDOWS := true        ; keep the Pairing and Settings windows out of sight
+HELPER_DIR := A_ScriptDir "\tools\depth-bridge"   ; camera: the depth helper
+HELPER_URL := "http://localhost:8791/heartbeat-games.html"   ; ...where it serves the games once it's running (no internet needed)
+HELPER_WAIT := 25000               ; camera: longest wait (ms) for the depth helper to start (the camera takes a few seconds)
 ; ---------------------------------------------------------------------------
 
 ; Windows hides its pairing prompt from scripts without administrator rights.
@@ -11179,7 +13034,9 @@ if !A_IsAdmin {
 
 SetTitleMatchMode(2)
 PLAYER_SENSOR := Map()             ; player number -> sensor ID, filled from config.js
-APPROVED_SENSORS := ReadSensorIds()
+APPROVED_SENSORS := CAMERA ? [] : ReadSensorIds()
+helperPid := 0                     ; camera: the depth helper's process, once started
+splashWindow := 0, splashText := 0, splashBar := 0   ; camera: the loading window (ShowSplash), while it's up
 paused := false
 connectingNow := false             ; true while the page reports a player connecting
 settingsBefore := []               ; Settings windows already open before this connection
@@ -11190,18 +13047,37 @@ pairSensor := ""                   ; the sensor the Pairing window is pairing, i
 lastNote := ""                     ; the page's last problem report, already logged
 gamesHwnd := 0                     ; the games window, once found
 
-WriteLog("=== Launcher started. Approved sensors: " JoinList(APPROVED_SENSORS) " ===")
+WriteLog("=== Launcher started. " (CAMERA ? "Controls: camera (Orbbec depth helper)" : "Approved sensors: " JoinList(APPROVED_SENSORS)) " ===")
 ; Sleep switches Bluetooth off and drops both sensors, so ask Windows to stay awake,
 ; the way a video player does. No settings change: normal sleep returns when the launcher quits.
 if KEEP_AWAKE
     DllCall("SetThreadExecutionState", "UInt", 0x80000003)   ; continuous + system + display required
-SetTimer(WatchPopups, 300)
-SetTimer(Monitor, 250)
+if !CAMERA {                       ; (the camera needs no pairing popups watched)
+    SetTimer(WatchPopups, 300)
+    SetTimer(Monitor, 250)
+}
+OnExit((*) => StopDepthHelper())
 StartGames()
 
 ; ============================================================================
 ; Settings from config.js
 ; ============================================================================
+; How players control the games: "camera" or "sensors" (controls: "..." in config.js; "sensors" if it isn't there).
+ReadControls() {
+    try text := FileRead(A_ScriptDir "\config.js", "UTF-8")
+    catch
+        return "sensors"
+    return RegExMatch(text, 'm)^\s*controls\s*:\s*"(\w+)"', &m) ? StrLower(m[1]) : "sensors"
+}
+
+; depthCamera: true/false in config.js ("true" if it isn't there).
+ReadDepthCamera() {
+    try text := FileRead(A_ScriptDir "\config.js", "UTF-8")
+    catch
+        return true
+    return !RegExMatch(text, 'm)^\s*depthCamera\s*:\s*false')
+}
+
 ReadSensorIds() {
     ids := []
     try text := FileRead(CONFIG_FILE, "UTF-8")
@@ -11233,25 +13109,140 @@ StartGames() {
         ExitApp()
     }
     if !GamesWindow() {
+        if CAMERA
+            ShowSplash("Getting ready…", 5)
         chrome := FindChrome()
         if !chrome {
             MsgBox("Google Chrome isn't installed on this computer.", "Heartbeat Games", "Icon!")
             ExitApp()
         }
+        url := FileUrl(PAGE_FILE)
+        if CAMERA                                    ; (from the helper if it's running: no internet needed)
+            url := StartDepthHelper() ? HELPER_URL (DEPTH ? "?camera=depth" : "?camera=colour") : url (DEPTH ? "?camera=depth" : "?camera=colour")
         profile := A_ScriptDir "\chrome-profile"
-        Run('"' chrome '" --kiosk --user-data-dir="' profile '" --no-first-run --no-default-browser-check "' FileUrl(PAGE_FILE) '"')
-        deadline := A_TickCount + 60000
+        ; (camera: --use-fake-ui-for-media-stream answers Chrome's "use your camera?" question by itself, in case the
+        ; games fall back to the colour camera alone; only this profile's kiosk window is started this way)
+        extra := CAMERA ? " --use-fake-ui-for-media-stream" : ""
+        Run('"' chrome '" --kiosk --user-data-dir="' profile '" --no-first-run --no-default-browser-check' extra ' "' url '"')
+        deadline := A_TickCount + 60000, opened := A_TickCount
         while !GamesWindow() {
             if (A_TickCount > deadline) {
+                HideSplash()
                 MsgBox("Chrome didn't open the games page. Close Chrome and try the shortcut again.", "Heartbeat Games", "Icon!")
                 return
             }
-            Sleep(500)
+            if CAMERA
+                ShowSplash("Opening the games…", 65 + Min(30, (A_TickCount - opened) / 300))
+            Sleep(300)
         }
         WriteLog("Games window opened")
-        Sleep(2500)
+        if CAMERA {
+            ShowSplash("Ready!", 100)
+            Sleep(600)
+            HideSplash()
+        } else
+            Sleep(2500)
     }
-    ConnectAll()
+    if !CAMERA
+        ConnectAll()
+}
+
+; ============================================================================
+; Camera: the depth helper (tools\depth-bridge\depth_bridge.py)
+; ============================================================================
+; Starts it hidden, with its own Python (tools\depth-bridge\python, a complete copy kept in that folder; or a .venv set
+; up by start-depth-helper.bat), and waits until it answers. If neither is there, runs start-depth-helper.bat in a
+; window instead (it sets itself up, then runs).
+StartDepthHelper() {
+    global helperPid
+    if HelperUp()
+        return true                                   ; (already running)
+    ; (python.exe with its window hidden, not pythonw.exe: with no console at all, the helper stopped as Orbbec's SDK started)
+    python := HELPER_DIR "\python\python.exe"
+    if !FileExist(python)
+        python := HELPER_DIR "\.venv\Scripts\python.exe"
+    if FileExist(python) {
+        Run('"' python '" depth_bridge.py' (DEPTH ? "" : " --serve-only"), HELPER_DIR, "Hide", &helperPid)
+        WriteLog("Camera: started the depth helper" (DEPTH ? "" : " (serving the games only: colour camera alone, no depth)"))
+    } else {
+        Run('"' HELPER_DIR '\start-depth-helper.bat"', HELPER_DIR, , &helperPid)
+        WriteLog("Camera: the depth helper isn't set up yet; running start-depth-helper.bat (first-time setup)")
+        TrayTip("Setting up the depth camera helper for the first time. This takes a few minutes, once.", "Heartbeat Games")
+    }
+    deadline := A_TickCount + (FileExist(python) ? HELPER_WAIT : 600000), started := A_TickCount
+    while (A_TickCount < deadline) {
+        if HelperUp() {
+            WriteLog("Camera: the depth helper is ready")
+            return true
+        }
+        ShowSplash("Starting the depth camera…", 10 + Min(50, (A_TickCount - started) / 200))   ; (usually about 10 seconds)
+        Sleep(300)
+    }
+    WriteLog("Camera: the depth helper didn't start (is the Orbbec camera plugged in?)")
+    TrayTip("The depth camera didn't start. Check it's plugged in, then press Ctrl + Alt + Shift + R.", "Heartbeat Games", "Icon!")
+    return false
+}
+
+; ---- The loading window (camera mode) -----------------------------------------
+; A small window from the double-click until the games are on screen (about 20 seconds), so nobody thinks nothing's
+; happening: "Starting the depth camera…", then "Opening the games…", with a bar that fills as it goes.
+ShowSplash(text, percent) {
+    global splashWindow, splashText, splashBar
+    if !splashWindow {
+        splashWindow := Gui("+AlwaysOnTop -Caption +ToolWindow +Border", "Heartbeat Games")
+        splashWindow.BackColor := "F3EFE8"
+        splashWindow.SetFont("s24 bold c1F1A24", "Segoe UI")
+        splashWindow.Add("Text", "x30 y28 w540 Center", "Heartbeat Games")
+        splashWindow.SetFont("s13 norm c1F1A24", "Segoe UI")
+        splashText := splashWindow.Add("Text", "x30 y+14 w540 Center", text)
+        splashBar := splashWindow.Add("Progress", "x70 y+18 w460 h18 cE0662B BackgroundDDD5CA", percent)
+        splashWindow.SetFont("s10 norm c6C6472", "Segoe UI")
+        splashWindow.Add("Text", "x30 y+14 w540 Center", "This takes about 20 seconds.")
+        splashWindow.Show("w600 h215 NoActivate")
+    }
+    splashText.Value := text
+    splashBar.Value := Round(percent)
+}
+
+HideSplash() {
+    global splashWindow
+    if splashWindow {
+        splashWindow.Destroy()
+        splashWindow := 0
+    }
+}
+
+; Is the depth helper answering? (It serves the games page once it's running.)
+HelperUp() {
+    try {
+        http := ComObject("WinHttp.WinHttpRequest.5.1")
+        http.SetTimeouts(1000, 1000, 2000, 2000)       ; (patient: it can be busy for a moment while the camera starts)
+        http.Open("GET", HELPER_URL, false)
+        http.Send()
+        return true
+    } catch {
+        return false                                  ; nothing listening yet
+    }
+}
+
+StopDepthHelper() {
+    global helperPid
+    for name in ["python.exe", "pythonw.exe"] {       ; (any helper left running from this folder, including helperPid)
+        for proc in ComObjGet("winmgmts:").ExecQuery("SELECT ProcessId, CommandLine FROM Win32_Process WHERE Name='" name "'") {
+            if InStr(proc.CommandLine, "depth_bridge.py")
+                try ProcessClose(proc.ProcessId)
+        }
+    }
+    helperPid := 0
+}
+
+; Ctrl + Alt + Shift + R in camera mode: start the helper again (the games reconnect to it by themselves).
+RestartDepthHelper() {
+    WriteLog("Camera: restarting the depth helper")
+    StopDepthHelper()
+    Sleep(1500)
+    if StartDepthHelper()
+        TrayTip("The depth camera is running again.", "Heartbeat Games")
 }
 
 ConnectAll() {
@@ -11708,19 +13699,24 @@ WriteLog(message) {
 
 CloseGames() {
     if (w := GamesWindow()) {
-        WriteLog("Closing: returning sensors to normal mode")
-        ActivateGames()
-        Send("^!+{F4}")              ; page returns both sensors to normal mode
-        Sleep(3000)
+        if CAMERA {
+            WriteLog("Closing: stopping the depth helper")
+        } else {
+            WriteLog("Closing: returning sensors to normal mode")
+            ActivateGames()
+            Send("^!+{F4}")              ; page returns both sensors to normal mode
+            Sleep(3000)
+        }
         try WinClose(w)
     }
+    StopDepthHelper()
     ExitApp()
 }
 
 ; ============================================================================
 ; Staff shortcuts
 ; ============================================================================
-^!+r:: ConnectAll()
+^!+r:: CAMERA ? RestartDepthHelper() : ConnectAll()
 ^!+x:: CloseGames()
 
 #HotIf GamesActive()
@@ -11792,11 +13788,15 @@ $launcher = Join-Path $here "heartbeat-launcher.ahk"
 Write-Host "Heartbeat Games setup" -ForegroundColor Cyan
 Write-Host "Folder: $here"
 
+# How the studio plays (config.js: controls "camera" or "sensors"). The camera needs no UIA.ahk.
+$camera = (Get-Content (Join-Path $here "config.js") -Raw) -match '(?m)^\s*controls\s*:\s*"camera"'
+if ($camera) { Write-Host "Controls: the Orbbec depth camera (config.js)" }
+
 # UIA.ahk comes from another project (UIA-v2), so it isn't in the download: offer to fetch it.
-# The link and the manual steps are in GET-UIA.txt.
+# The link and the manual steps are in GET-UIA.txt. (Only the sensors need it.)
 $uia = Join-Path $here "UIA.ahk"
 $uiaLink = "https://raw.githubusercontent.com/Descolada/UIA-v2/main/Lib/UIA.ahk"
-if (-not (Test-Path $uia)) {
+if (-not $camera -and -not (Test-Path $uia)) {
     Write-Host ""
     Write-Host "UIA.ahk is missing. The launcher needs it to click through the Bluetooth pairing popups." -ForegroundColor Yellow
     Write-Host "It's a free library from the UIA-v2 project: $uiaLink"
@@ -11816,7 +13816,9 @@ if (-not (Test-Path $uia)) {
 }
 
 # Check the files are all here.
-foreach ($file in @("heartbeat-launcher.ahk", "UIA.ahk", "heartbeat-games.html", "config.js", "js\sensor.js", "js\app.js", "js\vendor\three.min.js")) {
+$needed = @("heartbeat-launcher.ahk", "heartbeat-games.html", "config.js", "js\sensor.js", "js\app.js", "js\vendor\three.min.js")
+if ($camera) { $needed += "tools\depth-bridge\depth_bridge.py" } else { $needed += "UIA.ahk" }
+foreach ($file in $needed) {
     if (-not (Test-Path (Join-Path $here $file))) {
         Fail "Missing $file. Put all the Heartbeat Games files in this folder, then run setup again."
     }
@@ -11940,7 +13942,7 @@ const [width, height] = opt("size", "1366x768").split("x").map(Number);
 // The HeartbeatGames folder: this script lives in tools/
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
-const page = pathToFileURL(path.join(root, "heartbeat-games.html")).href + (flag("no-warm") ? "?nowarm" : "");
+const page = pathToFileURL(path.join(root, "heartbeat-games.html")).href + "?sensors" + (flag("no-warm") ? "&nowarm" : "");
 const config = fs.readFileSync(path.join(root, "config.js"), "utf8");
 const ids = [...config.matchAll(/"([0-9A-Fa-f]{8})"/g)].map((m) => m[1].toUpperCase());
 if (ids.length < 2) throw new Error("Couldn't find two sensor IDs in config.js");
@@ -13305,7 +15307,9 @@ const ORDER = [
   "docs/making-games/README.md", "docs/making-games/storyboards.md",
   "docs/making-games/sensor-and-feel.md", "docs/making-games/testing.md",
   "storyboards/fly-together/README.md", "storyboards/climb-together/README.md", "storyboards/crow-model/README.md", "streamdeck/README.txt",
-  "config.js", "heartbeat-games.html", "index.html", "js/app.js", "js/keyboard.js", "js/sensor.js",
+  "config.js", "heartbeat-games.html", "index.html", "camera.html", "js/app.js", "js/keyboard.js", "js/camera-mode.js",
+  "js/depth-source.js", "js/pose/pose-settings.js", "js/pose/pose-finder.js", "js/pose/pose-controls.js", "js/pose/player-tracker.js", "js/pose/pretend-people.js",
+  "tools/depth-bridge/README.md", "tools/depth-bridge/depth_bridge.py", "tools/depth-bridge/people.py", "tools/depth-bridge/astra.py", "tools/depth-bridge/settings.py", "js/sensor.js",
   "games/fly-together.js", "games/lib/flight.js", "games/lib/flight3d.js", "games/lib/crow.js", "games/lib/photo-finish.js", "games/lib/glow.js",
   "games/climb-together.js", "games/lib/climb3d.js", "games/lib/chameleon.js", "games/lib/cat.js", "games/lib/creature-kit.js",
   "blender/build_crow.py", "blender/export_crow.py", "tools/crow-skeleton.cjs",
@@ -13317,7 +15321,8 @@ const ORDER = [
   "tools/game-lab/orbit.js", "tools/game-lab/marks.js", "lab-notes/README.md", "tools/make-ai-bundle.mjs", "tools/ABOUT-TOOLS.txt"
 ];
 // Never included: generated, private, third-party or too large to be useful.
-const SKIP_DIRS = ["node_modules", "chrome-profile", "test-output", ".git", "unpublished", "references", "archive"];
+const SKIP_DIRS = ["node_modules", "chrome-profile", "test-output", ".git", "unpublished", "references", "archive",
+  "third-party", ".venv", "Log", "mediapipe", "python"];   // (Orbbec's SDK, the depth helper's Python environment and the SDK's logs: not ours)
 const SKIP_FILES = [OUT, "UIA.ahk", "three.min.js", "heartbeat-log.txt", "package.json", "package-lock.json", "CLAUDE.md"];
 // Listed by name only, to keep the bundle small enough for most AI tools: the sensor
 // troubleshooting pages and old helper scripts, and the animals' generated model data.
@@ -14059,4 +16064,97 @@ HG.registerGame({
   <path d="M25 16 L43 28 L25 40 Z" fill="#f3efe8"/>
   <text x="56" y="34" fill="#f3efe8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="700">Play online: no install</text>
 </svg>
+```
+
+---
+
+## File: tools/depth-bridge/camera-calibration.json
+
+```json
+{
+ "depth": {
+  "fx": 714.7188110351562,
+  "fy": 714.5108032226562,
+  "cx": 397.8429870605469,
+  "cy": 300.67242431640625,
+  "width": 800,
+  "height": 600
+ },
+ "colour": {
+  "fx": 833.7169799804688,
+  "fy": 833.5355834960938,
+  "cx": 642.229736328125,
+  "cy": 362.5854187011719,
+  "width": 1280,
+  "height": 720
+ },
+ "rot": [
+  0.9999986290931702,
+  4.204949800623581e-05,
+  -0.0016488254768773913,
+  -4.489821367315017e-05,
+  0.9999985098838806,
+  -0.00172772619407624,
+  0.0016487502725794911,
+  0.0017277979059144855,
+  0.9999971389770508
+ ],
+ "move": [
+  -18.4135799407959,
+  -0.0870157927274704,
+  -2.2443556785583496
+ ]
+}
+```
+
+---
+
+## File: tools/depth-bridge/depth-helper-log.txt
+
+```text
+Depth helper running. Games: http://localhost:8791/heartbeat-games.html?camera=depth  (Ctrl+C to stop)
+The depth camera is running.
+```
+
+---
+
+## File: tools/depth-bridge/requirements.txt
+
+```text
+pyorbbecsdk2==2.1.3
+numpy
+opencv-python
+websockets
+```
+
+---
+
+## File: tools/depth-bridge/start-depth-helper.bat
+
+```bat
+@echo off
+rem Starts the depth helper for the games' camera mode (see README.md in this folder).
+rem Start it BEFORE opening camera.html: while it runs, it owns the Orbbec Astra 2.
+rem It uses its own Python in the "python" folder here if that's present (a complete copy, kept in this folder);
+rem otherwise, the first time, it sets itself up (needs Python 3.13 or 3.14 and the internet).
+rem Add  --show  after the file name below to see a window of the play zone and the people it finds.
+cd /d "%~dp0"
+if exist "python\python.exe" (
+  "python\python.exe" depth_bridge.py %*
+  pause
+  exit /b
+)
+if not exist ".venv\Scripts\python.exe" (
+  echo Setting up the depth helper for the first time...
+  py -3.14 -m venv .venv 2>nul || py -3.13 -m venv .venv 2>nul
+  if not exist ".venv\Scripts\python.exe" (
+    echo.
+    echo Couldn't find Python 3.13 or 3.14. Install Python 3.13 from python.org, then try again.
+    pause
+    exit /b 1
+  )
+  ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+)
+".venv\Scripts\python.exe" depth_bridge.py %*
+pause
 ```

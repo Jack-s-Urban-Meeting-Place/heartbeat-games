@@ -53,8 +53,10 @@ wear a **Polar Verity Sense** optical sensor on the wrist; a Windows laptop runs
 the games full screen in Chrome; a **Stream Deck MK.2** is the controller. It must
 be simple enough for a **volunteer** to start: turn on laptop, turn on sensors,
 double-click "Start Heartbeat Games", wait for "All set!".
+**Since 2.33.0 the studio is moving to the Orbbec Astra 2 depth camera** (`controls: "camera"` in config.js; see
+"Camera mode" below): turn on the laptop, double-click "Start Heartbeat Games", and players hold their arms out to join.
 
-Current version: **2.30.0** (shown bottom-right on screen; set in `js/app.js`).
+Current version: **2.35.4** (shown bottom-right on screen; set in `js/app.js`).
 
 ## Folder layout
 
@@ -69,11 +71,19 @@ index.html              the "play online" front door (GitHub Pages opens it): op
 .nojekyll               tells GitHub Pages to serve the files as they are
 images/                 the README's buttons (play-online-button.svg, download-button.svg)
 config.js               SETTINGS: sensor IDs, sample rate, default round length
+camera.html             opens heartbeat-games.html?camera (camera mode)
+js/camera-mode.js       camera mode (an experiment): a camera watches the players' arms instead of the sensors
+js/pose/                camera mode's body tracking: pose-settings.js (every setting), pose-finder.js (MediaPipe Pose),
+                        pose-controls.js (skeleton → arms out, tilt, climbing; the pretend wrist sensor),
+                        player-tracker.js (who's who, joining), pretend-people.js (made-up players for testing)
+js/depth-source.js      camera mode with the Orbbec depth helper: each person tracked on their own cut-out
 js/keyboard.js          keyboard mode (the "play online" version): keys pretend to be the sensors
 js/sensor.js            Polar Bluetooth connection + accelerometer decoding (proven; change rarely)
 js/app.js               shell: setup screen, menu, controller buttons, reconnection, game runner,
                         and THE GAME CONTRACT (documented at the top of the file)
 js/vendor/three.min.js  three.js r158 (last version with a classic single-file build; MIT)
+js/vendor/mediapipe/    camera mode's body tracker, kept so no internet is needed: @mediapipe/tasks-vision 0.10.14 (vision_bundle.mjs,
+                        wasm/) and the pose models (models/: lite, full), Apache 2.0 (LICENSE, ABOUT.txt there)
 games/lib/flight.js     flying-game gameplay: valley shape, Wings calibration, Launch (nest) sequence
 games/lib/flight3d.js   flying-game 3D world: terrain, ecosystems, river, plants, rocks, arches, sky, birds, nest, camera
 games/lib/glow.js       the soft glow round the brightest things and the darker corners (HG.glow; both 3D games)
@@ -115,6 +125,9 @@ storyboards/<game>/     the designer's whiteboard storyboard photos, one folder 
                         crow-model/references/ hold photo-based or stock pictures: kept locally, never published.
 heartbeat-launcher.ahk  AutoHotkey v2: opens Chrome kiosk, connects players, clicks pairing popups
 setup.bat / setup.ps1   one-time install: Task Scheduler task (runs launcher as admin) + desktop shortcut
+tools/depth-bridge/     the depth helper (Python + Orbbec's SDK): finds people in the play zone by depth and sends
+                        them to camera mode (README.md there); its own Python is in python/ (not published)
+third-party/            NOT published: Orbbec's SDK source and examples (pyorbbecsdk, OrbbecSDK_v2), for reference
 tools/                  Game-Lab.html (every 3D piece and both whole levels, to look at and mark up; its parts in
                         tools/game-lab/; see "Game Lab" below), try-game.mjs (simulated-sensor test runs),
                         make-ai-bundle.mjs, crow-skeleton.cjs (joint positions for Blender), and sensor test pages
@@ -223,6 +236,95 @@ root; `.nojekyll` serves the files as they are). `index.html` opens `heartbeat-g
 - **Tested** by serving the folder over http (like Pages) in the hidden test browser and pressing the keys: both games'
   starts, flying, steering ("In sync!"), and Climb's whole escape and climbing together, with no errors. Real speed depends on
   the visitor's computer (the 3D needs a reasonable graphics chip).
+
+## Camera mode: playing without sensors (since 2.31.0, an experiment)
+
+The designer got an **Orbbec Astra 2** depth camera (mounted about 81" up, above a 72" TV) and wanted Fly Together
+driven by body tracking. **Orbbec has no body tracking for the Astra 2** (2026-12 research: Orbbec SDK v2 is depth/colour/IR
+only; the K4A wrapper with Microsoft's body tracking is for Femto cameras only; the old Astra SDK tracker's licences are
+dead; the only option found, Nuitrack, is paid and in beta for the Astra 2). So camera mode reads its **colour camera**
+(standard UVC: it shows up as a webcam) with Google's free **MediaPipe Pose** in the browser. Depth isn't needed: Fly Together
+only needs the slope of each player's arms.
+- **Where it came from:** the body tracking (`js/pose/`) was built and tested with pretend players in JUMP's Detection Games
+  project (`pose/`), designed for this; copied here (both MIT JUMP projects). Changes there may be worth bringing here.
+- **How it works** (`js/camera-mode.js`, `?camera` or `camera.html`): MediaPipe finds up to 4 skeletons (`maxPeople`) once per
+  camera picture; `PlayerTracker` follows who's who, ignores people too small (far away, `minShoulderWidth`), and gives a spot
+  to whoever holds arms out like wings for `joinSeconds` (Player 1 on the left of the mirrored picture, Player 2 on the right),
+  freeing it after `leaveSeconds` gone. `BodyControls` reads arms out, tilt (the wrist-to-wrist line, + = leaning left, as
+  keyboard mode's A), climbing (hands up, reaching alternately) and flapping, in shoulder widths. `PretendSensor` turns them into
+  Polar-like readings with keyboard.js's recipe, fed to `player.addSamples()`: **the games aren't changed**, and the nest's
+  "hold your wings out" / "tilt to the left" calibration learns the camera like a sensor. A free spot sends "a sensor on a
+  table" readings (`idleNoise`), which the games already leave out (solo).
+- **The camera:** one whose name matches `preferCamera` (Orbbec/Astra) and not `avoidCamera` (depth/IR), else the usual one;
+  `?camera=<part of a name>` picks another; `?camera=pretend` uses `PretendPeople` (a Fly round: stand, wings level, lean left,
+  level, then bank both ways). The console says which camera it uses and lists them all.
+- **On screen:** a little picture (`.camera-preview`, `previewWidth`) of the dimmed, mirrored camera with stick figures in the
+  players' colours, "Player 1/2" labels, and "Arms out to join!" with a filling ring; bottom-left during play, top-right on the
+  menu. `showCameraPicture: false` shows stick figures only. A menu card says how to join; number keys are the buttons
+  (1, 2 games; 0 Start; 9 Back), as in keyboard mode. The player chips hide (the picture shows who's playing).
+- **No internet needed (since 2.34.0)** when the page comes from a web address: the tracker and its lite and full models are kept in
+  `js/vendor/mediapipe/` (Apache 2.0, unchanged copies: npm `@mediapipe/tasks-vision` 0.10.14 and Google's storage; the lite
+  model's SHA-256 matches Hugging Face's listing; the full model's differs from that listing but is the file the games always used),
+  and pose-finder.js uses them when `location.protocol` is http(s). The depth helper serves the games folder at
+  http://localhost:8791 (`GAMES_PORT`; ThreadingHTTPServer, this computer only, .mjs/.wasm types set), and the launcher opens
+  `http://localhost:8791/heartbeat-games.html?camera=depth` (falls back to the folder if the helper can't run). Checked with every
+  non-localhost request blocked: all three trackers loaded (only the Google font failed, which falls back). The helper now starts
+  its two servers first and waits for the camera (`CAMERA_RETRY`), and reconnects if it's unplugged (not tried: unplugging).
+- Opened straight from the folder (file://), it still needs the internet: MediaPipe 0.10.14 from jsDelivr and its model from Google's storage, as in Detection
+  Games), so it isn't offline-safe yet; vendoring the files would fix that. Chrome asks for the camera (from file://, each time).
+- **Tested** (hidden test browser): with pretend players, joining, the whole nest start, take-off, each player steering their own
+  bird both ways, "In sync!"; with Chrome's test camera, the camera opening and MediaPipe loading, no errors. **Not yet tried with
+  real people or the Astra.** Things to watch then: the steep view from 81" up (tilting the camera down ~20-25°, or mounting lower,
+  may help), `armsOutSpan` and `tiltMaxDegrees` for kids, and the tracker's lag. Climb Together should work too (climbing is read)
+  but hasn't been tried.
+
+### The depth helper (since 2.32.0): keeping overlapping players apart
+
+The designer saw occlusion trouble (overlapping players' skeletons merging or swapping) and asked to use the Astra's depth,
+keeping in mind that a real session can be a chaotic room full of waiting people (so no "empty room" baseline).
+- **tools/depth-bridge/** (Python 3.13/3.14, `pyorbbecsdk2` 2.1.3, OpenCV, websockets; `start-depth-helper.bat` sets up a
+  `.venv` the first time). It reads **only the Astra's depth camera** (800x600 Y16 at 30 fps; since 2.35.4 Chrome reads the colour camera: they share it fine),
+  lined up with the colour picture by astra.py itself (depth → 3D → the colour camera's view, with the camera's calibration, read at
+  the start with colour on and kept in `camera-calibration.json` for restarts while Chrome has the colour camera; ~2 ms),
+  worked on at a quarter size (320x180). Per picture (`people.py`): find the floor by itself (RANSAC on the lower part of the
+  picture, refreshed every `FLOOR_EVERY` s; measured 1.99-2.05 m camera height on the real mount, matching 81"); keep points
+  inside the **play zone** (`ZONE_NEAR`-`ZONE_FAR` along the floor, ±`ZONE_HALF_WIDTH`, `PERSON_LOWEST`-`PERSON_HIGHEST` above
+  it); cut at **depth jumps** over `DEPTH_EDGE` (separates people one behind the other); leave out spots **unchanged for
+  `STILL_SECONDS`** (furniture, learned as the room goes on; tolerance `STILL_TOLERANCE` per metre, as the jitter grows with
+  distance; people the game confirmed are never learned); connected pieces tall (`MIN_PERSON_HEIGHT`) and big
+  (`MIN_PERSON_AREA`) enough are people, nearest `MAX_PEOPLE`; ids kept by **floor position** (`MATCH_DISTANCE`,
+  `KEEP_SECONDS`). Sends one binary WebSocket message per depth picture on ws://localhost:8790 (JSON people list + a
+  320x180 "who's where" label map; format at the top of depth_bridge.py). `--show` opens a setup window; `--save-debug`.
+- **Skeletons (since 2.35.4):** Chrome finds them in its own colour picture, exactly as with the colour camera alone (one MediaPipe
+  tracker, `maxPeople` bodies). **js/depth-source.js** (`HG.DepthSource.assign()`) then gives each skeleton the depth person under
+  its shoulders, hips, chest and belly (votes on the label map) as `trackId`, which `PlayerTracker` matches on first (by position
+  only for someone re-found under a new id; two skeletons on one depth person: the id goes to the surer one); **leaves out**
+  skeletons with nobody under them once the floor is known (outside the play zone); and marks **unseen** any joint landing on a
+  person nearer the camera (hidden behind them). The page waits for the helper's first map before opening the colour camera (the
+  helper reads the calibration with colour on at its start), asks for each map (`{next: true}`), and sends `{confirmed: [ids]}` at
+  least twice a second (the helper forgets after 1 s). (2.32-2.34: the page ran a tracker per person on cut-outs of pictures sent by
+  the helper; 2.35.0-2.35.3: the helper did that in Python: both slower to feel. Per-person cut-outs could come back in the page if
+  overlapping skeletons still merge.)
+- **Tested on the real Astra (no players):** floor found, 30 fps, the near furniture learned and dropped after ~20 s, the far
+  furniture after the distance-based tolerance fix; the game connected, showed the Astra's picture, and confirmed a person
+  walking through the room (helper id → their own tracker). **Not yet tried:** two players overlapping, joining and flying.
+  Not handled yet: two people touching side by side at the same distance (one blob: one of them is tracked); a crowd at the
+  front of the zone (the nearest `MAX_PEOPLE` blobs are sent). Ideas: split wide blobs; pick players by arms-out among more
+  candidates; record real sessions to tune `DEPTH_EDGE`, `STILL_SECONDS` and the zone.
+- **The desktop shortcut does it all (since 2.33.0, for the studio docent):** `controls` in config.js ("camera" or
+  "sensors"; the address's `?sensors`, `?keys` or `?camera` overrides it, and tools/try-game.mjs uses `?sensors`). With
+  "camera", heartbeat-launcher.ahk: skips UIA.ahk, sensor IDs and the pairing-popup watchers; starts the helper hidden
+  (`tools\depth-bridge\python\python.exe depth_bridge.py`, window hidden, else a .venv's, else start-depth-helper.bat in a window
+  for a first-time setup); waits until
+  it answers at `HELPER_URL` (WinHttp; ~13 s on the real camera; `HELPER_WAIT` 25 s); opens Chrome's kiosk at
+  `heartbeat-games.html?camera=depth` (with `--use-fake-ui-for-media-stream`); Ctrl+Alt+Shift+R restarts the helper; Alt+F4 /
+  Ctrl+Alt+Shift+X close Chrome and stop the helper (also on the launcher's exit). With `?camera=depth` the page waits for
+  the helper (retrying every few seconds) instead of falling back to the colour camera, and if the helper stops, it
+  reconnects by itself. setup.ps1 skips UIA.ahk with "camera". Checked: the launcher loads (`AutoHotkey64.exe /ErrorStdOut
+  /iLib nul` loads without running: the way to syntax-check), its helper start/check/stop code on the real camera, and the page
+  waiting then connecting. **Not yet run end to end:** the desktop shortcut itself (it asks for admin and opens a kiosk).
+- **Order matters (when starting by hand):** start the helper before opening camera.html (it owns the camera; camera mode falls back to the colour
+  camera, i.e. the Astra itself, if the helper isn't found).
 
 ## Getting ready in the background (since 2.26.0)
 
@@ -802,6 +904,66 @@ were all made in October 2026. The sections above say more about each.
 
 | Version | Date | What changed |
 |---|---|---|
+| 2.35.4 | 2026-12-10 | **Chrome reads colour, the helper reads depth.** After 2.35.3 the designer found depth mode usable but still
+  not as snappy as colour alone, and said small depth pictures are fine, as depth is for basic things like who's behind whom. The
+  earlier "the SDK takes the whole camera" (2.35.0) turned out to be the depth-camera-first bug of 2.35.2: checked now, the helper
+  streaming depth and Chrome streaming colour run side by side at a steady 30 fps each (20 s test; also restarting the helper while
+  Chrome streams). So: the helper reads depth only (astra.py; calibration saved in `camera-calibration.json`, gitignored) and sends
+  the people and the label map, no pictures (`poses.py` and the preview removed; mediapipe dropped from requirements.txt);
+  camera-mode.js finds the skeletons in Chrome's picture as in colour-only and `HG.DepthSource.assign()` adds who's who, who's in front
+  and who's outside the zone. Checked on the Astra: Chrome's and the SDK's 1280x720 colour pictures are identical (feature match: scale
+  1, shift 0), so the lining up holds; a seated person got their depth id; tracker 21 ms (colour alone: 19), the depth map 38 ms old.
+  Also: a test Chrome left open by a crashed test held the camera ("Device in use"): if the camera won't open, look for leftovers. |
+| 2.35.3 | 2026-12-10 | **Found the depth delay.** Colour alone (2.35.2) felt snappy to the designer, so the delay was in the depth path.
+  Measured on the Astra: the SDK paired each colour picture with a depth picture and **held the pair until both had arrived: 90-210 ms**,
+  different at each start (the camera's own timestamps are all the same number, 4294967296, so it can't really match them by time;
+  earlier delay measurements used the colour picture's arrival time and so missed the wait). And the 1600x1200 depth (RLE, the default)
+  waited ~60 ms to be unpacked. Now: frame sync off (`disable_frame_sync`), 800x600 Y16 depth (`DEPTH_WIDTH`, `DEPTH_HEIGHT`,
+  `DEPTH_STEP` in settings.py; ~22 ms), the skeleton uses each colour picture the moment it arrives, and the newest depth (a frame or so
+  older: fine for who's where) is lined up with it by astra.py's own code instead of the SDK's `AlignFilter` (which needs a pair).
+  Measured: colour reaches the helper ~7 ms after arriving; camera picture → game **15 ms median, 90% under 31 ms** (with two real people
+  and their skeletons). Checked the lining up on a real person walking by. config.js is back to `depthCamera: true`. |
+| 2.35.2 | 2026-12-10 | At the designer's request, to find where the delay comes from: **`depthCamera` in config.js** (true: the depth
+  helper as before; false: the colour camera alone, read by Chrome, as in the first camera version). With false, the launcher starts
+  the helper with `--serve-only` (it only serves the games, so no internet is needed, and doesn't touch the camera) and opens
+  `?camera=colour`. **Fix:** Chrome's first-choice camera was the Astra's depth camera, which times out ("Timeout starting video
+  source"); camera-mode.js now picks the camera by name (straight away if Chrome already knows the names). The delay readout shows
+  "colour only · tracker N ms". Checked on the real Astra: its colour camera opens, tracker ~19 ms. Set to false for the test. |
+| 2.35.1 | 2026-12-10 | At the designer's request: **a loading window** after the double-click (camera mode; the ~20 s start felt like nothing
+  was happening): `ShowSplash()` / `HideSplash()` in the launcher, an always-on-top window with "Getting ready…", "Starting the depth
+  camera…", "Opening the games…" and a bar, closed when the games window appears (shown in a 4 s test; the camera-mode start also
+  skips the sensors' 2.5 s wait). **The corner camera picture lagged:** depth-source.js dropped each decoded preview if a newer
+  update had arrived meanwhile (most of them, at 30 a second); now the newest decoded one is shown (measured: 30 changes a second). |
+| 2.35.0 | 2026-12-10 | **Snappier: the helper finds the skeletons itself.** The designer still felt more delay than the first colour-only
+  version. Sending whole pictures to the page (pack, send, unpack, then track) was the cost. Sharing the camera (Chrome colour + SDK depth)
+  isn't possible: the SDK takes the whole camera ("Device in use"). So now `tools/depth-bridge/poses.py` runs MediaPipe Pose in Python
+  (`mediapipe` 1.3.0 from pip, the same .task models as js/vendor/mediapipe/models; measured on this laptop's processor: 10-14 ms a
+  person, lite or full) on each person's cut-out with others greyed out, rejects joints on other labels, and the helper sends only the
+  points (33 [x, y, seen] per person) plus a 384-wide preview JPEG; `js/depth-source.js` just turns them into bodies (no tracker in the
+  page in this mode, so the game draws more smoothly too). astra.py now takes the camera's frames through a callback that keeps only the
+  newest (no queue). Measured: updates reach the game ~46 ms after the camera picture reaches the computer, 30 a second; in the slow test
+  browser during a round, 29 ms median when used. Settings moved to tools/depth-bridge/settings.py (`POSE_MODEL`, `POSE_TRACKERS`,
+  `CROP_PAD`, `PREVIEW_WIDTH`). Checked: a skeleton found on a real person (shoulders where they are). Not yet tried: real players. |
+| 2.34.0 | 2026-12-10 | **Delay (the designer found camera mode laggier than before):** measured on the Astra, the helper's work is small
+  (per picture: ~13 ms waiting for the camera, ~10 ms lining depth up with colour, ~10 ms finding people and making the JPEG; it keeps
+  up with 30 fps), but it **pushed every picture whether or not the game was ready, so they piled up** on the way (seconds behind in
+  the slow test browser). Now the game asks for each picture (`{"next": true}` once it has decoded the last) and the helper sends its
+  newest: nothing piles up. **showDelay** (pose-settings.js, or `&delay` in the address; on while testing) shows on the little
+  picture how old the camera picture is when the game uses it (from when it reached the computer: the helper sends `captured`, the
+  colour frame's system timestamp) and the game's frame time: 77 ms on the menu in the test browser. Next steps if it's still felt:
+  the `lite` model, a smaller colour picture, or hardware alignment (not yet working: the 1600x1200 profile it offered gave a
+  mismatched buffer). |
+| 2.34.0 | 2026-12-10 | **Fix, found by the designer's first double-click:** the helper's Python (.venv) had been built on a Python kept
+  in the Claude desktop app's private storage (packaged apps' AppData is redirected), which other programs can't see, so the
+  launcher's helper never started ("Python venv launcher ... did not find executable"). The helper now has its own complete Python in
+  `tools/depth-bridge/python/` (a copy of python-build-standalone 3.13.9 with its packages; its EXTERNALLY-MANAGED marker removed;
+  not published), started as python.exe with its window hidden (pythonw.exe stopped as the SDK started), and writes
+  `depth-helper-log.txt`. The launcher's "is it up?" check waits up to 2 s (the helper is busy for a moment while the camera
+  starts). **Lesson:** never point anything the launcher runs at the Claude app's own AppData (uv's Pythons live there). |
+| 2.34.0 | 2026-12-10 | No internet needed for camera mode: the body tracker and its models are kept in `js/vendor/mediapipe/` (Apache 2.0, credited), the depth helper serves the games at http://localhost:8791 and the launcher opens them from there. The helper waits for the camera (and reconnects if it's unplugged) instead of stopping. |
+| 2.33.0 | 2026-12-10 | The desktop shortcut starts everything for camera mode: `controls: "camera"` in config.js (now the studio's setting); the launcher starts the depth helper hidden, waits for it, opens the games (which wait for the depth camera and reconnect by themselves), restarts it with Ctrl+Alt+Shift+R and stops it at closing time. No UIA.ahk or sensor IDs needed for the camera. Volunteer steps in READ ME FIRST. |
+| 2.32.0 | 2026-12-10 | The depth helper (`tools/depth-bridge/`, Python + Orbbec's SDK) and `js/depth-source.js`: camera mode uses the Astra 2's depth to find people in a play zone (floor found automatically, furniture learned, no empty-room photo), cut apart people at different distances, and track each person with their own body tracker on a cut-out of them, so overlapping players stay apart. Credit: Claude Code 2.1.341. |
+| 2.31.0 | 2026-12-09 | Camera mode (an experiment, `camera.html` / `?camera`): the Orbbec Astra 2's colour camera (or any webcam) and Google's MediaPipe Pose read the players' arms instead of sensors, using the body tracking from JUMP's Detection Games project (`js/pose/`). Join with arms out; Player 1 left, Player 2 right; a little camera picture with stick figures. Credit: Claude Code 2.1.341. |
 | 2.30.0 | 2026-11-17 | Play online: keyboard mode (`js/keyboard.js`, `index.html`) and GitHub Pages. Keys pretend to be the sensors (P1 A/D/W, P2 ←/→/↑), number keys are the Stream Deck (1, 2 games; 0 Start; 9 Back), key hints and key pictures on screen. README: Play online and To install buttons (`images/`). Credit: Claude Code 2.1.321. |
 | 2.29.0 | 2026-11-10 | The Game Lab (`tools/Game-Lab.html`) replaces the creature and bird labs: every 3D piece and both whole levels, a side menu, drag to turn and scroll to zoom, and a 3D highlighter (paint, numbered pins, notes) that saves a picture and a notes file for Claude into `lab-notes/`. Small hooks in climb3d.js and flight3d.js for it (named parts and materials, the lab's camera); the games themselves are unchanged. |
 | 2.28.1 | 2026-11-04 | Brought up to JUMP's project standard: code now under the MIT License (art and docs stay CC BY-SA 4.0); open-source credit footer on the setup and menu screens; one-line `CLAUDE.md`; this History; published on GitHub. Clear help for getting `UIA.ahk` (not included): `GET-UIA.txt`, the README and READ ME FIRST give the link and where to put it, `setup.bat` offers to download it, and the launcher shows a message if it's missing. |

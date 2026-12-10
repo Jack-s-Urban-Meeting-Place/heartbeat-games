@@ -26,3 +26,12 @@ test-output/
 # Notes left in the Game Lab (working notes: only the folder's README is published)
 lab-notes/*
 !lab-notes/README.md
+
+# Orbbec depth helper: its Python environment, and Orbbec's own SDK and example code (downloaded, not ours to publish)
+tools/depth-bridge/.venv/
+tools/depth-bridge/python/
+tools/depth-bridge/depth-helper-log.txt
+third-party/
+Log/
+__pycache__/
+tools/depth-bridge/camera-calibration.json

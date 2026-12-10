@@ -16,6 +16,13 @@ Play both games in your web browser on a computer, with no sensors: the keyboard
 
 Link to share: **https://jack-s-urban-meeting-place.github.io/heartbeat-games/**
 
+**With a camera instead (an experiment):** open [`camera.html`](camera.html) (online: <https://jack-s-urban-meeting-place.github.io/heartbeat-games/camera.html>).
+A webcam, or a depth camera's colour camera such as the Orbbec Astra 2, watches the players: hold your arms out like wings to
+join (Player 1 on the left, Player 2 on the right), and tilt to steer. It uses Google's free MediaPipe body tracker, which
+downloads the first time; only skeleton points are used, and no picture of anyone is kept.
+With an Orbbec Astra 2, start the [depth helper](tools/depth-bridge/README.md) first: it uses the depth camera to keep
+players who overlap or stand close apart, and to ignore people outside the play zone.
+
 ## To install
 
 [![Download Heartbeat Games](images/download-button.svg)](https://github.com/Jack-s-Urban-Meeting-Place/heartbeat-games/archive/refs/heads/main.zip)
@@ -41,7 +48,10 @@ Link to share: **https://jack-s-urban-meeting-place.github.io/heartbeat-games/**
 
 ## What you need
 
-- **Sensors:** two Polar Verity Sense optical sensors, worn on top of the wrist.
+- **Sensors:** two Polar Verity Sense optical sensors, worn on top of the wrist. **Or, instead (since 2.33.0):** an
+  **Orbbec Astra 2** depth camera above the screen, which watches the players' arms (no wristbands). Set `controls: "camera"`
+  in [`config.js`](config.js), and the desktop shortcut also starts the [depth helper](tools/depth-bridge/README.md), which
+  needs Python 3.13 or 3.14 the first time. With the camera, `UIA.ahk` and the sensor IDs below aren't needed.
 - **A Windows laptop** with Bluetooth, and **Google Chrome** (the page uses Web Bluetooth).
 - **[AutoHotkey v2](https://www.autohotkey.com)**, plus **`UIA.ahk`**, a free library from the [UIA-v2 project](https://github.com/Descolada/UIA-v2) (MIT License). These drive the launcher that clicks through Windows' Bluetooth pairing popups. **`UIA.ahk` isn't in this download, and the launcher won't run without it:** see step 2 below.
 - **Optional:** an Elgato **Stream Deck** as the controller. Key pictures are in [`streamdeck/`](streamdeck/). Any keyboard works too: every button is Ctrl + Alt + Shift + a key (see below).
@@ -161,6 +171,9 @@ The project is set up so that any AI model can get up to speed quickly:
 - [three.js](https://threejs.org), MIT licence (`js/vendor/three-LICENSE.txt`).
 - [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), SIL Open Font Licence, loaded from Google Fonts (falls back to a system font offline).
 - [UIA-v2](https://github.com/Descolada/UIA-v2) by Descolada, used by the launcher and downloaded separately (see its licence there).
+- [MediaPipe](https://ai.google.dev/edge/mediapipe) Pose Landmarker (Google), the body tracker in camera mode: `@mediapipe/tasks-vision` 0.10.14 and the
+  BlazePose GHUM lite and full models, Apache License 2.0, kept in `js/vendor/mediapipe/` (licence and notes there) so no internet is needed.
+- [Orbbec SDK](https://github.com/orbbec/pyorbbecsdk) (`pyorbbecsdk2`), Apache License 2.0, installed by the depth helper (not included).
 - Sensor protocol details from Polar's [polar-ble-sdk](https://github.com/polarofficial/polar-ble-sdk) documentation.
 
 ## Licence
@@ -177,7 +190,7 @@ licences, one for code and one for everything else:
   including commercially, as long as you **give credit** to Heartbeat Games and **share what you make
   from them under the same terms**.
 
-Built with Claude Code 2.1.321 (model: Claude Opus 5.5).
+Built with Claude Code 2.1.341 (model: Claude Opus 5.5).
 
 The third-party parts keep their own licences: three.js (MIT, `js/vendor/three-LICENSE.txt`),
 Bricolage Grotesque (SIL Open Font Licence) and UIA-v2 (downloaded separately; see its own licence).

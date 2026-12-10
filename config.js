@@ -7,7 +7,18 @@
 // ============================================================================
 
 window.HG_CONFIG = {
-  // The ID printed on each sensor, shown after "Polar Sense" (8 characters).
+  // How players control the games:
+  //   "camera"   the Orbbec Astra 2 depth camera watches the players' arms (no wristbands). The desktop
+  //              shortcut also starts the depth helper (tools\depth-bridge). Players join by holding their
+  //              arms out like wings: Player 1 on the left, Player 2 on the right.
+  //   "sensors"  the Polar wrist sensors below, connected over Bluetooth by the launcher.
+  controls: "camera",
+
+  // With "camera": use the Astra's depth to keep players who overlap apart (true), or the colour camera alone, read
+  // by Chrome itself, as in the first camera version (false: for comparing, e.g. how quick it feels).
+  depthCamera: true,
+
+  // The ID printed on each sensor, shown after "Polar Sense" (8 characters). (Only used with "sensors".)
   sensors: { 1: "22B4EA3A", 2: "22B27C35" },
 
   // Motion samples per second in fast motion mode: 52, 104, 208 or 416.

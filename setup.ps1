@@ -26,11 +26,15 @@ $launcher = Join-Path $here "heartbeat-launcher.ahk"
 Write-Host "Heartbeat Games setup" -ForegroundColor Cyan
 Write-Host "Folder: $here"
 
+# How the studio plays (config.js: controls "camera" or "sensors"). The camera needs no UIA.ahk.
+$camera = (Get-Content (Join-Path $here "config.js") -Raw) -match '(?m)^\s*controls\s*:\s*"camera"'
+if ($camera) { Write-Host "Controls: the Orbbec depth camera (config.js)" }
+
 # UIA.ahk comes from another project (UIA-v2), so it isn't in the download: offer to fetch it.
-# The link and the manual steps are in GET-UIA.txt.
+# The link and the manual steps are in GET-UIA.txt. (Only the sensors need it.)
 $uia = Join-Path $here "UIA.ahk"
 $uiaLink = "https://raw.githubusercontent.com/Descolada/UIA-v2/main/Lib/UIA.ahk"
-if (-not (Test-Path $uia)) {
+if (-not $camera -and -not (Test-Path $uia)) {
     Write-Host ""
     Write-Host "UIA.ahk is missing. The launcher needs it to click through the Bluetooth pairing popups." -ForegroundColor Yellow
     Write-Host "It's a free library from the UIA-v2 project: $uiaLink"
@@ -50,7 +54,9 @@ if (-not (Test-Path $uia)) {
 }
 
 # Check the files are all here.
-foreach ($file in @("heartbeat-launcher.ahk", "UIA.ahk", "heartbeat-games.html", "config.js", "js\sensor.js", "js\app.js", "js\vendor\three.min.js")) {
+$needed = @("heartbeat-launcher.ahk", "heartbeat-games.html", "config.js", "js\sensor.js", "js\app.js", "js\vendor\three.min.js")
+if ($camera) { $needed += "tools\depth-bridge\depth_bridge.py" } else { $needed += "UIA.ahk" }
+foreach ($file in $needed) {
     if (-not (Test-Path (Join-Path $here $file))) {
         Fail "Missing $file. Put all the Heartbeat Games files in this folder, then run setup again."
     }

@@ -6,12 +6,18 @@
 // games through the game contract below. Games live in the games/ folder.
 // ============================================================================
 
-const VERSION = "2.30.0";
+const VERSION = "2.35.4";
 const CONFIG = Object.assign({ sensors: { 1: "", 2: "" }, sampleRate: 416, roundSeconds: 30 }, window.HG_CONFIG || {});
 // Keyboard mode (the "play online" version, since 2.30.0): keys instead of sensors (js/keyboard.js), and number
 // keys instead of the Stream Deck: 1 and 2 open the games, 0 is START, 9 is BACK. On when the address has ?keys.
-const KEYBOARD = new URLSearchParams(location.search).has("keys") || CONFIG.controls === "keyboard";
-const START_KEY = KEYBOARD ? "0" : "START", BACK_KEY = KEYBOARD ? "9" : "BACK";   // (the names shown on screen)
+// (config.js's "controls" picks the studio's way to play; ?sensors, ?keys or ?camera in the address overrides it)
+const ADDRESS = new URLSearchParams(location.search), SENSORS_ASKED = ADDRESS.has("sensors");
+const KEYBOARD = ADDRESS.has("keys") || !SENSORS_ASKED && CONFIG.controls === "keyboard";
+// Camera mode (since 2.31.0): a camera watches the players' arms instead of wrist sensors (js/camera-mode.js).
+// On when the address has ?camera (camera.html adds it). It uses the number keys as the buttons too.
+const CAMERA = !KEYBOARD && (ADDRESS.has("camera") || !SENSORS_ASKED && CONFIG.controls === "camera");
+const NUMBER_BUTTONS = KEYBOARD || CAMERA;
+const START_KEY = NUMBER_BUTTONS ? "0" : "START", BACK_KEY = NUMBER_BUTTONS ? "9" : "BACK";   // (the names shown on screen)
 
 // ============================================================================
 // The game contract
@@ -72,6 +78,7 @@ const START_KEY = KEYBOARD ? "0" : "START", BACK_KEY = KEYBOARD ? "9" : "BACK"; 
 // ============================================================================
 const HG = {
   keyboardMode: KEYBOARD,
+  cameraMode: CAMERA,
   games: [],
   problems: [],
   registerGame(game) {
@@ -499,7 +506,7 @@ function tickGame(now, dt) {
 // ============================================================================
 document.addEventListener("keydown", (e) => {
   let code = e.code;
-  if (KEYBOARD && !e.ctrlKey && !e.altKey && !e.metaKey) {
+  if (NUMBER_BUTTONS && !e.ctrlKey && !e.altKey && !e.metaKey) {
     const plain = { Digit0: "KeyS", Numpad0: "KeyS", Digit9: "KeyB", Numpad9: "KeyB", Escape: "KeyB" }[code]
       || (/^(Digit|Numpad)[1-8]$/.test(code) ? "Digit" + code.slice(-1) : null);
     if (!plain) return;
@@ -698,17 +705,19 @@ HG.start = function () {
   updateTitle();
   for (const message of HG.problems) showNotice(message);
   requestAnimationFrame(frame);
-  if (KEYBOARD) startKeyboard();
+  if (NUMBER_BUTTONS) startWithoutSensors();
   warmUpGames();
 };
 
-// Keyboard mode: keys pretend to be the sensors (js/keyboard.js), so there's nothing to connect: straight to the menu,
-// with the words on screen naming the keys.
-function startKeyboard() {
-  document.body.classList.add("keys");
-  HG.keys.start(players);
+// Keyboard mode (keys pretend to be the sensors, js/keyboard.js) and camera mode (a camera watches the players' arms,
+// js/camera-mode.js): there's nothing to connect, so straight to the menu, with the words on screen naming the keys.
+function startWithoutSensors() {
+  document.body.classList.add(CAMERA ? "camera" : "keys");
+  if (CAMERA) HG.cameraMode.start(players, new URLSearchParams(location.search).get("camera"));
+  else HG.keys.start(players);
   document.querySelectorAll(".key").forEach((k) => { if (k.textContent === "START") k.textContent = START_KEY; });
-  document.querySelector("#menu .sub").textContent = "Press 1 or 2 on your keyboard to pick a game.";
+  document.querySelector("#menu .sub").textContent = CAMERA ? "Press 1 or 2 to pick a game. Then hold your arms out like wings to join in!"
+    : "Press 1 or 2 on your keyboard to pick a game.";
   show("menu");
-  if (matchMedia("(hover: none)").matches) showNotice("These games are played with a keyboard: try them on a computer.", 12000);
+  if (KEYBOARD && matchMedia("(hover: none)").matches) showNotice("These games are played with a keyboard: try them on a computer.", 12000);
 }

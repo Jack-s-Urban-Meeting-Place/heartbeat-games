@@ -58,7 +58,7 @@ const [width, height] = opt("size", "1366x768").split("x").map(Number);
 // The HeartbeatGames folder: this script lives in tools/
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
-const page = pathToFileURL(path.join(root, "heartbeat-games.html")).href + (flag("no-warm") ? "?nowarm" : "");
+const page = pathToFileURL(path.join(root, "heartbeat-games.html")).href + "?sensors" + (flag("no-warm") ? "&nowarm" : "");
 const config = fs.readFileSync(path.join(root, "config.js"), "utf8");
 const ids = [...config.matchAll(/"([0-9A-Fa-f]{8})"/g)].map((m) => m[1].toUpperCase());
 if (ids.length < 2) throw new Error("Couldn't find two sensor IDs in config.js");
