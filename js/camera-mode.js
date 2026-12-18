@@ -13,7 +13,8 @@
 // front, and ignore people outside the play zone: see js/depth-source.js. Without it, the colour camera alone.
 //
 // Turned on by ?camera in the page's address (camera.html adds it). ?camera=<part of a camera's
-// name> picks a camera (and skips the depth helper); ?camera=pretend plays made-up players instead (for testing).
+// name> picks a camera (and skips the depth helper); ?camera=pretend plays made-up players instead (for testing;
+// ?camera=pretend-climb: made-up players for Climb Together).
 // Only skeleton points are used: no picture of anyone is stored or sent anywhere. The tracker's
 // files are kept in js/vendor/mediapipe/; they load from there when the page comes from a web address (the depth
 // helper serves it at http://localhost:8791, so no internet is needed), else from the internet.
@@ -25,14 +26,18 @@ HG.cameraMode = (function () {
   let video = null, finder = null, tracker = null, pretend = null, canvas = null, status = "", depth = null;
   let trackerTime = 0, frameTime = 16, players = [], lastTime = 0, lastVideoTime = -1, bodies = [], idleLeftover = 0, started = 0;
 
+  let cameraWanted = null, lastPictureAt = 0, reopening = false, cameraReopens = 0;
   async function start(gamePlayers, wanted) {
+    cameraWanted = wanted;
     players = gamePlayers;
     for (const p of players) { p.rate = S.sensorRate; p.setStep("ready"); p.setState("ready"); }
     tracker = new PlayerTracker(S);
     makePreview();
     started = performance.now();
     requestAnimationFrame(frame);
-    if (wanted === "pretend") { pretend = new PretendPeople(); status = "Pretend players (no camera)"; return; }
+    if (wanted && wanted.startsWith("pretend")) {                // (?camera=pretend-climb: pretend climbers)
+      pretend = new PretendPeople(wanted === "pretend-climb" ? "climb" : "fly"); status = "Pretend players (no camera)"; return;
+    }
     // The depth helper, if it's running (unless a particular camera was asked for)
     if (!wanted || wanted === "1" || wanted === "depth") {          // (?camera=colour: skip the depth helper)
       status = "Looking for the depth helper…";
@@ -97,14 +102,31 @@ HG.cameraMode = (function () {
     return v;
   }
 
+  // The camera watchdog (since 2.36.4): the games are left on all session, and a camera picture can freeze (a USB hiccup,
+  // the camera resetting), leaving nobody able to join. If the picture hasn't changed for 5 seconds, or the camera says it
+  // has stopped, open it again.
+  function watchCamera(now) {
+    if (!lastPictureAt) lastPictureAt = now;
+    const track = video.srcObject && video.srcObject.getVideoTracks()[0];
+    const ended = !track || track.readyState === "ended";
+    if (reopening || !(ended || now - lastPictureAt > 5000)) return;
+    reopening = true; cameraReopens++;
+    console.warn("[heartbeat] camera mode: opening the camera again (" + (ended ? "it stopped" : "its picture froze") + ")");
+    if (video.srcObject) for (const t of video.srcObject.getTracks()) t.stop();
+    openCamera(cameraWanted).then((v) => { video = v; }).catch((error) => console.warn("[heartbeat] the camera didn't open again:", error))
+      .finally(() => { lastPictureAt = performance.now(); reopening = false; });
+  }
+
   // Each frame: find skeletons (once per new camera picture), follow who's who, feed the pretend sensors.
   function frame(now) {
     const dt = Math.min(0.1, (now - (lastTime || now)) / 1000); lastTime = now;
     frameTime += (dt * 1000 - frameTime) * 0.1;                            // (the game's frame time, smoothed: for showDelay)
     let aspect = 16 / 9;
     if (pretend) bodies = pretend.poses((now - started) / 1000);
-    else if (finder && video && video.currentTime !== lastVideoTime) {
+    else if (finder && video) watchCamera(now);
+    if (!pretend && finder && video && video.currentTime !== lastVideoTime) {
       lastVideoTime = video.currentTime;
+      lastPictureAt = now;
       const started = performance.now();
       bodies = finder.detect(video, now);
       if (depth) bodies = depth.assign(bodies);                            // (who's who, who's in front: depth-source.js)
@@ -200,5 +222,7 @@ HG.cameraMode = (function () {
     }
   }
 
-  return { start, get tracker() { return tracker; }, get depth() { return depth; }, get video() { return video; } };
+  return { start, get tracker() { return tracker; }, get depth() { return depth; }, get video() { return video; }, get pretend() { return pretend; },
+    get trackerMs() { return trackerTime; }, get cameraReopens() { return cameraReopens; },
+    get pictureAge() { return lastPictureAt ? (performance.now() - lastPictureAt) / 1000 : null; } };
 })();

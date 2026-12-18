@@ -57,6 +57,7 @@ sys.stderr = sys.stdout
 import settings
 from astra import Astra
 from people import PeopleFinder
+import health_log
 
 latest = {"packet": None, "number": 0}           # the newest message, shared with the WebSocket side
 new_packet = None                                 # an asyncio.Event, set when a new message is ready
@@ -122,6 +123,16 @@ class QuietFiles(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):                 # (no line printed for every file)
         pass
 
+    # The games page and Wild Fruit send a health line once a minute (health_log.py): written to health-log.txt.
+    def do_POST(self):
+        if self.path != "/health":
+            self.send_error(404); return
+        length = min(int(self.headers.get("Content-Length") or 0), 4000)
+        text = self.rfile.read(length).decode("utf-8", "replace")
+        source, _, rest = text.partition(":")
+        health_log.write(source[:12] or "page", rest)
+        self.send_response(204); self.end_headers()
+
 
 def run_games_server():
     handler = functools.partial(QuietFiles, directory=GAMES_FOLDER)
@@ -163,6 +174,7 @@ def main():
     args = options.parse_args()
 
     global finder
+    health_log.start("helper")
     if args.serve_only:                           # (the colour camera alone: Chrome reads it; we only serve the games)
         threading.Thread(target=run_games_server, daemon=True).start()
         print(f"Serving the games only (no depth): http://localhost:{settings.GAMES_PORT}/heartbeat-games.html?camera=colour", flush=True)
@@ -202,6 +214,7 @@ def main():
             frames += 1
             if time.time() - rate_time > 1:
                 fps, frames, rate_time = frames / (time.time() - rate_time), 0, time.time()
+                health_log.stats["depth pictures a second"] = round(fps)
             info = {"t": time.time(), "captured": captured, "width": camera.size[0], "height": camera.size[1],
                     "labelWidth": finder.w, "labelHeight": finder.h, "people": people,
                     "cameraHeight": finder.camera_height(), "fps": round(fps, 1)}

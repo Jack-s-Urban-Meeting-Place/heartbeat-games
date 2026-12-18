@@ -25,5 +25,9 @@ window.HG_CONFIG = {
   sampleRate: 416,
 
   // Default length of a game round, in seconds (a game can choose its own).
-  roundSeconds: 30
+  roundSeconds: 30,
+
+  // Left on all session (camera mode): after this many hours the page reloads itself the next time the menu is
+  // showing, clearing anything the browser has built up (0 = never). Wild Fruit has its own: fruit-settings.js.
+  refreshAfterHours: 2
 };

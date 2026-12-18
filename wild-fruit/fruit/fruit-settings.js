@@ -1,0 +1,169 @@
+// fruit-settings.js — every knob for "Wild Fruit" (game 3 of the Heartbeat Games): the fruit meadow game
+// (wild-fruit.html) and its Game Lab (wild-fruit-lab.html). Distances are in metres in the REAL room: the meadow is laid on the room's floor,
+// and each person becomes a fruit about as tall as they are.
+
+window.FRUIT_SETTINGS = {
+  // ---- The camera (used until the depth camera measures the real floor) ----
+  cameraHeight: 2.02,        // 79-80 inches above the floor, on top of the TV
+  cameraTiltDegrees: 34,     // pointing well down (measured on the real mount, 2026-12-16), so small children close by are seen
+  cameraFovDegrees: 75,      // the Astra 2's colour camera sees about 75° side to side
+  // The TV view is two cameras, like a stage set (tv-view.js): the meadow and the fruit are seen exactly as the real
+  // camera sees them (so small children close to the screen are in it), and the far hills, mountains and sky come
+  // from a second camera looking out at the horizon, shown in the top band of the screen.
+  skyBand: 0.27,             // share of the screen, from the top, that shows the far scenery
+  skyBlend: 0.12,            // how soft the blend between the meadow and the far scenery is
+  horizonFromTop: 0.17,      // where the horizon sits in that band (share of the screen from the top)
+  nearLiftDegrees: 4,        // tilt the meadow's camera up a touch from the real one (0 = an exact mirror)
+  mirror: true,              // like a mirror: step to your left, your fruit moves to the left of the screen
+
+  // ---- Finding people (the depth camera helper: depth-bridge/start-depth-helper.bat) ----
+  depthHelper: "ws://localhost:8792",
+  depthHeightSmoothing: 0.15,
+  depthWalkedDistance: 0.3,  // metres someone must move before they count as a real person (never "furniture")
+  confirmWalkers: false,     // false: anyone standing still for ~20 s is learned as furniture by the depth helper
+                             // (their rock then simply carries on as a furniture rock). This also stops flickering
+                             // tables being mistaken for people who "walked" and never learned.
+  tints: ["#f26b52", "#4d94f2", "#f2b33a", "#5cc46a", "#ac6cf2", "#f27fb2"],   // (needed by depth-people.js)
+
+  // ---- Fruit arms copy people's arms (skeleton tracking on the Astra's colour camera: skeleton-arms.js) ----
+  armsFromSkeletons: true,   // false: the fruit swing their arms (and legs) by themselves
+  legsFromSkeletons: false,  // true: the fruit's legs copy people's legs too (tried 2026-12-16: looked odd, so off)
+  legDepthTrust: 0.6,        // how much to believe the tracker's guess of how far forward a knee or foot is (0-1)
+  requireSkeleton: true,     // a new fruit only appears for someone the skeleton tracker sees (stops tables and chairs
+                             // in the background turning into fruit). Ignored when skeleton tracking isn't running.
+  poseModel: "lite",         // MediaPipe pose model: "lite" (quickest), "full" or "heavy" (most accurate)
+  trackerInBackground: true, // find skeletons in a background worker, so drawing never waits for it (false = the old way:
+                             // each new camera picture held up a frame by ~30 ms, and the meadow stuttered)
+  trackerOn: "processor",    // the background tracker uses the "processor" (leaves the graphics card free for the meadow;
+                             // ~80 ms a picture, so arms update ~12 times a second, eased) or the "graphics card"
+  maxSkeletons: 4,           // how many people's skeletons to look for at once
+  preferCamera: /orbbec|astra/i,          // which camera to use for skeletons (by its name)...
+  avoidCamera: /depth|\bir\b|infrared/i,  // ...and never one of these (the Astra's depth and infrared cameras)
+
+  // ---- Fruit characters ----
+  fruits: ["apple", "pear", "banana", "grapes", "carrot"],   // each new person gets one of these at random
+  fruitHeightShare: 0.95,    // a fruit (with its legs) stands this tall compared with the person
+  minFruitHeight: 0.8,       // ...but never smaller than this (small children) or bigger than this:
+  maxFruitHeight: 2.0,
+  walkStepLength: 0.55,      // metres per step: how fast the legs swing for a given walking speed
+  blinkEverySeconds: 4,
+  colourVariety: { hue: 0.015, saturation: 0.1, lightness: 0.05 },    // how different each fruit's colours can be
+  newFruitFromRock: true,    // a rock that wakes up comes out as a different fruit
+  lookAround: true,          // fruit watch another fruit or a crow with their eyes...
+  lookEverySeconds: [2, 5],  // ...and pick something new to watch after this many seconds (shortest, longest)
+
+  // ---- Gestures (with skeleton tracking): arms out = a crow lands on your hand, one arm up = a toothy grin,
+  //      both arms up = singing with music notes. Holding a gesture never turns you to stone. ----
+  noteEverySeconds: 0.4,     // a new music note this often while singing
+  noteSeconds: 2.6,          // how long each note floats before it fades away
+  noteSize: 0.18,            // metres
+  singingRock: true,         // sing (both arms up) and hold still: you turn into a singing rock with tiny eyes...
+  rockNoteSize: 0.5,         // ...and tiny notes (this share of a normal note's size)
+  crowArmWingspan: 0.7,      // a crow landing on a hand or head is smaller than one on the ground (metres)
+  crowFlockWingspan: 0.5,    // ...and the ones that squeeze in along the arms smaller still
+  crowOnArmAfterSeconds: 1.2,// arms held out this long and a crow comes to land on a hand
+  crowFlockEverySeconds: 2.5,// keep holding your arms out: another crow lands this often...
+  maxCrowsOnArms: 12,        // ...up to this many (hands, arms, shoulders and head)
+  crowScareSpeed: 0.35,      // walk faster than this (metres per second) and the crows on you scatter
+
+  // ---- Hold still = turn into a rock ----
+  stillSeconds: 3,           // hold still this long and you start turning into a rock
+  rockSeconds: 5,            // how long the change takes (fruit → lumpy fruit-rock → rock)
+  wakeSeconds: 0.8,          // move again and you pop back into a fruit this fast
+  stillTolerance: 0.15,      // metres you can sway and still count as "holding still" (more far away)
+  armsStillDegrees: 25,      // moving an arm more than this (degrees) counts as moving (only with skeleton tracking)
+
+  // ---- Crows: now and then one lands on the grass or a rock, and flies off when someone comes near ----
+  crows: true,
+  maxCrows: 3,
+  crowEverySeconds: [15, 40],   // a new crow comes after somewhere between these many seconds
+  crowScareDistance: 1.6,       // metres: anyone closer than this and the crow flies off
+  crowVisitAfterSeconds: 5,     // someone who's been a rock this long gets a crow on their rock (it flies off when they move)
+  crowWingspan: 1.3,            // metres (a real crow's is about 0.9; bigger reads better on the big screen).
+                                // The crow is the Heartbeat Games' (../games/lib/crow.js).
+
+  // ---- Rocks for the room's tables and chairs ----
+  thingRocks: true,          // the depth camera's still things (tables, chairs) appear as rocks
+  rockColor: "#8f8a80",
+  blobToRockSeconds: 4,      // with skeleton tracking: a shape with no skeleton that stays put this long becomes a rock
+                             // (a table the depth helper hasn't learned as furniture yet)
+  stillShapeTolerance: 0.5,  // metres a table's middle may wander (as the camera sees more or less of it) and still be "still"
+  rockKeepSeconds: 8,        // a table's rock stays this long after the camera stops seeing the table (no flicker)
+  minRockWidth: 0.25,        // still things narrower than this (table edges, legs) don't become rocks
+  maxRockHeight: 1.3,        // rocks are never taller than this (a tall shelf becomes a big boulder, not a spire)
+
+  // ---- The meadow ----
+  grassBlades: 70000,        // blades of grass near the camera (fewer = faster on slow computers)
+  grassReach: 16,            // grass blades grow out to this distance; beyond, the ground is painted grass
+  grassWidth: 12,            // ...and this wide each side at the far end
+  grassHeight: 0.22,         // a blade's height (varies ±50%)
+  flowerCount: 700,          // wildflowers in the grass (they sway with the grass)
+  flowerSize: 1,             // 1 = about as tall as the grass; bigger = taller flowers with bigger heads
+  windStrength: 1.0,         // 0 = still air, 1 = a gentle breeze, 2 = windy
+  windSpeed: 1.0,
+  pushGrassAside: true,      // fruit part the grass as they walk through it
+  groundColor: "#5c8c37",
+  grassBaseColor: "#3f6e2a",
+  grassTipColor: "#a7cf6a",
+
+  // ---- Far away: hills, mountains, sky ----
+  hillsFrom: 45,             // the rolling hills start about here (the camera can't see further than ~10 m anyway)
+  farm: true,                // a little farm far away: barn, silo, house, fields and a tractor (farm.js)
+  farmAt: null,              // where, as [x, z] in metres (z negative = away from the screen); null = pick a good spot
+  tractorSpeed: 2.5,         // metres per second round the wheat field
+  mountainsAt: 650,          // how far away the snowy mountains are (metres)
+  mountainHeight: 115,       // how tall the peaks are (metres)
+  snowLine: 0.55,            // snow above this share of mountainHeight
+  cloudCount: 14,
+
+  // ---- Weather: now and then a little storm passes over: dark clouds roll in, the wind picks up, it rains for a
+  //      few seconds, then it clears and a rainbow comes out (weather.js) ----
+  weather: true,             // false = always sunny
+  stormEverySeconds: [120, 120],  // a storm starts this many seconds after the last one started (shortest, longest).
+                                  // A storm takes about 70 s, so with 120 there's about 50 s of sunshine between.
+  firstStormAfterSeconds: null,   // a number = the first storm comes this soon after the page starts (null = as above)
+  stormCloudsSeconds: 20,    // how long the dark clouds take to roll in
+  rainSeconds: 12,           // how long it rains
+  stormClearSeconds: 14,     // how long it takes to clear up again
+  rainbowSeconds: 25,        // how long the rainbow stays (then fades)
+  stormWind: 2.5,            // how many times windier it gets during the storm
+  rainDrops: 5000,           // fewer = faster on slow computers
+  lightning: true,           // a soft flash or two while it rains (there's no thunder)
+  rainbow: true,
+  rainbowAt: -30,            // where the rainbow's middle is, left (-) or right (+) of straight ahead, in metres far away
+  rainbowSize: 330,          // the rainbow's radius (metres, as if 480 m away; bigger = wider and flatter)
+  rainbowHeight: 68,         // how high its top reaches above the ground (metres; the TV's strip of sky is low)
+
+  skyTopColor: "#5d9fe0",
+  skyHorizonColor: "#d6ebf7",
+  hazeColor: "#bcd6ec",      // distant things fade towards this (air haze)
+  sunDirection: [-0.5, 0.8, -0.35],   // where the sunlight comes from
+
+  // ---- Screen ----
+  showFooter: true,
+  showLogo: true,
+  maxPixelRatio: 1.5,        // (the Game Lab only: the game itself uses the quality levels below)
+
+  // ---- Smoothness: quality levels (quality.js). When the game opens it tests them, best first, and keeps the first
+  //      that keeps up with the screen; while playing it steps down one if frames keep coming late. ----
+  refreshAfterHours: 2,      // left on all session: reload after this many hours, the next time the meadow is empty
+                             // for a minute (clears anything the browser has built up; 0 = never). A health line a
+                             // minute goes to health-log.txt in the HeartbeatGames folder (../js/health-report.js).
+  autoQuality: true,         // false = always use startQuality (no test, no stepping down)
+  startQuality: 0,           // the best level to try (0 = the first below; 2 = start the test from "medium", etc.)
+  qualityTestSeconds: 1.5,   // how long each level is tried at the start
+  qualitySpare: 1.25,        // a level keeps up if even its slow frames (1 in 10) are within this many screen pictures
+  qualityLateShare: 0.2,     // while playing: step down if more than this share of the last 90 frames came late
+  qualityLevels: [
+    // renderWidth: at most this many pixels across are drawn (the picture is stretched to the screen: on a TV across the
+    //   room 1920 looks sharp); smoothEdges: 4, 2 or 0; grass, flowers, rain: share of grassBlades, flowerCount, rainDrops;
+    //   shadows: the shadow picture's size (bigger = crisper shadow edges)
+    { name: "best",    renderWidth: 1920, smoothEdges: 4, grass: 1.0,  flowers: 1.0, rain: 1.0, shadows: 2048 },
+    { name: "high",    renderWidth: 1600, smoothEdges: 4, grass: 0.8,  flowers: 1.0, rain: 0.8, shadows: 2048 },
+    { name: "medium",  renderWidth: 1440, smoothEdges: 2, grass: 0.65, flowers: 0.8, rain: 0.6, shadows: 1024 },
+    { name: "low",     renderWidth: 1280, smoothEdges: 2, grass: 0.5,  flowers: 0.6, rain: 0.5, shadows: 1024 },
+    { name: "lower",   renderWidth: 1024, smoothEdges: 0, grass: 0.35, flowers: 0.5, rain: 0.4, shadows: 1024 },
+    { name: "lowest",  renderWidth: 854,  smoothEdges: 0, grass: 0.25, flowers: 0.4, rain: 0.3, shadows: 512 }
+  ],
+  seed: 7                    // change for a different meadow (rocks, flowers, clouds)
+};

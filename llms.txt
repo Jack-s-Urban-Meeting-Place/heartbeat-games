@@ -29,6 +29,7 @@ Start with AGENTS.md: it's the project's memory, written for AI assistants and p
 - [games/lib/crow.js](games/lib/crow.js): a rigged low-poly crow built in code (glide, flap, bank, land, perch, look, peck, caw)
 - [games/lib/photo-finish.js](games/lib/photo-finish.js): end-of-round freeze → zoom → Polaroid effect
 - [games/climb-together.js](games/climb-together.js): game 2, Climb Together (one or two players climb on the spot as chameleons; freeze to hide from cats and crows)
+- [games/wild-fruit.js](games/wild-fruit.js): game 3, Wild Fruit: opens its own page (wild-fruit/wild-fruit.html), where everyone becomes a walking fruit in a meadow; the launcher swaps in its depth helper (wild-fruit/depth-bridge)
 - [games/lib/climb3d.js](games/lib/climb3d.js): Climb Together's 3D world (bookshelf to giant tree), level data, camouflage rendering
 - [games/lib/chameleon.js](games/lib/chameleon.js), [games/lib/cat.js](games/lib/cat.js): the animals (climb, hide, walk, sit, pounce); their looks are made in Blender ([blender/build_chameleon.py](blender/build_chameleon.py), [blender/build_cat.py](blender/build_cat.py))
 - [games/lib/creature-kit.js](games/lib/creature-kit.js): shared parts for animals made in code: bendy tubes, two-bone legs, the camouflage material

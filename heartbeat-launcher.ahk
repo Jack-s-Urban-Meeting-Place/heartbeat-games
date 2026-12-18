@@ -9,6 +9,9 @@
 ;      tracker loads from this folder, with no internet) in Chrome, full screen, in its own profile
 ;   (If the helper can't start, e.g. the camera isn't plugged in, the games open anyway and wait for it:
 ;   plug it in and press Ctrl + Alt + Shift + R.)
+;   3. Wild Fruit (button 3) uses the camera differently, with its own helper (wild-fruit\depth-bridge). Only one
+;      program can use the camera, so when the page's title says "switch:fruit" (Wild Fruit was picked), it stops
+;      the games' helper and starts Wild Fruit's; "switch:games" (BACK in Wild Fruit) swaps them back.
 ;
 ; SENSORS (controls: "sensors"): the Polar wrist sensors, over Bluetooth:
 ;   1. Opens heartbeat-games.html in Chrome, full screen, in its own profile
@@ -71,6 +74,8 @@ HIDE_SYSTEM_WINDOWS := true        ; keep the Pairing and Settings windows out o
 HELPER_DIR := A_ScriptDir "\tools\depth-bridge"   ; camera: the depth helper
 HELPER_URL := "http://localhost:8791/heartbeat-games.html"   ; ...where it serves the games once it's running (no internet needed)
 HELPER_WAIT := 25000               ; camera: longest wait (ms) for the depth helper to start (the camera takes a few seconds)
+FRUIT_DIR := A_ScriptDir "\wild-fruit\depth-bridge"   ; camera: Wild Fruit's own depth helper (game 3)
+FRUIT_URL := "http://localhost:8793/wild-fruit/wild-fruit.html"   ; ...where it serves Wild Fruit once it's running
 ; ---------------------------------------------------------------------------
 
 ; Windows hides its pairing prompt from scripts without administrator rights.
@@ -84,6 +89,7 @@ SetTitleMatchMode(2)
 PLAYER_SENSOR := Map()             ; player number -> sensor ID, filled from config.js
 APPROVED_SENSORS := CAMERA ? [] : ReadSensorIds()
 helperPid := 0                     ; camera: the depth helper's process, once started
+activeHelper := "games"            ; camera: which helper should be running: "games" or "fruit" (Wild Fruit)
 splashWindow := 0, splashText := 0, splashBar := 0   ; camera: the loading window (ShowSplash), while it's up
 paused := false
 connectingNow := false             ; true while the page reports a player connecting
@@ -106,6 +112,10 @@ if !CAMERA {                       ; (the camera needs no pairing popups watched
 }
 OnExit((*) => StopDepthHelper())
 StartGames()
+if CAMERA {
+    SetTimer(WatchForWildFruit, 500)
+    SetTimer(KeepGamesInFront, 2000)
+}
 
 ; ============================================================================
 ; Settings from config.js
@@ -188,6 +198,7 @@ StartGames() {
             ShowSplash("Ready!", 100)
             Sleep(600)
             HideSplash()
+            ActivateGames()                          ; (so the Stream Deck's keys reach the games: see KeepGamesInFront)
         } else
             Sleep(2500)
     }
@@ -209,7 +220,14 @@ StartDepthHelper() {
     python := HELPER_DIR "\python\python.exe"
     if !FileExist(python)
         python := HELPER_DIR "\.venv\Scripts\python.exe"
-    if FileExist(python) {
+    if (activeHelper = "fruit") {                     ; Wild Fruit's helper (same Python), always with depth
+        if !FileExist(python) {
+            WriteLog("Camera: Wild Fruit's helper can't start: the depth helper's Python isn't set up yet")
+            return false
+        }
+        Run('"' python '" depth_bridge.py', FRUIT_DIR, "Hide", &helperPid)
+        WriteLog("Camera: started Wild Fruit's depth helper")
+    } else if FileExist(python) {
         Run('"' python '" depth_bridge.py' (DEPTH ? "" : " --serve-only"), HELPER_DIR, "Hide", &helperPid)
         WriteLog("Camera: started the depth helper" (DEPTH ? "" : " (serving the games only: colour camera alone, no depth)"))
     } else {
@@ -260,12 +278,12 @@ HideSplash() {
     }
 }
 
-; Is the depth helper answering? (It serves the games page once it's running.)
+; Is the depth helper answering? (It serves the games page once it's running; Wild Fruit's serves Wild Fruit.)
 HelperUp() {
     try {
         http := ComObject("WinHttp.WinHttpRequest.5.1")
         http.SetTimeouts(1000, 1000, 2000, 2000)       ; (patient: it can be busy for a moment while the camera starts)
-        http.Open("GET", HELPER_URL, false)
+        http.Open("GET", activeHelper = "fruit" ? FRUIT_URL : HELPER_URL, false)
         http.Send()
         return true
     } catch {
@@ -282,6 +300,47 @@ StopDepthHelper() {
         }
     }
     helperPid := 0
+}
+
+; Wild Fruit (game 3) asks for its own helper by adding "switch:fruit" to the page's title, and "switch:games" on its
+; way back to the menu (games\wild-fruit.js, wild-fruit\fruit\heartbeat-door.js). The page has already let go of the
+; colour camera, so the new helper can read the camera's calibration; the page opens once the new helper answers.
+WatchForWildFruit() {
+    global activeHelper
+    static busy := false
+    if busy || !(w := GamesWindow())
+        return
+    try title := WinGetTitle(w)
+    catch
+        return
+    want := InStr(title, "switch:fruit") ? "fruit" : InStr(title, "switch:games") ? "games" : ""
+    if (want = "" || want = activeHelper)
+        return
+    busy := true
+    WriteLog("Camera: switching the depth camera to " (want = "fruit" ? "Wild Fruit" : "the Heartbeat Games"))
+    StopDepthHelper()
+    Sleep(1500)                                       ; (let the camera go)
+    activeHelper := want
+    StartDepthHelper()
+    HideSplash()
+    ActivateGames()
+    busy := false
+}
+
+; The Stream Deck types its keys into whichever window has the keyboard, so the games window must have it. With the
+; wrist sensors the launcher brought it to the front each time it connected a sensor; with the camera nothing did, and
+; the Stream Deck didn't work in the studio (2.36.1). So every 2 seconds: if the games window isn't in front, and what is
+; in front is only the desktop, the taskbar or nothing (not a program someone is using), bring the games back to the front.
+KeepGamesInFront() {
+    if !(w := GamesWindow()) || WinActive(w)
+        return
+    front := WinExist("A")
+    cls := ""
+    try cls := front ? WinGetClass(front) : ""
+    if (!front || cls = "Progman" || cls = "WorkerW" || cls = "Shell_TrayWnd" || cls = "Shell_SecondaryTrayWnd" || cls = "AutoHotkeyGUI") {
+        WriteLog("Bringing the games window to the front (it didn't have the keyboard" (cls ? ": " cls : "") ")")
+        ActivateGames()
+    }
 }
 
 ; Ctrl + Alt + Shift + R in camera mode: start the helper again (the games reconnect to it by themselves).

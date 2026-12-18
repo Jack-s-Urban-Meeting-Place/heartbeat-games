@@ -67,7 +67,7 @@
   .camera-preview { position: fixed; left: 1.2vw; bottom: 1.6vh; width: 24vw; border-radius: 14px; z-index: 6;
                     box-shadow: 0 6px 24px rgba(0,0,0,.35); pointer-events: none; }
   .camera .chips { visibility: hidden; }
-  .camera:has(#menu.active) .camera-preview { top: 2vh; bottom: auto; left: auto; right: 1.5vw; width: 18vw !important; }   /* (on the menu: top right, clear of the tiles) */   /* (the camera picture shows who's playing instead) */
+  .camera:has(#menu.active) .camera-preview { display: none; }   /* (not on the menu, at the designer's request (2.36.2): only during the games) */   /* (the camera picture shows who's playing instead) */
   .tiles { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; align-items: stretch; }
   .tile { border-radius: 28px; padding: 3vh 2vw; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
           background: var(--tile); box-shadow: 0 10px 0 color-mix(in srgb, var(--tile) 65%, #000); }
@@ -227,7 +227,7 @@
 <div class="notice" id="notice" role="status"></div>
 <div class="demo-badge">DEMO: simulated sensors</div>
 <div class="version"><span class="credit">Free and open source under the <a href="LICENSE">MIT License</a>
-  · Built with Claude Code 2.1.341 (model: Claude Opus 5.5) · </span><span id="version"></span></div>
+  · Built with Claude Code 2.1.347 (model: Claude Opus 5.5) · </span><span id="version"></span></div>
 <ol id="log"></ol>
 
 <template id="setupCardTemplate">
@@ -245,6 +245,7 @@
 <!-- Settings, then the system, then the games, then start. -->
 <script src="config.js"></script>
 <script src="js/sensor.js"></script>
+<script src="js/health-report.js"></script>
 <script src="js/app.js"></script>
 <script src="js/keyboard.js"></script>    <!-- keyboard mode (the "play online" version): keys pretend to be the sensors -->
 <!-- Camera mode (?camera): a camera watches the players' arms instead of the sensors -->
@@ -272,6 +273,7 @@
 <script src="games/lib/cat.js"></script>          <!-- the cat -->
 <script src="games/lib/climb3d.js"></script>      <!-- the 3D world for Climb Together -->
 <script src="games/climb-together.js"></script>
+<script src="games/wild-fruit.js"></script>     <!-- button 3: opens Wild Fruit, its own page (wild-fruit/) -->
 <!-- The menu shows two tiles (MENU_SLOTS in js/app.js); a game for button 3 would be added here. -->
 
 

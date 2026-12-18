@@ -1,0 +1,22 @@
+/* fruit.css — extra styles for the fruit meadow (the basics come from style.css). */
+
+#meadow canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* the JUMP logo, small in the top-right corner, on a soft dark patch so the white logo shows on a bright sky */
+#corner-logo {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 5;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(20, 40, 30, 0.35);
+  line-height: 0;
+}
+#corner-logo img { height: 46px; }

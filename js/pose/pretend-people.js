@@ -8,17 +8,28 @@
 // Games' camera mode. Both are MIT-licensed JUMP projects. A fix here may be worth making there too.)
 
 class PretendPeople {
-  constructor() {
+  // game: "fly" (Fly Together, ?camera=pretend) or "climb" (Climb Together, ?camera=pretend-climb)
+  constructor(game = "fly") {
     // A short "script" for each player: [seconds, what they do]
-    // (In the Heartbeat Games: a Fly Together round. Stand, hold wings out level (joins, and the nest's first
-    // step), lean left (the nest's second step), level again (3, 2, 1), then fly, banking both ways. The plans repeat.)
-    this.scripts = [
+    // Fly Together: stand, hold wings out level (joins, and the nest's first step), lean left (the nest's second
+    // step), level again (3, 2, 1), then fly, banking both ways. The plans repeat.
+    // Climb Together: arms out to join, then (from about 7 s, when a test presses Start) the escape's checklist:
+    // hands up and still, climb on the spot, climb to the left, climb to the right, freeze; then climb, stopping now
+    // and then to freeze (for the cat and the crow), and steering both ways.
+    // (Long steps: a test browser without a graphics card can run the game at half speed.)
+    const climb = [[2, "still"], [3, "level"], [2, "still"], [10, "handsup"], [12, "climb"], [12, "climbleft"], [12, "climbright"],
+      [8, "handsup"], [16, "climb"], [5, "handsup"], [10, "climbleft"], [5, "handsup"], [10, "climbright"], [5, "handsup"], [60, "climb"]];
+    this.scripts = game === "climb" ? [
+      { x: 0.4, scale: 0.09, plan: climb },
+      { x: 0.6, scale: 0.085, plan: climb }
+    ] : [
       { x: 0.3, scale: 0.09, plan: [[2, "still"], [6, "level"], [5, "left"], [8, "level"], [60, "fly"]] },
       { x: 0.7, scale: 0.085, plan: [[2.5, "still"], [5.5, "level"], [5, "left"], [8, "level"], [60, "fly"]] }
     ];
   }
 
   poses(t) {
+    this.now = this.actionAt(this.scripts[0].plan, t).name;      // (what Player 1 is doing: for tests)
     const bodies = [];
     this.scripts.forEach((script, i) => {
       const action = this.actionAt(script.plan, t);
@@ -83,11 +94,17 @@ function makeSkeleton({ cx, shoulderY, scale: s, action, time, speed }) {
     const flap = 0.15 * Math.sin(time * 6);
     leftWrist = [0.5 + reach * Math.cos(lean), reach * Math.sin(lean) + flap];
     rightWrist = [-0.5 - reach * Math.cos(lean), -reach * Math.sin(lean) + flap];
-  } else if (action === "climb") {
-    // hands up, reaching one after the other
+  } else if (action === "climb" || action === "climbleft" || action === "climbright") {
+    // hands up, reaching one after the other; to one side: reaching that way and leaning a little
     const phase = time * 2 * Math.PI * 1.1 * speed;
-    leftWrist = [0.35, -(1.2 + 0.45 * Math.sin(phase))];
-    rightWrist = [-0.35, -(1.2 + 0.45 * Math.sin(phase + Math.PI))];
+    const side = action === "climbleft" ? 0.45 : action === "climbright" ? -0.45 : 0;   // + = the person's left
+    leftWrist = [0.35 + side, -(1.2 + 0.45 * Math.sin(phase))];
+    rightWrist = [-0.35 + side, -(1.2 + 0.45 * Math.sin(phase + Math.PI))];
+    for (const i of [0, 11, 12]) points[i] = { ...points[i], x: points[i].x + side * 0.3 * s };
+  } else if (action === "handsup") {
+    // hands up and still (the escape's first step, and freezing to hide)
+    leftWrist = [0.35, -1.2];
+    rightWrist = [-0.35, -1.2];
   } else {
     // arms down by their sides
     leftWrist = [0.6, 1.4];

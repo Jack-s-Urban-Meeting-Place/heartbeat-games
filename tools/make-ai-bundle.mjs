@@ -28,6 +28,7 @@ const ORDER = [
   "js/depth-source.js", "js/pose/pose-settings.js", "js/pose/pose-finder.js", "js/pose/pose-controls.js", "js/pose/player-tracker.js", "js/pose/pretend-people.js",
   "tools/depth-bridge/README.md", "tools/depth-bridge/depth_bridge.py", "tools/depth-bridge/people.py", "tools/depth-bridge/astra.py", "tools/depth-bridge/settings.py", "js/sensor.js",
   "games/fly-together.js", "games/lib/flight.js", "games/lib/flight3d.js", "games/lib/crow.js", "games/lib/photo-finish.js", "games/lib/glow.js",
+  "games/wild-fruit.js", "wild-fruit/depth-bridge/README.md", "wild-fruit/fruit/heartbeat-door.js",
   "games/climb-together.js", "games/lib/climb3d.js", "games/lib/chameleon.js", "games/lib/cat.js", "games/lib/creature-kit.js",
   "blender/build_crow.py", "blender/export_crow.py", "tools/crow-skeleton.cjs",
   "blender/build_chameleon.py", "blender/export_chameleon.py", "tools/chameleon-skeleton.cjs", "storyboards/chameleon-model/README.md",
@@ -40,7 +41,7 @@ const ORDER = [
 // Never included: generated, private, third-party or too large to be useful.
 const SKIP_DIRS = ["node_modules", "chrome-profile", "test-output", ".git", "unpublished", "references", "archive",
   "third-party", ".venv", "Log", "mediapipe", "python"];   // (Orbbec's SDK, the depth helper's Python environment and the SDK's logs: not ours)
-const SKIP_FILES = [OUT, "UIA.ahk", "three.min.js", "heartbeat-log.txt", "package.json", "package-lock.json", "CLAUDE.md"];
+const SKIP_FILES = [OUT, "UIA.ahk", "three.min.js", "three.module.js", "OrbitControls.js", "heartbeat-log.txt", "package.json", "package-lock.json", "CLAUDE.md"];
 // Listed by name only, to keep the bundle small enough for most AI tools: the sensor
 // troubleshooting pages and old helper scripts, and the animals' generated model data.
 const LIST_ONLY = (f) => (/^tools\/.*\.(html|ahk)$/i.test(f) && f !== "tools/Game-Lab.html")

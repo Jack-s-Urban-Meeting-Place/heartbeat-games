@@ -56,7 +56,7 @@ double-click "Start Heartbeat Games", wait for "All set!".
 **Since 2.33.0 the studio is moving to the Orbbec Astra 2 depth camera** (`controls: "camera"` in config.js; see
 "Camera mode" below): turn on the laptop, double-click "Start Heartbeat Games", and players hold their arms out to join.
 
-Current version: **2.35.4** (shown bottom-right on screen; set in `js/app.js`).
+Current version: **2.36.4** (shown bottom-right on screen; set in `js/app.js`).
 
 ## Folder layout
 
@@ -102,7 +102,12 @@ blender/                the crow's source in Blender: crow.blend (the saved scen
                         shared exporter behind export_chameleon.py and export_cat.py)
 games/fly-together.js   button 1: one OR two players (see below)
 games/climb-together.js button 2: one OR two players (see "Climb Together" below)
-                        (button 3: no game; since 2.28.0 the menu shows just the two games)
+games/wild-fruit.js     button 3 (since 2.36.0): opens Wild Fruit, its own page (see "Wild Fruit" below)
+wild-fruit/             Wild Fruit (made in JUMP's Detection Games project; its main copy since 2026-12-18; AGENTS.md there
+                        holds its full notes): wild-fruit.html (the game), wild-fruit-lab.html
+                        (its Game Lab), fruit/ (all its code; settings in fruit/fruit-settings.js; heartbeat-door.js = BACK to
+                        the menu), depth-bridge/ (its own depth helper, ports 8792/8793), vendor/three/ (three.js 0.170, MIT),
+                        city3d/, pose/, shared/ (small helpers it shares with the Detection Games), images/ (the JUMP logo)
 games/lib/climb3d.js    Climb Together's 3D world: the level data (level.SECTIONS, ledges, perches), the nine
                         sections built in code, the level camera, and the camouflage render pass
 games/lib/chameleon.js  the chameleon (climbing walk, swivelling eyes, curling tail, camouflage): its skeleton and movement
@@ -194,7 +199,9 @@ To add a game: a new file in `games/`, a free `key`, and a script tag in `heartb
 ## The game contract (summary; full version at top of js/app.js)
 
 `HG.registerGame({ key, name, icon, colour, howTo, introArt?, menuArt?, fullScreen?, needs: "motion", roundSeconds,
-countdown: false?, clock: "manual"?, start(ctx), update(ctx, dt), end(ctx), showResults(el, result)?, cleanup(ctx), warmUp()? })`.
+countdown: false?, clock: "manual"?, start(ctx), update(ctx, dt), end(ctx), showResults(el, result)?, cleanup(ctx), warmUp()?, launch()? })`.
+`launch` (since 2.36.0): instead of a START screen and a round, the button just calls it (no `update` needed): for a
+game that is its own page, i.e. Wild Fruit.
 `warmUp` (since 2.26.0): a list of small steps that get the game ready in the background (see "Getting ready in the
 background" below).
 `menuArt` (since 2.6.0): a picture on the game's menu tile instead of the emoji icon. `fullScreen` (since 2.6.0):
@@ -202,7 +209,8 @@ during the countdown and play the stage fills the screen; the title + clock shri
 hint to the bottom-right (white with a shadow); the player chips hide; a `.fl-hud` moves down below the title.
 The menu always shows `MENU_SLOTS` tiles; numbers without a game are greyed "Coming soon", and pressing
 one (e.g. button 3) shows a short "Game N is coming soon!" notice (cleared when a game opens). **Since 2.28.0** the
-designer is debuting just the two games: `MENU_SLOTS` is 2, so the menu is two tiles, each half the screen, and a
+designer is debuting just the two games: `MENU_SLOTS` is 2, so the menu is two tiles, each half the screen (**3 since 2.36.0**, with
+Wild Fruit: three tiles, each a third), and a
 tile with `menuArt` (class `has-art`) is filled by its picture, with the button number in a badge of the game's
 colour at the top and the name over a fade of that colour at the bottom. The pictures (`games/art/*-menu.jpg`,
 1200x1000) were re-shot from the new graphics: Fly Together's birds flying up the High Desert canyon toward a stone
@@ -214,6 +222,53 @@ missing or throws, the shell shows the plain headline and detail (so `end()` sho
 `ctx`: `stage, players, phase, elapsed, remaining, endRound(), startClock(), state`.
 Player view: `n, name, colour, connected, energy() 0..1, motion() mG, tilt(), up(), latest()`.
 A game that throws is stopped and the menu returns; other games keep working.
+
+## Wild Fruit (button 3, since 2.36.0)
+
+The designer's fruit meadow from JUMP's Detection Games project, "done for now" and brought to the studio as game 3.
+Everyone the depth camera sees becomes a walking 3D fruit (apple, pear, banana, grapes, carrot) with stick limbs and a
+face; holding still for 3 s turns it into a rock (it wakes as a different fruit); gestures from the skeleton's arms:
+both up = singing (and a singing rock if you also hold still), one up = toothy grin, arms out = crows land on you
+(the Heartbeat Games' crow, `games/lib/crow.js`). The room's tables and chairs become rocks; a little storm and a
+rainbow every 2 minutes; a farm with a tractor far away. No rounds: it plays until BACK. Its full notes are in
+**[`wild-fruit/AGENTS.md`](wild-fruit/AGENTS.md)** (brought over from the Detection Games project on 2026-12-18: this folder is now
+Wild Fruit's main copy; the Detection Games copy is older and no longer updated), its storyboards in `storyboards/wild-fruit/`, and
+every setting is in `wild-fruit/fruit/fruit-settings.js`.
+- **Why its own page and helper:** it uses three.js 0.170 as a module (the games use r158 as a global), and the depth
+  camera differently: a 10 m play zone (the games' is 1.2-4 m) and the room's still furniture (`things`), with its own
+  version of the depth helper (`wild-fruit/depth-bridge`, ports 8792/8793; the games' is 8790/8791). Only one program
+  can use the camera at a time, so the launcher swaps helpers.
+- **The swap** (camera mode with the launcher): button 3 → `games/wild-fruit.js` `launch()`: stops the page's colour
+  camera tracks (so the new helper can read the camera's calibration as it starts), adds `" | switch:fruit"` to the title
+  (`HG.setTitleNote`), and polls `http://localhost:8793/` until Wild Fruit's helper answers, then goes to
+  `http://localhost:8793/wild-fruit/wild-fruit.html?swap&back=<menu address>`. The launcher's `WatchForWildFruit` timer
+  (500 ms) sees the title, stops the games' helper, sets `activeHelper := "fruit"` and starts Wild Fruit's (the same
+  Python, `tools/depth-bridge/python`), showing its loading window. In Wild Fruit, `fruit/heartbeat-door.js` keeps the
+  title starting "Heartbeat Games | P1:" (so `GamesWindow()`, Alt+F4 and Ctrl+Alt+Shift+R still work; R restarts
+  whichever helper is active) and on BACK (Ctrl+Alt+Shift+B, 1 or 2; or 9/Esc) does the same the other way:
+  `" | switch:games"`, waits for 8791, returns to the menu address. Both helpers are `depth_bridge.py`, so
+  `StopDepthHelper()` (closing time) stops either. If no launcher swaps helpers (opened by hand), the menu says so
+  after 40 s and reloads.
+- **Elsewhere** (keyboard mode online, the wrist sensors): button 3 opens Wild Fruit straight away with pretend people
+  (`?demo`); BACK returns. (`HG.playingByCamera` says which: `HG.cameraMode` becomes camera-mode.js's object.)
+- **No internet needed:** three.js 0.170 is in `wild-fruit/vendor/three/` (three.module.js and OrbitControls.js for the
+  Lab); the body tracker is the games' own `js/vendor/mediapipe`; the crow is `games/lib/`. Wild Fruit's helper serves
+  the whole Heartbeat Games folder at 8793, and falls back to `tools/depth-bridge/camera-calibration.json` if it has
+  no calibration of its own yet.
+- **Menu picture** `games/art/wild-fruit-menu.jpg` (1200x1000, posed with pretend people: a singing carrot, a pear, a
+  grinning bunch of grapes, the rainbow over the farm). Stream Deck key `streamdeck/game-3.png` (set up once: see
+  streamdeck/README.txt). Tile colour apple red.
+- **Tested** (2026-12-17, this laptop, Chrome via the browser pane): the menu's three tiles; keyboard mode 3 → Wild Fruit
+  with pretend people → Esc → menu; camera mode (`?camera=pretend`) 3 → title note → Wild Fruit from its helper (run with
+  `--serve-only`) with the launcher's title → Ctrl+Alt+Shift+B → `switch:games` → menu; Wild Fruit and its Lab with no
+  internet requests; the launcher passes the AutoHotkey syntax check.
+- **Smoothness (since 2.36.2; it stuttered on the studio computer, an HP Z2 Mini G5: i7-10700, built-in Intel graphics, 16 GB):**
+  the skeleton tracker runs in a background worker (`wild-fruit/pose/pose-worker.js`, `PoseFinderWorker` in pose-finder.js;
+  `trackerInBackground`, `trackerOn` in fruit-settings.js), so drawing never waits for it; the sun's shadows are drawn once per
+  frame (not once per camera) and the far scenery only in its strip (finish-pass.js); and `fruit/quality.js` tests the
+  `qualityLevels` when the game opens ("Getting the meadow ready…") and keeps the best that keeps up, stepping down while playing
+  if frames come late. Shown in the setup view (D). **Not yet run:** the real swap by the launcher on
+  the studio computer with the Astra (the helpers stopping and starting, ~15 s each way).
 
 ## Play online: keyboard mode (since 2.30.0)
 
@@ -275,8 +330,10 @@ only needs the slope of each player's arms.
 - **Tested** (hidden test browser): with pretend players, joining, the whole nest start, take-off, each player steering their own
   bird both ways, "In sync!"; with Chrome's test camera, the camera opening and MediaPipe loading, no errors. **Not yet tried with
   real people or the Astra.** Things to watch then: the steep view from 81" up (tilting the camera down ~20-25°, or mounting lower,
-  may help), `armsOutSpan` and `tiltMaxDegrees` for kids, and the tracker's lag. Climb Together should work too (climbing is read)
-  but hasn't been tried.
+  may help), `armsOutSpan` and `tiltMaxDegrees` for kids, and the tracker's lag. **Climb Together** (since 2.35.5): climbing = hands
+  up, reaching one after the other; steering = the line from the middle of the hips to the middle of the hands (lean or reach to
+  a side; `climbLeanGain` 2.5), not the shoulders (they rock with each reach). Tested whole rounds with `?camera=pretend-climb`;
+  not yet with real climbers.
 
 ### The depth helper (since 2.32.0): keeping overlapping players apart
 
@@ -904,6 +961,60 @@ were all made in October 2026. The sections above say more about each.
 
 | Version | Date | What changed |
 |---|---|---|
+| 2.36.4 | 2026-12-17 | **Wild Fruit stopped making fruit after a few hours** (the designer's photo: the meadow running, rocks and
+  crows, but standing in front of it made no fruit; standing still made a table-like rock). The depth camera still worked; the
+  skeleton path had stopped, and with `requireSkeleton` a person with no skeleton is treated as a table. Found: if the background
+  tracker (2.36.2) ever stopped answering (a crash, running out of memory, a freeze), `PoseFinderWorker` stayed "busy" forever and never
+  sent another picture. Now: a **tracker watchdog** (no answer to a picture within `STALL_MS` 4 s, or the worker crashes → shut it down,
+  clear the bodies, start a fresh one; `restarts`, `quietFor`), a **camera watchdog** in skeleton-arms.js and in camera-mode.js (the
+  colour picture unchanged for 5 s, or the track ended → reopen the camera), and a **fallback**: while `skeletons.healthy` is false,
+  everyone may become fruit (no table-rocks). The health log now says how the camera and tracker are doing (last answer, restarts,
+  camera picture age, reopenings, "NOT WORKING"). Checked by breaking them on purpose (Chrome's stand-in camera): a silently killed
+  tracker was replaced after 4 s and answered again; a stopped camera was reopened at once, in Wild Fruit and in the games page.
+  **Still unknown:** why it stopped in the studio (the health log will show the next time: restarts and reopenings). |
+| 2.36.3 | 2026-12-17 | **Jitter after hours** (the designer left Wild Fruit on in the studio for a few hours; it got jittery again). Looked
+  for build-up: Wild Fruit's fruit, rocks, notes and crows are freed when gone, and the depth helper's furniture memory relearns spot by
+  spot with capped lists. A fast-forwarded busy day (~145 pretend visitors in 6 minutes, furniture moving, a storm a minute; real
+  graphics) showed no growth: memory, drawn pieces, pictures and objects rose and fell with the crowd. So the cause must be on the studio
+  computer (heat slowing it down, Windows' background work, Chrome itself after hours, or the real tracker), and there's now a way to
+  see it: **health-log.txt** in the HeartbeatGames folder (gitignored), a line a minute from the helper (`tools/depth-bridge/health_log.py`:
+  processor busy %, its speed as % of normal from typeperf, which drops when it throttles, free memory, depth pictures a second; shared by
+  Wild Fruit's helper) and from each page (`js/health-report.js`, POSTed to /health: frames a second, typical and worst frame, late
+  share, memory, plus the page's own: quality, fruit, rocks, tracker speed, depth map age), kept across restarts (trimmed past 2 MB).
+  And a **quiet refresh**: after `refreshAfterHours` (2; config.js for the games, fruit-settings.js for Wild Fruit) a page reloads the
+  next time nobody is playing for a minute (the menu showing; the meadow empty). Checked: the log's lines from the helper and both pages,
+  and the refresh. **Not yet seen:** what the studio computer's log shows after hours. |
+| 2.36.2 | 2026-12-17 | After the first run on the studio computer, at the designer's request: **no camera picture on the menu** (only
+  during the games). **The Stream Deck didn't work:** in camera mode nothing brought the kiosk window to the front (with the wrist
+  sensors, connecting them did), so its keys went to another window; the launcher now activates the games window when it opens and
+  after a Wild Fruit swap, and every 2 s if only the desktop, taskbar or nothing is in front (`KeepGamesInFront`; never over a
+  program someone is using). Button 3 is Ctrl+Alt+Shift+3 (`streamdeck/game-3.png`). **Wild Fruit stuttered** (studio computer:
+  i7-10700, built-in Intel graphics). Measured here (Intel Arc, real graphics in Chrome): the skeleton tracker held up a frame by ~31-34
+  ms each camera picture (and 0.5-5.5 s the first time), so frames alternated quick and late. Now it runs in a background worker on
+  the processor (drawing waits 0.4 ms; the tracker ~80 ms a picture, so arms update ~12 a second, eased by the fruit; on the graphics
+  card in the worker it was slower, 135-160 ms; the worker needs a stand-in importScripts, since MediaPipe uses it and module workers
+  don't have it). Also: shadows drawn once per frame instead of twice, the far scenery only in its strip, and quality levels tested at
+  the start (`fruit/quality.js`). Before, a 4K TV was drawn up to 3840 across (`maxPixelRatio` 1.5); here, "best" (1920 across)
+  took 33 ms a frame and "high" (1600) kept up at 60 a second, so the studio computer will settle lower by itself. Checked: the test
+  picks a level, the storm and the lowest level look right, no errors; the menu, both other games and the launcher. **Not yet run on
+  the studio computer.** |
+| 2.36.1 | 2026-12-17 | **Ready for the studio computer**, at the designer's request (all three games): a zip
+  `HeartbeatGames-studio-2.36.1.zip` (built beside the project folder, not published) holding the project's files plus the depth
+  helper's own Python (`tools/depth-bridge/python`, gitignored, so nothing has to be installed there), extracted over
+  `C:\HeartbeatGames` (steps in READ ME FIRST: "Updating the studio computer"). The helper's Python was slimmed from 553 to ~450
+  MB: mediapipe and what only it needed (matplotlib, sounddevice, fonts, pillow...) removed, opencv-python reinstalled (it shared the
+  `cv2` folder with mediapipe's opencv-contrib). `showDelay` is off (the testing readout). Checked: the menu's three tiles; 1 and 2
+  start their rounds with pretend camera players and BACK returns; 3 opens Wild Fruit (keyboard mode) and Esc returns (~8 s in the
+  slow test browser); the wristband version (try-game) still plays; the launcher loads. **Not yet run on the studio computer.** |
+| 2.36.0 | 2026-12-17 | **Wild Fruit is game 3** (the designer's fruit meadow from the Detection Games project, "done for now"): `wild-fruit/` (its page, Lab, code, own depth helper and three.js 0.170), `games/wild-fruit.js` (menu tile; `launch()` swaps over), the menu now shows three tiles, `launch()` in the game contract, `HG.setTitleNote`/`HG.playingByCamera`/`HG.showNotice`; the launcher swaps depth helpers when the page's title asks (`WatchForWildFruit`); Stream Deck key picture `game-3.png` and how to add the key; menu picture. Credit: Claude Code 2.1.347. |
+| 2.35.5 | 2026-12-10 | **Climb Together with the camera** (the designer's next ask). pose-controls.js: with hands up, the tilt
+  (steering) comes from the hips-to-hands line × `climbLeanGain` (2.5), since the shoulder line rocks with each reach. pretend-people.js:
+  `?camera=pretend-climb` plays two pretend climbers (join with arms out, the escape's checklist, climbing, steering both ways, stops);
+  `HG.cameraMode.pretend.now` says what they're doing. Tested whole rounds in the test browser (which ran the game at about a fifth
+  of real speed): the escape's checklist passes (a sideways reach read 17° for "Climb to the left", which needs 12°; with gain 1.5 it
+  read 10° and the step only timed out), the tank opens, both climb the shelf, steer both ways (left reads stronger than right, as
+  with the sensors), hearts, the cat comes; no errors. Also committed 2.31-2.35.4, and a Claude Code skill,
+  depth-camera-body-tracking (in the designer's own skills folder), holds the Astra lessons. |
 | 2.35.4 | 2026-12-10 | **Chrome reads colour, the helper reads depth.** After 2.35.3 the designer found depth mode usable but still
   not as snappy as colour alone, and said small depth pictures are fine, as depth is for basic things like who's behind whom. The
   earlier "the SDK takes the whole camera" (2.35.0) turned out to be the depth-camera-first bug of 2.35.2: checked now, the helper

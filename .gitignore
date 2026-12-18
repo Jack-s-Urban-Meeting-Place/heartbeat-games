@@ -35,3 +35,10 @@ third-party/
 Log/
 __pycache__/
 tools/depth-bridge/camera-calibration.json
+
+# Wild Fruit's depth helper: the same kinds of files, made while it runs
+wild-fruit/depth-bridge/.venv/
+wild-fruit/depth-bridge/python/
+wild-fruit/depth-bridge/depth-helper-log.txt
+wild-fruit/depth-bridge/camera-calibration.json
+/health-log.txt

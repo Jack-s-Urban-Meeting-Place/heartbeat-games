@@ -3,7 +3,8 @@
 //   armsOut   holding both arms out sideways like a bird (also the "join" pose)
 //   tilt      leaning like a bird banking: degrees, + = leaning LEFT (left hand lower).
 //             Same sign as the Heartbeat Games' keyboard mode (A / ← = left = +).
-//             With arms out it follows the wrist-to-wrist line; otherwise the shoulders.
+//             With arms out it follows the wrist-to-wrist line; with hands up (climbing), the line from the
+//             middle of the hips to the middle of the hands (leaning and reaching to one side); otherwise the shoulders.
 //   climbing  hands above the shoulders, reaching up one after the other
 //   flapping  arms out, both hands going up and down together
 //
@@ -60,6 +61,19 @@ class BodyControls {
     const from = this.armsOut ? rightWrist : rightShoulder;
     const to = this.armsOut ? leftWrist : leftShoulder;
     let rawTilt = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+    // (Hands up, as when climbing: the shoulders rock as each arm reaches, so use the line from the hips up to the
+    // hands instead: leaning or reaching to the left tips it toward the person's left. Same sign: + = left.)
+    const handsUpNow = wristsSeen && (shoulderY - leftWrist.y) / width > 0.3 && (shoulderY - rightWrist.y) / width > 0.3;
+    if (handsUpNow && !this.armsOut) {
+      const leftHip = at(BODY.leftHip), rightHip = at(BODY.rightHip);
+      const base = leftHip.v > 0.3 && rightHip.v > 0.3
+        ? { x: (leftHip.x + rightHip.x) / 2, y: (leftHip.y + rightHip.y) / 2 }
+        : { x: (leftShoulder.x + rightShoulder.x) / 2, y: shoulderY + width };
+      const hands = { x: (leftWrist.x + rightWrist.x) / 2, y: (leftWrist.y + rightWrist.y) / 2 };
+      // (the person's left is toward the picture's left shoulder point: which way that is in x depends on the picture)
+      const leftward = Math.sign(leftShoulder.x - rightShoulder.x) || 1;
+      rawTilt = (Math.atan2((hands.x - base.x) * leftward, base.y - hands.y) * 180) / Math.PI * s.climbLeanGain;
+    }
     rawTilt = Math.max(-s.tiltMaxDegrees, Math.min(s.tiltMaxDegrees, rawTilt));
     this.tilt += (rawTilt - this.tilt) * s.tiltSmoothing;
 

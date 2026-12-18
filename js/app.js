@@ -6,10 +6,10 @@
 // games through the game contract below. Games live in the games/ folder.
 // ============================================================================
 
-const VERSION = "2.35.4";
+const VERSION = "2.36.4";
 const CONFIG = Object.assign({ sensors: { 1: "", 2: "" }, sampleRate: 416, roundSeconds: 30 }, window.HG_CONFIG || {});
 // Keyboard mode (the "play online" version, since 2.30.0): keys instead of sensors (js/keyboard.js), and number
-// keys instead of the Stream Deck: 1 and 2 open the games, 0 is START, 9 is BACK. On when the address has ?keys.
+// keys instead of the Stream Deck: 1, 2 and 3 open the games, 0 is START, 9 is BACK. On when the address has ?keys.
 // (config.js's "controls" picks the studio's way to play; ?sensors, ?keys or ?camera in the address overrides it)
 const ADDRESS = new URLSearchParams(location.search), SENSORS_ASKED = ADDRESS.has("sensors");
 const KEYBOARD = ADDRESS.has("keys") || !SENSORS_ASKED && CONFIG.controls === "keyboard";
@@ -47,6 +47,9 @@ const START_KEY = NUMBER_BUTTONS ? "0" : "START", BACK_KEY = NUMBER_BUTTONS ? "9
 //                     what end() returned (e.g. Fly Together's photo). Without it, or if
 //                     it fails, the shell shows the headline and detail.
 //   cleanup(ctx)      optional: stop anything the game started (timers, sounds)
+//   launch()          optional, instead of a round: called when the game's button is pressed (no START screen,
+//                     no round, no update needed). For a game that is its own page, e.g. Wild Fruit
+//                     (games/wild-fruit.js), which swaps over to wild-fruit/wild-fruit.html.
 //   warmUp()          optional: return a list of small steps (functions) that get the game ready in the
 //                     background (build its 3D world, draw it once so the graphics card is prepared). The
 //                     shell runs them one at a time, with pauses, while the sensors connect and on the menu,
@@ -79,15 +82,20 @@ const START_KEY = NUMBER_BUTTONS ? "0" : "START", BACK_KEY = NUMBER_BUTTONS ? "9
 const HG = {
   keyboardMode: KEYBOARD,
   cameraMode: CAMERA,
+  playingByCamera: CAMERA,          // (true/false; cameraMode itself becomes camera-mode.js's object when that loads)
   games: [],
   problems: [],
+  titleNote: "",
+  // A note added to the end of the page's title, for the launcher to see (Wild Fruit's " | switch:fruit").
+  setTitleNote(note) { this.titleNote = note; updateTitle(); },
+  showNotice: (text, ms) => showNotice(text, ms),
   registerGame(game) {
     const errors = [];
     if (!game || typeof game !== "object") errors.push("it isn't an object");
     else {
       if (!Number.isInteger(game.key) || game.key < 1 || game.key > 9) errors.push("key must be a whole number from 1 to 9");
       if (!game.name) errors.push("it needs a name");
-      if (typeof game.update !== "function") errors.push("it needs an update(ctx, dt) function");
+      if (typeof game.update !== "function" && typeof game.launch !== "function") errors.push("it needs an update(ctx, dt) function");
       if (game.needs && game.needs !== "motion") errors.push('needs must be "motion" for now');
       if (this.games.some((g) => g.key === game.key)) errors.push("button " + game.key + " is already used by another game");
     }
@@ -501,7 +509,7 @@ function tickGame(now, dt) {
 //   1 to 9  open a game         S  start         B  back
 //   F1/F2   connect a player    F3 pairing done  F4 disconnect both
 //   F9      demo mode (simulated sensors)
-// In keyboard mode (online) the plain number keys are the buttons: 1 and 2 open the games, 0 is START,
+// In keyboard mode (online) the plain number keys are the buttons: 1, 2 and 3 open the games, 0 is START,
 // 9 is BACK (and Esc is BACK too). They're turned into the Stream Deck's keys and handled the same way.
 // ============================================================================
 document.addEventListener("keydown", (e) => {
@@ -534,6 +542,7 @@ document.addEventListener("keydown", (e) => {
       return;
     }
     if (app.screen === "setup" && !players.some((p) => p.state === "ready")) return;
+    if (game.launch) { game.launch(); return; }       // (a game that is its own page: Wild Fruit)
     openGame(game);
     return;
   }
@@ -591,12 +600,12 @@ function log(who, message, isError = false) {
 function updateTitle() {
   if (!players.length) return;
   document.title = "Heartbeat Games | " + players.map((p) => "P" + p.n + ":" + p.state + (p.detail && p.detail !== p.state ? "-" + p.detail : "")).join(" ")
-    + (pageNote ? " | note " + pageNote.n + " " + pageNote.who + " " + pageNote.text : "");
+    + (pageNote ? " | note " + pageNote.n + " " + pageNote.who + " " + pageNote.text : "") + HG.titleNote;
 }
 
 // The menu always shows this many buttons; a number with no game yet shows "Coming soon". (2 since 2.28.0: the two
-// games, each half the screen. A game's menuArt fills its whole tile, with its number in a corner and its name below.)
-const MENU_SLOTS = 2;
+// games, each half the screen; 3 since 2.36.0, with Wild Fruit. A game's menuArt fills its whole tile, with its number in a corner and its name below.)
+const MENU_SLOTS = 3;
 
 function buildMenu() {
   const tiles = document.getElementById("tiles");
@@ -707,6 +716,20 @@ HG.start = function () {
   requestAnimationFrame(frame);
   if (NUMBER_BUTTONS) startWithoutSensors();
   warmUpGames();
+  // Left on all session: a health line a minute in health-log.txt, and a quiet reload after a few hours whenever the
+  // menu is showing (js/health-report.js; only when the depth helper serves the page, i.e. camera mode at the studio).
+  HealthReport.start({
+    source: "games",
+    idle: () => app.screen === "menu",
+    refreshAfterHours: CONFIG.refreshAfterHours ?? 2,
+    extra: () => {
+      const cam = HG.cameraMode && HG.cameraMode.tracker ? HG.cameraMode : null;
+      return `showing: ${app.screen}${app.game ? " (" + app.game.name + ", " + (app.phase || "") + ")" : ""}` +
+        (cam ? `, tracker ${Math.round(cam.trackerMs || 0)} ms, people seen ${cam.tracker.people.length}` +
+               (cam.pictureAge != null ? `, camera picture ${cam.pictureAge.toFixed(1)} s old, camera reopened ${cam.cameraReopens}` : "") +
+               (cam.depth && cam.depth.age != null ? `, depth map ${Math.round(cam.depth.age)} ms old` : "") : "");
+    }
+  });
 };
 
 // Keyboard mode (keys pretend to be the sensors, js/keyboard.js) and camera mode (a camera watches the players' arms,
@@ -716,8 +739,11 @@ function startWithoutSensors() {
   if (CAMERA) HG.cameraMode.start(players, new URLSearchParams(location.search).get("camera"));
   else HG.keys.start(players);
   document.querySelectorAll(".key").forEach((k) => { if (k.textContent === "START") k.textContent = START_KEY; });
-  document.querySelector("#menu .sub").textContent = CAMERA ? "Press 1 or 2 to pick a game. Then hold your arms out like wings to join in!"
-    : "Press 1 or 2 on your keyboard to pick a game.";
+  // ("1, 2 or 3": the games' numbers, so a new game is named here by itself. Joining is explained on each game's START
+  // screen: arms out like wings for Fly and Climb; Wild Fruit just needs you to walk in.)
+  const keys = HG.games.map((g) => g.key), numbers = keys.length > 1 ? keys.slice(0, -1).join(", ") + " or " + keys[keys.length - 1] : String(keys[0] || 1);
+  document.querySelector("#menu .sub").textContent = CAMERA ? "Press " + numbers + " to pick a game!"
+    : "Press " + numbers + " on your keyboard to pick a game.";
   show("menu");
   if (KEYBOARD && matchMedia("(hover: none)").matches) showNotice("These games are played with a keyboard: try them on a computer.", 12000);
 }

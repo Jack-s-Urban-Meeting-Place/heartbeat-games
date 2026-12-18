@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- wild-fruit-lab.html — the Game Lab for "Wild Fruit" (wild-fruit.html): explore the meadow world and the
+     game's pieces. Look through the TV's camera, fly around, line up the fruit and turn them to stone, and
+     play with pretend people by clicking on the meadow. A tool for staff and designers. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Lab</title>
+  <link rel="stylesheet" href="depth/setup.css">
+  <link rel="stylesheet" href="fruit/game-lab.css">
+  <!-- three.js and its "orbit controls" add-on, from a CDN (the first visit needs the internet) -->
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js"
+    } }
+  </script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Game Lab: Wild Fruit</h1>
+      <p>Explore the fruit meadow and its pieces. People become walking fruit; hold still and you turn into a rock.
+        Tables and chairs are rocks too. <a href="wild-fruit.html">Open the game</a>.</p>
+    </div>
+    <a class="logo" href="https://jumpboise.org/" target="_blank" rel="noopener">
+      <img src="images/JUMP_Logo_Alt_White.png" alt="JUMP: Jack's Urban Meeting Place">
+    </a>
+  </header>
+
+  <main>
+    <section class="controls">
+      <h2>Look</h2>
+      <div class="modes" role="group" aria-label="View">
+        <button data-mode="tv" class="on">TV view</button>
+        <button data-mode="fly">Fly around</button>
+        <button data-mode="lineup">Fruit line-up</button>
+      </div>
+      <p class="small" id="mode-help"></p>
+
+      <div id="lineup-controls" hidden>
+        <h2>Fruit</h2>
+        <label>Fruit → rock: <output data-for="rock">0</output>
+          <input id="rock" type="range" min="0" max="1" step="0.01" value="0">
+        </label>
+        <label><input id="walk" type="checkbox"> Walking</label>
+        <label><input id="wave" type="checkbox"> Both arms up (as if copying a person: singing, with music notes)</label>
+        <label><input id="one-up" type="checkbox"> One arm up (a squint and a toothy grin)</label>
+        <label><input id="arms-out" type="checkbox"> Arms out to the sides (crows land on the arms, one every few seconds, up to 12)</label>
+        <label><input id="arms-down" type="checkbox"> Arms down (as if copying a person: grumpy face)</label>
+        <label><input id="knee-up" type="checkbox"> Lift a knee (as if copying a person's legs)</label>
+        <p class="small">These poses apply to the people in the meadow too (switch back to TV view to watch the crows come).</p>
+        <button id="play-change" class="secondary">Watch the change (hold still, then move)</button>
+      </div>
+
+      <h2>People</h2>
+      <label class="radio"><input type="radio" name="people" value="click" checked> Click the meadow to walk a person there</label>
+      <label class="radio"><input type="radio" name="people" value="wander"> Pretend people wander about</label>
+      <label class="radio"><input type="radio" name="people" value="depth"> The depth camera (needs the helper running)</label>
+      <div class="row">
+        <button id="add-person">Add a person</button>
+        <button id="clear-people" class="secondary">Clear</button>
+        <button id="call-crow" class="secondary">Call a crow</button>
+        <button id="start-storm" class="secondary">Start a storm</button>
+      </div>
+      <label>New person's height: <output data-for="person-height">1.7</output> m
+        <input id="person-height" type="range" min="0.9" max="2" step="0.05" value="1.7">
+      </label>
+      <label><input id="add-table" type="checkbox" checked> Pretend tables (rocks)</label>
+      <ul id="people-list"></ul>
+
+      <h2>Meadow</h2>
+      <label>Wind: <output data-for="windStrength"></output>
+        <input data-setting="windStrength" type="range" min="0" max="2.5" step="0.05">
+      </label>
+      <label>Wind speed: <output data-for="windSpeed"></output>
+        <input data-setting="windSpeed" type="range" min="0.2" max="3" step="0.05">
+      </label>
+      <label>Grass blades shown: <output data-for="grass">100%</output>
+        <input id="grass" type="range" min="0.05" max="1" step="0.05" value="1">
+      </label>
+      <label>Sun around: <output data-for="sun">0°</output>
+        <input id="sun" type="range" min="-180" max="180" step="5" value="0">
+      </label>
+      <label>Hold still for (seconds): <output data-for="stillSeconds"></output>
+        <input data-setting="stillSeconds" type="range" min="1" max="10" step="0.5">
+      </label>
+      <dl id="readout"></dl>
+    </section>
+
+    <section class="view">
+      <div id="lab-view"></div>
+      <p class="small">Settings here are for trying things out; to keep them, change <code>fruit/fruit-settings.js</code>.</p>
+    </section>
+  </main>
+
+  <footer>
+    Free and open source under the <a href="../LICENSE">MIT License</a> ·
+    Built with Claude Code 2.1.347 (model: claude-opus-5-5) ·
+    Ideas from <a href="https://github.com/Noniv/abyssal-garden" target="_blank" rel="noopener">Abyssal Garden</a> (MIT) ·
+    Crow from JUMP's Heartbeat Games (art: <a href="../LICENSE-ART.txt">CC BY-SA 4.0</a>)
+  </footer>
+
+  <script src="draw-helpers.js"></script>
+  <script src="fruit/fruit-settings.js"></script>
+  <script src="city3d/floor-mapper.js"></script>
+  <script src="city3d/depth-people.js"></script>
+  <script src="fruit/fruit-shapes.js"></script>
+  <script src="fruit/fruit-skin.js"></script>
+  <script src="fruit/fruit-character.js"></script>
+  <script src="fruit/farm.js"></script>
+  <script src="fruit/landscape.js"></script>
+  <script src="fruit/weather.js"></script>
+  <script src="fruit/finish-pass.js"></script>
+  <script src="fruit/tv-view.js"></script>
+  <script src="pose/pose-finder.js"></script>
+  <script src="fruit/skeleton-arms.js"></script>
+  <script src="fruit/music-notes.js"></script>
+  <script src="fruit/fruit-world.js"></script>
+  <script src="shared/load-heartbeat-creatures.js"></script>
+  <script src="fruit/crows.js"></script>
+  <script src="fruit/pretend-players.js"></script>
+  <script type="module" src="fruit/game-lab.js"></script>
+</body>
+</html>

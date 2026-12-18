@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- wild-fruit.html — "Wild Fruit", game 3 of the Heartbeat Games: people in front of the big screen become walking
+     fruit in a sunny meadow. Hold still and your fruit turns into a rock; the room's tables and chairs are rocks too.
+     At the studio, the Heartbeat Games menu opens it (button 3) and the launcher swaps in its depth helper
+     (wild-fruit/depth-bridge). By hand: start depth-bridge/start-depth-helper.bat, then open
+     http://localhost:8793/wild-fruit/wild-fruit.html. Without it, pretend people play (or add ?demo).
+     Explore the parts in wild-fruit-lab.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wild Fruit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fruit/fruit.css">
+</head>
+<body>
+  <div id="meadow"></div>
+  <canvas id="overlay"></canvas>
+  <a id="corner-logo" href="https://jumpboise.org/" target="_blank" rel="noopener">
+    <img src="images/JUMP_Logo_Alt_White.png" alt="JUMP: Jack's Urban Meeting Place">
+  </a>
+  <div id="message"></div>
+  <div id="help">
+    <strong>Wild Fruit</strong>
+    <div>Walk into the meadow to become a fruit. Hold still for 3 seconds… and you turn into a rock!</div>
+    <div><kbd>F</kbd> full screen &nbsp; <kbd>D</kbd> setup view (camera, skeletons) &nbsp; <kbd>R</kbd> a rain shower now &nbsp; <kbd>H</kbd> show this help</div>
+    <div>Explore the world and the fruit in the <a href="wild-fruit-lab.html">Game Lab</a>.</div>
+  </div>
+  <footer id="footer">
+    Free and open source under the <a href="../LICENSE">MIT License</a> ·
+    Built with Claude Code 2.1.347 (model: claude-opus-5-5) · Pose tracking: Google MediaPipe ·
+    Crow from JUMP's Heartbeat Games (art: <a href="../LICENSE-ART.txt">CC BY-SA 4.0</a>)
+  </footer>
+
+  <script src="draw-helpers.js"></script>
+  <script src="fruit/fruit-settings.js"></script>
+  <script src="city3d/floor-mapper.js"></script>
+  <script src="city3d/depth-people.js"></script>
+  <script src="fruit/fruit-shapes.js"></script>
+  <script src="fruit/fruit-skin.js"></script>
+  <script src="fruit/fruit-character.js"></script>
+  <script src="fruit/farm.js"></script>
+  <script src="fruit/landscape.js"></script>
+  <script src="fruit/weather.js"></script>
+  <script src="fruit/finish-pass.js"></script>
+  <script src="fruit/quality.js"></script>
+  <script src="../js/health-report.js"></script>   <!-- health log and quiet refresh, shared with the games -->
+  <script src="fruit/tv-view.js"></script>
+  <script src="pose/pose-finder.js"></script>
+  <script src="pose/pose-drawing.js"></script>
+  <script src="fruit/skeleton-arms.js"></script>
+  <script src="fruit/music-notes.js"></script>
+  <script src="fruit/fruit-world.js"></script>
+  <script src="shared/load-heartbeat-creatures.js"></script>
+  <script src="fruit/crows.js"></script>
+  <script src="fruit/pretend-players.js"></script>
+  <script src="fruit/fruit-main.js"></script>
+  <script src="fruit/heartbeat-door.js"></script>   <!-- BACK returns to the Heartbeat Games menu -->
+</body>
+</html>

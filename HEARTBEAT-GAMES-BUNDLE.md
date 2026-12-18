@@ -1,6 +1,6 @@
 # Heartbeat Games: the whole project in one file
 
-Version 2.35.4, bundled 2026-12-10 by `tools/make-ai-bundle.mjs`.
+Version 2.36.4, bundled 2026-12-18 by `tools/make-ai-bundle.mjs`.
 This is a snapshot for AI tools and readers: if it disagrees with the real files, the real files win.
 Start with AGENTS.md (the first file below). Each file appears under a heading with its path.
 
@@ -43,6 +43,9 @@ Start with AGENTS.md (the first file below). Each file appears under a heading w
 - games/lib/crow.js
 - games/lib/photo-finish.js
 - games/lib/glow.js
+- games/wild-fruit.js
+- wild-fruit/depth-bridge/README.md
+- wild-fruit/fruit/heartbeat-door.js
 - games/climb-together.js
 - games/lib/climb3d.js
 - games/lib/chameleon.js
@@ -87,14 +90,55 @@ Start with AGENTS.md (the first file below). Each file appears under a heading w
 - games/examples/valley-flight.js
 - images/download-button.svg
 - images/play-online-button.svg
+- js/health-report.js
+- storyboards/wild-fruit/README.md
 - tools/depth-bridge/camera-calibration.json
 - tools/depth-bridge/depth-helper-log.txt
+- tools/depth-bridge/health_log.py
 - tools/depth-bridge/requirements.txt
 - tools/depth-bridge/start-depth-helper.bat
+- wild-fruit/AGENTS.md
+- wild-fruit/city3d/depth-people.js
+- wild-fruit/city3d/floor-mapper.js
+- wild-fruit/depth-bridge/astra.py
+- wild-fruit/depth-bridge/depth-helper-log.txt
+- wild-fruit/depth-bridge/depth_bridge.py
+- wild-fruit/depth-bridge/people.py
+- wild-fruit/depth-bridge/requirements.txt
+- wild-fruit/depth-bridge/settings.py
+- wild-fruit/depth-bridge/start-depth-helper.bat
+- wild-fruit/depth/setup.css
+- wild-fruit/draw-helpers.js
+- wild-fruit/fruit/crows.js
+- wild-fruit/fruit/farm.js
+- wild-fruit/fruit/finish-pass.js
+- wild-fruit/fruit/fruit-character.js
+- wild-fruit/fruit/fruit-main.js
+- wild-fruit/fruit/fruit-settings.js
+- wild-fruit/fruit/fruit-shapes.js
+- wild-fruit/fruit/fruit-skin.js
+- wild-fruit/fruit/fruit-world.js
+- wild-fruit/fruit/fruit.css
+- wild-fruit/fruit/game-lab.css
+- wild-fruit/fruit/game-lab.js
+- wild-fruit/fruit/landscape.js
+- wild-fruit/fruit/music-notes.js
+- wild-fruit/fruit/pretend-players.js
+- wild-fruit/fruit/quality.js
+- wild-fruit/fruit/skeleton-arms.js
+- wild-fruit/fruit/tv-view.js
+- wild-fruit/fruit/weather.js
+- wild-fruit/pose/pose-drawing.js
+- wild-fruit/pose/pose-finder.js
+- wild-fruit/pose/pose-worker.js
+- wild-fruit/shared/load-heartbeat-creatures.js
+- wild-fruit/style.css
+- wild-fruit/wild-fruit-lab.html
+- wild-fruit/wild-fruit.html
 
 ## Not included as text
 
-- **Pictures** (look at them in the project folder): blender/textures/cat_body.png, blender/textures/cat_eye.png, blender/textures/cat_fur_bump.png, blender/textures/cat_head.png, blender/textures/cat_leg.png, blender/textures/cat_tail.png, blender/textures/cat_tuft.png, blender/textures/cham_eye.png, blender/textures/cham_head.png, blender/textures/cham_head_bump.png, blender/textures/cham_limb.png, blender/textures/cham_limb_bump.png, blender/textures/cham_skin.png, blender/textures/cham_skin_bump.png, blender/textures/cham_tail.png, blender/textures/cham_tail_bump.png, blender/textures/crow_covert.png, blender/textures/crow_feather.png, blender/textures/crow_plumage.png, camera-mode-2.31-flying.png, camera-mode-2.31-menu.png, climb-2.18-preview.png, climb-2.18.1-hearts.png, climb-2.18.2-finale.png, climb-2.18.3-right-step.png, climb-2.19-room-light.png, climb-2.20-alley-light.png, climb-2.21-roof-rocks-light.png, climb-2.22-golden-hour.png, climb-2.23-end.png, climb-2.24-creases.png, climb-2.25-glow.png, fly-2.27-light.png, fly-2.27.1-shadows.png, game-lab-2.29-arch.png, game-lab-2.29-highlighter.png, game-lab-2.29-whole-climb.png, games/art/climb-together-menu.jpg, games/art/fly-together-menu.jpg, menu-2.28-other-pictures.png, menu-2.28.png, storyboards/climb-together/All_levels_zoom_out.jpg, storyboards/climb-together/All_levels_zoom_out_marked_rocks_tree.jpg, storyboards/climb-together/All_levels_zoom_out_marked_window_boxes.jpg, storyboards/climb-together/Base_Geometry_Cham_Game.jpg, storyboards/climb-together/Bend_up_at_right_angle.jpg, storyboards/climb-together/Bend_up_at_right_angle_animation.jpg, storyboards/climb-together/Cat_jumping.jpg, storyboards/climb-together/Cat_walking.jpg, storyboards/climb-together/Cham_climbing.jpg, storyboards/climb-together/In_Game_geo_populated.jpg, storyboards/climb-together/Level_001.jpg, storyboards/climb-together/Level_002.jpg, storyboards/climb-together/Level_003.jpg, storyboards/climb-together/Level_004.jpg, storyboards/climb-together/Player_actions.jpg, storyboards/climb-together/climb_over_ledge_animation.jpg, storyboards/climb-together/zoom_thru_open_window_001.jpg, storyboards/climb-together/zoom_thru_open_window_002.jpg, storyboards/climb-together/zoom_thru_open_window_003.jpg, storyboards/fly-together/Base_geometry.jpg, storyboards/fly-together/Bird_flying_through_canyon.jpg, storyboards/fly-together/End_screen_concept.png, storyboards/fly-together/Player_wearable.jpg, storyboards/fly-together/Ready_in_nest.jpg, storyboards/fly-together/Simple_mountains_and_bird.jpg, storyboards/fly-together/Transition_to_canyon.jpg, streamdeck/back.png, streamdeck/game-1.png, streamdeck/game-2.png, streamdeck/start.png.
+- **Pictures** (look at them in the project folder): blender/textures/cat_body.png, blender/textures/cat_eye.png, blender/textures/cat_fur_bump.png, blender/textures/cat_head.png, blender/textures/cat_leg.png, blender/textures/cat_tail.png, blender/textures/cat_tuft.png, blender/textures/cham_eye.png, blender/textures/cham_head.png, blender/textures/cham_head_bump.png, blender/textures/cham_limb.png, blender/textures/cham_limb_bump.png, blender/textures/cham_skin.png, blender/textures/cham_skin_bump.png, blender/textures/cham_tail.png, blender/textures/cham_tail_bump.png, blender/textures/crow_covert.png, blender/textures/crow_feather.png, blender/textures/crow_plumage.png, camera-mode-2.31-flying.png, camera-mode-2.31-menu.png, climb-2.18-preview.png, climb-2.18.1-hearts.png, climb-2.18.2-finale.png, climb-2.18.3-right-step.png, climb-2.19-room-light.png, climb-2.20-alley-light.png, climb-2.21-roof-rocks-light.png, climb-2.22-golden-hour.png, climb-2.23-end.png, climb-2.24-creases.png, climb-2.25-glow.png, fly-2.27-light.png, fly-2.27.1-shadows.png, game-lab-2.29-arch.png, game-lab-2.29-highlighter.png, game-lab-2.29-whole-climb.png, games/art/climb-together-menu.jpg, games/art/fly-together-menu.jpg, games/art/wild-fruit-menu.jpg, menu-2.28-other-pictures.png, menu-2.28.png, storyboards/climb-together/All_levels_zoom_out.jpg, storyboards/climb-together/All_levels_zoom_out_marked_rocks_tree.jpg, storyboards/climb-together/All_levels_zoom_out_marked_window_boxes.jpg, storyboards/climb-together/Base_Geometry_Cham_Game.jpg, storyboards/climb-together/Bend_up_at_right_angle.jpg, storyboards/climb-together/Bend_up_at_right_angle_animation.jpg, storyboards/climb-together/Cat_jumping.jpg, storyboards/climb-together/Cat_walking.jpg, storyboards/climb-together/Cham_climbing.jpg, storyboards/climb-together/In_Game_geo_populated.jpg, storyboards/climb-together/Level_001.jpg, storyboards/climb-together/Level_002.jpg, storyboards/climb-together/Level_003.jpg, storyboards/climb-together/Level_004.jpg, storyboards/climb-together/Player_actions.jpg, storyboards/climb-together/climb_over_ledge_animation.jpg, storyboards/climb-together/zoom_thru_open_window_001.jpg, storyboards/climb-together/zoom_thru_open_window_002.jpg, storyboards/climb-together/zoom_thru_open_window_003.jpg, storyboards/fly-together/Base_geometry.jpg, storyboards/fly-together/Bird_flying_through_canyon.jpg, storyboards/fly-together/End_screen_concept.png, storyboards/fly-together/Player_wearable.jpg, storyboards/fly-together/Ready_in_nest.jpg, storyboards/fly-together/Simple_mountains_and_bird.jpg, storyboards/fly-together/Transition_to_canyon.jpg, storyboards/wild-fruit/Camera_Setup.jpg, storyboards/wild-fruit/Different_Fruits.jpg, storyboards/wild-fruit/Fruit_Landscape.jpg, storyboards/wild-fruit/Fruit_change_over_time.jpg, storyboards/wild-fruit/Fruit_in_Landscape.jpg, storyboards/wild-fruit/Perspective_from_Camera.jpg, streamdeck/back.png, streamdeck/game-1.png, streamdeck/game-2.png, streamdeck/game-3.png, streamdeck/start.png, wild-fruit/images/JUMP_Logo_Alt_White.png.
 - **Licences:** `LICENSE` is the MIT License (the code); `LICENSE-ART.txt` is CC BY-SA 4.0 (art, storyboards, docs).
 - **Third-party and large files:** `js/vendor/three.min.js` (three.js r158, MIT) and `UIA.ahk` (downloaded separately).
 - **By name only** (troubleshooting tools, see tools/ABOUT-TOOLS.txt; and the animals' generated model data): blender/cat-skeleton.json, blender/chameleon-skeleton.json, blender/crow-skeleton.json, games/lib/cat-model.js, games/lib/chameleon-model.js, games/lib/crow-model.js, tools/auto-allow-polar-pairing.ahk, tools/fast-motion.html, tools/heart-rate-test.html, tools/motion-test.html, tools/motion-viewer.html, tools/polar-auto-pair.ahk, tools/popup-inspector.ahk, tools/popup-logger.ahk, tools/two-player-motion.html.
@@ -163,7 +207,7 @@ double-click "Start Heartbeat Games", wait for "All set!".
 **Since 2.33.0 the studio is moving to the Orbbec Astra 2 depth camera** (`controls: "camera"` in config.js; see
 "Camera mode" below): turn on the laptop, double-click "Start Heartbeat Games", and players hold their arms out to join.
 
-Current version: **2.35.4** (shown bottom-right on screen; set in `js/app.js`).
+Current version: **2.36.4** (shown bottom-right on screen; set in `js/app.js`).
 
 ## Folder layout
 
@@ -209,7 +253,12 @@ blender/                the crow's source in Blender: crow.blend (the saved scen
                         shared exporter behind export_chameleon.py and export_cat.py)
 games/fly-together.js   button 1: one OR two players (see below)
 games/climb-together.js button 2: one OR two players (see "Climb Together" below)
-                        (button 3: no game; since 2.28.0 the menu shows just the two games)
+games/wild-fruit.js     button 3 (since 2.36.0): opens Wild Fruit, its own page (see "Wild Fruit" below)
+wild-fruit/             Wild Fruit (made in JUMP's Detection Games project; its main copy since 2026-12-18; AGENTS.md there
+                        holds its full notes): wild-fruit.html (the game), wild-fruit-lab.html
+                        (its Game Lab), fruit/ (all its code; settings in fruit/fruit-settings.js; heartbeat-door.js = BACK to
+                        the menu), depth-bridge/ (its own depth helper, ports 8792/8793), vendor/three/ (three.js 0.170, MIT),
+                        city3d/, pose/, shared/ (small helpers it shares with the Detection Games), images/ (the JUMP logo)
 games/lib/climb3d.js    Climb Together's 3D world: the level data (level.SECTIONS, ledges, perches), the nine
                         sections built in code, the level camera, and the camouflage render pass
 games/lib/chameleon.js  the chameleon (climbing walk, swivelling eyes, curling tail, camouflage): its skeleton and movement
@@ -301,7 +350,9 @@ To add a game: a new file in `games/`, a free `key`, and a script tag in `heartb
 ## The game contract (summary; full version at top of js/app.js)
 
 `HG.registerGame({ key, name, icon, colour, howTo, introArt?, menuArt?, fullScreen?, needs: "motion", roundSeconds,
-countdown: false?, clock: "manual"?, start(ctx), update(ctx, dt), end(ctx), showResults(el, result)?, cleanup(ctx), warmUp()? })`.
+countdown: false?, clock: "manual"?, start(ctx), update(ctx, dt), end(ctx), showResults(el, result)?, cleanup(ctx), warmUp()?, launch()? })`.
+`launch` (since 2.36.0): instead of a START screen and a round, the button just calls it (no `update` needed): for a
+game that is its own page, i.e. Wild Fruit.
 `warmUp` (since 2.26.0): a list of small steps that get the game ready in the background (see "Getting ready in the
 background" below).
 `menuArt` (since 2.6.0): a picture on the game's menu tile instead of the emoji icon. `fullScreen` (since 2.6.0):
@@ -309,7 +360,8 @@ during the countdown and play the stage fills the screen; the title + clock shri
 hint to the bottom-right (white with a shadow); the player chips hide; a `.fl-hud` moves down below the title.
 The menu always shows `MENU_SLOTS` tiles; numbers without a game are greyed "Coming soon", and pressing
 one (e.g. button 3) shows a short "Game N is coming soon!" notice (cleared when a game opens). **Since 2.28.0** the
-designer is debuting just the two games: `MENU_SLOTS` is 2, so the menu is two tiles, each half the screen, and a
+designer is debuting just the two games: `MENU_SLOTS` is 2, so the menu is two tiles, each half the screen (**3 since 2.36.0**, with
+Wild Fruit: three tiles, each a third), and a
 tile with `menuArt` (class `has-art`) is filled by its picture, with the button number in a badge of the game's
 colour at the top and the name over a fade of that colour at the bottom. The pictures (`games/art/*-menu.jpg`,
 1200x1000) were re-shot from the new graphics: Fly Together's birds flying up the High Desert canyon toward a stone
@@ -321,6 +373,53 @@ missing or throws, the shell shows the plain headline and detail (so `end()` sho
 `ctx`: `stage, players, phase, elapsed, remaining, endRound(), startClock(), state`.
 Player view: `n, name, colour, connected, energy() 0..1, motion() mG, tilt(), up(), latest()`.
 A game that throws is stopped and the menu returns; other games keep working.
+
+## Wild Fruit (button 3, since 2.36.0)
+
+The designer's fruit meadow from JUMP's Detection Games project, "done for now" and brought to the studio as game 3.
+Everyone the depth camera sees becomes a walking 3D fruit (apple, pear, banana, grapes, carrot) with stick limbs and a
+face; holding still for 3 s turns it into a rock (it wakes as a different fruit); gestures from the skeleton's arms:
+both up = singing (and a singing rock if you also hold still), one up = toothy grin, arms out = crows land on you
+(the Heartbeat Games' crow, `games/lib/crow.js`). The room's tables and chairs become rocks; a little storm and a
+rainbow every 2 minutes; a farm with a tractor far away. No rounds: it plays until BACK. Its full notes are in
+**[`wild-fruit/AGENTS.md`](wild-fruit/AGENTS.md)** (brought over from the Detection Games project on 2026-12-18: this folder is now
+Wild Fruit's main copy; the Detection Games copy is older and no longer updated), its storyboards in `storyboards/wild-fruit/`, and
+every setting is in `wild-fruit/fruit/fruit-settings.js`.
+- **Why its own page and helper:** it uses three.js 0.170 as a module (the games use r158 as a global), and the depth
+  camera differently: a 10 m play zone (the games' is 1.2-4 m) and the room's still furniture (`things`), with its own
+  version of the depth helper (`wild-fruit/depth-bridge`, ports 8792/8793; the games' is 8790/8791). Only one program
+  can use the camera at a time, so the launcher swaps helpers.
+- **The swap** (camera mode with the launcher): button 3 → `games/wild-fruit.js` `launch()`: stops the page's colour
+  camera tracks (so the new helper can read the camera's calibration as it starts), adds `" | switch:fruit"` to the title
+  (`HG.setTitleNote`), and polls `http://localhost:8793/` until Wild Fruit's helper answers, then goes to
+  `http://localhost:8793/wild-fruit/wild-fruit.html?swap&back=<menu address>`. The launcher's `WatchForWildFruit` timer
+  (500 ms) sees the title, stops the games' helper, sets `activeHelper := "fruit"` and starts Wild Fruit's (the same
+  Python, `tools/depth-bridge/python`), showing its loading window. In Wild Fruit, `fruit/heartbeat-door.js` keeps the
+  title starting "Heartbeat Games | P1:" (so `GamesWindow()`, Alt+F4 and Ctrl+Alt+Shift+R still work; R restarts
+  whichever helper is active) and on BACK (Ctrl+Alt+Shift+B, 1 or 2; or 9/Esc) does the same the other way:
+  `" | switch:games"`, waits for 8791, returns to the menu address. Both helpers are `depth_bridge.py`, so
+  `StopDepthHelper()` (closing time) stops either. If no launcher swaps helpers (opened by hand), the menu says so
+  after 40 s and reloads.
+- **Elsewhere** (keyboard mode online, the wrist sensors): button 3 opens Wild Fruit straight away with pretend people
+  (`?demo`); BACK returns. (`HG.playingByCamera` says which: `HG.cameraMode` becomes camera-mode.js's object.)
+- **No internet needed:** three.js 0.170 is in `wild-fruit/vendor/three/` (three.module.js and OrbitControls.js for the
+  Lab); the body tracker is the games' own `js/vendor/mediapipe`; the crow is `games/lib/`. Wild Fruit's helper serves
+  the whole Heartbeat Games folder at 8793, and falls back to `tools/depth-bridge/camera-calibration.json` if it has
+  no calibration of its own yet.
+- **Menu picture** `games/art/wild-fruit-menu.jpg` (1200x1000, posed with pretend people: a singing carrot, a pear, a
+  grinning bunch of grapes, the rainbow over the farm). Stream Deck key `streamdeck/game-3.png` (set up once: see
+  streamdeck/README.txt). Tile colour apple red.
+- **Tested** (2026-12-17, this laptop, Chrome via the browser pane): the menu's three tiles; keyboard mode 3 → Wild Fruit
+  with pretend people → Esc → menu; camera mode (`?camera=pretend`) 3 → title note → Wild Fruit from its helper (run with
+  `--serve-only`) with the launcher's title → Ctrl+Alt+Shift+B → `switch:games` → menu; Wild Fruit and its Lab with no
+  internet requests; the launcher passes the AutoHotkey syntax check.
+- **Smoothness (since 2.36.2; it stuttered on the studio computer, an HP Z2 Mini G5: i7-10700, built-in Intel graphics, 16 GB):**
+  the skeleton tracker runs in a background worker (`wild-fruit/pose/pose-worker.js`, `PoseFinderWorker` in pose-finder.js;
+  `trackerInBackground`, `trackerOn` in fruit-settings.js), so drawing never waits for it; the sun's shadows are drawn once per
+  frame (not once per camera) and the far scenery only in its strip (finish-pass.js); and `fruit/quality.js` tests the
+  `qualityLevels` when the game opens ("Getting the meadow ready…") and keeps the best that keeps up, stepping down while playing
+  if frames come late. Shown in the setup view (D). **Not yet run:** the real swap by the launcher on
+  the studio computer with the Astra (the helpers stopping and starting, ~15 s each way).
 
 ## Play online: keyboard mode (since 2.30.0)
 
@@ -382,8 +481,10 @@ only needs the slope of each player's arms.
 - **Tested** (hidden test browser): with pretend players, joining, the whole nest start, take-off, each player steering their own
   bird both ways, "In sync!"; with Chrome's test camera, the camera opening and MediaPipe loading, no errors. **Not yet tried with
   real people or the Astra.** Things to watch then: the steep view from 81" up (tilting the camera down ~20-25°, or mounting lower,
-  may help), `armsOutSpan` and `tiltMaxDegrees` for kids, and the tracker's lag. Climb Together should work too (climbing is read)
-  but hasn't been tried.
+  may help), `armsOutSpan` and `tiltMaxDegrees` for kids, and the tracker's lag. **Climb Together** (since 2.35.5): climbing = hands
+  up, reaching one after the other; steering = the line from the middle of the hips to the middle of the hands (lean or reach to
+  a side; `climbLeanGain` 2.5), not the shoulders (they rock with each reach). Tested whole rounds with `?camera=pretend-climb`;
+  not yet with real climbers.
 
 ### The depth helper (since 2.32.0): keeping overlapping players apart
 
@@ -1011,6 +1112,60 @@ were all made in October 2026. The sections above say more about each.
 
 | Version | Date | What changed |
 |---|---|---|
+| 2.36.4 | 2026-12-17 | **Wild Fruit stopped making fruit after a few hours** (the designer's photo: the meadow running, rocks and
+  crows, but standing in front of it made no fruit; standing still made a table-like rock). The depth camera still worked; the
+  skeleton path had stopped, and with `requireSkeleton` a person with no skeleton is treated as a table. Found: if the background
+  tracker (2.36.2) ever stopped answering (a crash, running out of memory, a freeze), `PoseFinderWorker` stayed "busy" forever and never
+  sent another picture. Now: a **tracker watchdog** (no answer to a picture within `STALL_MS` 4 s, or the worker crashes → shut it down,
+  clear the bodies, start a fresh one; `restarts`, `quietFor`), a **camera watchdog** in skeleton-arms.js and in camera-mode.js (the
+  colour picture unchanged for 5 s, or the track ended → reopen the camera), and a **fallback**: while `skeletons.healthy` is false,
+  everyone may become fruit (no table-rocks). The health log now says how the camera and tracker are doing (last answer, restarts,
+  camera picture age, reopenings, "NOT WORKING"). Checked by breaking them on purpose (Chrome's stand-in camera): a silently killed
+  tracker was replaced after 4 s and answered again; a stopped camera was reopened at once, in Wild Fruit and in the games page.
+  **Still unknown:** why it stopped in the studio (the health log will show the next time: restarts and reopenings). |
+| 2.36.3 | 2026-12-17 | **Jitter after hours** (the designer left Wild Fruit on in the studio for a few hours; it got jittery again). Looked
+  for build-up: Wild Fruit's fruit, rocks, notes and crows are freed when gone, and the depth helper's furniture memory relearns spot by
+  spot with capped lists. A fast-forwarded busy day (~145 pretend visitors in 6 minutes, furniture moving, a storm a minute; real
+  graphics) showed no growth: memory, drawn pieces, pictures and objects rose and fell with the crowd. So the cause must be on the studio
+  computer (heat slowing it down, Windows' background work, Chrome itself after hours, or the real tracker), and there's now a way to
+  see it: **health-log.txt** in the HeartbeatGames folder (gitignored), a line a minute from the helper (`tools/depth-bridge/health_log.py`:
+  processor busy %, its speed as % of normal from typeperf, which drops when it throttles, free memory, depth pictures a second; shared by
+  Wild Fruit's helper) and from each page (`js/health-report.js`, POSTed to /health: frames a second, typical and worst frame, late
+  share, memory, plus the page's own: quality, fruit, rocks, tracker speed, depth map age), kept across restarts (trimmed past 2 MB).
+  And a **quiet refresh**: after `refreshAfterHours` (2; config.js for the games, fruit-settings.js for Wild Fruit) a page reloads the
+  next time nobody is playing for a minute (the menu showing; the meadow empty). Checked: the log's lines from the helper and both pages,
+  and the refresh. **Not yet seen:** what the studio computer's log shows after hours. |
+| 2.36.2 | 2026-12-17 | After the first run on the studio computer, at the designer's request: **no camera picture on the menu** (only
+  during the games). **The Stream Deck didn't work:** in camera mode nothing brought the kiosk window to the front (with the wrist
+  sensors, connecting them did), so its keys went to another window; the launcher now activates the games window when it opens and
+  after a Wild Fruit swap, and every 2 s if only the desktop, taskbar or nothing is in front (`KeepGamesInFront`; never over a
+  program someone is using). Button 3 is Ctrl+Alt+Shift+3 (`streamdeck/game-3.png`). **Wild Fruit stuttered** (studio computer:
+  i7-10700, built-in Intel graphics). Measured here (Intel Arc, real graphics in Chrome): the skeleton tracker held up a frame by ~31-34
+  ms each camera picture (and 0.5-5.5 s the first time), so frames alternated quick and late. Now it runs in a background worker on
+  the processor (drawing waits 0.4 ms; the tracker ~80 ms a picture, so arms update ~12 a second, eased by the fruit; on the graphics
+  card in the worker it was slower, 135-160 ms; the worker needs a stand-in importScripts, since MediaPipe uses it and module workers
+  don't have it). Also: shadows drawn once per frame instead of twice, the far scenery only in its strip, and quality levels tested at
+  the start (`fruit/quality.js`). Before, a 4K TV was drawn up to 3840 across (`maxPixelRatio` 1.5); here, "best" (1920 across)
+  took 33 ms a frame and "high" (1600) kept up at 60 a second, so the studio computer will settle lower by itself. Checked: the test
+  picks a level, the storm and the lowest level look right, no errors; the menu, both other games and the launcher. **Not yet run on
+  the studio computer.** |
+| 2.36.1 | 2026-12-17 | **Ready for the studio computer**, at the designer's request (all three games): a zip
+  `HeartbeatGames-studio-2.36.1.zip` (built beside the project folder, not published) holding the project's files plus the depth
+  helper's own Python (`tools/depth-bridge/python`, gitignored, so nothing has to be installed there), extracted over
+  `C:\HeartbeatGames` (steps in READ ME FIRST: "Updating the studio computer"). The helper's Python was slimmed from 553 to ~450
+  MB: mediapipe and what only it needed (matplotlib, sounddevice, fonts, pillow...) removed, opencv-python reinstalled (it shared the
+  `cv2` folder with mediapipe's opencv-contrib). `showDelay` is off (the testing readout). Checked: the menu's three tiles; 1 and 2
+  start their rounds with pretend camera players and BACK returns; 3 opens Wild Fruit (keyboard mode) and Esc returns (~8 s in the
+  slow test browser); the wristband version (try-game) still plays; the launcher loads. **Not yet run on the studio computer.** |
+| 2.36.0 | 2026-12-17 | **Wild Fruit is game 3** (the designer's fruit meadow from the Detection Games project, "done for now"): `wild-fruit/` (its page, Lab, code, own depth helper and three.js 0.170), `games/wild-fruit.js` (menu tile; `launch()` swaps over), the menu now shows three tiles, `launch()` in the game contract, `HG.setTitleNote`/`HG.playingByCamera`/`HG.showNotice`; the launcher swaps depth helpers when the page's title asks (`WatchForWildFruit`); Stream Deck key picture `game-3.png` and how to add the key; menu picture. Credit: Claude Code 2.1.347. |
+| 2.35.5 | 2026-12-10 | **Climb Together with the camera** (the designer's next ask). pose-controls.js: with hands up, the tilt
+  (steering) comes from the hips-to-hands line × `climbLeanGain` (2.5), since the shoulder line rocks with each reach. pretend-people.js:
+  `?camera=pretend-climb` plays two pretend climbers (join with arms out, the escape's checklist, climbing, steering both ways, stops);
+  `HG.cameraMode.pretend.now` says what they're doing. Tested whole rounds in the test browser (which ran the game at about a fifth
+  of real speed): the escape's checklist passes (a sideways reach read 17° for "Climb to the left", which needs 12°; with gain 1.5 it
+  read 10° and the step only timed out), the tank opens, both climb the shelf, steer both ways (left reads stronger than right, as
+  with the sensors), hearts, the cat comes; no errors. Also committed 2.31-2.35.4, and a Claude Code skill,
+  depth-camera-body-tracking (in the designer's own skills folder), holds the Astra lessons. |
 | 2.35.4 | 2026-12-10 | **Chrome reads colour, the helper reads depth.** After 2.35.3 the designer found depth mode usable but still
   not as snappy as colour alone, and said small depth pictures are fine, as depth is for basic things like who's behind whom. The
   earlier "the SDK takes the whole camera" (2.35.0) turned out to be the depth-camera-first bug of 2.35.2: checked now, the helper
@@ -1139,6 +1294,7 @@ players who overlap or stand close apart, and to ignore people outside the play 
 |---|---|---|---|
 | 1 | **Fly Together** | 1 or 2 | Two birds leave the nest in search of a better life together! Arms out like wings; tilt to steer a bird down a winding canyon. Flying close together speeds you up. The canyon narrows and changes as you go: Alpine → High Desert → Box Canyon. Each round starts in a nest, where the game learns each player's arm pose, and ends with a "photo" of the two birds. |
 | 2 | **Climb Together** | 1 or 2 | Two chameleons escape captivity together! Hands up and climb on the spot to climb as a chameleon; lean the climb to steer. Push the front off your tank, then climb past books, potted plants, and through an open window to freedom. When a cat or a crow comes, **freeze**: a chameleon that holds still camouflages into the background. Climbing close together is faster. |
+| 3 | **Wild Fruit** | everyone | Everyone in front of the screen becomes a walking fruit (apple, pear, banana, grapes or carrot) in a sunny meadow, with hills, a little farm and snowy mountains far away. **Hold still and your fruit turns into a rock**; move and it pops out as a different fruit. Raise both arms to sing, one arm for a toothy grin, arms out and crows land on you. Now and then a little storm blows through, then a rainbow. The room's tables and chairs are rocks too. No rounds: play as long as you like, and press Back for the menu. Needs the depth camera (online it plays with pretend people). |
 
 ## What you need
 
@@ -1179,7 +1335,7 @@ At closing time press **Alt + F4**. This also switches the sensors back to their
 | X | Closing time, the same as Alt + F4 (staff) |
 | F9 | Demo mode: simulated sensors |
 
-**Online (keyboard mode):** the plain number keys are the buttons instead: 1 and 2 open the games, 0 is Start, 9 is Back.
+**Online (keyboard mode):** the plain number keys are the buttons instead: 1, 2 and 3 open the games, 0 is Start, 9 is Back.
 The players' keys stand in for the sensors (see [Play online](#play-online)); `index.html` opens the games this way.
 
 ## How it works
@@ -1239,6 +1395,7 @@ heartbeat-games.html    the page: layout, styling, and the list of scripts
 config.js               settings: sensor IDs, sample rate, round length
 js/                     sensor connection, the shell, and three.js
 games/                  one file per game; lib/ for shared parts; art/ for pictures; examples/ for templates
+wild-fruit/             game 3, Wild Fruit: its own page, Game Lab, depth helper (depth-bridge/) and a copy of three.js 0.170
 tools/                  the Game Lab (every 3D piece, to look at and mark up), troubleshooting pages (sensor tests), test scripts
 lab-notes/              notes left in the Game Lab (only its README is published)
 storyboards/            the storyboards each game was designed from
@@ -1262,7 +1419,8 @@ The project is set up so that any AI model can get up to speed quickly:
 
 ## Credits
 
-- [three.js](https://threejs.org), MIT licence (`js/vendor/three-LICENSE.txt`).
+- [three.js](https://threejs.org), MIT licence (`js/vendor/three-LICENSE.txt`; Wild Fruit uses version 0.170, kept in `wild-fruit/vendor/three/`).
+- Wild Fruit's grass and finishing touches borrow ideas from [Abyssal Garden](https://github.com/Noniv/abyssal-garden) by Maksymilian Dendura (MIT).
 - [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), SIL Open Font Licence, loaded from Google Fonts (falls back to a system font offline).
 - [UIA-v2](https://github.com/Descolada/UIA-v2) by Descolada, used by the launcher and downloaded separately (see its licence there).
 - [MediaPipe](https://ai.google.dev/edge/mediapipe) Pose Landmarker (Google), the body tracker in camera mode: `@mediapipe/tasks-vision` 0.10.14 and the
@@ -1284,7 +1442,7 @@ licences, one for code and one for everything else:
   including commercially, as long as you **give credit** to Heartbeat Games and **share what you make
   from them under the same terms**.
 
-Built with Claude Code 2.1.341 (model: Claude Opus 5.5).
+Built with Claude Code 2.1.347 (model: Claude Opus 5.5).
 
 The third-party parts keep their own licences: three.js (MIT, `js/vendor/three-LICENSE.txt`),
 Bricolage Grotesque (SIL Open Font Licence) and UIA-v2 (downloaded separately; see its own licence).
@@ -1295,7 +1453,7 @@ Bricolage Grotesque (SIL Open Font Licence) and UIA-v2 (downloaded separately; s
 ## File: READ ME FIRST.txt
 
 ```text
-HEARTBEAT GAMES  (version 2.35.4; the version also shows in the corner of the screen)
+HEARTBEAT GAMES  (version 2.36.4; the version also shows in the corner of the screen)
 =================================================================================
 
 FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
@@ -1307,7 +1465,14 @@ FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
      Player 1 on the left, Player 2 on the right. Tilt to steer.
   If the screen says "Waiting for the depth camera", check its cable, then press
   Ctrl + Alt + Shift + R.
+  WILD FRUIT (button 3): everyone just walks into the meadow and becomes a fruit; hold still to turn into a rock.
+  It takes about 15-25 seconds to open (the depth camera switches over, and it tests how smoothly this computer
+  can draw the meadow: "Getting the meadow ready…"). Press BACK to return to the menu
+  (about 15 seconds again).
   At closing time: press Alt + F4.
+  Left on all session: every 2 hours the games reload themselves the next time nobody is playing (a few seconds).
+  If they get jittery: health-log.txt in this folder has a line a minute (smoothness, memory, and how fast the
+  computer is running); send it to whoever looks after the games.
 
 FOR THE VOLUNTEER (with the wrist sensors: config.js says controls: "sensors")
   1. Turn on the laptop.
@@ -1316,6 +1481,16 @@ FOR THE VOLUNTEER (with the wrist sensors: config.js says controls: "sensors")
   4. Wait until the screen says "All set!" (about two minutes). Meanwhile the games
      get themselves ready in the background, so they play smoothly from the start.
   At closing time: press Alt + F4, then switch both sensors off.
+
+UPDATING THE STUDIO COMPUTER (from a HeartbeatGames-studio zip)
+  1. If the games are open, press Alt + F4 to close them.
+  2. Right-click the zip > Extract All... > Extract. (Don't open the games from inside the zip.)
+  3. Open the extracted folder: inside is a HeartbeatGames folder. Copy everything INSIDE it into
+     C:\HeartbeatGames, and choose "Replace the files in the destination". Your own files there
+     (UIA.ahk, the Chrome settings, the logs) are kept.
+  4. Check the depth camera is plugged in, then double-click "Start Heartbeat Games" as usual.
+     The version in the corner of the screen should match the zip's name.
+  (Only if the shortcut is missing, or the folder is somewhere new: double-click setup.bat once.)
 
 INSTALLING ON A NEW LAPTOP (once)
   1. Install Google Chrome, and AutoHotkey v2 from https://www.autohotkey.com
@@ -1344,7 +1519,9 @@ WHAT'S IN THE FOLDER
   games\                  one file per game (the game contract is at the top of app.js)
                             fly-together.js (button 1: one or two players),
                             climb-together.js (button 2: one or two players),
-                            (the menu shows just these two)
+                            wild-fruit.js (button 3: opens Wild Fruit, in the wild-fruit folder)
+  wild-fruit\             game 3, Wild Fruit: wild-fruit.html (the game), wild-fruit-lab.html (its Game Lab),
+                            depth-bridge\ (its own depth camera helper; the launcher swaps it in), vendor\ (three.js)
   streamdeck\             pictures for the Stream Deck keys, and how to put them on
   games\lib\flight.js     gameplay shared by the flying games: the valley, wings and nest start
   games\lib\flight3d.js   the 3D world for the flying games: terrain, trees, sky, birds, nest
@@ -1370,8 +1547,9 @@ WHAT'S IN THE FOLDER
   heartbeat-log.txt       the launcher's log (created when it runs)
 
 CONTROLLER BUTTONS (Stream Deck sends Ctrl + Alt + Shift + key)
-  1, 2         open a game        S  start        B  back (twice during a round)
-  With the camera, the number keys work too: 1, 2 open a game, 0 starts, 9 goes back.
+  1, 2, 3      open a game        S  start        B  back (twice during a round)
+  With the camera, the number keys work too: 1, 2, 3 open a game, 0 starts, 9 goes back.
+  (Key 3 on the Stream Deck needs setting up once: see streamdeck\README.txt.)
 
 STAFF SHORTCUTS
   Ctrl + Alt + Shift + R   camera: restart the depth camera helper; sensors: connect a sensor that never connected
@@ -1429,6 +1607,7 @@ Start with AGENTS.md: it's the project's memory, written for AI assistants and p
 - [games/lib/crow.js](games/lib/crow.js): a rigged low-poly crow built in code (glide, flap, bank, land, perch, look, peck, caw)
 - [games/lib/photo-finish.js](games/lib/photo-finish.js): end-of-round freeze → zoom → Polaroid effect
 - [games/climb-together.js](games/climb-together.js): game 2, Climb Together (one or two players climb on the spot as chameleons; freeze to hide from cats and crows)
+- [games/wild-fruit.js](games/wild-fruit.js): game 3, Wild Fruit: opens its own page (wild-fruit/wild-fruit.html), where everyone becomes a walking fruit in a meadow; the launcher swaps in its depth helper (wild-fruit/depth-bridge)
 - [games/lib/climb3d.js](games/lib/climb3d.js): Climb Together's 3D world (bookshelf to giant tree), level data, camouflage rendering
 - [games/lib/chameleon.js](games/lib/chameleon.js), [games/lib/cat.js](games/lib/cat.js): the animals (climb, hide, walk, sit, pounce); their looks are made in Blender ([blender/build_chameleon.py](blender/build_chameleon.py), [blender/build_cat.py](blender/build_cat.py))
 - [games/lib/creature-kit.js](games/lib/creature-kit.js): shared parts for animals made in code: bendy tubes, two-bone legs, the camouflage material
@@ -2007,6 +2186,7 @@ STREAM DECK KEY PICTURES (144 x 144 pixels, the size the Stream Deck app recomme
 
   game-1.png   Fly Together: the two players' colours (orange and purple) with a big 1
   game-2.png   Climb Together: the same colours, with a big 2
+  game-3.png   Wild Fruit: apple red and leaf green, with a big 3
   start.png    green, START
   back.png     red, BACK
 
@@ -2017,7 +2197,13 @@ TO PUT A PICTURE ON A KEY
   4. Clear the key's "Title" box, so no extra words are written over the picture.
   The keys' actions (the Ctrl + Alt + Shift shortcuts) don't change.
 
-The pictures are drawn by Claude Code; ask for a new one when game 3 arrives.
+ADDING THE KEY FOR GAME 3 (Wild Fruit; once)
+  1. In the Stream Deck app, drag a "Hotkey" action (under System) onto an empty key.
+  2. Click in its Hotkey box and press Ctrl + Alt + Shift + 3.
+  3. Set its picture to game-3.png as above, and clear its Title.
+  It works like keys 1 and 2: on the menu it opens Wild Fruit. In Wild Fruit, BACK (or 1 or 2) returns to the menu.
+
+The pictures are drawn by Claude Code; ask for a new one when game 4 arrives.
 ```
 
 ---
@@ -2052,7 +2238,11 @@ window.HG_CONFIG = {
   sampleRate: 416,
 
   // Default length of a game round, in seconds (a game can choose its own).
-  roundSeconds: 30
+  roundSeconds: 30,
+
+  // Left on all session (camera mode): after this many hours the page reloads itself the next time the menu is
+  // showing, clearing anything the browser has built up (0 = never). Wild Fruit has its own: fruit-settings.js.
+  refreshAfterHours: 2
 };
 ```
 
@@ -2130,7 +2320,7 @@ window.HG_CONFIG = {
   .camera-preview { position: fixed; left: 1.2vw; bottom: 1.6vh; width: 24vw; border-radius: 14px; z-index: 6;
                     box-shadow: 0 6px 24px rgba(0,0,0,.35); pointer-events: none; }
   .camera .chips { visibility: hidden; }
-  .camera:has(#menu.active) .camera-preview { top: 2vh; bottom: auto; left: auto; right: 1.5vw; width: 18vw !important; }   /* (on the menu: top right, clear of the tiles) */   /* (the camera picture shows who's playing instead) */
+  .camera:has(#menu.active) .camera-preview { display: none; }   /* (not on the menu, at the designer's request (2.36.2): only during the games) */   /* (the camera picture shows who's playing instead) */
   .tiles { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; align-items: stretch; }
   .tile { border-radius: 28px; padding: 3vh 2vw; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
           background: var(--tile); box-shadow: 0 10px 0 color-mix(in srgb, var(--tile) 65%, #000); }
@@ -2290,7 +2480,7 @@ window.HG_CONFIG = {
 <div class="notice" id="notice" role="status"></div>
 <div class="demo-badge">DEMO: simulated sensors</div>
 <div class="version"><span class="credit">Free and open source under the <a href="LICENSE">MIT License</a>
-  · Built with Claude Code 2.1.341 (model: Claude Opus 5.5) · </span><span id="version"></span></div>
+  · Built with Claude Code 2.1.347 (model: Claude Opus 5.5) · </span><span id="version"></span></div>
 <ol id="log"></ol>
 
 <template id="setupCardTemplate">
@@ -2308,6 +2498,7 @@ window.HG_CONFIG = {
 <!-- Settings, then the system, then the games, then start. -->
 <script src="config.js"></script>
 <script src="js/sensor.js"></script>
+<script src="js/health-report.js"></script>
 <script src="js/app.js"></script>
 <script src="js/keyboard.js"></script>    <!-- keyboard mode (the "play online" version): keys pretend to be the sensors -->
 <!-- Camera mode (?camera): a camera watches the players' arms instead of the sensors -->
@@ -2335,6 +2526,7 @@ window.HG_CONFIG = {
 <script src="games/lib/cat.js"></script>          <!-- the cat -->
 <script src="games/lib/climb3d.js"></script>      <!-- the 3D world for Climb Together -->
 <script src="games/climb-together.js"></script>
+<script src="games/wild-fruit.js"></script>     <!-- button 3: opens Wild Fruit, its own page (wild-fruit/) -->
 <!-- The menu shows two tiles (MENU_SLOTS in js/app.js); a game for button 3 would be added here. -->
 
 
@@ -2419,10 +2611,10 @@ window.HG_CONFIG = {
 // games through the game contract below. Games live in the games/ folder.
 // ============================================================================
 
-const VERSION = "2.35.4";
+const VERSION = "2.36.4";
 const CONFIG = Object.assign({ sensors: { 1: "", 2: "" }, sampleRate: 416, roundSeconds: 30 }, window.HG_CONFIG || {});
 // Keyboard mode (the "play online" version, since 2.30.0): keys instead of sensors (js/keyboard.js), and number
-// keys instead of the Stream Deck: 1 and 2 open the games, 0 is START, 9 is BACK. On when the address has ?keys.
+// keys instead of the Stream Deck: 1, 2 and 3 open the games, 0 is START, 9 is BACK. On when the address has ?keys.
 // (config.js's "controls" picks the studio's way to play; ?sensors, ?keys or ?camera in the address overrides it)
 const ADDRESS = new URLSearchParams(location.search), SENSORS_ASKED = ADDRESS.has("sensors");
 const KEYBOARD = ADDRESS.has("keys") || !SENSORS_ASKED && CONFIG.controls === "keyboard";
@@ -2460,6 +2652,9 @@ const START_KEY = NUMBER_BUTTONS ? "0" : "START", BACK_KEY = NUMBER_BUTTONS ? "9
 //                     what end() returned (e.g. Fly Together's photo). Without it, or if
 //                     it fails, the shell shows the headline and detail.
 //   cleanup(ctx)      optional: stop anything the game started (timers, sounds)
+//   launch()          optional, instead of a round: called when the game's button is pressed (no START screen,
+//                     no round, no update needed). For a game that is its own page, e.g. Wild Fruit
+//                     (games/wild-fruit.js), which swaps over to wild-fruit/wild-fruit.html.
 //   warmUp()          optional: return a list of small steps (functions) that get the game ready in the
 //                     background (build its 3D world, draw it once so the graphics card is prepared). The
 //                     shell runs them one at a time, with pauses, while the sensors connect and on the menu,
@@ -2492,15 +2687,20 @@ const START_KEY = NUMBER_BUTTONS ? "0" : "START", BACK_KEY = NUMBER_BUTTONS ? "9
 const HG = {
   keyboardMode: KEYBOARD,
   cameraMode: CAMERA,
+  playingByCamera: CAMERA,          // (true/false; cameraMode itself becomes camera-mode.js's object when that loads)
   games: [],
   problems: [],
+  titleNote: "",
+  // A note added to the end of the page's title, for the launcher to see (Wild Fruit's " | switch:fruit").
+  setTitleNote(note) { this.titleNote = note; updateTitle(); },
+  showNotice: (text, ms) => showNotice(text, ms),
   registerGame(game) {
     const errors = [];
     if (!game || typeof game !== "object") errors.push("it isn't an object");
     else {
       if (!Number.isInteger(game.key) || game.key < 1 || game.key > 9) errors.push("key must be a whole number from 1 to 9");
       if (!game.name) errors.push("it needs a name");
-      if (typeof game.update !== "function") errors.push("it needs an update(ctx, dt) function");
+      if (typeof game.update !== "function" && typeof game.launch !== "function") errors.push("it needs an update(ctx, dt) function");
       if (game.needs && game.needs !== "motion") errors.push('needs must be "motion" for now');
       if (this.games.some((g) => g.key === game.key)) errors.push("button " + game.key + " is already used by another game");
     }
@@ -2914,7 +3114,7 @@ function tickGame(now, dt) {
 //   1 to 9  open a game         S  start         B  back
 //   F1/F2   connect a player    F3 pairing done  F4 disconnect both
 //   F9      demo mode (simulated sensors)
-// In keyboard mode (online) the plain number keys are the buttons: 1 and 2 open the games, 0 is START,
+// In keyboard mode (online) the plain number keys are the buttons: 1, 2 and 3 open the games, 0 is START,
 // 9 is BACK (and Esc is BACK too). They're turned into the Stream Deck's keys and handled the same way.
 // ============================================================================
 document.addEventListener("keydown", (e) => {
@@ -2947,6 +3147,7 @@ document.addEventListener("keydown", (e) => {
       return;
     }
     if (app.screen === "setup" && !players.some((p) => p.state === "ready")) return;
+    if (game.launch) { game.launch(); return; }       // (a game that is its own page: Wild Fruit)
     openGame(game);
     return;
   }
@@ -3004,12 +3205,12 @@ function log(who, message, isError = false) {
 function updateTitle() {
   if (!players.length) return;
   document.title = "Heartbeat Games | " + players.map((p) => "P" + p.n + ":" + p.state + (p.detail && p.detail !== p.state ? "-" + p.detail : "")).join(" ")
-    + (pageNote ? " | note " + pageNote.n + " " + pageNote.who + " " + pageNote.text : "");
+    + (pageNote ? " | note " + pageNote.n + " " + pageNote.who + " " + pageNote.text : "") + HG.titleNote;
 }
 
 // The menu always shows this many buttons; a number with no game yet shows "Coming soon". (2 since 2.28.0: the two
-// games, each half the screen. A game's menuArt fills its whole tile, with its number in a corner and its name below.)
-const MENU_SLOTS = 2;
+// games, each half the screen; 3 since 2.36.0, with Wild Fruit. A game's menuArt fills its whole tile, with its number in a corner and its name below.)
+const MENU_SLOTS = 3;
 
 function buildMenu() {
   const tiles = document.getElementById("tiles");
@@ -3120,6 +3321,20 @@ HG.start = function () {
   requestAnimationFrame(frame);
   if (NUMBER_BUTTONS) startWithoutSensors();
   warmUpGames();
+  // Left on all session: a health line a minute in health-log.txt, and a quiet reload after a few hours whenever the
+  // menu is showing (js/health-report.js; only when the depth helper serves the page, i.e. camera mode at the studio).
+  HealthReport.start({
+    source: "games",
+    idle: () => app.screen === "menu",
+    refreshAfterHours: CONFIG.refreshAfterHours ?? 2,
+    extra: () => {
+      const cam = HG.cameraMode && HG.cameraMode.tracker ? HG.cameraMode : null;
+      return `showing: ${app.screen}${app.game ? " (" + app.game.name + ", " + (app.phase || "") + ")" : ""}` +
+        (cam ? `, tracker ${Math.round(cam.trackerMs || 0)} ms, people seen ${cam.tracker.people.length}` +
+               (cam.pictureAge != null ? `, camera picture ${cam.pictureAge.toFixed(1)} s old, camera reopened ${cam.cameraReopens}` : "") +
+               (cam.depth && cam.depth.age != null ? `, depth map ${Math.round(cam.depth.age)} ms old` : "") : "");
+    }
+  });
 };
 
 // Keyboard mode (keys pretend to be the sensors, js/keyboard.js) and camera mode (a camera watches the players' arms,
@@ -3129,8 +3344,11 @@ function startWithoutSensors() {
   if (CAMERA) HG.cameraMode.start(players, new URLSearchParams(location.search).get("camera"));
   else HG.keys.start(players);
   document.querySelectorAll(".key").forEach((k) => { if (k.textContent === "START") k.textContent = START_KEY; });
-  document.querySelector("#menu .sub").textContent = CAMERA ? "Press 1 or 2 to pick a game. Then hold your arms out like wings to join in!"
-    : "Press 1 or 2 on your keyboard to pick a game.";
+  // ("1, 2 or 3": the games' numbers, so a new game is named here by itself. Joining is explained on each game's START
+  // screen: arms out like wings for Fly and Climb; Wild Fruit just needs you to walk in.)
+  const keys = HG.games.map((g) => g.key), numbers = keys.length > 1 ? keys.slice(0, -1).join(", ") + " or " + keys[keys.length - 1] : String(keys[0] || 1);
+  document.querySelector("#menu .sub").textContent = CAMERA ? "Press " + numbers + " to pick a game!"
+    : "Press " + numbers + " on your keyboard to pick a game.";
   show("menu");
   if (KEYBOARD && matchMedia("(hover: none)").matches) showNotice("These games are played with a keyboard: try them on a computer.", 12000);
 }
@@ -3228,7 +3446,8 @@ HG.keys = (function () {
 // front, and ignore people outside the play zone: see js/depth-source.js. Without it, the colour camera alone.
 //
 // Turned on by ?camera in the page's address (camera.html adds it). ?camera=<part of a camera's
-// name> picks a camera (and skips the depth helper); ?camera=pretend plays made-up players instead (for testing).
+// name> picks a camera (and skips the depth helper); ?camera=pretend plays made-up players instead (for testing;
+// ?camera=pretend-climb: made-up players for Climb Together).
 // Only skeleton points are used: no picture of anyone is stored or sent anywhere. The tracker's
 // files are kept in js/vendor/mediapipe/; they load from there when the page comes from a web address (the depth
 // helper serves it at http://localhost:8791, so no internet is needed), else from the internet.
@@ -3240,14 +3459,18 @@ HG.cameraMode = (function () {
   let video = null, finder = null, tracker = null, pretend = null, canvas = null, status = "", depth = null;
   let trackerTime = 0, frameTime = 16, players = [], lastTime = 0, lastVideoTime = -1, bodies = [], idleLeftover = 0, started = 0;
 
+  let cameraWanted = null, lastPictureAt = 0, reopening = false, cameraReopens = 0;
   async function start(gamePlayers, wanted) {
+    cameraWanted = wanted;
     players = gamePlayers;
     for (const p of players) { p.rate = S.sensorRate; p.setStep("ready"); p.setState("ready"); }
     tracker = new PlayerTracker(S);
     makePreview();
     started = performance.now();
     requestAnimationFrame(frame);
-    if (wanted === "pretend") { pretend = new PretendPeople(); status = "Pretend players (no camera)"; return; }
+    if (wanted && wanted.startsWith("pretend")) {                // (?camera=pretend-climb: pretend climbers)
+      pretend = new PretendPeople(wanted === "pretend-climb" ? "climb" : "fly"); status = "Pretend players (no camera)"; return;
+    }
     // The depth helper, if it's running (unless a particular camera was asked for)
     if (!wanted || wanted === "1" || wanted === "depth") {          // (?camera=colour: skip the depth helper)
       status = "Looking for the depth helper…";
@@ -3312,14 +3535,31 @@ HG.cameraMode = (function () {
     return v;
   }
 
+  // The camera watchdog (since 2.36.4): the games are left on all session, and a camera picture can freeze (a USB hiccup,
+  // the camera resetting), leaving nobody able to join. If the picture hasn't changed for 5 seconds, or the camera says it
+  // has stopped, open it again.
+  function watchCamera(now) {
+    if (!lastPictureAt) lastPictureAt = now;
+    const track = video.srcObject && video.srcObject.getVideoTracks()[0];
+    const ended = !track || track.readyState === "ended";
+    if (reopening || !(ended || now - lastPictureAt > 5000)) return;
+    reopening = true; cameraReopens++;
+    console.warn("[heartbeat] camera mode: opening the camera again (" + (ended ? "it stopped" : "its picture froze") + ")");
+    if (video.srcObject) for (const t of video.srcObject.getTracks()) t.stop();
+    openCamera(cameraWanted).then((v) => { video = v; }).catch((error) => console.warn("[heartbeat] the camera didn't open again:", error))
+      .finally(() => { lastPictureAt = performance.now(); reopening = false; });
+  }
+
   // Each frame: find skeletons (once per new camera picture), follow who's who, feed the pretend sensors.
   function frame(now) {
     const dt = Math.min(0.1, (now - (lastTime || now)) / 1000); lastTime = now;
     frameTime += (dt * 1000 - frameTime) * 0.1;                            // (the game's frame time, smoothed: for showDelay)
     let aspect = 16 / 9;
     if (pretend) bodies = pretend.poses((now - started) / 1000);
-    else if (finder && video && video.currentTime !== lastVideoTime) {
+    else if (finder && video) watchCamera(now);
+    if (!pretend && finder && video && video.currentTime !== lastVideoTime) {
       lastVideoTime = video.currentTime;
+      lastPictureAt = now;
       const started = performance.now();
       bodies = finder.detect(video, now);
       if (depth) bodies = depth.assign(bodies);                            // (who's who, who's in front: depth-source.js)
@@ -3415,7 +3655,9 @@ HG.cameraMode = (function () {
     }
   }
 
-  return { start, get tracker() { return tracker; }, get depth() { return depth; }, get video() { return video; } };
+  return { start, get tracker() { return tracker; }, get depth() { return depth; }, get video() { return video; }, get pretend() { return pretend; },
+    get trackerMs() { return trackerTime; }, get cameraReopens() { return cameraReopens; },
+    get pictureAge() { return lastPictureAt ? (performance.now() - lastPictureAt) / 1000 : null; } };
 })();
 ```
 
@@ -3586,6 +3828,8 @@ window.POSE_SETTINGS = {
   tiltSmoothing: 0.3,             // 0-1: lower = smoother but slower to react
   climbThreshold: 1.0,            // hand speed (shoulder widths per second) that counts as climbing
   climbSmoothing: 0.15,           // 0-1: lower = smoother
+  climbLeanGain: 2.5,             // climbing, steering: the hips-to-hands lean is multiplied by this (a sideways reach of a
+                                  // few degrees should steer; the games learn each player's "left" anyway)
   flapThreshold: 1.5,             // both hands moving up and down together this fast = a flap
 
   // ---- The pretend wrist sensor (what the games receive, as from a real Polar sensor) ----
@@ -3595,7 +3839,7 @@ window.POSE_SETTINGS = {
   idleNoise: 3,                   // a free player spot sends "a sensor lying on a table" (the games leave it out)
 
   // ---- The little camera picture in the corner ----
-  showDelay: true,                // (on while testing; set false for the public) true (or "&delay" in the page's address) = show how old the camera picture is when the
+  showDelay: false,               // (true while testing delay) true (or "&delay" in the page's address) = show how old the camera picture is when the
                                   // game uses it, and the game's frame time, on the little picture (for checking delay)
   previewWidth: 0.24,             // its width, as a share of the screen's width
   showCameraPicture: true,        // false = stick figures only, on a dark background (no picture of anyone shown)
@@ -3707,7 +3951,8 @@ class PoseFinder {
 //   armsOut   holding both arms out sideways like a bird (also the "join" pose)
 //   tilt      leaning like a bird banking: degrees, + = leaning LEFT (left hand lower).
 //             Same sign as the Heartbeat Games' keyboard mode (A / ← = left = +).
-//             With arms out it follows the wrist-to-wrist line; otherwise the shoulders.
+//             With arms out it follows the wrist-to-wrist line; with hands up (climbing), the line from the
+//             middle of the hips to the middle of the hands (leaning and reaching to one side); otherwise the shoulders.
 //   climbing  hands above the shoulders, reaching up one after the other
 //   flapping  arms out, both hands going up and down together
 //
@@ -3764,6 +4009,19 @@ class BodyControls {
     const from = this.armsOut ? rightWrist : rightShoulder;
     const to = this.armsOut ? leftWrist : leftShoulder;
     let rawTilt = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+    // (Hands up, as when climbing: the shoulders rock as each arm reaches, so use the line from the hips up to the
+    // hands instead: leaning or reaching to the left tips it toward the person's left. Same sign: + = left.)
+    const handsUpNow = wristsSeen && (shoulderY - leftWrist.y) / width > 0.3 && (shoulderY - rightWrist.y) / width > 0.3;
+    if (handsUpNow && !this.armsOut) {
+      const leftHip = at(BODY.leftHip), rightHip = at(BODY.rightHip);
+      const base = leftHip.v > 0.3 && rightHip.v > 0.3
+        ? { x: (leftHip.x + rightHip.x) / 2, y: (leftHip.y + rightHip.y) / 2 }
+        : { x: (leftShoulder.x + rightShoulder.x) / 2, y: shoulderY + width };
+      const hands = { x: (leftWrist.x + rightWrist.x) / 2, y: (leftWrist.y + rightWrist.y) / 2 };
+      // (the person's left is toward the picture's left shoulder point: which way that is in x depends on the picture)
+      const leftward = Math.sign(leftShoulder.x - rightShoulder.x) || 1;
+      rawTilt = (Math.atan2((hands.x - base.x) * leftward, base.y - hands.y) * 180) / Math.PI * s.climbLeanGain;
+    }
     rawTilt = Math.max(-s.tiltMaxDegrees, Math.min(s.tiltMaxDegrees, rawTilt));
     this.tilt += (rawTilt - this.tilt) * s.tiltSmoothing;
 
@@ -3975,17 +4233,28 @@ class PlayerTracker {
 // Games' camera mode. Both are MIT-licensed JUMP projects. A fix here may be worth making there too.)
 
 class PretendPeople {
-  constructor() {
+  // game: "fly" (Fly Together, ?camera=pretend) or "climb" (Climb Together, ?camera=pretend-climb)
+  constructor(game = "fly") {
     // A short "script" for each player: [seconds, what they do]
-    // (In the Heartbeat Games: a Fly Together round. Stand, hold wings out level (joins, and the nest's first
-    // step), lean left (the nest's second step), level again (3, 2, 1), then fly, banking both ways. The plans repeat.)
-    this.scripts = [
+    // Fly Together: stand, hold wings out level (joins, and the nest's first step), lean left (the nest's second
+    // step), level again (3, 2, 1), then fly, banking both ways. The plans repeat.
+    // Climb Together: arms out to join, then (from about 7 s, when a test presses Start) the escape's checklist:
+    // hands up and still, climb on the spot, climb to the left, climb to the right, freeze; then climb, stopping now
+    // and then to freeze (for the cat and the crow), and steering both ways.
+    // (Long steps: a test browser without a graphics card can run the game at half speed.)
+    const climb = [[2, "still"], [3, "level"], [2, "still"], [10, "handsup"], [12, "climb"], [12, "climbleft"], [12, "climbright"],
+      [8, "handsup"], [16, "climb"], [5, "handsup"], [10, "climbleft"], [5, "handsup"], [10, "climbright"], [5, "handsup"], [60, "climb"]];
+    this.scripts = game === "climb" ? [
+      { x: 0.4, scale: 0.09, plan: climb },
+      { x: 0.6, scale: 0.085, plan: climb }
+    ] : [
       { x: 0.3, scale: 0.09, plan: [[2, "still"], [6, "level"], [5, "left"], [8, "level"], [60, "fly"]] },
       { x: 0.7, scale: 0.085, plan: [[2.5, "still"], [5.5, "level"], [5, "left"], [8, "level"], [60, "fly"]] }
     ];
   }
 
   poses(t) {
+    this.now = this.actionAt(this.scripts[0].plan, t).name;      // (what Player 1 is doing: for tests)
     const bodies = [];
     this.scripts.forEach((script, i) => {
       const action = this.actionAt(script.plan, t);
@@ -4050,11 +4319,17 @@ function makeSkeleton({ cx, shoulderY, scale: s, action, time, speed }) {
     const flap = 0.15 * Math.sin(time * 6);
     leftWrist = [0.5 + reach * Math.cos(lean), reach * Math.sin(lean) + flap];
     rightWrist = [-0.5 - reach * Math.cos(lean), -reach * Math.sin(lean) + flap];
-  } else if (action === "climb") {
-    // hands up, reaching one after the other
+  } else if (action === "climb" || action === "climbleft" || action === "climbright") {
+    // hands up, reaching one after the other; to one side: reaching that way and leaning a little
     const phase = time * 2 * Math.PI * 1.1 * speed;
-    leftWrist = [0.35, -(1.2 + 0.45 * Math.sin(phase))];
-    rightWrist = [-0.35, -(1.2 + 0.45 * Math.sin(phase + Math.PI))];
+    const side = action === "climbleft" ? 0.45 : action === "climbright" ? -0.45 : 0;   // + = the person's left
+    leftWrist = [0.35 + side, -(1.2 + 0.45 * Math.sin(phase))];
+    rightWrist = [-0.35 + side, -(1.2 + 0.45 * Math.sin(phase + Math.PI))];
+    for (const i of [0, 11, 12]) points[i] = { ...points[i], x: points[i].x + side * 0.3 * s };
+  } else if (action === "handsup") {
+    // hands up and still (the escape's first step, and freezing to hide)
+    leftWrist = [0.35, -1.2];
+    rightWrist = [-0.35, -1.2];
   } else {
     // arms down by their sides
     leftWrist = [0.6, 1.4];
@@ -4204,6 +4479,7 @@ sys.stderr = sys.stdout
 import settings
 from astra import Astra
 from people import PeopleFinder
+import health_log
 
 latest = {"packet": None, "number": 0}           # the newest message, shared with the WebSocket side
 new_packet = None                                 # an asyncio.Event, set when a new message is ready
@@ -4269,6 +4545,16 @@ class QuietFiles(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):                 # (no line printed for every file)
         pass
 
+    # The games page and Wild Fruit send a health line once a minute (health_log.py): written to health-log.txt.
+    def do_POST(self):
+        if self.path != "/health":
+            self.send_error(404); return
+        length = min(int(self.headers.get("Content-Length") or 0), 4000)
+        text = self.rfile.read(length).decode("utf-8", "replace")
+        source, _, rest = text.partition(":")
+        health_log.write(source[:12] or "page", rest)
+        self.send_response(204); self.end_headers()
+
 
 def run_games_server():
     handler = functools.partial(QuietFiles, directory=GAMES_FOLDER)
@@ -4310,6 +4596,7 @@ def main():
     args = options.parse_args()
 
     global finder
+    health_log.start("helper")
     if args.serve_only:                           # (the colour camera alone: Chrome reads it; we only serve the games)
         threading.Thread(target=run_games_server, daemon=True).start()
         print(f"Serving the games only (no depth): http://localhost:{settings.GAMES_PORT}/heartbeat-games.html?camera=colour", flush=True)
@@ -4349,6 +4636,7 @@ def main():
             frames += 1
             if time.time() - rate_time > 1:
                 fps, frames, rate_time = frames / (time.time() - rate_time), 0, time.time()
+                health_log.stats["depth pictures a second"] = round(fps)
             info = {"t": time.time(), "captured": captured, "width": camera.size[0], "height": camera.size[1],
                     "labelWidth": finder.w, "labelHeight": finder.h, "people": people,
                     "cameraHeight": finder.camera_height(), "fps": round(fps, 1)}
@@ -7458,6 +7746,178 @@ HG.glow = (function () {
     };
   }
   return { make };
+})();
+```
+
+---
+
+## File: games/wild-fruit.js
+
+```js
+// wild-fruit.js — button 3: Wild Fruit. Everyone in front of the screen becomes a walking fruit in a sunny meadow;
+// hold still and your fruit turns into a rock. It isn't a round-based game like the other two: it's its own page
+// (wild-fruit/wild-fruit.html, made in JUMP's Detection Games project), with its own depth helper
+// (wild-fruit/depth-bridge), because it uses the depth camera differently (a bigger play zone, the room's furniture).
+//
+// So instead of the usual START screen and round, `launch()` swaps over to it (app.js calls launch() for a game that
+// has one, instead of opening its START screen):
+//   - camera mode at the studio: lets go of the colour camera, then asks the launcher (heartbeat-launcher.ahk) to swap
+//     depth helpers by adding "switch:fruit" to the page's title (the launcher watches the title); when Wild Fruit's
+//     helper answers, the page goes there. BACK in Wild Fruit swaps back (wild-fruit/fruit/heartbeat-door.js).
+//   - anywhere else (keyboard mode online, the wrist sensors): opens Wild Fruit straight away with pretend people.
+
+(function () {
+  const FRUIT_PAGE = "wild-fruit/wild-fruit.html";
+  const FRUIT_HELPER = "http://localhost:8793/";      // Wild Fruit's depth helper serves this folder here
+  const GIVE_UP_SECONDS = 40;                          // no launcher to swap helpers (opened by hand)? Say so after this
+
+  // Let go of the colour camera, so Wild Fruit's helper can read the camera's calibration as it starts.
+  function releaseCamera() {
+    for (const video of document.querySelectorAll("video")) {
+      if (video.srcObject) for (const track of video.srcObject.getTracks()) track.stop();
+    }
+  }
+
+  let opening = false;
+  async function launch() {
+    if (opening) return;
+    opening = true;
+    const back = location.href;
+    if (!HG.playingByCamera) {                         // (no depth camera here: pretend people play)
+      location.href = FRUIT_PAGE + "?demo&back=" + encodeURIComponent(back);
+      return;
+    }
+    HG.showNotice("Opening Wild Fruit…", GIVE_UP_SECONDS * 1000);
+    releaseCamera();
+    HG.setTitleNote(" | switch:fruit");               // (added to the page's title: the launcher sees it)
+    const started = performance.now();
+    while (performance.now() - started < GIVE_UP_SECONDS * 1000) {
+      try {
+        await fetch(FRUIT_HELPER + FRUIT_PAGE, { mode: "no-cors", cache: "no-store" });
+        location.href = FRUIT_HELPER + FRUIT_PAGE + "?swap&back=" + encodeURIComponent(back);
+        return;
+      } catch (error) { /* Wild Fruit's helper isn't answering yet */ }
+      await new Promise((resolve) => setTimeout(resolve, 700));
+    }
+    // Nobody swapped the helpers (the launcher isn't running): start again as we were
+    HG.setTitleNote("");
+    HG.showNotice("Wild Fruit didn't start: open the games with the Start Heartbeat Games shortcut.", 6000);
+    setTimeout(() => location.reload(), 6000);
+  }
+
+  HG.registerGame({
+    key: 3,
+    name: "Wild Fruit",
+    icon: "🍎",
+    colour: "#e0533d",                                 // apple red (Fly Together is purple, Climb Together green)
+    menuArt: "games/art/wild-fruit-menu.jpg",
+    howTo: "Walk into the meadow to become a fruit. Hold still and you turn into a rock!",
+    launch
+  });
+})();
+```
+
+---
+
+## File: wild-fruit/depth-bridge/README.md
+
+```markdown
+# Wild Fruit's depth helper (Orbbec Astra 2)
+
+A small program that lets **Wild Fruit** (`../wild-fruit.html`) use the **Orbbec Astra 2**'s depth camera. The depth
+camera measures where each person stands and how tall they are, where the real floor is, and which still things
+(tables, chairs) are in the room, so the game can turn people into fruit and furniture into rocks.
+
+It's a version of the Heartbeat Games' own helper (`../../tools/depth-bridge`), first made for JUMP's Detection Games
+project, with a bigger play zone (out to 10 m), the room's furniture (`things`) and its own ports (8792 / 8793), so
+it never mixes up with the Heartbeat Games' helper (8790 / 8791). Only one program can use the camera at a time.
+
+## At the studio: nothing to do
+
+The launcher (`heartbeat-launcher.ahk`, the "Start Heartbeat Games" shortcut) does it all. When someone picks
+**Wild Fruit** (button 3) on the menu, the page asks the launcher to swap helpers: it stops the Heartbeat Games'
+helper, starts this one, and Wild Fruit opens. **BACK** swaps them back and the menu returns. It uses the Heartbeat
+Games' own Python (`../../tools/depth-bridge/python`).
+
+## By hand (testing)
+
+1. Close the Heartbeat Games (or stop their helper), so the camera is free.
+2. Double-click **`start-depth-helper.bat`** here and leave its window open.
+3. Open **http://localhost:8793/wild-fruit/wild-fruit.html** in Chrome.
+
+Options (add them after `depth_bridge.py` in the .bat file): `--show` (a window of the play zone and the people
+found), `--pretend` (two made-up people, no camera), `--serve-only` (just serve the pages).
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `depth_bridge.py` | starts everything: the WebSocket the game reads (ws://localhost:8792), the web server for the pages (http://localhost:8793, the whole Heartbeat Games folder), and the camera loop |
+| `astra.py` | the camera: depth pictures, and the calibration (read once at the start; kept in `camera-calibration.json`; the Heartbeat Games' saved numbers are used if this helper has none yet) |
+| `people.py` | finds the floor, the people in the play zone and the still things |
+| `settings.py` | every setting: the play zone, how still is "furniture", the ports |
+| `start-depth-helper.bat` | starts it by hand, with the right Python |
+```
+
+---
+
+## File: wild-fruit/fruit/heartbeat-door.js
+
+```js
+// heartbeat-door.js — the way back from Wild Fruit to the Heartbeat Games menu (Wild Fruit is game 3 there).
+//
+// The Heartbeat Games menu opens Wild Fruit with  ?back=<the menu's address>  (and  &swap  at the studio, where the
+// launcher must swap depth helpers: only one program can use the depth camera at a time). Then:
+//   - the page's title starts "Heartbeat Games | P1:" like the games', so the launcher still knows its window
+//     (for Alt + F4 and its other shortcuts);
+//   - BACK (the Stream Deck's Ctrl + Alt + Shift + B, or 9 or Esc on the keyboard), or a game button (1 or 2), goes
+//     back: it lets go of the colour camera, asks the launcher to swap helpers by adding "switch:games" to the
+//     title, waits until the Heartbeat Games' helper answers, then opens the menu again.
+// Opened on its own (no ?back), this does nothing.
+
+(function heartbeatDoor() {
+  const query = new URLSearchParams(location.search);
+  const back = query.get("back");
+  if (!back) return;
+  const swap = query.has("swap");
+  const baseTitle = "Heartbeat Games | P1:wildfruit | Wild Fruit";
+  document.title = baseTitle;
+  let leaving = false;
+
+  // Let go of the colour camera, so the Heartbeat Games' helper can read the camera's calibration as it starts.
+  function releaseCamera() {
+    for (const video of document.querySelectorAll("video")) {
+      if (video.srcObject) for (const track of video.srcObject.getTracks()) track.stop();
+    }
+  }
+
+  async function goBack() {
+    if (leaving) return;
+    leaving = true;
+    const message = document.getElementById("message");
+    if (message) { message.textContent = "Back to the Heartbeat Games…"; message.classList.add("visible"); }
+    if (!swap) { location.href = back; return; }
+    releaseCamera();
+    document.title = baseTitle + " | switch:games";
+    // wait for the Heartbeat Games' helper (it serves the menu's page) to answer, then go
+    const started = performance.now();
+    for (;;) {
+      try {
+        await fetch(back, { mode: "no-cors", cache: "no-store" });
+        if (performance.now() - started > 1500) break;    // (give the launcher a moment to stop this game's helper first)
+      } catch (error) { /* not answering yet */ }
+      await new Promise((resolve) => setTimeout(resolve, 700));
+    }
+    location.href = back;
+  }
+
+  window.addEventListener("keydown", (event) => {
+    const studioButton = event.ctrlKey && event.altKey && event.shiftKey && /^(KeyB|Digit[1-2])$/.test(event.code);
+    const plainKey = !event.ctrlKey && !event.altKey && !event.metaKey && /^(Escape|Digit9|Numpad9|Digit[1-2])$/.test(event.code);
+    if (!studioButton && !plainKey) return;
+    event.preventDefault();
+    goBack();
+  });
 })();
 ```
 
@@ -12961,6 +13421,9 @@ The shape and colour numbers are at the top of the build script.
 ;      tracker loads from this folder, with no internet) in Chrome, full screen, in its own profile
 ;   (If the helper can't start, e.g. the camera isn't plugged in, the games open anyway and wait for it:
 ;   plug it in and press Ctrl + Alt + Shift + R.)
+;   3. Wild Fruit (button 3) uses the camera differently, with its own helper (wild-fruit\depth-bridge). Only one
+;      program can use the camera, so when the page's title says "switch:fruit" (Wild Fruit was picked), it stops
+;      the games' helper and starts Wild Fruit's; "switch:games" (BACK in Wild Fruit) swaps them back.
 ;
 ; SENSORS (controls: "sensors"): the Polar wrist sensors, over Bluetooth:
 ;   1. Opens heartbeat-games.html in Chrome, full screen, in its own profile
@@ -13023,6 +13486,8 @@ HIDE_SYSTEM_WINDOWS := true        ; keep the Pairing and Settings windows out o
 HELPER_DIR := A_ScriptDir "\tools\depth-bridge"   ; camera: the depth helper
 HELPER_URL := "http://localhost:8791/heartbeat-games.html"   ; ...where it serves the games once it's running (no internet needed)
 HELPER_WAIT := 25000               ; camera: longest wait (ms) for the depth helper to start (the camera takes a few seconds)
+FRUIT_DIR := A_ScriptDir "\wild-fruit\depth-bridge"   ; camera: Wild Fruit's own depth helper (game 3)
+FRUIT_URL := "http://localhost:8793/wild-fruit/wild-fruit.html"   ; ...where it serves Wild Fruit once it's running
 ; ---------------------------------------------------------------------------
 
 ; Windows hides its pairing prompt from scripts without administrator rights.
@@ -13036,6 +13501,7 @@ SetTitleMatchMode(2)
 PLAYER_SENSOR := Map()             ; player number -> sensor ID, filled from config.js
 APPROVED_SENSORS := CAMERA ? [] : ReadSensorIds()
 helperPid := 0                     ; camera: the depth helper's process, once started
+activeHelper := "games"            ; camera: which helper should be running: "games" or "fruit" (Wild Fruit)
 splashWindow := 0, splashText := 0, splashBar := 0   ; camera: the loading window (ShowSplash), while it's up
 paused := false
 connectingNow := false             ; true while the page reports a player connecting
@@ -13058,6 +13524,10 @@ if !CAMERA {                       ; (the camera needs no pairing popups watched
 }
 OnExit((*) => StopDepthHelper())
 StartGames()
+if CAMERA {
+    SetTimer(WatchForWildFruit, 500)
+    SetTimer(KeepGamesInFront, 2000)
+}
 
 ; ============================================================================
 ; Settings from config.js
@@ -13140,6 +13610,7 @@ StartGames() {
             ShowSplash("Ready!", 100)
             Sleep(600)
             HideSplash()
+            ActivateGames()                          ; (so the Stream Deck's keys reach the games: see KeepGamesInFront)
         } else
             Sleep(2500)
     }
@@ -13161,7 +13632,14 @@ StartDepthHelper() {
     python := HELPER_DIR "\python\python.exe"
     if !FileExist(python)
         python := HELPER_DIR "\.venv\Scripts\python.exe"
-    if FileExist(python) {
+    if (activeHelper = "fruit") {                     ; Wild Fruit's helper (same Python), always with depth
+        if !FileExist(python) {
+            WriteLog("Camera: Wild Fruit's helper can't start: the depth helper's Python isn't set up yet")
+            return false
+        }
+        Run('"' python '" depth_bridge.py', FRUIT_DIR, "Hide", &helperPid)
+        WriteLog("Camera: started Wild Fruit's depth helper")
+    } else if FileExist(python) {
         Run('"' python '" depth_bridge.py' (DEPTH ? "" : " --serve-only"), HELPER_DIR, "Hide", &helperPid)
         WriteLog("Camera: started the depth helper" (DEPTH ? "" : " (serving the games only: colour camera alone, no depth)"))
     } else {
@@ -13212,12 +13690,12 @@ HideSplash() {
     }
 }
 
-; Is the depth helper answering? (It serves the games page once it's running.)
+; Is the depth helper answering? (It serves the games page once it's running; Wild Fruit's serves Wild Fruit.)
 HelperUp() {
     try {
         http := ComObject("WinHttp.WinHttpRequest.5.1")
         http.SetTimeouts(1000, 1000, 2000, 2000)       ; (patient: it can be busy for a moment while the camera starts)
-        http.Open("GET", HELPER_URL, false)
+        http.Open("GET", activeHelper = "fruit" ? FRUIT_URL : HELPER_URL, false)
         http.Send()
         return true
     } catch {
@@ -13234,6 +13712,47 @@ StopDepthHelper() {
         }
     }
     helperPid := 0
+}
+
+; Wild Fruit (game 3) asks for its own helper by adding "switch:fruit" to the page's title, and "switch:games" on its
+; way back to the menu (games\wild-fruit.js, wild-fruit\fruit\heartbeat-door.js). The page has already let go of the
+; colour camera, so the new helper can read the camera's calibration; the page opens once the new helper answers.
+WatchForWildFruit() {
+    global activeHelper
+    static busy := false
+    if busy || !(w := GamesWindow())
+        return
+    try title := WinGetTitle(w)
+    catch
+        return
+    want := InStr(title, "switch:fruit") ? "fruit" : InStr(title, "switch:games") ? "games" : ""
+    if (want = "" || want = activeHelper)
+        return
+    busy := true
+    WriteLog("Camera: switching the depth camera to " (want = "fruit" ? "Wild Fruit" : "the Heartbeat Games"))
+    StopDepthHelper()
+    Sleep(1500)                                       ; (let the camera go)
+    activeHelper := want
+    StartDepthHelper()
+    HideSplash()
+    ActivateGames()
+    busy := false
+}
+
+; The Stream Deck types its keys into whichever window has the keyboard, so the games window must have it. With the
+; wrist sensors the launcher brought it to the front each time it connected a sensor; with the camera nothing did, and
+; the Stream Deck didn't work in the studio (2.36.1). So every 2 seconds: if the games window isn't in front, and what is
+; in front is only the desktop, the taskbar or nothing (not a program someone is using), bring the games back to the front.
+KeepGamesInFront() {
+    if !(w := GamesWindow()) || WinActive(w)
+        return
+    front := WinExist("A")
+    cls := ""
+    try cls := front ? WinGetClass(front) : ""
+    if (!front || cls = "Progman" || cls = "WorkerW" || cls = "Shell_TrayWnd" || cls = "Shell_SecondaryTrayWnd" || cls = "AutoHotkeyGUI") {
+        WriteLog("Bringing the games window to the front (it didn't have the keyboard" (cls ? ": " cls : "") ")")
+        ActivateGames()
+    }
 }
 
 ; Ctrl + Alt + Shift + R in camera mode: start the helper again (the games reconnect to it by themselves).
@@ -15311,6 +15830,7 @@ const ORDER = [
   "js/depth-source.js", "js/pose/pose-settings.js", "js/pose/pose-finder.js", "js/pose/pose-controls.js", "js/pose/player-tracker.js", "js/pose/pretend-people.js",
   "tools/depth-bridge/README.md", "tools/depth-bridge/depth_bridge.py", "tools/depth-bridge/people.py", "tools/depth-bridge/astra.py", "tools/depth-bridge/settings.py", "js/sensor.js",
   "games/fly-together.js", "games/lib/flight.js", "games/lib/flight3d.js", "games/lib/crow.js", "games/lib/photo-finish.js", "games/lib/glow.js",
+  "games/wild-fruit.js", "wild-fruit/depth-bridge/README.md", "wild-fruit/fruit/heartbeat-door.js",
   "games/climb-together.js", "games/lib/climb3d.js", "games/lib/chameleon.js", "games/lib/cat.js", "games/lib/creature-kit.js",
   "blender/build_crow.py", "blender/export_crow.py", "tools/crow-skeleton.cjs",
   "blender/build_chameleon.py", "blender/export_chameleon.py", "tools/chameleon-skeleton.cjs", "storyboards/chameleon-model/README.md",
@@ -15323,7 +15843,7 @@ const ORDER = [
 // Never included: generated, private, third-party or too large to be useful.
 const SKIP_DIRS = ["node_modules", "chrome-profile", "test-output", ".git", "unpublished", "references", "archive",
   "third-party", ".venv", "Log", "mediapipe", "python"];   // (Orbbec's SDK, the depth helper's Python environment and the SDK's logs: not ours)
-const SKIP_FILES = [OUT, "UIA.ahk", "three.min.js", "heartbeat-log.txt", "package.json", "package-lock.json", "CLAUDE.md"];
+const SKIP_FILES = [OUT, "UIA.ahk", "three.min.js", "three.module.js", "OrbitControls.js", "heartbeat-log.txt", "package.json", "package-lock.json", "CLAUDE.md"];
 // Listed by name only, to keep the bundle small enough for most AI tools: the sensor
 // troubleshooting pages and old helper scripts, and the animals' generated model data.
 const LIST_ONLY = (f) => (/^tools\/.*\.(html|ahk)$/i.test(f) && f !== "tools/Game-Lab.html")
@@ -16068,6 +16588,92 @@ HG.registerGame({
 
 ---
 
+## File: js/health-report.js
+
+```js
+// ============================================================================
+// health-report.js: for games left on all session (camera mode, where the depth helper serves the page).
+// ----------------------------------------------------------------------------
+// 1. A health line once a minute, written by the helper into health-log.txt in the HeartbeatGames folder (see
+//    tools/depth-bridge/health_log.py, which also logs the computer's own numbers): how smoothly frames came (the
+//    typical frame, how many were late, the worst), memory, and whatever the page adds (quality, counts, tracker speed).
+//    If the games get jittery after hours, the log shows what changed, and when.
+// 2. A quiet refresh: after refreshAfterHours, the page reloads itself the next time nobody is playing (for a whole
+//    minute), clearing anything Chrome has built up over the hours. (Wild Fruit then re-tests its quality levels.)
+// Used by heartbeat-games.html (js/app.js starts it) and wild-fruit/wild-fruit.html (fruit-main.js starts it).
+// Does nothing when the page is opened straight from the folder (file://: there's no helper to write the log).
+// ============================================================================
+
+window.HealthReport = {
+  // source: a short name for the log ("games", "wild fruit"); extra(): more to say (text); idle(): true when nobody is
+  // playing; refreshAfterHours: 0 = never refresh.
+  start({ source, extra = () => "", idle = () => false, refreshAfterHours = 2 }) {
+    if (!/^https?:$/.test(location.protocol)) return;
+    const openedAt = performance.now();
+    let times = [], last = 0, idleSince = null;
+    const tick = (now) => {
+      if (last && now - last < 5000) times.push(now - last);    // (a page hidden for a while isn't a slow frame)
+      last = now;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    const send = (text) => fetch("/health", { method: "POST", body: `${source}: ${text}`, keepalive: true }).catch(() => {});
+
+    setInterval(() => {
+      const sorted = times.slice().sort((a, b) => a - b);
+      times = [];
+      const n = sorted.length;
+      const typical = n ? sorted[Math.floor(n / 2)] : 0;
+      const late = n ? sorted.filter((t) => t > Math.max(25, typical * 1.5)).length / n : 0;
+      const memory = performance.memory ? `, memory ${Math.round(performance.memory.usedJSHeapSize / 1e6)} MB` : "";
+      const hours = ((performance.now() - openedAt) / 3.6e6).toFixed(1);
+      let more = "";
+      try { more = extra(); } catch (error) { more = "(" + error.message + ")"; }
+      send(`open ${hours} h; frames ${Math.round(n / 60)} a second, typical ${typical.toFixed(1)} ms, late ${Math.round(late * 100)}%, ` +
+           `worst ${n ? sorted[n - 1].toFixed(0) : 0} ms${memory}${more ? "; " + more : ""}`);
+    }, 60000);
+
+    if (refreshAfterHours > 0) {
+      setInterval(() => {
+        let nobody = false;
+        try { nobody = idle(); } catch (error) { nobody = false; }
+        idleSince = nobody ? idleSince || performance.now() : null;
+        const due = performance.now() - openedAt > refreshAfterHours * 3.6e6;
+        if (due && idleSince && performance.now() - idleSince > 60000) {
+          send(`quiet refresh after ${refreshAfterHours} hours (nobody playing)`);
+          setTimeout(() => location.reload(), 500);
+        }
+      }, 5000);
+    }
+  }
+};
+```
+
+---
+
+## File: storyboards/wild-fruit/README.md
+
+```markdown
+# Wild Fruit storyboards
+
+The designer's whiteboard drawings for Wild Fruit (game 3), photographed on 2026-12-16 and brought over from JUMP's Detection
+Games project (`concepts/`), where the game was first made. Colours as in the other storyboards: **pink** the world, **blue**
+the characters, **green** movement, **black** the body and on-screen text.
+
+| Storyboard | Became |
+|---|---|
+| `Camera_Setup.jpg` | The depth camera on top of the TV, 79-80" up and pointing down, with people walking in front of it |
+| `Perspective_from_Camera.jpg` | The meadow seen exactly from where the real camera is, like a mirror (`fruit/tv-view.js`) |
+| `Different_Fruits.jpg` | The five fruit: apple, pear, banana, grapes and carrot, each with a face and stick arms and legs |
+| `Fruit_change_over_time.jpg` | Hold still and you turn to stone: fruit → lumpy "fruit-rock" → rock, and back when you move |
+| `Fruit_Landscape.jpg` | The sunny meadow: grass, flowers, rolling hills, snowy mountains, sky |
+| `Fruit_in_Landscape.jpg` | The fruit walking about in the meadow, and the room's tables and chairs as rocks |
+
+How each part was built is in [wild-fruit/AGENTS.md](../../wild-fruit/AGENTS.md).
+```
+
+---
+
 ## File: tools/depth-bridge/camera-calibration.json
 
 ```json
@@ -16112,8 +16718,69 @@ HG.registerGame({
 ## File: tools/depth-bridge/depth-helper-log.txt
 
 ```text
-Depth helper running. Games: http://localhost:8791/heartbeat-games.html?camera=depth  (Ctrl+C to stop)
-The depth camera is running.
+Serving the games only (no depth): http://localhost:8791/heartbeat-games.html?camera=colour
+```
+
+---
+
+## File: tools/depth-bridge/health_log.py
+
+```python
+# health_log.py: a health log for when the games run all session. Once a minute, one line each from:
+#   - the computer (through this helper): how hard the processor is working, and how fast it's running compared with its
+#     normal speed (it drops below 100% when the computer slows itself down, e.g. when it gets hot), and free memory,
+#   - this helper: how many depth pictures a second it handles,
+#   - the games page and Wild Fruit (sent here as a POST to /health): how smoothly frames come, quality, memory, counts.
+# All in health-log.txt in the HeartbeatGames folder, kept across restarts (trimmed to its newest half past 2 MB).
+# If the games get jittery after hours, this file shows what changed. Used by tools/depth-bridge/depth_bridge.py and
+# wild-fruit/depth-bridge/depth_bridge.py (both helpers serve the same folder, so they share the file).
+
+import os, subprocess, threading, time
+
+HEALTH_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "health-log.txt"))
+MAX_BYTES = 2_000_000
+EVERY_SECONDS = 60
+stats = {}                                        # the helper's own numbers (it fills these in as it runs)
+_lock = threading.Lock()
+
+
+def write(source, text):
+    line = f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {source:<10} {text.strip()[:600]}\n"
+    with _lock:
+        try:
+            if os.path.exists(HEALTH_PATH) and os.path.getsize(HEALTH_PATH) > MAX_BYTES:
+                with open(HEALTH_PATH, "r", encoding="utf-8", errors="replace") as f:
+                    keep = f.readlines()
+                with open(HEALTH_PATH, "w", encoding="utf-8") as f:
+                    f.writelines(keep[len(keep) // 2:])
+            with open(HEALTH_PATH, "a", encoding="utf-8") as f:
+                f.write(line)
+        except OSError:
+            pass
+
+
+# Windows' own measurements (typeperf): processor busy %, its speed compared with normal (%), free memory (MB).
+def machine():
+    counters = [r"\Processor(_Total)\% Processor Time", r"\Processor Information(_Total)\% Processor Performance",
+                r"\Memory\Available MBytes"]
+    try:
+        out = subprocess.run(["typeperf", *counters, "-sc", "1"], capture_output=True, text=True, timeout=10,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
+        row = [line for line in out.splitlines() if line.startswith('"') and "/" in line[:12]][-1]
+        busy, speed, free = [float(v.strip('"')) for v in row.split(",")[1:4]]
+        return f"processor busy {busy:.0f}%, running at {speed:.0f}% of its normal speed, free memory {free:.0f} MB"
+    except Exception as error:
+        return f"(couldn't read the computer's numbers: {error})"
+
+
+def start(source):
+    def loop():
+        write(source, "started")
+        while True:
+            time.sleep(EVERY_SECONDS)
+            mine = ", ".join(f"{k} {v}" for k, v in stats.items())
+            write(source, f"{machine()}; {mine}")
+    threading.Thread(target=loop, daemon=True).start()
 ```
 
 ---
@@ -16157,4 +16824,6615 @@ if not exist ".venv\Scripts\python.exe" (
 )
 ".venv\Scripts\python.exe" depth_bridge.py %*
 pause
+```
+
+---
+
+## File: wild-fruit/AGENTS.md
+
+```markdown
+# Wild Fruit: notes for AI assistants (and people)
+
+Game 3 of the Heartbeat Games. **This folder (`HeartbeatGames/wild-fruit/`) is Wild Fruit's main copy** since 2026-12-18: the
+designer keeps all game work in one place. Wild Fruit was made in JUMP's Detection Games project (`Desktop/Detection Games`,
+`fruit-field.html`), and these notes were brought over from that project's AGENTS.md; the copy there is older and no longer
+updated. How Wild Fruit fits into the Heartbeat Games (the menu tile, the helper swap, the launcher) is in the main
+[AGENTS.md](../AGENTS.md), section "Wild Fruit".
+
+In this copy the files are named `wild-fruit.html` (was `fruit-field.html`) and `wild-fruit-lab.html` (was `Game-Lab.html`);
+three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Games' own `../js/vendor/mediapipe`, and the crow is
+`../games/lib/crow.js`. Wild Fruit's depth helper is `depth-bridge/` (ports 8792/8793), run with the Heartbeat Games' Python
+(`../tools/depth-bridge/python`).
+
+## Files
+
+| File | What it does |
+|---|---|
+| `city3d/floor-mapper.js` | Loads the saved floor calibration (or a typical default) and maps picture spots onto the floor, plus person height. |
+| `wild-fruit.html` | **Wild Fruit** (was "Low Hanging Fruit"), the fruit meadow game: people become walking fruit in a sunny meadow; hold still 3 s and you turn into a rock; tables and chairs are rocks. Depth camera (or pretend people, `?demo`). |
+| `wild-fruit-lab.html` | The Game Lab for the fruit meadow: TV view, fly around, fruit line-up with a fruit → rock slider, people moved by clicking / wandering / depth camera, meadow sliders. Uses an import map for three.js + OrbitControls. |
+| `fruit/fruit-settings.js` | Every setting for the fruit meadow (camera, fruit, rock timing, grass, hills, mountains, sky, screen). |
+| `fruit/fruit-shapes.js` | Fruit and rock shapes made in code: every body is the same sphere pushed into shape, so a fruit can morph into a rock (morph targets for position, normal and colour). |
+| `fruit/fruit-skin.js` | Realistic fruit skins painted in the shader from each spot's place on the fruit: apple streaks, pale dots, calyx star, waxy clearcoat; pear speckles and russet; banana sugar spots; grape bloom and sheen; carrot rings and root-hair dots; fine bumps; fades into grainy rock as the fruit turns to stone (`setFruitRock`). |
+| `fruit/fruit-character.js` | One fruit character: morphing body, face (eyes, blink, smile), stem/leaf/carrot top, stick arms and legs with drawn-style hands and feet, walking, turning to stone. |
+| `fruit/fruit-world.js` | The game's rules: a random fruit per person, following them, stillness → rock → back to fruit, rocks for tables and chairs (`things` from the depth helper). |
+| `fruit/landscape.js` | The meadow: shader-bent swaying grass (70,000 blades, one draw, parted by fruit), patchy ground, rolling hills, snowy mountains, sky with sun glow, clouds, flowers, pollen. |
+| `fruit/weather.js` | Now and then a little storm: dark clouds roll in, the light dims and the wind picks up, it rains for a few seconds (streaks, splashes, a soft flash), then it clears and a rainbow comes out. Made and updated by the landscape. |
+| `fruit/farm.js` | A little farm far off on the hills: red barn, silo, farmhouse, trees, a patchwork of fields (wheat, ploughed, green rows) and a red tractor driving round the wheat field. Far scenery layer. |
+| `fruit/finish-pass.js` | The final photo-filter pass: ACES tone curve, gentle S-curve, slight desaturation, warmth, vignette, dither. |
+| `fruit/tv-view.js` | The TV view's two cameras: near (exactly the real camera, for the meadow and fruit) and far (looking at the horizon, for hills, mountains and sky). |
+| `fruit/skeleton-arms.js` | Fruit arms copy people's arms: Chrome opens the Astra's colour camera (chosen by name), MediaPipe finds skeletons, each is matched to a depth person by voting on the helper's label map under its torso, and the upper-arm and forearm angles (mirrored, on screen) go to that person's fruit. |
+| `fruit/crows.js` | When and where crows come: now and then one (sometimes two) glides in and lands on the grass or a rock, pecks, hops, turns, caws; flies off away from anyone within `crowScareDistance` or when its rock turns back into a fruit. The crow itself is the Heartbeat Games' `HG.Crow`. |
+| `shared/load-heartbeat-creatures.js` | Loads the Heartbeat Games' own creatures (crow, cat, chameleon) from `../games/lib/` into the page, after three.js (they expect a global `THREE` and put themselves on `HG`). |
+| `fruit/music-notes.js` | Music notes (♪ ♫ ♬ pictures as sprites) floating up out of singing fruit's mouths; their own small scene, drawn on top of everything (`FinishPass.drawOnTop`). |
+| `fruit/pretend-players.js` | Made-up wandering people (and two tables) for trying the meadow without the depth camera. |
+| `fruit/fruit-main.js`, `fruit/game-lab.js` | The game's and the Game Lab's main loops. |
+| `city3d/depth-people.js` | People from the Orbbec Astra 2 depth helper: measured floor spots and heights, the real floor's tilt and camera height, the setup view's "who's where" map. |
+| `fruit/quality.js` | (since Heartbeat Games 2.36.2) Tests the quality levels when the game opens and keeps the best that keeps up; steps down while playing if frames come late. |
+| `pose/pose-worker.js` | (since 2.36.2) The skeleton tracker in a background worker, so drawing never waits for it; `PoseFinderWorker` in `pose/pose-finder.js`, with a watchdog (2.36.4). |
+| `fruit/heartbeat-door.js` | BACK to the Heartbeat Games menu (and the helper swap). |
+| `depth-bridge/` | Wild Fruit's own depth helper (a 10 m play zone, the room's furniture as `things`). |
+
+## Since moving to the studio (Heartbeat Games 2.36.x)
+
+- **2.36.2, smoothness on the studio computer** (HP Z2 Mini G5, i7-10700, built-in Intel graphics): the skeleton tracker runs in
+  a background worker on the processor (`trackerInBackground`, `trackerOn`), drawing never waits for it (it held up a frame by
+  ~31-34 ms each camera picture before); shadows drawn once per frame, the far scenery only in its strip (finish-pass.js); quality
+  levels tested at the start (`qualityLevels`, `autoQuality`, `fruit/quality.js`; "Getting the meadow ready…").
+- **2.36.3, left on all session:** a health line a minute in `../health-log.txt` (`../js/health-report.js`) and a quiet reload
+  after `refreshAfterHours` (2) the next time the meadow is empty for a minute.
+- **2.36.4, it stopped making fruit after a few hours:** a tracker watchdog (no answer within 4 s or a crash → a fresh tracker), a
+  camera watchdog (picture frozen 5 s or the camera stopped → reopen it), and while either is down everyone may become fruit
+  (`skeletons.healthy`), instead of people turning into table-rocks.
+- Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.4.
+
+## How Wild Fruit works (from the Detection Games notes)
+
+**Since 0.17.0 (2026-12-17) Wild Fruit is "done for now" and plays at the studio as game 3 of the Heartbeat Games.**
+This folder is its main copy (since 2026-12-18). Compared with the Detection Games copy it was made in: the files are
+`wild-fruit.html` / `wild-fruit-lab.html`, three.js 0.170 is kept in `vendor/three/` (no internet), the crow comes from
+`../games/lib/` and MediaPipe from `../js/vendor/mediapipe/`, `fruit/heartbeat-door.js` takes BACK to the menu, and its depth
+helper serves the Heartbeat Games folder and falls back to the Heartbeat Games' saved camera calibration.
+
+Built from the designer's whiteboard drawings, now in `../storyboards/wild-fruit/` (2026-12-16). The camera sits on top of the TV, 79-80"
+up, pointing down a little; people of all heights walk in front of it.
+- **People → fruit.** Each person the depth camera finds (`city3d/depth-people.js`, shared with the city) becomes a
+  random fruit (apple, pear, banana, grapes, carrot; not one already playing if possible), as tall as they are × 0.95
+  (0.8-2.0 m). It follows them, its legs swing with their speed (below 0.15 m/s counts as standing), it turns a little
+  towards where it walks, blinks, and pops in with a bounce.
+- **Hold still = rock.** After `stillSeconds` (3) within `stillTolerance` (more allowed far away), the fruit hardens
+  over `rockSeconds` (5): limbs and face tuck away, the body sinks and morphs into a faceted grey rock; moving again
+  brings it back in `wakeSeconds` (0.8). Checked by driving the rules from the console: still at 3 s, rock by 8 s,
+  fruit again within a second of walking. A rock whose person has gone stays 15 s.
+- **Morphing.** Every fruit body and rock is the same 64×44 sphere pushed into shape by a function
+  (`FRUIT_SHAPES`, `makeRockShape`: a ball cut by random flat planes, flat on the bottom), so three.js morph targets
+  slide each point (and its colour and normal) from fruit to rock. Halfway is the lumpy "fruit-rock" of the drawing.
+- **Arms from skeletons** (`armsFromSkeletons`, since 0.10.3). Same split as the Heartbeat Games: Chrome reads the
+  colour camera (by name: `preferCamera` /orbbec|astra/, never `avoidCamera` depth/IR), the helper only depth. Each
+  skeleton votes on the label map (shoulders, hips, chest, belly) for its depth person; the arm on the left of the
+  (mirrored) screen drives the fruit's screen-left arm. Fruit arms have elbows now: angles in the screen plane
+  (0 = hanging down, + = towards screen-right), eased in and blended back to the fruit's own idle swing over ~0.5 s when
+  the skeleton is lost. Checked with a made-up skeleton (left arm out → -90°, right arm down → 0°) and the Lab's
+  "Wave arms" test; not yet with a real person (the browser pane blocks cameras: try it in Chrome, which asks to allow
+  the camera the first time). The tracker starts in the background; without it the game runs as before.
+- **Only people with a skeleton become fruit** (`requireSkeleton`, since 0.11.0): a new fruit is made only for a depth
+  person a matched skeleton is on (tables and chairs never have one); an existing fruit keeps following its depth
+  person even if the skeleton drops out. Without skeleton tracking (camera not allowed, or turned off), every depth
+  person becomes a fruit as before. Far people: the "lite" pose model may miss people beyond ~6 m; "full" reaches further.
+- **Faces follow the arms** (since 0.11.0): each eye has an upper eyelid (a half-dome in the fruit's skin colour,
+  darker) that rolls down: arms up = lids rolled back, big smile; arms down = half-closed lids tilted in (a cross
+  squint) and a frown (the mouth arc flips). Without a skeleton the face is calm in between. Blinks use the lids.
+  Lab: "Arms up" / "Arms down" checkboxes in the fruit line-up.
+- **Crows** (`crows.js`, since 0.11.0; the Heartbeat Games' crow since 0.11.1): every `crowEverySeconds` (15-40 s), up
+  to `maxCrows` (3); land on table rocks or people-rocks half the time. The bird is `HG.Crow` (../games/lib/crow.js,
+  `style: "none"` = all black, faces -z, wingspan 1 unit × `crowWingspan` 1.3 m); crows.js only steers it: `controls.mode`
+  fly → land → perch, `flap`, `bank`, `peck`, `caw()`, and `footHeight()` to stand it on the ground or a rock. The grass
+  parts around landed crows. Lab: "Call a crow". Checked: loads on three 0.170 (made for r158) with no errors; lands
+  with its feet on the ground (0.5 cm) or on a rock, folds its wings; flies off when someone comes near.
+- **Tables become rocks even when the helper never learns them** (since 0.11.2): on the real camera a table kept being
+  re-found as a "person" (new ids, never learned as furniture), so with skeletons it showed as nothing. Now any shape
+  with no skeleton that stays within 0.3 m for `blobToRockSeconds` (4 s) becomes a rock (`updateStillShapes`), the
+  helper sends each shape's floor `width` and `deep` (5th-95th percentile across / along), learned things are centred
+  on their median and send `deep` too, and pieces whose footprints touch (within 0.25 m) are merged into one rock
+  (`mergeThings`) sized to the joined footprint. Checked by driving the rules: two table pieces → one 1.5 × 0.75 m rock
+  after 4 s, a person with a skeleton → a fruit.
+- **Limbs always attached** (since 0.11.2): shoulders and hips are found on the body's own surface (outermost point at
+  that height near the middle, 10 % inside the skin; hips where the body is at least 5 cm wide, legs no wider than
+  55 % of it), placed every frame from the body's current position and scale (bob, breathing, morph), and legs stretch
+  so the feet stay on the ground.
+- **More realistic fruit** (since 0.11.2): `fruit-skin.js` (MeshPhysicalMaterial per fruit), bodies 96×64 points.
+  Eyes sit on the skin's most forward point across the eye and a little below it (the camera looks down), so bulging
+  skin never covers them; the pear's eyes are lower, on its fuller part. The calm face (no skeleton) is more open.
+- **Eyelids rebuilt** (since 0.11.3): the whole eye (eyeball, pupil and highlight as caps lying on the eyeball, lid as a
+  slightly bigger half-shell) is in one group flattened together (`flat`, z 0.55); the lid rolls inside it (tilt group
+  for the cross look, then the roll), so it always wraps the eyeball and never cuts through it (before, the lid was
+  flattened then rolled, so it bulged through the eye). Lab: Arms up / Arms down.
+- **Nothing floating** (since 0.11.3): stems, leaves and carrot tops sit on the fruit's real top (the top of the middle,
+  so the apple's stem rises out of its dip); the banana's stalk sits on its top end, pointing along the curve.
+- **Legs from skeletons** (since 0.11.3): legs have knees (thigh + shin); MediaPipe hips, knees and ankles give 3D
+  directions (x screen-right, y up, z towards the camera from the tracker's depth guess × `legDepthTrust` 0.6), turned
+  into quaternions from "hanging down". Copied legs aren't stretched to the ground (a lifted foot stays up); walking
+  swing otherwise. Leg movement counts as moving (no turning to stone). Lab: "Lift a knee".
+- **Troubleshooting tables** (since 0.11.3): setup view (D) outlines on the meadow: orange = a shape with no skeleton,
+  "still x s of 4"; green = a rock with its size; plus a list of every shape the helper sends (distance, height,
+  footprint) and what it became. The helper now sends up to `MAX_PEOPLE` 10 shapes (4 left tables further back unsent
+  in a busy room); a still shape may wander `stillShapeTolerance` 0.5 m from where it was first seen, and is kept 3 s
+  through blinks.
+- **Crows roam and visit** (since 0.11.3): on the grass a crow sometimes explores: a row of hops (0.25 m, 0.32 s each) to
+  a spot 0.6-2 m away in view and away from people, then pecks. Someone who has been a rock for `crowVisitAfterSeconds`
+  (5 s) gets a crow on their rock: a crow on the grass within 5 m flutters up (1.3 s), otherwise one flies in; it flies
+  off when they move. Checked by running the crows with a pretend rock-person: flew in, perched, flew off when they moved.
+- **Gestures** (since 0.12.0; with skeleton tracking, recognised in `FruitCharacter.update` from the copied arm
+  angles, held 0.35 s): **both arms out** to the sides (`armsOut`) → after `crowOnArmAfterSeconds` (1.2 s) a crow lands on
+  one hand (smaller: `crowArmWingspan` 0.7 m; follows the hand each frame via `handPosition`; flies off when the arms
+  drop, the person leaves, or someone else comes near); **one arm up, one down** (`oneUp`) → squinting lids and a big
+  toothy grin (dark open mouth, row of teeth); **both arms straight up** (`bothUp`) → singing: eyes closed, a pulsing
+  "O" mouth, music notes every `noteEverySeconds` (0.4 s) for `noteSeconds` (2.6 s). Holding any gesture never turns
+  you to stone. Lab line-up: Both arms up / One arm up / Arms out / Arms down. Checked: all five fruit recognise each
+  pose; a crow landed exactly on an apple's outstretched hand (feet 0.000 m from it).
+- **A flock on your arms** (since 0.13.0): keep your arms out and another crow lands every `crowFlockEverySeconds`
+  (2.5 s, ±30%) up to `maxCrowsOnArms` (12), filling `CROW_PERCHES` in `crows.js` in order: hands, forearms, top of the
+  head, upper arms, near the shoulders, then a second head spot. Hands and head get `crowArmWingspan` (0.7 m) crows, the
+  ones along the arms `crowFlockWingspan` (0.5 m). Each follows its spot via `FruitCharacter.perchPosition(spot)`. Arm
+  crows don't count towards `maxCrows`. Drop your arms for 0.3 s and the whole flock takes off, each up to 0.5 s apart.
+  The Lab's test poses now apply to meadow people too, so "Arms out" shows the flock. Checked: 12 crows on each of two
+  fruit, every crow's feet within 2 mm of its spot; all 24 flew off when the arms came down.
+- **Eyes watch things** (`lookAround`, since 0.13.0): each fruit picks another fruit or a crow (`FruitWorld.lookTarget`)
+  and its pupils follow it (`FruitCharacter.moveEyes`; yaw up to ±0.75 rad, pitch −0.45…0.5) until it leaves: a fruit
+  shrinks away or turns to stone, or a crow flies out of the picture. With nothing to watch, idle glances every 1-4 s.
+  The pupils roll over the eyeball inside the flattened eye group, so they never leave the eye or poke through the lid.
+- **A rock wakes up as a different fruit** (`newFruitFromRock`, since 0.13.0): once fully stone, `FruitWorld.swapFruit`
+  swaps in a new `FruitCharacter` of another kind built with the old one's `rockSeed`. The rock shape only depends on
+  that seed, and every fruit's rock is now the same size (`ROCK_SIZE` 0.41), so the swap can't be seen. Crows on the rock
+  stay. Checked: grapes → apple, banana → grapes.
+- **Crows scatter** (since 0.14.0): crows on someone's arms or head also leave when that person walks faster than
+  `crowScareSpeed` (0.35 m/s), and no new ones come while they walk. Off a body, each crow bursts away in its own random
+  direction (any way round, 1.5-4 m/s out, 1.2-3.4 m/s up) instead of away from the nearest person (who was the person
+  it sat on). Checked: 11 crows went off in 11 different directions when the Lab person walked away.
+- **Eyes switch targets** (`lookEverySeconds` [2, 5], since 0.14.0): a fruit watches one thing for 2-5 s, then picks
+  something else (not the same thing again, if there's a choice), with a short idle gaze in between.
+- **Far camera never looks further down than the near one** (since 0.15.1, `TvView.place`): with a fairly level real
+  camera (measured about 15° down on 2026-12-16) the near camera already shows its own horizon at about 27% from the
+  top. Aiming the far camera lower, to keep its horizon at `horizonFromTop`, made the far ground rise like a wall behind
+  the meadow, so then the far camera copies the near one's direction and the scenery continues the meadow's floor.
+  With the 34° mount in the settings the two-camera stage set works as before.
+- **Flowers** (since 0.16.0, `addFlowers`, `flowerCount`, `flowerSize`): one instanced mesh of daisy-like flowers
+  (a thin stem, five oval petals round a yellow middle, the head tilted towards the screen), joined by hand from
+  simple shapes. Petals take each flower's instance colour; the attribute `aPetal` keeps the stem and middle their own
+  colours. `onBeforeCompile` adds the grass's wind sums to MeshStandardMaterial, sharing the grass's very uniform
+  objects (`uTime`, `uWind`, `uWindSpeed`, `uPushers`), so flowers sway and part exactly like the grass. Instances
+  must not be turned (the wind is added in the flower's own directions).
+- **Singing rock** (since 0.16.0, `singingRock`, `rockNoteSize`): singing (both arms up) no longer keeps you awake,
+  so a singer who holds still turns to stone. Once `rock > 0.8` with the gesture still held, `FruitCharacter.rockFace`
+  (two beady eyes with glints and an "O" mouth, placed on the front of the rock shape's own points, 86% of the way
+  up so the grass doesn't hide them) pops out; `mouthPosition()` then gives the rock's mouth, and fruit-world.js
+  sings half-size notes. No fruit swap while singing, so it comes back out as the same fruit when the arms drop. In
+  the Lab use "Arms down" (not just unticking) to wake it, as unticking just stops copying arms.
+- **Weather** (`weather.js`, settings `weather` … `rainbowHeight`, since 0.15.0): steps sunny → clouding (20 s) →
+  raining (12 s) → clearing (14 s) → rainbow (25 s) → sunny. `stormEverySeconds` (120 since 0.16.0) counts from one
+  storm's start to the next, so the sunny wait is that minus the ~71 s a storm takes (at least 10 s). Three
+  values glide towards what each step wants: `gloom` (lerps sky top/horizon, fog, background, sun ×0.25, sky light,
+  white clouds, grass `uLight`/`uGlowShow`, the sky shader's `uSunShow`), `rain` (instanced streak quads around the
+  camera on the scenery layer, so both TV cameras see them; splash rings as points on the meadow layer; fewer drops
+  when light) and `rainbow`. `windBoost` (up to `stormWind`) multiplies the landscape's wind for grass, pollen and
+  clouds. A storm-cloud bank (one group) slides from x = -1100 to 0 to +1100. **The TV's sky strip is only ~8° above
+  the horizon, and the farm's hill fills much of it,** so storm clouds sit 300-640 m away at 4-7° up, and the rainbow
+  (a RingGeometry half ring with a spectrum shader, plus a faint reversed second bow) is placed 150 m away, in front
+  of the farm's hill, sized as if 480 m away and scaled down; its ends tuck behind the nearer hills. It is on
+  `LAYER_FAR_ONLY` (3), which the TV's near camera leaves out. Drawing it over everything (no depth test) was tried:
+  the far band is mostly painted ground, so it spilled into the "meadow". Start one: the Lab's **Start a storm**
+  button, **R** in the game, or `landscape.weather.startStorm()`.
+- **The farm** (`farm.js`, `farm`, `farmAt`, `tractorSpeed`, since 0.14.0): `findSpot` picks a place 200-320 m away
+  where the whole farm is in view and least hidden by nearer hills. The farm then sets `landscape.farmLand`, and
+  `Landscape.hillHeight` blends that patch into an even slope rising away from the camera (grade 0.22), high enough
+  (`clearOfHills`) to be seen over the hills in front. Without the tilt the fields were a thin line at the horizon.
+  Fields are draped on the ground's own 5 m grid points (so they lie exactly on it) with polygonOffset. Buildings sink
+  to the lowest ground under their corners, with walls carrying on below ground. The tractor follows a rounded
+  rectangle inside the wheat field at 2.5 m/s (about 90 s a lap), turning and tipping with the slope, wheels turning.
+  Built 1.4x real size so it shows. Farm is made before the ground, because the ground depends on its slope.
+- **Colour variety** (`colourVariety`, since 0.13.0): each fruit's colours get a small random hue, saturation and
+  lightness nudge (`fruitVariety` in `fruit-shapes.js`; the eyelids match). Kept small: at a hue of ±0.025, apples
+  ranged from pink to orange.
+- **Legs no longer copy the skeleton** (`legsFromSkeletons: false`, since 0.12.0): tried, but the copied legs dragged
+  behind the fruit and looked bad. They keep their knees and walk on their own.
+- **The banana was inside out** (fixed 0.12.0): bending it mirrored its surface, so its back was see-through (limbs and
+  eyes showed through). Now the cross-section goes out at right angles the other way round; every body checked: all
+  triangles face outward (the banana's inner curve counts as "inward" by the simple test, correctly). Eyes, mouth,
+  shoulders and hips are placed from the body's slice at their height (`slice`), not the overall middle, so they sit on
+  the curved banana.
+- **Steadier table rocks** (since 0.12.0): a rock ignores small changes (0.2 m in place, 0.15 m in size) and eases
+  slowly (2 % a frame) towards big ones; it stays `rockKeepSeconds` (8 s) after its table stops being seen; matched
+  within 1 m.
+- **Tables and chairs → rocks.** The depth helper now also sends `things`: pieces of what it has learned as furniture
+  inside the play zone (every `THINGS_EVERY` s; floor spot, width, top). `FruitWorld` grows a rock for each, matched by
+  position, and shrinks it away 3 s after it's gone.
+- **The view: two cameras, like a stage set** (`tv-view.js`, since 0.10.2). The camera stays tilted ~34° down so it
+  catches small children near the TV (the designer's call), which leaves no horizon in its picture. So the near meadow,
+  fruit and rocks are drawn through a camera exactly where the real one is (+`nearLiftDegrees` 4°: the screen's bottom
+  edge is ~1.5 m out), and the sky, hills, mountains and clouds through a second camera at the same spot looking out
+  (horizon `horizonFromTop` 0.17 from the top). `FinishPass.renderTv` shows the far picture in the top `skyBand` (0.27)
+  of the screen, blended over `skyBlend` (0.12), and always shows fruit and rocks on top using a small white-on-black
+  mask picture (layer `LAYER_ACTORS`; mask material has `vertexColors` so the morphing fruit compile). Layers:
+  0 scenery, 1 actors, 2 near meadow (grass, flowers, pollen, fruit ground shadows). Lights and the sun's shadow camera
+  see all layers.
+- **The meadow** (ideas from Abyssal Garden, below): grass blades only where the TV camera looks (a wedge out to
+  `grassReach` 16 m, shrinking to nothing at the edge so there's no line); hills from `hillsFrom` 45 m; a jagged ring
+  of mountains at `mountainsAt` 650 m, `mountainHeight` 115 m, snow above `snowLine`; fog/haze 40-1400 m in the sky's
+  horizon colour, so the layers blend; clouds without fog; 700 flowers; 160 pollen glints.
+- **Ideas borrowed from "Abyssal Garden"** (Maksymilian Dendura, MIT, https://github.com/Noniv/abyssal-garden; raw
+  WebGPU, so rewritten for three.js, no code copied): instanced grass bent and swayed in the vertex shader with
+  per-blade random numbers; sway as layered waves keyed to position (gusts); root-to-tip colour and backlit glow; haze
+  that ties far layers into the horizon; GPU-moved particles with a minimum size; a final grade pass with dither.
+  Not done yet from their list: bloom, adaptive quality (lower resolution when slow), a rock detail texture.
+- **Testing:** `wild-fruit.html?demo` (pretend people in the page), the helper's `--pretend` (two people, one stops
+  9 s of every 20, plus a table and a chair), and the Game Lab. `window.fruitField` / `window.gameLab` for console
+  checks. Not yet tried with real people on the Astra (it was unplugged on 2026-12-16).
+- **The depth helper no longer quits without a camera:** Orbbec's SDK ends the program (exit 127, no message) if a
+  Pipeline starts with no camera plugged in, so `astra.camera_connected()` asks first and the helper keeps waiting.
+  (The Heartbeat Games' copy has the same problem.)
+
+
+## History (from the Detection Games project, where it was made)
+
+Newer changes are in the main [AGENTS.md](../AGENTS.md) History (Heartbeat Games 2.36.0 onward).
+
+| Version | Date | What changed |
+|---|---|---|
+| 0.10.0 | 2026-12-16 | **Low Hanging Fruit**: the fruit meadow game (`wild-fruit.html`) and its Game Lab (`wild-fruit-lab.html`), from the designer's whiteboard concepts. Code-made 3D fruit (apple, pear, banana, grapes, carrot) with stick limbs and faces that morph into rocks when their person holds still; tables and chairs as rocks (the helper now sends `things`); shader grass, hills, snowy mountains, clouds, pollen and a grade pass, with ideas from Abyssal Garden (MIT). Depth helper: waits instead of quitting when no camera is plugged in. Tested with pretend people; not yet on the Astra. |
+| 0.10.1 | 2026-12-16 | First check on the real Astra (camera 2.02-2.03 m up, **34° down**, 30 fps): the helper picked the camera up by itself after waiting. Furniture was never learned while the game page confirmed "walkers" (flickering table pieces looked like people who walked), so the fruit game sets `confirmWalkers: false` (anyone still ~20 s becomes furniture, and their rock hands over to a furniture rock in place). Things narrower than `minRockWidth` 0.25 m are left out; rocks capped at `maxRockHeight` 1.3 m; a new id where a player just vanished keeps that player's fruit. With 34° tilt the view lifts ~19° for the horizon, so the screen's bottom edge is ~3.4 m out (the camera itself sees from ~1.3 m). |
+| 0.10.2 | 2026-12-16 | The camera stays at ~34° down (to catch kids), so the TV view became two cameras: the meadow and fruit seen exactly as the real camera sees them (bottom edge ~1.5 m out), the far scenery from a second camera looking at the horizon in the top band, blended, fruit and rocks always on top. Starting tilt 34°. Furniture rocks are never much taller than wide (no standing stones). Checked on the real Astra. |
+| 0.10.3 | 2026-12-16 | Fruit arms copy people's arms: skeleton tracking on the Astra's colour camera matched to depth people (`skeleton-arms.js`); fruit arms got elbows; Lab line-up "Wave arms" test. Checked with a made-up skeleton; not yet with a real person. |
+| 0.10.4 | 2026-12-16 | The designer saw the arms not moving. Likely cause: standing in one spot to test arms counted as holding still (fruit → rock, and after ~20 s the helper learned them as furniture, so the skeleton had no person). Now moving an arm more than `armsStillDegrees` (25°) counts as moving, and people with a matched skeleton are confirmed to the helper (`DepthPeople.confirm`), so they're never learned as furniture (tables have no skeleton). New setup view in the game (key D): camera picture with skeletons (green = matched), the depth people, and status lines. Camera opening no longer asks for a blank device id (OverconstrainedError when names aren't known yet). |
+| 0.11.0 | 2026-12-16 | Arms work on the real camera (the designer). Fewer false people: new fruit only for depth people with a skeleton (`requireSkeleton`). Fruit faces follow the arms: modelled eyelids squint and the mouth frowns with arms down, eyes open wide and smile with arms up. Crows land on the grass and rocks now and then and fly off when someone comes near (`crows.js`). Lab: arms up/down tests, Call a crow. |
+| 0.11.1 | 2026-12-16 | **Reuse, don't rebuild** (the designer): the Heartbeat Games' creatures (crow, cat, chameleon, Blender skins) are now shared through `shared/heartbeat-games/` (`tools/sync-heartbeat-assets.py`, `shared/load-heartbeat-creatures.js`); the meadow's crows are the Heartbeat Games' crow instead of a hand-built one. CC BY-SA credit for the crow art in the footers. New ground rule: check other JUMP projects for assets first. |
+| 0.11.2 | 2026-12-16 | Tables as rocks even if the helper never learns them (still no-skeleton shapes → rocks after 4 s, footprint from new `width`/`deep`, pieces merged). Arms and legs always attached (placed on the body surface every frame; legs reach the ground). More realistic fruit skins (`fruit-skin.js`) and eyes that bulging skin can't cover. |
+| 0.11.3 | 2026-12-16 | Eyelids rebuilt to wrap the eyes; stems and the banana's stalk on the real surface; leg tracking with knees (3D directions from the skeleton); table troubleshooting in the setup view (outlines and a shape list), helper sends 10 shapes, still shapes more forgiving; crows explore by hopping and visit people who've been rocks for 5 s, flying off when they move. |
+| 0.12.0 | 2026-12-16 | Gestures: arms out → a crow lands on your hand; one arm up → squint and toothy grin; both arms up → singing with floating music notes (`music-notes.js`). Leg copying turned off (looked bad). Banana fixed (was inside out, see-through from behind); face and limbs placed from the body's slice. Steadier table rocks. |
+| 0.13.0 | 2026-12-16 | A flock on your arms: keep them out and another crow lands every few seconds, up to 12 (hands, arms, head). Eyes watch another fruit or a crow until it leaves. A rock wakes up as a different fruit. Every fruit's colours slightly different. Lab test poses apply to meadow people too. |
+| 0.14.0 | 2026-12-16 | Crows on your arms scatter in random directions when you drop your arms or walk off. Eyes pick something new to watch every 2-5 s. A little farm in the far distance (`farm.js`): barn, silo, farmhouse, trees, patchwork fields and a tractor slowly driving round. |
+| 0.15.0 | 2026-12-16 | Now and then a little storm (`weather.js`): dark clouds roll in, the wind picks up, it rains for a few seconds, then it clears and a rainbow arches over the farm. Lab button **Start a storm**; **R** in the game. |
+| 0.15.1 | 2026-12-16 | The far scenery no longer rises like a steep hill behind the meadow: the TV's far camera never tilts further down than the near one (`tv-view.js`). The depth camera measured the real camera at about 15° down (not the 34° in the settings), so the near camera already showed its own horizon, and the far camera, aimed lower, made the far ground climb up behind the meadow. Now both look the same way and the ground is one plane. |
+| 0.16.0 | 2026-12-16 | Flowers have petals and stems and sway with the same wind as the grass (and part for walking fruit). Storms start every 2 minutes. Sing and hold still: you turn into a singing rock with tiny eyes and tiny notes. |
+| 0.16.1 | 2026-12-16 | Table and chair rocks now look just like the rocks people turn into: the same finely divided, smoothly shaded rock shape (`makeRockGeometry`, SphereGeometry 96×64, was a flat-shaded icosahedron) and the same stone skin (`makeFruitMaterial` with `setFruitRock(…, 1)`: grain, flecks, fine bumps). |
+| 0.17.0 | 2026-12-17 | Renamed **Wild Fruit** and moved to the studio as **game 3 of the Heartbeat Games** (`HeartbeatGames/wild-fruit/`): its own depth helper there, three.js kept locally, the Heartbeat Games' crow and body tracker used directly; the menu's button 3 opens it and BACK returns. This folder keeps the development copy (file names unchanged). |
+```
+
+---
+
+## File: wild-fruit/city3d/depth-people.js
+
+```js
+// depth-people.js — people measured by the Orbbec Astra 2 depth camera, through the depth helper
+// (depth-bridge/, a small Python program; start it with depth-bridge/start-depth-helper.bat).
+//
+// The depth camera MEASURES how far away everything is, so no guessing is needed:
+//   - where each person stands on the floor, in metres,
+//   - how high their top is above the floor (their height, or more with their arms raised),
+//   - where the floor is and how the camera is tilted (so the 3D city lies on the real floor).
+// The helper also keeps ids for people as they move about, so each keeps their own tower colour.
+//
+// It never sees a picture: only these numbers and a tiny "who's where" map (for the setup view).
+
+class DepthPeople {
+  // Connects to the helper. Resolves to a DepthPeople, or null if the helper isn't running.
+  static connect(url, timeoutMs, THREE, citySettings) {
+    return new Promise((resolve) => {
+      let socket;
+      try { socket = new WebSocket(url); } catch (error) { resolve(null); return; }
+      socket.binaryType = "arraybuffer";
+      const timer = setTimeout(() => { socket.close(); resolve(null); }, timeoutMs);
+      socket.onopen = () => { clearTimeout(timer); resolve(new DepthPeople(socket, THREE, citySettings)); };
+      socket.onerror = () => { clearTimeout(timer); resolve(null); };
+    });
+  }
+
+  constructor(socket, THREE, citySettings) {
+    this.socket = socket;
+    this.settings = citySettings;
+    this.tints = citySettings.tints.map((hex) => new THREE.Color(hex));
+    this.latest = null;              // { info, labels } from the helper
+    this.closed = false;
+    this.people = new Map();         // id → { x, z, height, firstX, firstZ, walked, missingFor }
+    this.lastConfirm = 0;
+    this.outlines = null;            // each person's outline (worked out once per message): label → tops
+    this.outlinesFrom = null;
+    socket.onmessage = (event) => this.receive(event.data);
+    socket.onclose = () => { this.closed = true; };
+  }
+
+  // One message: [4 bytes: JSON length][JSON][the "who's where" map] (see depth-bridge/depth_bridge.py).
+  receive(data) {
+    const textLength = new DataView(data).getUint32(0, true);
+    const info = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, textLength)));
+    this.latest = { info, labels: new Uint8Array(data, 4 + textLength, info.labelWidth * info.labelHeight) };
+    // Ready for the next one: the helper only sends when asked, always its newest, so nothing piles up.
+    if (this.socket.readyState === 1) this.socket.send(JSON.stringify({ next: true }));
+  }
+
+  // The real floor, once the helper has found it: { down, cameraHeight, fovDegrees } (down: camera directions).
+  floor(mirror) {
+    const info = this.latest && this.latest.info;
+    if (!info || !info.floorDown || !info.cameraHeight) return null;
+    let [dx, dy, dz] = info.floorDown;
+    if (this.settings.levelHorizon) {
+      // Keep the tilt but drop any sideways lean, so the city's horizon is level on screen even if the camera
+      // is mounted a little crooked. (People's floor spots don't depend on it: the helper measures them on the floor.)
+      dy = Math.hypot(dx, dy);
+      dx = 0;
+    }
+    // the city is shown like a mirror, so a camera rolled to the right looks rolled to the left
+    return { down: [mirror ? -dx : dx, dy, dz], cameraHeight: info.cameraHeight, fovDegrees: info.fovDegrees || 75 };
+  }
+
+  // People for the city: [{ x, z, height, tint, id }] in city directions (x right as shown, forward = -z).
+  update(mirror, seconds) {
+    const s = this.settings;
+    const found = this.latest ? this.latest.info.people : [];
+    const seen = new Set();
+    for (const p of found) {
+      const x = mirror ? -p.floor[0] : p.floor[0];
+      const z = -p.floor[1];
+      let person = this.people.get(p.id);
+      if (!person) {
+        person = { id: p.id, x, z, height: p.top, firstX: x, firstZ: z, walked: false, missingFor: 0, seenFor: 0 };
+        this.people.set(p.id, person);
+      }
+      person.x = x;                  // (the helper already smooths positions)
+      person.z = z;
+      person.height += (p.top - person.height) * s.depthHeightSmoothing;
+      person.missingFor = 0;
+      person.width = p.width;                         // (how much floor it covers: side to side, front to back)
+      person.deep = p.deep;
+      person.seenFor += seconds;
+      // Walked = moved clearly away from where they were first seen. Far away the readings jiggle more, so the
+      // move needed grows with distance; and a blip (seen only a moment) doesn't count.
+      const needed = s.depthWalkedDistance * Math.max(1, p.floor[1] / 3);
+      if (person.seenFor > 1.5 && Math.hypot(x - person.firstX, z - person.firstZ) > needed) person.walked = true;
+      person.outline = this.outlineOf(p.label, mirror);
+      person.along = p.floor[1];
+      seen.add(p.id);
+    }
+    for (const [id, person] of this.people) {
+      if (seen.has(id)) continue;
+      person.missingFor += seconds;
+      if (person.missingFor > 1) this.people.delete(id);
+    }
+    if (s.confirmWalkers !== false) this.confirmWalkers();   // (games where standing still should fade out turn this off)
+    return [...this.people.values()]
+      .filter((person) => person.missingFor < 0.3)
+      .map((person) => ({ ...person, tint: this.tints[person.id % this.tints.length] }));
+  }
+
+  // A person's outline as the camera sees it (like their reflection): for each column across the picture, how
+  // far down their top edge is (0 = top of the picture, 1 = bottom; 2 = they're not in that column). In the
+  // city's left-right order (mirrored if the city is). The city raises buildings up to this outline.
+  outlineOf(label, mirror) {
+    const { info, labels } = this.latest;
+    if (this.outlinesFrom !== this.latest) {           // (new map: work out every person's tops once)
+      this.outlinesFrom = this.latest;
+      this.outlines = {};
+      const w = info.labelWidth, h = info.labelHeight;
+      for (let row = h - 1; row >= 0; row--) {         // bottom to top, so each column ends with its topmost spot
+        for (let col = 0; col < w; col++) {
+          const l = labels[row * w + col];
+          if (!l) continue;
+          const tops = this.outlines[l] || (this.outlines[l] = new Float32Array(w).fill(2));
+          tops[col] = row / h;
+        }
+      }
+    }
+    const tops = this.outlines[label];
+    if (!tops) return null;
+    return mirror ? tops.slice().reverse() : tops;
+  }
+
+  // The helper slowly learns anything that stays still as "furniture" and stops reporting it. People who have
+  // walked about are real people, so we tell the helper never to learn them, even when they stand still a while.
+  // (Furniture never walks, so it still gets learned.)
+  confirmWalkers() {
+    const now = performance.now();
+    if (now - this.lastConfirm < 400 || this.socket.readyState !== 1) return;
+    this.lastConfirm = now;
+    const ids = [...this.people.values()].filter((p) => p.walked).map((p) => p.id);
+    this.socket.send(JSON.stringify({ confirmed: ids }));
+  }
+
+  // Tell the helper these people are real (e.g. a skeleton was found on them), so it never learns them as furniture
+  // however still they stand. (It forgets after a second, so call this at least twice a second.)
+  confirm(ids) {
+    if (this.socket.readyState === 1) this.socket.send(JSON.stringify({ confirmed: ids }));
+  }
+
+  get status() {
+    if (this.closed) return "The depth camera helper stopped.";
+    if (!this.latest) return "Waiting for the depth camera…";
+    if (!this.latest.info.cameraHeight) return "Depth camera: looking for the floor…";
+    return `Depth camera: ${this.latest.info.fps} pictures a second, camera ${this.latest.info.cameraHeight} m up`;
+  }
+
+  // For the setup view: paints the "who's where" map (each person in their tower colour) into a canvas area.
+  paintMap(ctx, x, y, width, height, mirror) {
+    if (!this.latest) return;
+    const { info, labels } = this.latest;
+    const image = new ImageData(info.labelWidth, info.labelHeight);
+    const colourOf = {};
+    for (const p of info.people) {
+      const c = this.tints[p.id % this.tints.length];
+      colourOf[p.label] = [c.r * 255, c.g * 255, c.b * 255];
+    }
+    for (let i = 0; i < labels.length; i++) {
+      const c = colourOf[labels[i]];
+      const o = i * 4;
+      if (c) { image.data[o] = c[0]; image.data[o + 1] = c[1]; image.data[o + 2] = c[2]; image.data[o + 3] = 255; }
+      else { image.data[o] = 16; image.data[o + 1] = 20; image.data[o + 2] = 24; image.data[o + 3] = 255; }
+    }
+    const small = document.createElement("canvas");
+    small.width = info.labelWidth;
+    small.height = info.labelHeight;
+    small.getContext("2d").putImageData(image, 0, 0);
+    ctx.save();
+    if (mirror) { ctx.translate(x * 2 + width, 0); ctx.scale(-1, 1); }
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(small, x, y, width, height);
+    ctx.restore();
+  }
+}
+```
+
+---
+
+## File: wild-fruit/city3d/floor-mapper.js
+
+```js
+// floor-mapper.js — connects the camera picture to the 3D floor.
+//
+// It reads the floor calibration saved by the Room setup page (depth-setup.html).
+// If there isn't one yet, it uses a typical webcam setup (2.2 m high, tilted
+// 15° down, 70° wide view).
+//
+// With that it can answer:
+//   - "Someone's feet are at this spot in the picture: where is that on the floor?"
+//   - "Their head is at this spot: how tall are they?"
+// 3D directions here: x = right, y = up, z = towards the camera (so "forward" is -z).
+
+const DEFAULT_CALIBRATION = {
+  fovDegrees: 70,
+  cameraHeight: 2.2,
+  down: [0, Math.cos((15 * Math.PI) / 180), Math.sin((15 * Math.PI) / 180)],
+  fromSetup: false
+};
+
+function loadCalibration() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("detection-games-floor"));
+    if (saved && Array.isArray(saved.down) && saved.down.length === 3) {
+      return { ...saved, fromSetup: true };
+    }
+  } catch (error) { /* nothing saved, or saving is blocked */ }
+  return DEFAULT_CALIBRATION;
+}
+
+class FloorMapper {
+  constructor(THREE, calibration) {
+    this.THREE = THREE;
+    this.calibration = calibration;
+    this.cameraHeight = calibration.cameraHeight;
+    this.f = 0.5 / Math.tan((calibration.fovDegrees * Math.PI) / 360);
+    this.setDown(calibration.down);
+  }
+
+  // The calibration says which way "down" points as seen by the camera
+  // (camera directions: x right, y down, z out of the lens). Turn that into
+  // the 3D camera's rotation: whatever rotation makes the camera's idea of
+  // "up" match the world's up.
+  setDown([dx, dy, dz]) {
+    const THREE = this.THREE;
+    const upSeenByCamera = new THREE.Vector3(-dx, dy, dz).normalize(); // converted to three.js camera directions
+    this.rotation = new THREE.Quaternion().setFromUnitVectors(upSeenByCamera, new THREE.Vector3(0, 1, 0));
+  }
+
+  // Change how wide the camera sees, side to side (the depth camera reports its own).
+  setFov(degrees) {
+    this.calibration = { ...this.calibration, fovDegrees: degrees };
+    this.f = 0.5 / Math.tan((degrees * Math.PI) / 360);
+  }
+
+  // Point the camera this many degrees down (no sideways roll). Used when the
+  // city guesses the camera's tilt from people's sizes.
+  setTilt(degrees) {
+    this.tiltDegrees = degrees;
+    const t = (degrees * Math.PI) / 180;
+    this.setDown([0, Math.cos(t), Math.sin(t)]);
+  }
+
+  // Put the three.js camera where the real one is.
+  placeCamera(camera, pictureAspect) {
+    camera.position.set(0, this.cameraHeight, 0);
+    camera.quaternion.copy(this.rotation);
+    // three.js measures the view angle top-to-bottom; the calibration measures it side-to-side
+    const halfWidth = Math.tan((this.calibration.fovDegrees * Math.PI) / 360);
+    camera.fov = (2 * Math.atan(halfWidth * pictureAspect) * 180) / Math.PI;
+    camera.updateProjectionMatrix();
+  }
+
+  // The direction from the lens through a picture spot, as the CAMERA sees it
+  // (before taking its tilt into account). u: 0→1 across, v: 0→1 down.
+  cameraRay(u, v, pictureAspect) {
+    const x = (u - 0.5) / this.f;
+    const y = ((v - 0.5) * pictureAspect) / this.f;
+    return new this.THREE.Vector3(x, -y, -1).normalize();
+  }
+
+  // The same direction in the room (taking the camera's tilt into account).
+  rayDirection(u, v, pictureAspect) {
+    return this.cameraRay(u, v, pictureAspect).applyQuaternion(this.rotation);
+  }
+
+  // How far apart two picture spots look, as an angle (radians) from the lens.
+  // Small things far away and big things close up can look the same angle apart.
+  angleBetween(a, b, pictureAspect) {
+    return this.cameraRay(a.u, a.v, pictureAspect).angleTo(this.cameraRay(b.u, b.v, pictureAspect));
+  }
+
+  // Where on the floor is this picture spot? Returns { x, z } or null (spot is above the horizon).
+  floorPoint(u, v, pictureAspect) {
+    const direction = this.rayDirection(u, v, pictureAspect);
+    if (direction.y > -0.01) return null;
+    const along = this.cameraHeight / -direction.y;
+    return { x: direction.x * along, z: direction.z * along };
+  }
+
+  // The other way round: where in the picture is this floor spot? Returns { u, v } (0→1 across and down),
+  // or null if it's behind the camera.
+  pictureSpot(x, z, pictureAspect) {
+    const ray = new this.THREE.Vector3(x, -this.cameraHeight, z).applyQuaternion(this.rotation.clone().invert());
+    if (ray.z > -1e-6) return null;
+    return { u: 0.5 + (this.f * ray.x) / -ray.z, v: 0.5 - (this.f * ray.y) / -ray.z / pictureAspect };
+  }
+
+  // How high above the floor point is the picture spot (u, vTop)? Used for a person's height.
+  heightAt(point, u, vTop, pictureAspect) {
+    const direction = this.rayDirection(u, vTop, pictureAspect);
+    const flat = Math.hypot(direction.x, direction.z);
+    if (flat < 1e-6) return 0;
+    const along = Math.hypot(point.x, point.z) / flat;
+    return this.cameraHeight + direction.y * along;
+  }
+}
+```
+
+---
+
+## File: wild-fruit/depth-bridge/astra.py
+
+```python
+# astra.py: opens the Orbbec Astra 2's DEPTH camera and hands out the newest depth picture, lined up with the colour
+# camera's view.
+#
+# Uses Orbbec's own SDK (pyorbbecsdk, Apache 2.0). Depth is in millimetres; 0 means "no reading" (too near, too far,
+# shiny or dark surfaces).
+#
+# Why depth only (since 2.35.4): the colour picture is read by Chrome itself (the quickest way: in tests, colour through
+# the SDK was held back 90-210 ms waiting to be paired with depth, and even unpaired it never felt as snappy). The two
+# can share the camera: Chrome takes the colour camera, this takes the depth camera (checked: both steady at 30 a
+# second together). The games find the skeletons in Chrome's colour picture, and use what this sends (who is where, and
+# who's in front) to tell people apart.
+#
+# Lining depth up with colour: the two cameras sit side by side and see slightly differently, so each depth point is
+# turned into a 3D point, moved into the colour camera's view (the camera's own calibration numbers) and drawn onto a
+# small grid the size people.py works at (the colour picture's size / WORK_SCALE), keeping the nearest where several
+# land. The calibration numbers can only be read while the colour camera is running too, so they're read once at the
+# start (before Chrome takes the colour camera) and kept in camera-calibration.json for when that isn't possible.
+#
+# Always the NEWEST: the camera hands each picture to a little function here as it arrives, which keeps only the latest
+# one. If the helper is ever slower than the camera for a moment, old pictures are skipped, never queued.
+
+import math
+import json
+import os
+import threading
+import time
+import numpy as np
+from pyorbbecsdk import Pipeline, Config, OBSensorType, OBFormat
+
+import settings
+
+CALIBRATION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "camera-calibration.json")
+# (if this helper has none saved yet, the Heartbeat Games' helper's numbers for the same camera will do)
+HEARTBEAT_CALIBRATION = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "depth-bridge", "camera-calibration.json")
+
+
+def depth_profile(pipe):
+    return pipe.get_stream_profile_list(OBSensorType.DEPTH_SENSOR).get_video_stream_profile(
+        settings.DEPTH_WIDTH, settings.DEPTH_HEIGHT, OBFormat.Y16, 30)
+
+
+# The calibration: both cameras' lens numbers and how the depth camera sits relative to the colour one.
+def read_calibration():
+    try:
+        pipe = Pipeline()
+        config = Config()
+        colour = pipe.get_stream_profile_list(OBSensorType.COLOR_SENSOR).get_video_stream_profile(
+            settings.COLOUR_WIDTH, settings.COLOUR_HEIGHT, OBFormat.RGB, 30)
+        config.enable_stream(depth_profile(pipe))
+        config.enable_stream(colour)
+        pipe.start(config)
+        try:
+            cam = pipe.get_camera_param()
+            lens = lambda i: {"fx": float(i.fx), "fy": float(i.fy), "cx": float(i.cx), "cy": float(i.cy),
+                              "width": int(i.width), "height": int(i.height)}
+            calibration = {"depth": lens(cam.depth_intrinsic), "colour": lens(cam.rgb_intrinsic),
+                           "rot": np.asarray(cam.transform.rot, dtype=float).ravel().tolist(),
+                           "move": np.asarray(cam.transform.transform, dtype=float).ravel().tolist()}
+        finally:
+            pipe.stop()
+            time.sleep(0.3)
+        text = json.dumps(calibration, indent=1)        # (made in full first, so a problem never leaves half a file)
+        with open(CALIBRATION_FILE, "w") as f:
+            f.write(text)
+        return calibration
+    except Exception as error:                   # (the colour camera is busy: Chrome has it) - use the saved numbers
+        for saved in (CALIBRATION_FILE, HEARTBEAT_CALIBRATION):
+            if os.path.exists(saved):
+                with open(saved) as f:
+                    return json.load(f)
+        raise RuntimeError(f"couldn't read the camera's calibration ({error}), and none is saved yet")
+
+
+# Is an Orbbec camera plugged in? (Asked first, because Orbbec's SDK quits the whole program, with no error,
+# if a Pipeline is started when no camera is connected; found 2026-12-16.)
+def camera_connected():
+    from pyorbbecsdk import Context
+    return Context().query_devices().get_count() > 0
+
+
+class Astra:
+    def __init__(self):
+        calibration = read_calibration()
+        self.pipe = Pipeline()
+        config = Config()
+        config.enable_stream(depth_profile(self.pipe))
+        self.depth_frame, self.arrived = None, threading.Event()
+        self.pipe.start(config, self.keep_newest)
+        # The colour camera's lens numbers (focal length and centre, in pixels), to turn depth into 3D points.
+        c = calibration["colour"]
+        self.lens = {k: c[k] for k in ("fx", "fy", "cx", "cy")}
+        # how wide the colour camera sees, side to side (the 3D city's camera copies it; ~75 deg on the Astra 2)
+        self.fov_degrees = round(math.degrees(2 * math.atan(c["width"] / 2 / c["fx"])), 1)
+        self.size = (settings.COLOUR_WIDTH, settings.COLOUR_HEIGHT)
+        self.prepare_lining_up(calibration)
+
+    # Called by the camera with each new depth picture: keep it (replacing any not yet used).
+    def keep_newest(self, frames):
+        d = frames.get_depth_frame()
+        if d:
+            self.depth_frame = d
+            self.arrived.set()
+
+    # Works out once, for every depth pixel we use, its direction from the depth camera.
+    def prepare_lining_up(self, cal):
+        step, di, ci = settings.DEPTH_STEP, cal["depth"], cal["colour"]
+        u, v = np.meshgrid(np.arange(0, di["width"], step), np.arange(0, di["height"], step))
+        self.ray_x = ((u - di["cx"]) / di["fx"]).astype(np.float32).ravel()
+        self.ray_y = ((v - di["cy"]) / di["fy"]).astype(np.float32).ravel()
+        self.rot = np.array(cal["rot"], dtype=np.float32).reshape(3, 3)
+        self.move = np.array(cal["move"], dtype=np.float32)        # millimetres
+        s = settings.WORK_SCALE
+        self.small = (settings.COLOUR_WIDTH // s, settings.COLOUR_HEIGHT // s)
+        self.cfx, self.cfy, self.ccx, self.ccy = ci["fx"] / s, ci["fy"] / s, ci["cx"] / s, ci["cy"] / s
+
+    # One depth picture -> distances in millimetres on the small grid that matches the colour picture (0: no reading).
+    def line_up(self, d):
+        step = settings.DEPTH_STEP
+        raw = np.frombuffer(d.get_data(), dtype=np.uint16).reshape(d.get_height(), d.get_width())
+        z = raw[::step, ::step].ravel().astype(np.float32) * d.get_depth_scale()
+        keep = z > 0
+        z, rx, ry = z[keep], self.ray_x[keep], self.ray_y[keep]
+        x, y = rx * z, ry * z
+        r, m = self.rot, self.move
+        X = r[0, 0] * x + r[0, 1] * y + r[0, 2] * z + m[0]
+        Y = r[1, 0] * x + r[1, 1] * y + r[1, 2] * z + m[1]
+        Z = r[2, 0] * x + r[2, 1] * y + r[2, 2] * z + m[2]
+        w, h = self.small
+        col = np.round(X / Z * self.cfx + self.ccx).astype(np.int32)
+        row = np.round(Y / Z * self.cfy + self.ccy).astype(np.int32)
+        inside = (col >= 0) & (col < w) & (row >= 0) & (row < h) & (Z > 0)
+        grid = np.full(w * h, np.inf, dtype=np.float32)
+        np.minimum.at(grid, row[inside] * w + col[inside], Z[inside])
+        grid[np.isinf(grid)] = 0
+        return grid.reshape(h, w)
+
+    # Waits for the next depth picture: (depth in millimetres on the small grid, when it reached the computer in
+    # seconds since 1970), or None if none came.
+    def next(self, timeout_ms=500):
+        if not self.arrived.wait(timeout_ms / 1000):
+            return None
+        self.arrived.clear()
+        d = self.depth_frame
+        if not d:
+            return None
+        return self.line_up(d), d.get_system_timestamp() / 1000.0
+
+    def close(self):
+        self.pipe.stop()
+```
+
+---
+
+## File: wild-fruit/depth-bridge/depth-helper-log.txt
+
+```text
+Serving the pages only (no depth): http://localhost:8793/wild-fruit/wild-fruit.html
+```
+
+---
+
+## File: wild-fruit/depth-bridge/depth_bridge.py
+
+```python
+# depth_bridge.py: Wild Fruit's depth helper. Run it on the computer the Orbbec Astra 2 is plugged into, and leave
+# it running while wild-fruit.html is open. At the studio the launcher (heartbeat-launcher.ahk) starts it in place
+# of the Heartbeat Games' helper when Wild Fruit opens; by hand, start it with start-depth-helper.bat.
+# (Made from the Heartbeat Games' tools/depth-bridge for the Detection Games' 3D city and fruit meadow: it serves the
+# Heartbeat Games folder,
+# uses ports 8792/8793, also sends which way is down (floorDown) and the colour camera's view width (fovDegrees),
+# and has a --pretend mode with made-up people for testing without the camera.)
+#
+# It reads only the Astra's DEPTH camera (astra.py). Each time a depth picture arrives, it:
+#   - finds the people in the play zone (people.py), each with an id that stays the same, where they stand on the
+#     floor (metres) and how high their top is (their height, or more with arms raised),
+#   - sends the city that list and a small "who's where" map (each person's spots hold their label number),
+#     over a WebSocket on this computer only (ws://localhost:8792), each time the city asks.
+# It also serves the Heartbeat Games folder at http://localhost:8793 (this computer only). Both start first; then it
+# waits for the camera, trying again every few seconds if it isn't plugged in or comes unplugged.
+#
+# Options:  --serve-only      only serve the pages (no camera, no depth)
+#           --pretend         no camera: two made-up people walk about (to test the city without the Astra)
+#           --show            a window showing the play zone and the people found (to set the zone up)
+#           --save-debug FILE save one such picture after a few seconds (--save-after N: after N seconds), then carry on
+#
+# One message per depth picture, all in one binary block (numbers little-endian):
+#   4 bytes: length of the JSON text  |  the JSON text  |  the "who's where" map: one byte per spot, labelWidth x labelHeight
+# The JSON: {t, captured, width, height, labelWidth, labelHeight, people: [{id, label, box, floor, depth, top, area, width, deep}],
+# cameraHeight, floorDown, things: [{floor, width, deep, top}], fovDegrees, fps}. box is in the colour picture's pixels (width x height); the map covers the same picture.
+
+import argparse, asyncio, functools, http.server, json, os, struct, sys, threading, time
+import numpy as np
+import cv2
+import websockets
+
+# Everything it says also goes into depth-helper-log.txt here, so a problem is visible even when the launcher starts it
+# with its window hidden. (Kept short: started afresh each time.)
+LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "depth-helper-log.txt")
+
+
+class Log:
+    def __init__(self, screen):
+        self.screen, self.file = screen, open(LOG_PATH, "w", encoding="utf-8", buffering=1)
+
+    def write(self, text):
+        self.file.write(text)
+        if self.screen:
+            try: self.screen.write(text)
+            except Exception: pass
+
+    def flush(self):
+        self.file.flush()
+        if self.screen:
+            try: self.screen.flush()
+            except Exception: pass
+
+
+sys.stdout = Log(sys.stdout)
+sys.stderr = sys.stdout
+
+import settings
+from astra import Astra, camera_connected
+from people import PeopleFinder
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "depth-bridge"))
+import health_log                                 # (shared with the games' helper: tools/depth-bridge/health_log.py)
+
+latest = {"packet": None, "number": 0}           # the newest message, shared with the WebSocket side
+new_packet = None                                 # an asyncio.Event, set when a new message is ready
+server_loop = None
+
+
+finder = None                                     # the PeopleFinder (the game tells it who it confirmed)
+
+
+# What a game sends back: {"confirmed": [ids]}, the people it found a skeleton on.
+# ... and {"next": true} when it's ready for another picture. Pictures are only sent when asked for, and always the
+# newest one, so they never pile up on the way (they did: a busy game fell seconds behind the camera).
+async def listen(socket, wants_next):
+    async for message in socket:
+        try:
+            note = json.loads(message)
+            if finder and "confirmed" in note:
+                finder.confirm(note["confirmed"])
+            if note.get("next"):
+                wants_next.set()
+        except (ValueError, AttributeError):
+            pass
+
+
+async def serve_client(socket):
+    sent = 0
+    wants_next = asyncio.Event()
+    wants_next.set()                              # (the first picture goes straight away)
+    print("A game connected.", flush=True)
+    asyncio.ensure_future(listen(socket, wants_next))
+    try:
+        while True:
+            await wants_next.wait()
+            while latest["number"] == sent:       # (wait for a picture newer than the last one sent)
+                await asyncio.sleep(0.003)
+            wants_next.clear()
+            sent = latest["number"]
+            await socket.send(latest["packet"])
+    except websockets.ConnectionClosed:
+        print("A game disconnected.", flush=True)
+
+
+def run_server():
+    global new_packet, server_loop
+    async def main():
+        global new_packet
+        new_packet = asyncio.Event()
+        async with websockets.serve(serve_client, "localhost", settings.PORT, max_size=None, compression=None):
+            await asyncio.Future()
+    server_loop = asyncio.new_event_loop()
+    server_loop.run_until_complete(main())
+
+
+# The Heartbeat Games folder (two up from here: Wild Fruit uses its crow and its body tracker), served to this computer only.
+GAMES_FOLDER = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+class QuietFiles(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm",
+                      ".task": "application/octet-stream", ".svg": "image/svg+xml"}
+
+    def log_message(self, *args):                 # (no line printed for every file)
+        pass
+
+    # The games page and Wild Fruit send a health line once a minute (health_log.py): written to health-log.txt.
+    def do_POST(self):
+        if self.path != "/health":
+            self.send_error(404); return
+        length = min(int(self.headers.get("Content-Length") or 0), 4000)
+        text = self.rfile.read(length).decode("utf-8", "replace")
+        source, _, rest = text.partition(":")
+        health_log.write(source[:12] or "page", rest)
+        self.send_response(204); self.end_headers()
+
+    def end_headers(self):                        # (always the newest files: a changed setting shows on reload)
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
+def run_games_server():
+    handler = functools.partial(QuietFiles, directory=GAMES_FOLDER)
+    http.server.ThreadingHTTPServer(("localhost", settings.GAMES_PORT), handler).serve_forever()
+
+
+def publish(packet):
+    latest["packet"], latest["number"] = packet, latest["number"] + 1
+    if server_loop and new_packet:
+        server_loop.call_soon_threadsafe(lambda: (new_packet.set(), new_packet.clear()))
+
+
+def debug_picture(depth_mm, people, labels, finder):
+    near = np.clip(255 - depth_mm / 20, 0, 255).astype(np.uint8)       # (nearer is lighter; 5 m and more, black)
+    near[depth_mm <= 0] = 0
+    view = cv2.cvtColor(cv2.resize(near, (finder.w * 2, finder.h * 2), interpolation=cv2.INTER_NEAREST), cv2.COLOR_GRAY2BGR)
+    tint = np.zeros_like(view)
+    big = cv2.resize(labels, (view.shape[1], view.shape[0]), interpolation=cv2.INTER_NEAREST)
+    palette = [(0, 0, 0), (43, 102, 224), (214, 79, 122), (90, 180, 90), (200, 160, 40)]
+    for label in range(1, 5):
+        tint[big == label] = palette[label]
+    view = cv2.addWeighted(view, 1, tint, 0.6, 0)
+    for p in people:
+        x, y, w, h = [v * 2 // settings.WORK_SCALE for v in p["box"]]
+        cv2.rectangle(view, (x, y), (x + w, y + h), palette[p["label"] % 5], 2)
+        cv2.putText(view, f"#{p['id']} {p['floor'][1]:.1f}m", (x, max(14, y - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+    height = finder.camera_height()
+    cv2.putText(view, f"camera {height} m above the floor" if height else "looking for the floor...", (8, view.shape[0] - 10),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+    return view
+
+
+# --pretend: no camera. Two made-up people walk slow loops over the floor (one raises their arms now and then,
+# the other stops for a while), plus a pretend table and chair,
+# sent exactly like real ones, with an empty "who's where" map. The camera is pretended 1.52 m up, tilted 12 deg down.
+def run_pretend():
+    import math
+    w, h = settings.COLOUR_WIDTH // settings.WORK_SCALE, settings.COLOUR_HEIGHT // settings.WORK_SCALE
+    labels = np.zeros((h, w), np.uint8)
+    tilt = math.radians(12)
+    print("Pretend mode: two made-up people, no camera.", flush=True)
+    started = time.time()
+    while True:
+        t = time.time() - started
+        walk2 = (t // 20) * 11 + min(t % 20, 11)          # person 2's walking clock: stands still after 11 s of every 20
+        people = [
+            {"id": 1, "label": 1, "box": [0, 0, 1, 1], "floor": [round(-1.0 + 0.8 * math.sin(t * 0.3), 2), round(2.8 + 1.0 * math.sin(t * 0.21), 2)],
+             "depth": 3, "top": round(1.75 + (0.45 if math.sin(t * 0.5) > 0.6 else 0), 2), "area": 0.6},
+            # (person 2 stops for 9 seconds out of every 20, so games can test "holding still")
+            {"id": 2, "label": 2, "box": [0, 0, 1, 1], "floor": [round(1.2 + 0.6 * math.cos(walk2 * 0.25), 2), round(4.0 + 1.2 * math.cos(walk2 * 0.17), 2)],
+             "depth": 4, "top": 1.6, "area": 0.5},
+        ]
+        info = {"t": time.time(), "captured": time.time(), "width": settings.COLOUR_WIDTH, "height": settings.COLOUR_HEIGHT,
+                "labelWidth": w, "labelHeight": h, "people": people, "cameraHeight": 1.52,
+                "floorDown": [0, round(math.cos(tilt), 4), round(math.sin(tilt), 4)], "fovDegrees": 75.0, "fps": 30,
+                "things": [{"floor": [-1.9, 4.6], "width": 1.4, "top": 0.75}, {"floor": [2.4, 7.5], "width": 0.6, "top": 0.9}]}
+        text = json.dumps(info).encode()
+        publish(struct.pack("<I", len(text)) + text + labels.tobytes())
+        time.sleep(1 / 30)
+
+
+def main():
+    options = argparse.ArgumentParser(description="Finds people with the Orbbec Astra 2 and sends them to the games.")
+    options.add_argument("--serve-only", action="store_true", help="only serve the pages: no camera, no depth")
+    options.add_argument("--pretend", action="store_true", help="no camera: made-up people, for testing")
+    options.add_argument("--show", action="store_true")
+    options.add_argument("--save-debug")
+    options.add_argument("--save-after", type=float, default=4, help="seconds to wait before --save-debug saves")
+    args = options.parse_args()
+
+    global finder
+    health_log.start("fruit help")
+    if args.serve_only:                           # (the colour camera alone: Chrome reads it; we only serve the games)
+        threading.Thread(target=run_games_server, daemon=True).start()
+        print(f"Serving the pages only (no depth): http://localhost:{settings.GAMES_PORT}/wild-fruit/wild-fruit.html", flush=True)
+        try:
+            while True:
+                time.sleep(3600)
+        except KeyboardInterrupt:
+            return
+    threading.Thread(target=run_server, daemon=True).start()
+    threading.Thread(target=run_games_server, daemon=True).start()
+    print(f"Wild Fruit's depth helper running: http://localhost:{settings.GAMES_PORT}/wild-fruit/wild-fruit.html  "
+          f"(Ctrl+C to stop)", flush=True)
+    if args.pretend:
+        run_pretend()
+        return
+    camera = None
+    started, frames, rate_time, fps, saved = time.time(), 0, time.time(), 0.0, False
+    try:
+        while True:
+            if camera is None:                    # (waiting for the camera: try again every few seconds)
+                try:
+                    if not camera_connected():
+                        raise RuntimeError("no Orbbec camera is plugged in")
+                    camera = Astra()
+                    finder = PeopleFinder(camera.lens, camera.size)
+                    print("The depth camera is running.", flush=True)
+                except Exception as error:
+                    print("Waiting for the depth camera:", error, flush=True)
+                    time.sleep(settings.CAMERA_RETRY)
+                    continue
+            try:
+                pair = camera.next()
+            except Exception as error:            # (it came unplugged, say)
+                print("Lost the depth camera:", error, flush=True)
+                try: camera.close()
+                except Exception: pass
+                camera = None
+                continue
+            if pair is None:
+                continue
+            depth_mm, captured = pair
+            people, labels = finder.find(depth_mm)
+            frames += 1
+            if time.time() - rate_time > 1:
+                fps, frames, rate_time = frames / (time.time() - rate_time), 0, time.time()
+                health_log.stats["depth pictures a second"] = round(fps)
+            info = {"t": time.time(), "captured": captured, "width": camera.size[0], "height": camera.size[1],
+                    "labelWidth": finder.w, "labelHeight": finder.h, "people": people,
+                    "cameraHeight": finder.camera_height(), "floorDown": finder.floor_down(), "things": finder.things,
+                    "fovDegrees": camera.fov_degrees, "fps": round(fps, 1)}
+            text = json.dumps(info).encode()
+            publish(struct.pack("<I", len(text)) + text + labels.tobytes())
+            if args.show or (args.save_debug and not saved and time.time() - started > args.save_after):
+                view = debug_picture(depth_mm, people, labels, finder)
+                if args.save_debug and not saved:
+                    cv2.imwrite(args.save_debug, view)
+                    saved = True
+                    print("Saved", args.save_debug, "| people:", [(p["id"], p["floor"], p["top"]) for p in people],
+                          "| camera height:", finder.camera_height(), "| fps:", round(fps, 1), flush=True)
+                if args.show:
+                    cv2.imshow("Depth helper: the play zone (press Q to close the window)", view)
+                    if cv2.waitKey(1) & 0xFF in (ord("q"), 27):
+                        cv2.destroyAllWindows(); args.show = False
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if camera:
+            camera.close()
+
+
+if __name__ == "__main__":
+    main()
+```
+
+---
+
+## File: wild-fruit/depth-bridge/people.py
+
+```python
+# people.py: finds the people standing in the play zone, using depth, and keeps track of who's who.
+# (Copied from JUMP's Heartbeat Games; added floor_down() so the 3D city can line itself up with the real floor.)
+# (Copied from JUMP's Heartbeat Games; added floor_down() so the 3D city can line itself up with the real floor.)
+#
+# Built for a busy room, so no photo of the empty room is needed:
+#   1. Find the floor by itself: the biggest flat surface low in the picture (refreshed every few seconds).
+#   2. Keep only what's inside the PLAY ZONE: above the floor, and over the patch of floor in front of the screen.
+#      People waiting further back, walking past, or sitting at the sides are left out.
+#   3. Cut wherever the depth jumps (DEPTH_EDGE): two people one behind the other are different distances away,
+#      so they come apart even where they overlap in the colour picture. Then each connected piece is a candidate.
+#   3b. Leave out whatever hasn't moved for a while (STILL_SECONDS): furniture is learned as the room goes on, so
+#      even a busy room needs no "empty room" photo. People always move a little, so they're never learned.
+#   4. Keep pieces tall and big enough to be a person.
+#   5. Match each person to last time's by where they stand on the floor, so ids stay the same through crossings.
+# Everything is done on a small copy of the depth (a quarter size): plenty for finding people, and fast.
+
+import time
+import numpy as np
+import cv2
+
+import settings
+
+
+class PeopleFinder:
+    def __init__(self, lens, colour_size):
+        s = settings.WORK_SCALE
+        self.w, self.h = colour_size[0] // s, colour_size[1] // s
+        # Each small pixel's direction from the camera (x right, y down, z forward), from the colour camera's lens.
+        u = (np.arange(self.w) + 0.5) * s
+        v = (np.arange(self.h) + 0.5) * s
+        self.ray_x = ((u - lens["cx"]) / lens["fx"])[None, :].repeat(self.h, 0)
+        self.ray_y = ((v - lens["cy"]) / lens["fy"])[:, None].repeat(self.w, 1)
+        self.pixel_size = s / lens["fx"]          # one small pixel's width, per metre of distance
+        self.floor = None                         # (up, offset, forward, side): the floor and its directions
+        self.floor_checked = 0
+        self.tracks = []                          # people seen recently: {id, x, z, seen}
+        self.next_id = 1
+        self.still_depth = np.zeros((self.h, self.w), np.float32)   # each spot's depth when it last changed
+        self.still_since = np.zeros((self.h, self.w), np.float64)   # ...and when that was
+        self.confirmed = {}                       # id -> when the game last found a skeleton on that person
+        self.last_pieces, self.last_ids = None, {}
+        self.things, self.things_checked = [], 0         # still things (tables, chairs) for games to show
+
+    # depth_mm: the full-size depth lined up with the colour picture. Returns (people, labels):
+    # people = [{id, label, box, floor, depth, top, area}] (box in colour pixels: x, y, width, height),
+    # labels = a small picture where each person's pixels hold their label number (0 = nobody).
+    def find(self, depth_mm):
+        now = time.time()
+        z = cv2.resize(depth_mm, (self.w, self.h), interpolation=cv2.INTER_NEAREST) / 1000.0
+        valid = z > 0.3
+        points = np.stack([self.ray_x * z, self.ray_y * z, z], axis=-1)
+        if self.floor is None or now - self.floor_checked > settings.FLOOR_EVERY:
+            self.floor_checked = now
+            found = find_floor(points[valid & (np.arange(self.h)[:, None] > self.h * 0.45)])
+            if found is not None:
+                self.floor = found
+        if self.floor is None:
+            return [], np.zeros((self.h, self.w), np.uint8)
+        up, offset, forward, side = self.floor
+        height = points @ up + offset
+        along = points @ forward
+        across = points @ side
+
+        # 2. the play zone
+        inside = (valid & (height > settings.PERSON_LOWEST) & (height < settings.PERSON_HIGHEST)
+                  & (along > settings.ZONE_NEAR) & (along < settings.ZONE_FAR) & (np.abs(across) < settings.ZONE_HALF_WIDTH))
+        # 3. cut where the depth jumps (between neighbours right and below)
+        jump = np.zeros_like(inside)
+        # (far away the readings are rougher, so the jump needed grows with distance beyond EDGE_GROWS_FROM)
+        edge = settings.DEPTH_EDGE * np.maximum(1.0, z / settings.EDGE_GROWS_FROM)
+        jump[:, 1:] |= np.abs(np.diff(z, axis=1)) > edge[:, 1:]
+        jump[1:, :] |= np.abs(np.diff(z, axis=0)) > edge[1:, :]
+        # 3b. leave out what hasn't moved for STILL_SECONDS (its depth has stayed within STILL_TOLERANCE)
+        # (spots with no reading this time are skipped; the wobble allowed grows with distance, like the camera's jitter)
+        # (beyond EDGE_GROWS_FROM the camera's jitter grows faster than the distance, so the wobble allowed does too)
+        wobble = settings.STILL_TOLERANCE * np.maximum(z, 1.0) * np.maximum(1.0, z / settings.EDGE_GROWS_FROM)
+        changed = valid & (np.abs(z - self.still_depth) > wobble)
+        self.still_depth[changed] = z[changed]
+        self.still_since[changed] = now
+        # (a person the game has confirmed, by finding their skeleton, is never learned as furniture, however still)
+        if self.last_pieces is not None:
+            for piece, pid in self.last_ids.items():
+                if now - self.confirmed.get(pid, 0) < 1.0:
+                    self.still_since[self.last_pieces == piece] = now
+        furniture = (now - self.still_since > settings.STILL_SECONDS) & valid
+        mask = (inside & ~jump & ~furniture).astype(np.uint8)
+        if now - self.things_checked > settings.THINGS_EVERY:
+            self.things_checked = now
+            self.things = self.find_things(inside & ~jump & furniture, height, along, across)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        count, pieces, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=4)
+
+        # 4. pieces big and tall enough to be a person
+        found = []
+        for k in range(1, count):
+            if stats[k, cv2.CC_STAT_AREA] < 20:
+                continue
+            here = pieces == k
+            depth = float(np.median(z[here]))
+            area = float(np.sum((z[here] * self.pixel_size) ** 2))
+            top = float(np.percentile(height[here], 98))
+            if top < settings.MIN_PERSON_HEIGHT or area < settings.MIN_PERSON_AREA:
+                continue
+            s = settings.WORK_SCALE
+            box = [int(stats[k, i] * s) for i in (cv2.CC_STAT_LEFT, cv2.CC_STAT_TOP, cv2.CC_STAT_WIDTH, cv2.CC_STAT_HEIGHT)]
+            # how much floor it covers: side to side (width) and front to back (deep), leaving out stray edge spots
+            width = float(np.percentile(across[here], 95) - np.percentile(across[here], 5))
+            deep = float(np.percentile(along[here], 95) - np.percentile(along[here], 5))
+            found.append({"piece": k, "x": float(np.median(across[here])), "z": float(np.median(along[here])),
+                          "depth": round(depth, 3), "top": round(top, 2), "area": round(area, 2), "box": box,
+                          "width": round(width, 2), "deep": round(deep, 2)})
+        found.sort(key=lambda p: p["z"])                  # nearest first
+        found = found[:settings.MAX_PEOPLE]
+
+        # 5. who's who: match to recent people by floor position, nearest pairs first
+        self.match(found, now)
+        self.last_pieces, self.last_ids = pieces, {p["piece"]: p["id"] for p in found}
+        labels = np.zeros((self.h, self.w), np.uint8)
+        people = []
+        for label, p in enumerate(found, start=1):
+            labels[pieces == p["piece"]] = label
+            people.append({"id": p["id"], "label": label, "box": p["box"], "floor": [round(p["x"], 2), round(p["z"], 2)],
+                           "depth": p["depth"], "top": p["top"], "area": p["area"], "width": p["width"], "deep": p["deep"]})
+        return people, labels
+
+    def match(self, found, now):
+        pairs = sorted(((np.hypot(t["x"] - p["x"], t["z"] - p["z"]), ti, pi)
+                        for ti, t in enumerate(self.tracks) for pi, p in enumerate(found)))
+        used_t, used_p = set(), set()
+        for d, ti, pi in pairs:
+            if d > settings.MATCH_DISTANCE or ti in used_t or pi in used_p:
+                continue
+            used_t.add(ti); used_p.add(pi)
+            t, p = self.tracks[ti], found[pi]
+            k = settings.SMOOTHING
+            t["x"] += (p["x"] - t["x"]) * k; t["z"] += (p["z"] - t["z"]) * k; t["seen"] = now
+            p["id"] = t["id"]; p["x"], p["z"] = t["x"], t["z"]
+        for pi, p in enumerate(found):
+            if pi not in used_p:
+                self.tracks.append({"id": self.next_id, "x": p["x"], "z": p["z"], "seen": now})
+                p["id"] = self.next_id
+                self.next_id += 1
+        self.tracks = [t for t in self.tracks if now - t["seen"] < settings.KEEP_SECONDS]
+
+    # The game says which people it found a skeleton on (so they're never learned as furniture).
+    def confirm(self, ids):
+        now = time.time()
+        for pid in ids:
+            self.confirmed[pid] = now
+
+    # The camera's height above the floor (metres), once the floor is found.
+    # Which way is "down", as the camera sees it (x right, y down, z forward): the 3D city points its own camera
+    # the same way, so the virtual floor lies on the real one.
+    def floor_down(self):
+        return None if self.floor is None else [round(-float(v), 4) for v in self.floor[0]]
+
+    # Which way is "down", as the camera sees it (x right, y down, z forward): the 3D city points its own camera
+    # the same way, so the virtual floor lies on the real one.
+    def floor_down(self):
+        return None if self.floor is None else [round(-float(v), 4) for v in self.floor[0]]
+
+    # The still things in the play zone (tables, chairs: what's been learned as furniture), for games that show
+    # them (the fruit meadow turns them into rocks): [{floor: [across, along], width, top}], in metres.
+    def find_things(self, still, height, along, across):
+        count, pieces, stats, _ = cv2.connectedComponentsWithStats(
+            cv2.morphologyEx(still.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), connectivity=4)
+        things = []
+        for k in range(1, count):
+            if stats[k, cv2.CC_STAT_AREA] < settings.MIN_THING_PIXELS:
+                continue
+            here = pieces == k
+            top = float(np.percentile(height[here], 98))
+            if top < 0.3:
+                continue
+            x = across[here]
+            width = float(np.percentile(x, 95) - np.percentile(x, 5))
+            a = along[here]
+            deep = float(np.percentile(a, 95) - np.percentile(a, 5))
+            things.append({"floor": [round(float(np.median(x)), 2), round(float(np.percentile(a, 50)), 2)],
+                           "width": round(width, 2), "deep": round(deep, 2), "top": round(top, 2)})
+        return things[:settings.MAX_THINGS]
+
+    def camera_height(self):
+        return None if self.floor is None else round(float(self.floor[1]), 2)
+
+
+# Finds the floor among 3D points (x right, y down, z forward, metres): the flat surface most points lie on,
+# facing up. Tries many random three-point planes ("RANSAC"), keeps the best, then fits it to all its points.
+# Returns (up, offset, forward, side): a point's height above the floor is point·up + offset; forward and
+# side are directions along the floor (away from the camera, and to its right).
+def find_floor(points, tries=150):
+    if len(points) < 200:
+        return None
+    rng = np.random.default_rng()
+    sample = points[rng.choice(len(points), min(len(points), 4000), replace=False)]
+    best, best_count = None, 0
+    for _ in range(tries):
+        a, b, c = sample[rng.choice(len(sample), 3, replace=False)]
+        n = np.cross(b - a, c - a)
+        length = np.linalg.norm(n)
+        if length < 1e-6:
+            continue
+        n /= length
+        if n[1] > 0:
+            n = -n                                         # make it point up (y is down in the camera)
+        if -n[1] < 0.5:
+            continue                                       # not floor-like: tilted more than 60 degrees
+        offset = -n @ a
+        count = np.sum(np.abs(sample @ n + offset) < settings.FLOOR_TOLERANCE)
+        if count > best_count:
+            best, best_count = (n, offset), count
+    if best is None or best_count < len(sample) * 0.15:
+        return None
+    n, offset = best
+    near = sample[np.abs(sample @ n + offset) < settings.FLOOR_TOLERANCE]
+    centre = near.mean(axis=0)
+    n = np.linalg.svd(near - centre)[2][2]               # the best-fitting plane through all of them
+    if n[1] > 0:
+        n = -n
+    offset = -n @ centre
+    if not 0.3 < offset < 5:
+        return None                                        # the camera must be above it
+    forward = np.array([0, 0, 1.0]) - n[2] * n
+    forward /= np.linalg.norm(forward)
+    side = np.cross(forward, n)                            # to the camera's right (x), along the floor
+    if side[0] < 0:
+        side = -side
+    return n, offset, forward, side
+```
+
+---
+
+## File: wild-fruit/depth-bridge/requirements.txt
+
+```text
+pyorbbecsdk2==2.1.3
+numpy
+opencv-python
+websockets
+```
+
+---
+
+## File: wild-fruit/depth-bridge/settings.py
+
+```python
+# settings.py: every setting for the depth helper, in one place. Distances are in metres.
+#
+# Wild Fruit's depth helper finds people with the Orbbec Astra 2's depth camera and tells the game (wild-fruit.html)
+# where each one stands on the floor and how tall they are (see README.md here). It's built for a busy room:
+# it doesn't need a photo of the empty room. It finds the floor by itself, and only looks for people inside
+# the PLAY ZONE, a patch of floor in front of the screen.
+# (Copied from JUMP's Heartbeat Games, tools/depth-bridge, 2.35.5; the zone and ports are changed for the city.)
+
+# ---- The play zone: the patch of floor where players stand ----
+ZONE_NEAR = 0.8          # its front edge, measured along the floor from below the camera
+ZONE_FAR = 10.0          # its back edge. The Astra 2 is rated to 8 m; in JUMP's room it read most spots out to
+                         # 9-10 m (some to 15 m, measured 2026-12-11), so people are followed from far away
+ZONE_HALF_WIDTH = 5.0    # how far it reaches to each side of the camera's middle
+PERSON_LOWEST = 0.25     # only parts of people at least this high above the floor count (feet and floor clutter don't)
+PERSON_HIGHEST = 2.4     # ...and no higher than this
+
+# ---- Leaving out things that never move (furniture, bins, a box someone left) ----
+STILL_SECONDS = 20       # a spot whose depth hasn't changed for this long is "furniture", and left out. People always move a
+                         # little, so they're never learned; and when someone stands in front of furniture, they're found again.
+STILL_TOLERANCE = 0.02   # how much a spot's depth may wobble and still count as unchanged, per metre away (the camera's own
+                         # jitter grows with distance: 0.02 = 4 cm at 2 m, 8 cm at 4 m)
+
+# ---- Still things (tables, chairs) sent to games that show them (the fruit meadow makes them rocks) ----
+THINGS_EVERY = 1.0       # seconds between looking for them (they don't move, so now and then is plenty)
+MIN_THING_PIXELS = 60    # pieces smaller than this (in the 320 x 180 work picture) are left out
+MAX_THINGS = 12
+
+# ---- Telling people apart ----
+EDGE_GROWS_FROM = 4.0    # beyond this distance (m), DEPTH_EDGE and STILL_TOLERANCE grow in step with the distance,
+                         # as the camera's readings get rougher far away (so a far-off person isn't cut into crumbs,
+                         # and far-off furniture is still learned)
+DEPTH_EDGE = 0.18        # neighbouring points further apart in depth than this are different things (two people one
+                         # behind the other are cut apart here, even where they overlap in the picture)
+MIN_PERSON_HEIGHT = 0.8  # a blob counts as a person if its top is at least this high (a small child is about 1 m)
+MIN_PERSON_AREA = 0.12   # ...and it covers at least this much (square metres, seen from the front)
+MAX_PEOPLE = 10          # send at most this many shapes (the nearest): people, and tables not yet learned as furniture
+                         # (it was 4: in a busy room, tables further back weren't sent at all)
+
+# ---- Keeping track of who's who (by where they stand on the floor) ----
+MATCH_DISTANCE = 0.6     # a person can move this far between pictures and still be "the same person"
+KEEP_SECONDS = 1.0       # someone not seen for this long is forgotten (gives the tracker time through overlaps)
+SMOOTHING = 0.5          # 0-1: how much each new floor position counts (lower = steadier, slower)
+
+# ---- Finding the floor (automatic, refreshed now and then) ----
+FLOOR_EVERY = 5.0        # seconds between floor checks (the camera might get bumped)
+FLOOR_TOLERANCE = 0.04   # points within this of the floor's plane count as floor
+
+# ---- The camera and what's sent to the games ----
+COLOUR_WIDTH, COLOUR_HEIGHT = 1280, 720   # the colour picture (a mode the Astra 2 offers at 30 fps)
+WORK_SCALE = 4           # the depth is worked on at a quarter of that size (320 x 180): plenty for finding people
+DEPTH_WIDTH = 800        # the depth picture's size: 800 x 600 reaches the computer quickest (the 1600 x 1200 one, packed
+DEPTH_HEIGHT = 600       #   small to travel, waited ~60 ms to be unpacked; measured 2026-12-10)
+DEPTH_STEP = 2           # use every 2nd depth pixel across and down (plenty for finding people; quicker)
+
+PORT = 8792              # the game connects to ws://localhost:8792 (only this computer can). (The Heartbeat Games'
+                         # helper uses 8790/8791, so both can be set up on one computer; only one can use the camera at a time.)
+GAMES_PORT = 8793        # the helper also serves the Heartbeat Games folder at http://localhost:8793 (this computer only)
+CAMERA_RETRY = 3.0       # seconds between tries when the camera isn't plugged in (or comes unplugged)
+```
+
+---
+
+## File: wild-fruit/depth-bridge/start-depth-helper.bat
+
+```bat
+@echo off
+rem Starts Wild Fruit's depth helper by hand (see README.md in this folder). At the studio the launcher does this.
+rem Then open  http://localhost:8793/wild-fruit/wild-fruit.html  in Chrome.
+rem Add  --show  after "depth_bridge.py" below to see a window of the play zone and the people it finds,
+rem or  --pretend  to test the game with two made-up people and no camera.
+rem
+rem Which Python it uses (Orbbec's SDK must be installed in it):
+rem   1. its own "python" folder here, if present (a complete copy of Python, kept in this folder);
+rem   2. otherwise the Heartbeat Games' own copy (tools\depth-bridge\python, two folders up);
+rem   3. otherwise, the first time, it sets one up (needs Python 3.13 or 3.14 from python.org, and the internet).
+cd /d "%~dp0"
+set PYTHON=
+if exist "python\python.exe" set PYTHON=python\python.exe
+if not defined PYTHON if exist "..\..\tools\depth-bridge\python\python.exe" set PYTHON=..\..\tools\depth-bridge\python\python.exe
+if not defined PYTHON (
+  if not exist ".venv\Scripts\python.exe" (
+    echo Setting up the depth helper for the first time...
+    py -3.14 -m venv .venv 2>nul || py -3.13 -m venv .venv 2>nul
+    if not exist ".venv\Scripts\python.exe" (
+      echo.
+      echo Couldn't find Python 3.13 or 3.14. Install Python 3.13 from python.org, then try again.
+      pause
+      exit /b 1
+    )
+    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+  )
+  set PYTHON=.venv\Scripts\python.exe
+)
+"%PYTHON%" depth_bridge.py %*
+pause
+```
+
+---
+
+## File: wild-fruit/depth/setup.css
+
+```css
+/* setup.css — layout for the Room setup page (a staff tool, so plain and readable). */
+
+:root {
+  --bg: #f4f2ee;
+  --panel: #ffffff;
+  --text: #1f1f1f;
+  --muted: #5b5b5b;
+  --accent: #2f6fd6;
+  --border: #d9d5cc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18191b;
+    --panel: #222427;
+    --text: #ececec;
+    --muted: #a8a8a8;
+    --accent: #6ea0ff;
+    --border: #3a3d42;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+/* Dark header bar with the (white) JUMP logo top-right, linked to jumpboise.org */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #1d2733;
+  color: #ffffff;
+}
+header h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header p { margin: 0; color: #d3dae2; max-width: 70ch; }
+header .logo img { display: block; height: 56px; width: auto; }
+@media (max-width: 600px) {
+  header .logo img { height: 40px; }
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  main { grid-template-columns: 1fr; }
+}
+
+.controls {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.controls h2 { font-size: 1rem; margin: 16px 0 8px; }
+.controls h2:first-child { margin-top: 4px; }
+
+button, .button {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.45; cursor: default; }
+
+.samples button {
+  background: transparent;
+  color: var(--accent);
+  padding: 4px 10px;
+}
+
+label { display: block; margin: 8px 0; }
+input[type="range"] { width: 100%; }
+.toggles label { display: block; margin: 4px 0; }
+
+#status { color: var(--muted); min-height: 1.4em; }
+
+#readout { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 0; }
+#readout dt { color: var(--muted); }
+#readout dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.small { font-size: 0.85rem; color: var(--muted); }
+
+.picture canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #000;
+}
+
+footer { margin-top: 16px; font-size: 0.8rem; color: var(--muted); }
+footer a { color: inherit; }
+```
+
+---
+
+## File: wild-fruit/draw-helpers.js
+
+```js
+// draw-helpers.js — small drawing tools shared by every scene, plus the
+// cute cartoon face that every character wears.
+//
+// SCENES is the list every scene file adds itself to (see themes/*.js).
+
+window.SCENES = window.SCENES || {};
+
+// A random-number maker that gives the SAME numbers every time for the same seed.
+// Scenes use it so shelves, skylines and seaweed don't change every frame.
+function makeRandom(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function fillEllipse(ctx, cx, cy, rx, ry, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, Math.max(0, rx), Math.max(0, ry), 0, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// Soft dark oval on the floor under a character.
+function groundShadow(ctx, cx, y, width) {
+  fillEllipse(ctx, cx, y, width * 0.55, width * 0.12, "rgba(0,0,0,0.22)");
+}
+
+// Makes things "pop" in: overshoots a little past 1, then settles.
+function easeOutBack(x) {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+// The cartoon face. Eyes open + smile when awake (a face was seen),
+// eyes closed + floating "z" when asleep (person turned away).
+// ink = colour of the mouth and closed eyes (use a light colour on dark things).
+function drawCuteFace(ctx, x, y, size, track, t, ink = "#2a1a1a") {
+  const eyeGap = size * 0.3;
+  const eyeR = size * 0.13;
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = Math.max(1.5, size * 0.045);
+
+  // rosy cheeks
+  fillEllipse(ctx, x - size * 0.42, y + size * 0.14, size * 0.1, size * 0.06, "rgba(255,110,140,0.45)");
+  fillEllipse(ctx, x + size * 0.42, y + size * 0.14, size * 0.1, size * 0.06, "rgba(255,110,140,0.45)");
+
+  if (track.awake) {
+    const blinking = (t + track.seed * 7) % 4 < 0.13; // a quick blink every 4 seconds
+    for (const side of [-1, 1]) {
+      const ex = x + side * eyeGap;
+      if (blinking) {
+        ctx.beginPath();
+        ctx.moveTo(ex - eyeR, y);
+        ctx.lineTo(ex + eyeR, y);
+        ctx.stroke();
+      } else {
+        fillEllipse(ctx, ex, y, eyeR, eyeR * 1.15, "#ffffff");
+        const px = ex + track.lookX * eyeR * 0.4;
+        fillEllipse(ctx, px, y + eyeR * 0.15, eyeR * 0.62, eyeR * 0.7, "#151515");
+        fillEllipse(ctx, px - eyeR * 0.2, y - eyeR * 0.15, eyeR * 0.2, eyeR * 0.2, "#ffffff");
+      }
+    }
+    // smile
+    ctx.beginPath();
+    ctx.arc(x, y + size * 0.1, size * 0.17, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+  } else {
+    // sleeping: closed eyes, little "o" mouth, and floating z's
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(x + side * eyeGap, y - eyeR * 0.3, eyeR, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.arc(x, y + size * 0.22, size * 0.05, 0, Math.PI * 2);
+    ctx.stroke();
+    const rise = (t * 0.4 + track.seed) % 1;
+    ctx.globalAlpha *= 1 - rise;
+    ctx.fillStyle = ink;
+    ctx.font = `bold ${Math.round(size * 0.3 * (0.6 + rise))}px sans-serif`;
+    ctx.fillText("z", x + size * 0.45 + rise * size * 0.3, y - size * 0.35 - rise * size * 0.6);
+  }
+  ctx.restore();
+}
+```
+
+---
+
+## File: wild-fruit/fruit/crows.js
+
+```js
+// crows.js — now and then a crow (or two) flies in and lands on the meadow or on top of a rock, struts about,
+// pecks, looks around and caws. If a person comes near, or the rock it's standing on turns back into a fruit, it
+// flaps off. Someone holding their arms out gets a crow on a hand, then another every few seconds along their arms
+// and on their head, up to a dozen, until they drop their arms and the whole flock takes off.
+//
+// The crow itself is the Heartbeat Games' crow (HG.Crow, ../games/lib/crow.js: a real bird's skeleton
+// with a Blender-made feather skin), loaded by shared/load-heartbeat-creatures.js. It flies, lands, perches, pecks
+// and caws when told to (crow.controls); this file decides where it goes and when.
+
+// The spots on a fruit where a flock of crows perch, in the order they fill up (see FruitCharacter.perchPosition).
+// big: a full-size arm crow (hands and head) rather than a smaller one squeezed in along an arm.
+const CROW_PERCHES = [
+  { part: "hand", side: 1, big: true }, { part: "hand", side: -1, big: true },
+  { part: "fore", side: 1, along: 0.35 }, { part: "fore", side: -1, along: 0.35 },
+  { part: "head", side: 0, big: true },
+  { part: "upper", side: 1, along: 0.75 }, { part: "upper", side: -1, along: 0.75 },
+  { part: "upper", side: 1, along: 0.2 }, { part: "upper", side: -1, along: 0.2 },
+  { part: "fore", side: 1, along: 0.75 }, { part: "fore", side: -1, along: 0.75 },
+  { part: "head", side: 1, big: true }
+];
+
+class Crows {
+  constructor(THREE, scene, settings) {
+    this.THREE = THREE;
+    this.scene = scene;
+    this.settings = settings;
+    this.crows = [];
+    this.random = makeRandom(settings.seed + 300);
+    this.nextIn = this.waitTime() * 0.4;               // (the first one comes a bit sooner)
+    this.ready = false;                                 // (the shared crow loads in the background)
+    loadHeartbeatCreatures(THREE).then(() => { this.ready = !!window.HG.Crow; })
+      .catch((error) => console.warn("Crows are off:", error));
+  }
+
+  waitTime() {
+    const [shortest, longest] = this.settings.crowEverySeconds;
+    return shortest + this.random() * (longest - shortest);
+  }
+
+  // One Heartbeat Games crow, sized for the meadow and on the players' drawing layer.
+  makeCrow() {
+    const bird = new window.HG.Crow({ style: "none" });   // (all black, no player colour)
+    bird.root.scale.setScalar(this.settings.crowWingspan);
+    bird.root.traverse((part) => { part.layers.set(LAYER_ACTORS); if (part.isMesh) part.castShadow = true; });
+    this.scene.add(bird.root);
+    bird.controls.mode = "fly";
+    bird.controls.flap = 1;
+    return { bird, group: bird.root, state: "in", t: 0, timer: 0, action: null };
+  }
+
+  // A crow arrives now (the Game Lab's button uses this too). world: the FruitWorld (for rocks and people).
+  // target (optional): where to land, { x, y, z, perch }; otherwise it picks somewhere.
+  // flock: true for a crow joining someone's arms (those don't count towards maxCrows).
+  callOne(world, target = null, flock = false) {
+    if (!this.ready) return;
+    if (flock ? this.crows.length >= this.settings.maxCrows + this.settings.maxCrowsOnArms * 2
+              : this.crows.filter((c) => !this.onBody(c)).length >= this.settings.maxCrows) return;
+    target = target || this.pickLandingSpot(world);
+    if (!target) return;
+    const crow = this.makeCrow();
+    const fromSide = this.random() < 0.5 ? -1 : 1;
+    crow.from = new this.THREE.Vector3(fromSide * (7 + this.random() * 3), 4 + this.random() * 2, target.z - 2 - this.random() * 3);
+    crow.to = new this.THREE.Vector3(target.x, target.y, target.z);
+    crow.perch = target.perch;                          // what it's standing on (a rock), if anything
+    crow.group.position.copy(crow.from);
+    this.crows.push(crow);
+    // sometimes a friend comes along (to the grass nearby, so not when landing on someone)
+    if (!flock && !(target.perch && target.perch.spot) && this.random() < 0.3 && this.crows.length < this.settings.maxCrows) {
+      const friend = this.makeCrow();
+      friend.from = crow.from.clone().add(new this.THREE.Vector3(fromSide * 0.8, 0.5, -0.6));
+      friend.to = new this.THREE.Vector3(target.x + (this.random() - 0.5) * 1.4, 0, target.z + (this.random() - 0.5) * 0.8);
+      friend.group.position.copy(friend.from);
+      friend.t = -0.15;                                 // (a moment behind)
+      this.crows.push(friend);
+    }
+  }
+
+  // Somewhere to land: on top of a rock (half the time, if there are any), or on the grass, away from people.
+  pickLandingSpot(world) {
+    const rocks = [];
+    for (const rock of world.thingRocks) if (rock.size > 0.9) rocks.push({ x: rock.x, z: rock.z, y: rock.top * 0.92, perch: { rock } });
+    for (const player of world.players.values()) {
+      if (player.rock >= 1) rocks.push({ x: player.x, z: player.z, y: player.height * 0.22, perch: { player } });
+    }
+    const nearPeople = (x, z) => [...world.players.values()].some((p) => p.rock < 1 && Math.hypot(p.x - x, p.z - z) < this.settings.crowScareDistance * 1.6);
+    const free = rocks.filter((r) => !nearPeople(r.x, r.z));
+    if (free.length && this.random() < 0.5) return free[Math.floor(this.random() * free.length)];
+    for (let tries = 0; tries < 20; tries++) {
+      const d = 2.5 + this.random() * 5.5;
+      const x = (this.random() * 2 - 1) * (0.5 + d * 0.6);
+      if (!nearPeople(x, -d)) return { x, y: 0, z: -d, perch: null };
+    }
+    return null;
+  }
+
+  // Each frame.
+  update(seconds, world) {
+    if (!this.settings.crows) return;
+    this.nextIn -= seconds;
+    if (this.nextIn <= 0) { this.nextIn = this.waitTime(); this.callOne(world); }
+    this.flockToArms(world, seconds);
+    this.visitStillPeople(world);
+    for (const crow of this.crows) {
+      if (crow.state === "in" || crow.state === "toRock") this.flyIn(crow, seconds);
+      else if (crow.state === "landed") this.standAbout(crow, seconds, world);
+      else this.flyOff(crow, seconds);
+      crow.bird.update(seconds);
+    }
+    this.crows = this.crows.filter((crow) => {
+      if (crow.state !== "gone") return true;
+      this.scene.remove(crow.group);
+      crow.bird.dispose();
+      return false;
+    });
+  }
+
+  // Someone who has been a rock for a while gets a visitor: a crow on the ground nearby flutters up onto their rock,
+  // or, if there's none, one flies in to land on it. (When they move, their rock wakes up and the crow flies off.)
+  // Is this crow perched on (or flying to) a spot on someone's fruit (hands, arms, head)?
+  onBody(crow) {
+    return !!(crow.perch && crow.perch.spot) && crow.state !== "off";
+  }
+
+  // Arms held out to the sides: a crow comes to land on a hand, then another every few seconds (along the arms, on
+  // the head) for as long as the arms stay out, up to maxCrowsOnArms. A crow on the grass nearby comes first.
+  flockToArms(world, seconds) {
+    const s = this.settings;
+    for (const player of world.players.values()) {
+      if (player.gesture !== "armsOut" || (player.gestureFor || 0) < s.crowOnArmAfterSeconds || player.speed > s.crowScareSpeed) { player.flockIn = 0; continue; }
+      const taken = this.crows.filter((c) => this.onBody(c) && c.perch.player === player).map((c) => c.perch.spot);
+      if (taken.length >= Math.min(s.maxCrowsOnArms, CROW_PERCHES.length)) continue;
+      player.flockIn = (player.flockIn || 0) - seconds;
+      if (taken.length && player.flockIn > 0) continue;
+      player.flockIn = s.crowFlockEverySeconds * (0.7 + this.random() * 0.6);
+      // the next free spot (the first crow picks either hand)
+      let free = CROW_PERCHES.filter((spot) => !taken.includes(spot));
+      if (!taken.length && this.random() < 0.5) free = [free[1], ...free];
+      const spot = free[0];
+      const at = player.character.perchPosition(spot);
+      const target = { x: at.x, y: at.y, z: at.z, perch: { player, spot } };
+      const walker = this.crows.find((c) => c.state === "landed" && !c.perch);
+      if (walker) this.flutterTo(walker, target);
+      else this.callOne(world, target, true);
+      const crow = this.crows.find((c) => c.perch === target.perch);
+      if (crow) crow.group.scale.setScalar(spot.big ? s.crowArmWingspan : s.crowFlockWingspan);
+    }
+  }
+
+  visitStillPeople(world) {
+    for (const player of world.players.values()) {
+      if ((player.rockFor || 0) < this.settings.crowVisitAfterSeconds) continue;
+      if (this.crows.some((c) => c.perch && c.perch.player === player)) continue;      // (already has one)
+      const top = { x: player.x, y: player.height * 0.22, z: player.z, perch: { player } };
+      const walker = this.crows.filter((c) => c.state === "landed" && !c.perch)
+        .sort((a, b) => Math.hypot(a.group.position.x - top.x, a.group.position.z - top.z) - Math.hypot(b.group.position.x - top.x, b.group.position.z - top.z))[0];
+      if (walker && Math.hypot(walker.group.position.x - top.x, walker.group.position.z - top.z) < 5) {
+        this.flutterTo(walker, top);                    // a short flutter up from where it stands
+      } else if (!walker) {
+        this.callOne(world, top);
+      }
+      return;                                           // (one visit started at a time)
+    }
+  }
+
+  // A crow on the grass flutters a short way up to a new perch (a rock, or a hand).
+  flutterTo(crow, target) {
+    crow.state = "toRock";
+    crow.t = 0;
+    crow.flightTime = 1.3;
+    crow.from = crow.group.position.clone();
+    crow.to = new this.THREE.Vector3(target.x, target.y, target.z);
+    crow.perch = target.perch;
+    crow.bird.controls.peck = 0;
+  }
+
+  // A crow on someone's arm or head follows that spot as the person sways (called before it moves each frame).
+  followPerch(crow) {
+    if (!crow.perch || !crow.perch.spot) return;
+    crow.to.copy(crow.perch.player.character.perchPosition(crow.perch.spot));
+  }
+
+  // Where its feet should be: the bird's root is in its body, so lift it by how far down its toes reach.
+  standOn(crow, spot) {
+    crow.group.position.set(spot.x, spot.y - crow.bird.footHeight() * crow.group.scale.x, spot.z);
+  }
+
+  // Gliding in along a curve with full wingbeats, then braking to land.
+  flyIn(crow, seconds) {
+    this.followPerch(crow);
+    crow.t += seconds / (crow.flightTime || 3.4);
+    const t = Math.max(0, Math.min(1, crow.t));
+    const ease = 1 - Math.pow(1 - t, 2);
+    const p = new this.THREE.Vector3().lerpVectors(crow.from, crow.to, ease);
+    p.y += Math.sin(t * Math.PI) * (crow.state === "toRock" ? 0.5 : 1.2 * (1 - t));   // (swoops; a flutter just hops up)
+    const before = crow.group.position.clone();
+    const c = crow.bird.controls;
+    c.mode = t < (crow.state === "toRock" ? 0.3 : 0.72) ? "fly" : "land";
+    c.flap = t < 0.4 ? 1 : 0.35;                        // (beats, then a glide, then the landing's braking beats)
+    c.bank = Math.max(-1, Math.min(1, (p.x - before.x) * 2));
+    if (t < 0.92) {
+      crow.group.position.copy(p);
+      this.face(crow, p.x - before.x, p.z - before.z);
+    } else {
+      this.standOn(crow, { x: p.x, y: crow.to.y + (1 - t) * 0.6, z: p.z });   // (the last bit: settling down onto its feet)
+    }
+    if (crow.t >= 1) { crow.state = "landed"; crow.timer = 0; c.mode = "perch"; c.flap = 0; c.bank = 0; }
+  }
+
+  // Perched: it glances about by itself; now and then it pecks, hops, turns or caws. It flies off if someone comes
+  // near or its rock wakes up.
+  standAbout(crow, seconds, world) {
+    const s = this.settings, c = crow.bird.controls;
+    this.followPerch(crow);
+    const onHand = !!(crow.perch && crow.perch.spot);       // (on someone's hand, arm or head)
+    // (arms down for a moment - not just the tracker's flicker - or walking off, and the whole flock takes off, each
+    // a beat apart, scattering every which way)
+    if (onHand) {
+      const who = crow.perch.player;
+      const disturbed = who.gesture !== "armsOut" || who.speed > s.crowScareSpeed;
+      crow.armsDownFor = disturbed ? (crow.armsDownFor || 0) + seconds : 0;
+    }
+    // (the person whose hand or rock it's on doesn't scare it; anyone else coming near does)
+    const near = [...world.players.values()].some((p) => p.rock < 0.9 && !(crow.perch && crow.perch.player === p) &&
+      Math.hypot(p.x - crow.group.position.x, p.z - crow.group.position.z) < s.crowScareDistance);
+    const playerGone = crow.perch && crow.perch.player && !world.players.has(crow.perch.player.id);
+    const perchGone = crow.perch && (playerGone ||
+      (onHand && crow.armsDownFor > 0.25 + (crow.leaveDelay ?? (crow.leaveDelay = this.random() * 0.5))) ||   // (arms came down, or they moved)
+      (!onHand && crow.perch.player && crow.perch.player.rock < 0.6) ||             // (their rock woke up)
+      (crow.perch.rock && crow.perch.rock.missingFor > s.rockKeepSeconds * 0.5));
+    if (near || perchGone) { this.startFlyingOff(crow, world); return; }
+    crow.timer -= seconds;
+    if (crow.timer <= 0) {                              // pick something to do next
+      const r = this.random();
+      crow.action = r < 0.3 ? "peck" : r < 0.45 && !onHand ? "turn" : r < 0.75 && !crow.perch ? "explore" : r < 0.85 ? "caw" : "wait";
+      if (onHand) crow.group.rotation.y = Math.PI + (crow.perch.spot.side || (this.random() - 0.5)) * (0.3 + this.random() * 0.6);   // (looking out, a little sideways)
+      crow.actionTime = 0;
+      crow.timer = 0.9 + this.random() * 1.8;
+      crow.turnTo = crow.group.rotation.y + (this.random() - 0.5) * 2;
+      if (crow.action === "explore") this.planWalk(crow, world);
+      if (crow.action === "caw") crow.bird.caw();
+    }
+    crow.actionTime += seconds;
+    const k = crow.actionTime;
+    c.peck = crow.action === "peck" ? Math.max(0, Math.sin(k * 7)) : 0;
+    if (crow.action === "turn") crow.group.rotation.y += (crow.turnTo - crow.group.rotation.y) * Math.min(1, seconds * 4);
+    let spot = crow.to;
+    if (crow.action === "explore" && crow.walk && crow.walk.length) {
+      // hop, hop, hop towards the new spot (each hop a quick little bounce), then look about there
+      const hop = crow.walk[0];
+      hop.t = (hop.t || 0) + seconds / 0.32;
+      const h = Math.min(1, hop.t);
+      spot = crow.to.clone().lerp(hop.to, h);
+      spot.y += Math.sin(h * Math.PI) * 0.07;
+      this.face(crow, hop.to.x - crow.to.x, hop.to.z - crow.to.z);
+      if (h >= 1) {
+        crow.to.copy(hop.to);
+        crow.walk.shift();
+        if (!crow.walk.length) { crow.action = "peck"; crow.actionTime = 0; crow.timer = 1.2 + this.random(); }   // (found something?)
+      }
+      crow.timer = Math.max(crow.timer, 0.2);           // (keeps going until it gets there)
+    }
+    this.standOn(crow, spot);
+  }
+
+  // Plan a little walk to somewhere new, 0.6 to 2 m away on the grass (in view, not near people): a row of hops.
+  planWalk(crow, world) {
+    for (let tries = 0; tries < 10; tries++) {
+      const a = this.random() * Math.PI * 2, far = 0.6 + this.random() * 1.4;
+      const goal = crow.to.clone().add(new this.THREE.Vector3(Math.sin(a) * far, 0, Math.cos(a) * far));
+      const d = -goal.z;
+      const inView = d > 2 && d < 9 && Math.abs(goal.x) < 0.4 + d * 0.6;
+      const nearPerson = [...world.players.values()].some((p) => p.rock < 0.9 && Math.hypot(p.x - goal.x, p.z - goal.z) < this.settings.crowScareDistance * 1.3);
+      if (!inView || nearPerson) continue;
+      const hops = Math.max(2, Math.round(far / 0.25));
+      crow.walk = [];
+      for (let i = 1; i <= hops; i++) crow.walk.push({ to: crow.to.clone().lerp(goal, i / hops) });
+      return;
+    }
+    crow.action = "wait";
+  }
+
+  startFlyingOff(crow, world) {
+    const wasOnBody = !!(crow.perch && crow.perch.spot);
+    crow.state = "off";
+    crow.t = 0;
+    if (wasOnBody) {
+      // off someone's arms or head: each bird bursts away in its own random direction, some steeper than others
+      const a = this.random() * Math.PI * 2, fast = 1.5 + this.random() * 2.5;
+      crow.velocity = new this.THREE.Vector3(Math.sin(a) * fast, 1.2 + this.random() * 2.2, Math.cos(a) * fast);
+      this.face(crow, crow.velocity.x, crow.velocity.z);
+      const c = crow.bird.controls;
+      c.mode = "fly"; c.flap = 1; c.peck = 0;
+      return;
+    }
+    // away from the nearest person, up and out of the picture
+    let away = new this.THREE.Vector3(this.random() - 0.5, 0, -1);
+    let nearest = Infinity;
+    for (const p of world.players.values()) {
+      const d = Math.hypot(p.x - crow.group.position.x, p.z - crow.group.position.z);
+      if (d < nearest) { nearest = d; away = new this.THREE.Vector3(crow.group.position.x - p.x, 0, crow.group.position.z - p.z); }
+    }
+    away.y = 0;
+    away.normalize();
+    crow.velocity = away.multiplyScalar(2.5).add(new this.THREE.Vector3(0, 2.2, 0));
+    this.face(crow, crow.velocity.x, crow.velocity.z);
+    const c = crow.bird.controls;
+    c.mode = "fly"; c.flap = 1; c.peck = 0;
+  }
+
+  flyOff(crow, seconds) {
+    crow.t += seconds;
+    crow.velocity.y += seconds * 0.6;
+    crow.group.position.addScaledVector(crow.velocity, seconds);
+    if (crow.t > 4) crow.state = "gone";
+  }
+
+  // Where landed crows stand, so the grass parts around them too (like it does for the fruit).
+  pushers() {
+    return this.crows.filter((c) => c.state === "landed" && !c.perch)
+      .map((c) => ({ x: c.group.position.x, z: c.group.position.z, radius: 0.22 * this.settings.crowWingspan }));
+  }
+
+  // Turn to face a direction along the ground (the Heartbeat Games' crow faces -z).
+  face(crow, dx, dz) {
+    if (Math.hypot(dx, dz) > 1e-4) crow.group.rotation.y = Math.atan2(-dx, -dz);
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/farm.js
+
+```js
+// farm.js — a little farm far away on the hills: a red barn with a silo, a white farmhouse, trees, a patchwork of
+// fields (golden wheat, ploughed earth, green rows) and a red tractor slowly driving round the wheat field.
+// Just a bit of life in the far distance. Made from simple shapes when the page starts; part of the far scenery.
+//
+// Where it goes: FRUIT_SETTINGS.farmAt ([x, z] in metres), or, if that's null, the spot on the hills (200-320 m
+// away, all of it in front of the camera) where the most of the fields can be seen over the hills in between.
+
+const FARM_COLOURS = {
+  wheat: "#d8b54a", wheatRow: "#b8943a",
+  ploughed: "#7a5a38", ploughedRow: "#5e4229",
+  crops: "#6f9a3c", cropsSoil: "#806040",
+  barn: "#a8322a", roof: "#4a4644", trim: "#f1ede4",
+  house: "#efe9dc", houseRoof: "#7c3b2e", silo: "#c9c6bd",
+  tree: "#3f6a2c", trunk: "#5a4230",
+  tractor: "#c8302a", tyre: "#1d1d1d", glass: "#26323a"
+};
+
+class Farm {
+  // landscape: the Landscape (for the height of the hills, hillHeight)
+  constructor(THREE, scene, settings, landscape) {
+    this.THREE = THREE;
+    this.scene = scene;
+    this.settings = settings;
+    this.land = landscape;
+    this.random = makeRandom(settings.seed + 500);
+    this.group = new THREE.Group();          // (on the far scenery layer, 0, like the hills)
+    scene.add(this.group);
+
+    // the ground's grid has a point every 5 m; fields line up with it, so they lie exactly on the hills
+    const snap = (v) => Math.round(v / 5) * 5;
+    const [cx, cz] = (settings.farmAt || this.findSpot()).map(snap);
+    this.centre = { x: cx, z: cz };
+    // tilt this patch of hillside towards the camera (see Landscape.hillHeight), so the fields show as a patchwork
+    // rather than a thin line
+    // (high enough that the nearer hills don't hide the front of the fields)
+    const grade = 0.22, halfDepth = 32;
+    const frontHeight = this.clearOfHills(cx, cz + halfDepth);
+    landscape.farmLand = { x: cx - 5, z: cz, halfWidth: 105, halfDepth, grade,
+                           height: Math.max(this.groundAt(cx, cz) + 2, frontHeight + halfDepth * grade + 1) };
+
+    // fields side by side across the view: wheat (with the tractor), ploughed earth, green rows
+    this.wheat = { x0: cx - 50, x1: cx + 30, z0: cz - 25, z1: cz + 25 };
+    this.addField(this.wheat, this.stripes(FARM_COLOURS.wheat, FARM_COLOURS.wheatRow), 40);
+    this.addField({ x0: cx + 30, x1: cx + 60, z0: cz - 25, z1: cz + 25 }, this.stripes(FARM_COLOURS.ploughed, FARM_COLOURS.ploughedRow), 24);
+    this.addField({ x0: cx + 60, x1: cx + 90, z0: cz - 25, z1: cz + 25 }, this.stripes(FARM_COLOURS.cropsSoil, FARM_COLOURS.crops), 16);
+
+    // the farmyard at the left end of the fields
+    this.addBarn(cx - 72, cz - 6);
+    this.addSilo(cx - 61, cz - 12);
+    this.addHouse(cx - 88, cz + 6);
+    // trees: round the farmyard, and a row along the back of the fields and between them
+    const trees = [];
+    for (let i = 0; i < 6; i++) trees.push([cx - 104 + this.random() * 34, cz - 26 + this.random() * 10]);   // (behind the yard)
+    trees.push([cx - 101, cz + 12], [cx - 99, cz + 3]);    // (beside the house, not in front of it)
+    for (let x = cx - 50; x <= cx + 90; x += 7 + this.random() * 6) trees.push([x, cz - 29 + this.random() * 2]);
+    for (let z = cz - 22; z <= cz + 22; z += 9 + this.random() * 5) trees.push([cx + 30 + (this.random() - 0.5) * 1.5, z]);
+    this.addTrees(trees);
+
+    this.tractor = this.makeTractor();
+    this.path = this.loopAround(this.wheat, 5);
+    this.travelled = this.random() * this.path.length;
+  }
+
+  // Height of the ground at (x, z), plus a little, so things stand on the grass rather than in it.
+  groundAt(x, z) {
+    return this.land.hillHeight(x, z);
+  }
+
+  // How high the ground along the farm's front edge (at z) must be for the camera to see it over the hills between.
+  clearOfHills(cx, z) {
+    const eye = this.settings.cameraHeight || 2;
+    let needed = eye;
+    for (const x of [cx - 100, cx - 50, cx, cx + 50, cx + 90]) {
+      for (let k = 1; k < 40; k++) {
+        const t = k / 40;
+        needed = Math.max(needed, eye + (this.groundAt(x * t, z * t) + 0.5 - eye) / t);
+      }
+    }
+    return needed;
+  }
+
+  // Look for a spot on the hills facing the camera where the fields aren't hidden behind nearer hills.
+  findSpot() {
+    const eye = this.settings.cameraHeight || 2;
+    let best = [-40, -150], bestScore = -Infinity;
+    for (let d = 200; d <= 320; d += 10) {
+      for (let side = -0.5; side <= 0.5; side += 0.05) {
+        const x = side * d, z = -d;
+        if (x - 105 < -0.6 * d || x + 95 > 0.6 * d) continue;   // (the whole farm, yard to last field, in view)
+        let seen = 0, samples = 0;
+        for (const [fx, fz] of [[-40, -20], [0, -20], [40, -20], [-40, 20], [0, 20], [40, 20], [0, 0], [-75, 0]]) {
+          const px = x + fx, pz = z + fz, ph = this.groundAt(px, pz) + 0.5;
+          let blocked = false;
+          for (let k = 1; k < 30 && !blocked; k++) {       // (walk along the line of sight, looking for a hill in the way)
+            const t = k / 30;
+            if (this.groundAt(px * t, pz * t) > eye + (ph - eye) * t + 0.3) blocked = true;
+          }
+          samples++;
+          if (!blocked) seen++;
+        }
+        const h = this.groundAt(x, z);
+        const facing = this.groundAt(x, z - 20) - this.groundAt(x, z + 20);   // (rising away from us: tilted towards us)
+        const score = seen / samples * 2 + Math.atan2(h - eye, d) * 20 + facing * 0.03 - Math.abs(side) * 0.3;
+        if (score > bestScore) { bestScore = score; best = [x, z]; }
+      }
+    }
+    return best;
+  }
+
+  // A small picture of crop rows (repeated across a field): plain ground with a darker row down the middle.
+  stripes(ground, row) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 16; canvas.height = 16;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = ground; ctx.fillRect(0, 0, 16, 16);
+    ctx.fillStyle = row; ctx.fillRect(6, 0, 5, 16);
+    const texture = new this.THREE.CanvasTexture(canvas);
+    texture.wrapS = texture.wrapT = this.THREE.RepeatWrapping;
+    texture.colorSpace = this.THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    return texture;
+  }
+
+  // A field draped over the hills, with rows running away from the camera.
+  addField(box, texture, rows) {
+    const THREE = this.THREE;
+    const width = box.x1 - box.x0, depth = box.z1 - box.z0;
+    const geometry = new THREE.PlaneGeometry(width, depth, width / 5, depth / 5);
+    geometry.rotateX(-Math.PI / 2);
+    geometry.translate((box.x0 + box.x1) / 2, 0, (box.z0 + box.z1) / 2);
+    const position = geometry.attributes.position;
+    for (let i = 0; i < position.count; i++) position.setY(i, this.groundAt(position.getX(i), position.getZ(i)) + 0.25);
+    geometry.computeVertexNormals();
+    texture.repeat.set(rows, 1);
+    // (polygonOffset: drawn just in front of the grass under it, so the two never flicker through each other)
+    const material = new THREE.MeshStandardMaterial({ map: texture, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    this.group.add(new THREE.Mesh(geometry, material));
+  }
+
+  // Something standing on the hill: its bottom sunk to the lowest ground under its corners (so it never floats on
+  // a slope).
+  standOn(thing, x, z, halfWidth, halfDepth) {
+    let low = Infinity;
+    for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]]) low = Math.min(low, this.groundAt(x + dx * halfWidth, z + dz * halfDepth));
+    thing.position.set(x, low, z);
+    this.group.add(thing);
+  }
+
+  material(colour, extra = {}) {
+    return new this.THREE.MeshStandardMaterial({ color: colour, roughness: 0.85, ...extra });
+  }
+
+  // A red barn with its gable end (and big white-crossed door) facing the camera.
+  addBarn(x, z) {
+    const THREE = this.THREE;
+    const barn = new THREE.Group();
+    const w = 12, wall = 6, peak = 9.5, long = 18, below = 3;  // (walls carry on below ground, for slopes)
+    const outline = new THREE.Shape();
+    outline.moveTo(-w / 2, -below); outline.lineTo(w / 2, -below); outline.lineTo(w / 2, wall);
+    outline.lineTo(0, peak); outline.lineTo(-w / 2, wall); outline.closePath();
+    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: long, bevelEnabled: false }), this.material(FARM_COLOURS.barn));
+    body.position.z = -long / 2;
+    barn.add(body);
+    // the roof: two dark slabs a little bigger than the walls
+    const slope = Math.hypot(w / 2, peak - wall), angle = Math.atan2(peak - wall, w / 2);
+    for (const side of [-1, 1]) {
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(slope + 0.8, 0.35, long + 1), this.material(FARM_COLOURS.roof));
+      slab.position.set(side * w / 4, (wall + peak) / 2 + 0.15, 0);
+      slab.rotation.z = -side * angle;
+      barn.add(slab);
+    }
+    // the door: white frame with a white cross
+    const front = long / 2 + 0.05;
+    const trim = this.material(FARM_COLOURS.trim);
+    const bar = (width, height, px, py, turn = 0) => {
+      const piece = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.1), trim);
+      piece.position.set(px, py, front);
+      piece.rotation.z = turn;
+      barn.add(piece);
+    };
+    bar(5, 0.35, 0, 4.6); bar(0.35, 4.6, -2.5, 2.3); bar(0.35, 4.6, 2.5, 2.3);
+    const cross = Math.hypot(5, 4.6), lean = Math.atan2(4.6, 5);
+    bar(cross, 0.3, 0, 2.3, lean); bar(cross, 0.3, 0, 2.3, -lean);
+    bar(2, 0.25, 0, 7.6); bar(0.25, 1.4, -1, 6.9); bar(0.25, 1.4, 1, 6.9);   // (the hayloft door up top)
+    this.standOn(barn, x, z, w / 2, long / 2);
+  }
+
+  addSilo(x, z) {
+    const THREE = this.THREE;
+    const silo = new THREE.Group();
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 18, 16), this.material(FARM_COLOURS.silo, { metalness: 0.3, roughness: 0.6 }));
+    tube.position.y = 7;                                    // (2 m of it below ground, for slopes)
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(3, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), this.material(FARM_COLOURS.roof));
+    dome.position.y = 16;
+    silo.add(tube, dome);
+    this.standOn(silo, x, z, 3, 3);
+  }
+
+  // A white farmhouse with a red hipped roof, windows and a chimney.
+  addHouse(x, z) {
+    const THREE = this.THREE;
+    const house = new THREE.Group();
+    const walls = new THREE.Mesh(new THREE.BoxGeometry(10, 8, 7), this.material(FARM_COLOURS.house));
+    walls.position.y = 2;                                   // (3 m below ground, 5 m showing)
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(7.6, 3.6, 4), this.material(FARM_COLOURS.houseRoof));
+    roof.rotation.y = Math.PI / 4;
+    roof.scale.set(1, 1, 0.72);
+    roof.position.y = 7.8;
+    const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3, 0.9), this.material("#6e4a3c"));
+    chimney.position.set(2.8, 8.4, -1);
+    house.add(walls, roof, chimney);
+    const glass = this.material(FARM_COLOURS.glass, { roughness: 0.3 });
+    for (const [wx, wy] of [[-3, 1.4], [3, 1.4], [-3, 4], [0, 4], [3, 4]]) {
+      const window_ = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.4), glass);
+      window_.position.set(wx, wy, 3.52);
+      house.add(window_);
+    }
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.3), this.material("#5a3a2a"));
+    door.position.set(0, 1.1, 3.52);
+    house.add(door);
+    this.standOn(house, x, z, 5, 3.5);
+  }
+
+  // Round, slightly lumpy trees (all in two draws: crowns and trunks).
+  addTrees(spots) {
+    const THREE = this.THREE;
+    const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), this.material(FARM_COLOURS.tree, { flatShading: true }), spots.length);
+    const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.25, 0.35, 1, 5), this.material(FARM_COLOURS.trunk), spots.length);
+    const place = new THREE.Object3D();
+    spots.forEach(([x, z], i) => {
+      const y = this.groundAt(x, z), size = 2.6 + this.random() * 2.2;
+      place.position.set(x, y + 1.2, z); place.scale.set(1, 3, 1); place.rotation.set(0, 0, 0);
+      place.updateMatrix(); trunks.setMatrixAt(i, place.matrix);
+      place.position.set(x, y + 2.4 + size, z); place.scale.set(size, size * (0.9 + this.random() * 0.3), size);
+      place.rotation.y = this.random() * 6;
+      place.updateMatrix(); crowns.setMatrixAt(i, place.matrix);
+    });
+    this.group.add(crowns, trunks);
+  }
+
+  // A little red tractor (about 4 m long, made a bit bigger so it shows from far away), facing +x.
+  makeTractor() {
+    const THREE = this.THREE;
+    const tractor = new THREE.Group();
+    tractor.rotation.order = "YZX";                         // (turn to face its way first, then tip with the slope)
+    const red = this.material(FARM_COLOURS.tractor, { roughness: 0.5 });
+    const box = (w, h, d, x, y, material = red) => {
+      const part = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+      part.position.set(x, y, 0);
+      tractor.add(part);
+    };
+    box(1.9, 1.0, 1.1, 0.7, 1.3);                           // the bonnet (engine)
+    box(1.4, 0.6, 1.5, -0.6, 1.1);                          // under the seat
+    box(1.3, 1.5, 1.4, -0.7, 2.15, this.material(FARM_COLOURS.glass, { roughness: 0.3 }));   // the cab's windows
+    box(1.5, 0.15, 1.6, -0.7, 2.95);                        // the cab's roof
+    box(0.12, 0.9, 0.12, 1.2, 2.2, this.material("#333333"));   // the exhaust pipe
+    this.wheels = [];
+    const tyre = this.material(FARM_COLOURS.tyre), hub = this.material("#e8c33a", { roughness: 0.5 });
+    for (const [x, radius, width] of [[-0.75, 0.85, 0.5], [1.15, 0.48, 0.35]]) {
+      for (const side of [-1, 1]) {
+        const spin = new THREE.Group();
+        spin.position.set(x, radius, side * (0.8 + width / 2));
+        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, width, 14), tyre);
+        wheel.rotation.x = Math.PI / 2;
+        const middle = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.45, radius * 0.45, width + 0.02, 8), hub);
+        middle.rotation.x = Math.PI / 2;
+        spin.add(wheel, middle);
+        spin.userData.radius = radius;
+        tractor.add(spin);
+        this.wheels.push(spin);
+      }
+    }
+    tractor.scale.setScalar(1.4);
+    this.group.add(tractor);
+    return tractor;
+  }
+
+  // The tractor's round: a rectangle inside the field with rounded corners, as a list of points.
+  loopAround(box, inset) {
+    const x0 = box.x0 + inset, x1 = box.x1 - inset, z0 = box.z0 + inset, z1 = box.z1 - inset, r = 4;
+    const points = [];
+    const corner = (cx, cz, from) => { for (let i = 0; i <= 6; i++) { const a = from + (i / 6) * Math.PI / 2; points.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r]); } };
+    corner(x1 - r, z1 - r, 0);                              // (round the field the same way as a clock's hands, seen from above)
+    corner(x0 + r, z1 - r, Math.PI / 2);
+    corner(x0 + r, z0 + r, Math.PI);
+    corner(x1 - r, z0 + r, Math.PI * 1.5);
+    points.push(points[0]);
+    const lengths = [0];
+    for (let i = 1; i < points.length; i++) lengths.push(lengths[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+    return { points, lengths, length: lengths[lengths.length - 1] };
+  }
+
+  // Where along the round the tractor is after `distance` metres: { x, z }.
+  pointAlong(distance) {
+    const { points, lengths, length } = this.path;
+    const d = ((distance % length) + length) % length;
+    let i = 1;
+    while (lengths[i] < d) i++;
+    const t = (d - lengths[i - 1]) / (lengths[i] - lengths[i - 1]);
+    return { x: points[i - 1][0] + (points[i][0] - points[i - 1][0]) * t, z: points[i - 1][1] + (points[i][1] - points[i - 1][1]) * t };
+  }
+
+  // Each frame: the tractor trundles along, turning at the corners and tipping with the hills.
+  update(seconds) {
+    const speed = this.settings.tractorSpeed ?? 2.5;
+    this.travelled += speed * seconds;
+    const here = this.pointAlong(this.travelled), ahead = this.pointAlong(this.travelled + 1.5), behind = this.pointAlong(this.travelled - 1.5);
+    const t = this.tractor;
+    t.position.set(here.x, this.groundAt(here.x, here.z) + 0.25 + 0.03 * Math.sin(this.travelled * 9), here.z);   // (a little bumpy)
+    t.rotation.y = Math.atan2(-(ahead.z - behind.z), ahead.x - behind.x);
+    t.rotation.z = Math.atan2(this.groundAt(ahead.x, ahead.z) - this.groundAt(behind.x, behind.z), 3);
+    for (const wheel of this.wheels) wheel.rotation.z -= (speed * seconds) / (wheel.userData.radius * t.scale.x);
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/finish-pass.js
+
+```js
+// finish-pass.js — the last touch on every picture, like a photo filter. The 3D scene is drawn into a hidden
+// picture first, then this pass draws it to the screen with:
+//   - a film-like tone curve (ACES), so bright sunlight rolls off softly instead of clipping to white,
+//   - a gentle S-curve and a touch less saturation, for a soft, sunny storybook look,
+//   - a soft darkening towards the corners (vignette),
+//   - a tiny random sprinkle ("dither") that stops smooth skies showing stripes on a big TV.
+// Idea from "Abyssal Garden" by Maksymilian Dendura (MIT licence), rewritten for three.js.
+//
+// For the TV view (tv-view.js) it also puts two pictures together: the far scenery (sky, hills, mountains) in the
+// top band of the screen, the near meadow below, blended softly, with the fruit and rocks always on top (a third,
+// tiny "mask" picture says where they are).
+
+class FinishPass {
+  constructor(THREE, renderer, settings) {
+    this.THREE = THREE;
+    this.renderer = renderer;
+    this.settings = settings;
+    this.target = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });       // near (or only) picture
+    this.farTarget = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 });    // far scenery
+    this.maskTarget = new THREE.WebGLRenderTarget(2, 2, { samples: 4 });                               // where fruit and rocks are
+    // plain white for the mask (it says vertexColors so it also works on the fruit bodies, whose colours morph;
+    // the last line of its shader is then swapped for "just white")
+    this.white = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, vertexColors: true });
+    this.white.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", "gl_FragColor = vec4(1.0);");
+    };
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    this.material = new THREE.ShaderMaterial({
+      uniforms: {
+        uPicture: { value: this.target.texture },
+        uFar: { value: this.farTarget.texture },
+        uMask: { value: this.maskTarget.texture },
+        uLayered: { value: 0 },
+        uBand: { value: settings.skyBand ?? 0.25 },
+        uBlend: { value: settings.skyBlend ?? 0.12 },
+        uExposure: { value: settings.exposure ?? 1.0 },
+        uVignette: { value: settings.vignette ?? 0.45 }
+      },
+      vertexShader: `
+        varying vec2 vSpot;
+        void main() { vSpot = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: `
+        uniform sampler2D uPicture, uFar, uMask;
+        uniform float uExposure, uVignette, uLayered, uBand, uBlend;
+        varying vec2 vSpot;
+        vec3 aces(vec3 x) { return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+        vec3 toScreen(vec3 c) {   // linear light → the screen's brightness steps (sRGB)
+          return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+        }
+        float sprinkle(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+        void main() {
+          vec3 c = texture2D(uPicture, vSpot).rgb;
+          if (uLayered > 0.5) {
+            // far scenery in the top band, the near meadow below, a soft blend between; fruit and rocks on top
+            float edge = 1.0 - uBand;
+            float nearShare = 1.0 - smoothstep(edge - uBlend * 0.5, edge + uBlend * 0.5, vSpot.y);
+            nearShare = max(nearShare, texture2D(uMask, vSpot).r);
+            c = mix(texture2D(uFar, vSpot).rgb, c, nearShare);
+          }
+          c *= uExposure;
+          c = aces(c);
+          float light = dot(c, vec3(0.2126, 0.7152, 0.0722));
+          c *= mix(light, smoothstep(0.0, 1.0, light), 0.35) / max(light, 1e-4);   // gentle S-curve
+          c = mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 0.94);            // a touch less saturated
+          c += vec3(0.008, 0.004, 0.0);                                            // a hint of warmth
+          vec2 q = vSpot - 0.5;
+          c *= 1.0 - dot(q, q) * uVignette;
+          c = toScreen(c);
+          c += (sprinkle(gl_FragCoord.xy) + sprinkle(gl_FragCoord.xy + 37.0) - 1.0) / 255.0;
+          gl_FragColor = vec4(c, 1.0);
+        }`,
+      depthTest: false, depthWrite: false
+    });
+    this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.material);
+    this.quadScene = new THREE.Scene();
+    this.quadScene.add(this.quad);
+  }
+
+  // How smooth the edges are: 4, 2 or 0 extra samples per pixel (fewer = quicker). Set by quality.js.
+  setSmoothing(samples) {
+    for (const target of [this.target, this.farTarget, this.maskTarget]) {
+      if (target.samples === samples) continue;
+      target.samples = samples;
+      target.dispose();                                // (made again with the new setting the next time it's drawn)
+    }
+  }
+
+  setSize(width, height) {
+    const ratio = this.renderer.getPixelRatio();
+    const w = Math.round(width * ratio), h = Math.round(height * ratio);
+    this.target.setSize(w, h);
+    this.farTarget.setSize(w, h);
+    this.maskTarget.setSize(Math.round(w / 2), Math.round(h / 2));
+  }
+
+  // One camera (the Game Lab's free views).
+  render(scene, camera) {
+    this.material.uniforms.uLayered.value = 0;
+    this.renderer.setRenderTarget(this.target);
+    this.renderer.render(scene, camera);
+    this.toScreen();
+  }
+
+  // The TV view: near meadow, far scenery and the fruit-and-rocks mask, put together (tv: a TvView).
+  renderTv(scene, tv) {
+    const r = this.renderer, u = this.material.uniforms;
+    u.uLayered.value = 1;
+    u.uBand.value = this.settings.skyBand ?? 0.25;
+    u.uBlend.value = this.settings.skyBlend ?? 0.12;
+    // The sun's shadows are worked out once per frame (they're the same for both cameras: until 2.36.2 they were
+    // worked out for each camera, twice the work).
+    const shadows = r.shadowMap.autoUpdate;
+    r.shadowMap.autoUpdate = false;
+    r.shadowMap.needsUpdate = true;
+    r.setRenderTarget(this.target);
+    r.render(scene, tv.near);
+    // The far scenery only shows in the top band of the screen (and the soft blend below it), so only that strip is
+    // drawn (until 2.36.2 the whole screen was, and three quarters of it thrown away).
+    const far = this.farTarget, H = far.height, strip = Math.min(1, (this.settings.skyBand ?? 0.25) + (this.settings.skyBlend ?? 0.12));
+    far.scissor.set(0, Math.floor(H * (1 - strip)), far.width, Math.ceil(H * strip) + 1);
+    far.scissorTest = true;
+    r.setRenderTarget(far);
+    r.render(scene, tv.far);
+    far.scissorTest = false;
+    // the mask: fruit and rocks drawn plain white on black (no fog, no lighting, no shadows)
+    const background = scene.background, fog = scene.fog;
+    scene.background = null; scene.fog = null; scene.overrideMaterial = this.white;
+    r.setRenderTarget(this.maskTarget);
+    r.setClearColor(0x000000, 1);
+    r.clear();
+    r.render(scene, tv.mask);
+    scene.background = background; scene.fog = fog; scene.overrideMaterial = null;
+    r.shadowMap.autoUpdate = shadows;
+    this.toScreen();
+  }
+
+  // Draws a small extra scene straight onto the finished picture (music notes), on top of everything.
+  drawOnTop(scene, camera) {
+    const r = this.renderer;
+    r.autoClear = false;
+    r.render(scene, camera);
+    r.autoClear = true;
+  }
+
+  toScreen() {
+    this.renderer.setRenderTarget(null);
+    this.renderer.render(this.quadScene, this.camera);
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/fruit-character.js
+
+```js
+// fruit-character.js — one fruit character: a 3D fruit body (fruit-shapes.js) with stick arms and legs, a face,
+// and a stem, leaf or carrot top, like the whiteboard drawings. It walks when its person walks, blinks, and,
+// when its person holds still, slowly hardens into a rock (and pops back out when they move again).
+//
+// Built 1 unit tall; the game scales it to the person's height. Faces +z (towards the camera and screen).
+// Its eyes can watch something (update's lookAt), and crows can perch on it (perchPosition).
+
+const STICK_COLOUR = 0x2b2320;
+const ROCK_SIZE = 0.41;            // how big the body is once it's a rock (the same for every fruit, so a rock can
+                                   // wake up as a different fruit without a jump in size)
+
+class FruitCharacter {
+  // rockSeed (optional): which rock it turns into. Give a new fruit the old one's rockSeed and it comes out of the
+  // very same rock.
+  constructor(THREE, kind, seed, rockSeed = seed * 7 + 3) {
+    this.THREE = THREE;
+    this.kind = kind;
+    this.seed = seed;
+    const random = makeRandom(seed);
+    this.random = random;
+    this.rockSeed = rockSeed;
+    // each fruit's colours are nudged a little, so no two apples are quite the same red
+    const variety = fruitVariety(makeRandom(seed * 3 + 11));
+    const group = new THREE.Group();
+    this.group = group;
+    const look = FRUIT_LOOKS[kind];
+
+    // ---- proportions (in units of the character's height) ----
+    const legLength = kind === "carrot" ? 0.3 : 0.36;
+    const bodyHeight = 1 - legLength + 0.02;
+    this.legLength = legLength;
+    this.bodyHeight = bodyHeight;
+
+    // ---- the body: fruit that can morph into a rock ----
+    const bodyShape = makeMorphingBody(THREE, kind, rockSeed, variety);
+    this.material = makeFruitMaterial(THREE, kind);   // (a realistic skin for this fruit: fruit-skin.js)
+    this.body = new THREE.Mesh(bodyShape, this.material);
+    this.body.castShadow = true;
+    this.body.scale.setScalar(bodyHeight);
+    this.body.position.y = legLength - 0.02;
+    this.body.morphTargetInfluences = [0];
+    group.add(this.body);
+    // the fruit's size (measured from its own points only: three.js's box would include the wider rock shape)
+    const box = new THREE.Box3().setFromBufferAttribute(bodyShape.attributes.position);
+    const midX = (box.max.x + box.min.x) / 2;
+    const halfWidth = (box.max.x - box.min.x) / 2;
+
+    // things stuck on the body (face, stem, arms) ride along with it, in the body's own units
+    this.attached = new THREE.Group();
+    this.body.add(this.attached);
+    const points = bodyShape.attributes.position;
+    // the front-most point of the body near (x, y): where to stick an eye or a mouth
+    const frontAt = (x, y, reach = 0.03, below = 0) => {
+      // (keeps the exact x and y asked for, and takes how far forward the body reaches there)
+      let bestZ = -Infinity;
+      for (let i = 0; i < points.count; i++) {
+        const dy = points.getY(i) - y;
+        if (Math.abs(points.getX(i) - x) < reach && dy < Math.max(0.04, reach) && dy > -Math.max(0.04, reach, below)) bestZ = Math.max(bestZ, points.getZ(i));
+      }
+      return new THREE.Vector3(x, y, Number.isFinite(bestZ) ? bestZ : 0.3);
+    };
+
+    // The body's slice at a height: its left and right edges (near the middle front-to-back) and their middle.
+    // (A curved banana sits off to one side of its overall middle at most heights, so everything stuck on the
+    // body - eyes, mouth, arms, legs - is placed from the slice where it goes, not from the overall middle.)
+    const slice = (y) => {
+      let left = Infinity, right = -Infinity;
+      for (let i = 0; i < points.count; i++) {
+        if (Math.abs(points.getY(i) - y) < 0.035 && Math.abs(points.getZ(i)) < 0.12) {
+          left = Math.min(left, points.getX(i)); right = Math.max(right, points.getX(i));
+        }
+      }
+      if (!Number.isFinite(left)) return { middle: midX, half: 0 };
+      return { middle: (left + right) / 2, half: (right - left) / 2 };
+    };
+
+    // ---- face: two eyes with shiny pupils, and a smile ----
+    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
+    const black = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.25 });
+    const eyeY = kind === "carrot" ? 0.74 : kind === "pear" ? 0.5 : 0.6;     // (the pear's lower, on its fuller part)
+    // how wide the body is at eye height decides how far apart (and how big) the eyes are
+    const eyeSlice = slice(eyeY);
+    const eyeHalfWidth = eyeSlice.half;
+    const eyeGap = Math.max(0.05, Math.min(0.13, eyeHalfWidth * 0.42));
+    const eyeSize = Math.min(0.065, eyeGap * 0.8);
+    const lidMaterial = new THREE.MeshStandardMaterial({ color: new THREE.Color(look.colour).offsetHSL(variety.hue, variety.saturation, variety.lightness).multiplyScalar(0.85), roughness: 0.45, side: THREE.DoubleSide });
+    this.eyes = [];
+    for (const side of [-1, 1]) {
+      // (sit the eye on the skin's most forward point across the whole eye, so the skin never bulges over it)
+      // (and in front of the skin a little below it too: the camera looks down from above the TV)
+      const spot = frontAt(eyeSlice.middle + side * eyeGap, eyeY, eyeSize * 0.8, 0.14);
+      const eye = new THREE.Group();
+      eye.position.copy(spot);
+      eye.scale.setScalar(eyeSize / 0.065);
+      eye.userData.size = eyeSize / 0.065;
+      // Everything in the eye lies on (or just outside) one ball, and the whole eye is then flattened together,
+      // so the eyelid always fits around the eyeball however far it's rolled, and never cuts through it.
+      const flat = new THREE.Group();
+      flat.scale.z = 0.55;
+      eye.add(flat);
+      flat.add(new THREE.Mesh(new THREE.SphereGeometry(0.065, 24, 16), white));                 // the eyeball
+      const cap = (radius, angle, material) => {         // a round patch lying on the ball's surface, facing forward
+        const g = new THREE.SphereGeometry(radius, 24, 8, 0, Math.PI * 2, 0, angle);
+        g.rotateX(Math.PI / 2);                          // (from facing up to facing forward)
+        return new THREE.Mesh(g, material);
+      };
+      const pupil = cap(0.0655, 0.5, black);
+      pupil.rotation.x = 0.06;                           // (looking a touch down, friendly)
+      const shine = cap(0.0662, 0.13, white);
+      shine.rotation.set(-0.28, 0.25, 0);                // (a highlight up and to one side)
+      flat.add(pupil, shine);
+      // an upper eyelid: a shell of the fruit's skin colour a little bigger than the eyeball, that rolls down from
+      // the top (rolled right back = wide open, half way = a squint, all the way = a blink). Tilt first, then roll.
+      const tilt = new THREE.Group();
+      const lid = new THREE.Mesh(new THREE.SphereGeometry(0.071, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), lidMaterial);
+      tilt.add(lid);
+      flat.add(tilt);
+      eye.userData.lid = lid;
+      eye.userData.pupil = pupil;
+      eye.userData.tilt = tilt;
+      eye.userData.side = side;
+      this.attached.add(eye);
+      this.eyes.push(eye);
+    }
+    const mouthSpot = frontAt(slice(eyeY - 0.13).middle, eyeY - 0.13);
+    this.mouth = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.009, 6, 16, Math.PI), black);
+    this.mouth.rotation.z = Math.PI;
+    this.mouth.position.copy(mouthSpot).add(new THREE.Vector3(0, 0, 0.005));
+    this.attached.add(this.mouth);
+    // a toothy grin (one arm up): a dark open mouth with a row of white teeth along the top
+    this.grinMouth = new THREE.Group();
+    this.grinMouth.position.copy(this.mouth.position).add(new THREE.Vector3(0, 0.01, 0.006));
+    const cavity = new THREE.Mesh(new THREE.CircleGeometry(0.058, 20, Math.PI, Math.PI), new THREE.MeshStandardMaterial({ color: 0x3a1414, roughness: 0.6 }));
+    const teeth = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 0.022), white);
+    teeth.position.set(0, -0.011, 0.001);
+    this.grinMouth.add(cavity, teeth);
+    for (const x of [-0.025, 0, 0.025]) {              // the little gaps between teeth
+      const gap = new THREE.Mesh(new THREE.PlaneGeometry(0.003, 0.022), black);
+      gap.position.set(x, -0.011, 0.002);
+      this.grinMouth.add(gap);
+    }
+    this.grinMouth.scale.setScalar(0.001);
+    this.attached.add(this.grinMouth);
+    // a singing "O" mouth (both arms up)
+    this.singMouth = new THREE.Mesh(new THREE.CircleGeometry(0.032, 20), new THREE.MeshStandardMaterial({ color: 0x3a1414, roughness: 0.6 }));
+    this.singMouth.position.copy(this.mouth.position).add(new THREE.Vector3(0, 0, 0.008));
+    this.singMouth.scale.setScalar(0.001);
+    this.attached.add(this.singMouth);
+    this.grin = 0;                                      // how much of each face is showing (eased)
+    // ---- a tiny face for a singing rock (sing, then hold still): two beady eyes and a little "O" mouth, sitting on
+    // the front of the rock shape (the body's rock points), shown only once it has turned to stone ----
+    const rockPoints = bodyShape.morphAttributes.position[0];
+    const rockBox = new THREE.Box3().setFromBufferAttribute(rockPoints);
+    const rockFront = (x, y) => {
+      let bestZ = -Infinity;
+      for (let i = 0; i < rockPoints.count; i++) {
+        if (Math.abs(rockPoints.getX(i) - x) < 0.06 && Math.abs(rockPoints.getY(i) - y) < 0.06) bestZ = Math.max(bestZ, rockPoints.getZ(i));
+      }
+      return new THREE.Vector3(x, y, Number.isFinite(bestZ) ? bestZ : rockBox.max.z);
+    };
+    const rockMiddleX = (rockBox.min.x + rockBox.max.x) / 2;
+    const rockEyeY = rockBox.min.y + (rockBox.max.y - rockBox.min.y) * 0.86;   // (high up: above the grass, facing the camera)
+    this.rockFace = new THREE.Group();
+    const bead = new THREE.MeshStandardMaterial({ color: 0x15110f, roughness: 0.25 });
+    const glint = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    this.rockEyes = [-1, 1].map((side) => {
+      const eye = new THREE.Group();
+      eye.position.copy(rockFront(rockMiddleX + side * 0.17, rockEyeY)).add(new THREE.Vector3(0, 0, -0.005));
+      eye.add(new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10).scale(1, 1.15, 0.6), bead));
+      const shine = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), glint);
+      shine.position.set(0.02, 0.028, 0.034);
+      eye.add(shine);
+      this.rockFace.add(eye);
+      return eye;
+    });
+    this.rockMouth = new THREE.Mesh(new THREE.CircleGeometry(0.055, 18), new THREE.MeshStandardMaterial({ color: 0x2a1410, roughness: 0.6 }));
+    this.rockMouth.position.copy(rockFront(rockMiddleX, rockEyeY - 0.11)).add(new THREE.Vector3(0, 0, 0.004));
+    this.rockFace.add(this.rockMouth);
+    this.rockFace.scale.setScalar(0.001);
+    this.body.add(this.rockFace);
+    this.rockSing = 0;                                  // 0 … 1: how much the rock's tiny face shows
+
+    this.sing = 0;
+    this.gesture = null;                                // "armsOut", "oneUp", "bothUp" or null (see update)
+    this.gestureFor = 0;
+    this.faceParts = [...this.eyes, this.mouth];
+
+    // ---- stem, leaf, carrot top ----
+    const stemMaterial = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.8 });
+    const leafMaterial = new THREE.MeshStandardMaterial({ color: 0x4f9a3a, roughness: 0.6, side: THREE.DoubleSide });
+    // they sit on the fruit's real top: the top of the middle (the apple's stem rises out of its dip), or, for the
+    // banana, its top end, pointing the way the banana curves there
+    this.topParts = new THREE.Group();
+    let top = new THREE.Vector3(midX, 0, 0);
+    for (let i = 0; i < points.count; i++) {
+      const nearMiddle = Math.abs(points.getX(i) - midX) < 0.035 && Math.abs(points.getZ(i)) < 0.035;
+      if ((kind === "banana" || nearMiddle) && points.getY(i) > top.y) top.set(points.getX(i), points.getY(i), points.getZ(i));
+    }
+    let along = new THREE.Vector3(0, 1, 0);
+    if (kind === "banana") {                            // (the way the banana points at its top end)
+      const before = new THREE.Vector3(), n = { count: 0 };
+      for (let i = 0; i < points.count; i++) {
+        if (points.getY(i) > top.y - 0.14 && points.getY(i) < top.y - 0.08) { before.x += points.getX(i); before.y += points.getY(i); before.z += points.getZ(i); n.count++; }
+      }
+      if (n.count) along = top.clone().sub(before.divideScalar(n.count)).normalize();
+    }
+    this.topParts.position.copy(top).addScaledVector(along, -0.015);   // (a touch inside the skin, so it's attached)
+    this.topParts.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), along);
+    this.attached.add(this.topParts);
+    this.topSpot = top.clone();                         // (where crows stand on its head)
+    if (look.stem) {
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.14, 6), stemMaterial);
+      stem.position.y = 0.04;
+      stem.rotation.z = 0.15;
+      this.topParts.add(stem);
+    }
+    if (look.leaf) {
+      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), leafMaterial);
+      leaf.scale.set(1, 0.12, 0.45);
+      leaf.position.set(0.09, 0.07, 0);
+      leaf.rotation.z = 0.5;
+      this.topParts.add(leaf);
+      this.leaf = leaf;
+    }
+    if (look.tops) {                                   // carrot: a fan of feathery green leaves
+      for (let i = 0; i < 5; i++) {
+        const frond = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.32, 5), leafMaterial);
+        const a = (i - 2) * 0.32;
+        frond.position.set(Math.sin(a) * 0.08, 0.14, 0);
+        frond.rotation.z = -a;
+        this.topParts.add(frond);
+      }
+    }
+    if (kind === "banana") {                           // a little dark stalk on the banana's top end
+      const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.026, 0.08, 6), stemMaterial);
+      tip.position.set(0, 0.03, 0);
+      this.topParts.add(tip);
+    }
+
+    // ---- where the arms and legs join the body: found on the body's own surface (so they're always attached,
+    //      whatever the fruit's shape), a little inside the skin. In the body's own units; placed every frame. ----
+    const shoulderSlice = slice(0.45);
+    this.shoulders = [-1, 1].map((side) => ({ x: shoulderSlice.middle + side * shoulderSlice.half * 0.85, y: 0.45, z: 0 }));
+    // hips: a little above the bottom, where the body is wide enough; legs no wider apart than the body there
+    let hipY = 0.06;
+    while (hipY < 0.3 && slice(hipY).half < 0.05) hipY += 0.02;
+    const hipSlice = slice(hipY);
+    this.hips = [-1, 1].map((side) => ({ x: hipSlice.middle + side * Math.min(0.11, hipSlice.half * 0.55), y: hipY, z: 0 }));
+
+    // ---- stick arms and legs (thin dark sticks with little hands and feet, as drawn) ----
+    const stick = new THREE.MeshStandardMaterial({ color: STICK_COLOUR, roughness: 0.7 });
+    const stickRadius = 0.012;
+    const limb = (length) => {
+      const geometry = new THREE.CylinderGeometry(stickRadius, stickRadius, length, 6);
+      geometry.translate(0, -length / 2, 0);         // hangs down from its top end (the joint)
+      return new THREE.Mesh(geometry, stick);
+    };
+    const fingers = (length) => {                    // three little lines, like the drawn hands and feet
+      const hand = new THREE.Group();
+      for (const a of [-0.6, 0, 0.6]) {
+        const finger = limb(length);
+        finger.rotation.z = a;
+        hand.add(finger);
+      }
+      return hand;
+    };
+    this.arms = [];
+    for (const side of [-1, 1]) {
+      const arm = new THREE.Group();
+      // shoulders sit on the body's sides (in the character's own units, outside the body's scale)
+      // (placed on the body's shoulder every frame, in update)
+      // two parts with an elbow, so the arm can copy the person's arm (skeleton-arms.js)
+      const upper = limb(0.12);
+      const elbow = new THREE.Group();
+      elbow.position.y = -0.12;
+      const fore = limb(0.12);
+      const hand = fingers(0.035);
+      hand.position.y = -0.12;
+      fore.add(hand);
+      arm.userData.hand = hand;
+      elbow.add(fore);
+      upper.add(elbow);
+      arm.add(upper);
+      arm.userData = { side, upper, elbow, fore, hand,
+        // the arm's pose: angles in the screen's flat plane (0 = hanging straight down; + = swinging out to
+        // the right of the screen), for the upper arm and for the forearm (forearm measured on its own, not
+        // from the upper arm); "follow" says how much they come from the person (0 = the fruit's own idle pose)
+        upperAngle: side * 0.75, foreAngle: side * 1.0, follow: 0 };
+      group.add(arm);
+      this.arms.push(arm);
+    }
+    this.legs = [];
+    for (const side of [-1, 1]) {
+      const leg = new THREE.Group();
+      // (placed at the body's hip every frame, in update; stretched so the foot stays on the ground)
+      // two parts with a knee, so the leg can copy the person's leg (skeleton-arms.js)
+      const thigh = limb(legLength / 2);
+      thigh.rotation.z = -side * 0.08;
+      const knee = new THREE.Group();
+      knee.position.y = -legLength / 2;
+      const shin = limb(legLength / 2);
+      const foot = fingers(0.04);
+      foot.position.y = -legLength / 2;
+      foot.rotation.x = -Math.PI / 2;                // toes point forward along the ground
+      shin.add(foot);
+      knee.add(shin);
+      thigh.add(knee);
+      leg.add(thigh);
+      leg.userData = { side, thigh, knee, follow: 0,
+                       thighTurn: new THREE.Quaternion(), kneeTurn: new THREE.Quaternion() };   // (copied pose)
+      group.add(leg);
+      this.legs.push(leg);
+    }
+
+    // ---- a soft dark patch on the ground underneath (makes it look like it's standing ON the grass) ----
+    const shadowTexture = FruitCharacter.shadowTexture(THREE);
+    this.shadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, opacity: 0.45 })
+    );
+    this.shadow.rotation.x = -Math.PI / 2;
+    this.shadow.position.y = 0.005;
+    this.shadow.scale.set(halfWidth * 2 * bodyHeight * 1.3, halfWidth * 1.4 * bodyHeight, 1);
+    group.add(this.shadow);
+
+    // ---- drawing layers (see landscape.js): the character on the players' layer, its soft ground shadow with
+    //      the near meadow (so it never shows over the far scenery as a square patch) ----
+    group.traverse((part) => part.layers.set(LAYER_ACTORS));
+    this.shadow.layers.set(LAYER_MEADOW);
+
+    // ---- moving about ----
+    this.walkPhase = random() * 10;
+    this.blinkIn = 1 + random() * 4;
+    this.time = random() * 100;
+    this.rockAmount = 0;                             // 0 = fruit, 1 = rock
+    this.look = { yaw: 0, pitch: 0.06 };             // where the pupils point now (radians, eased)
+    this.glanceIn = 0;                               // (when there's nothing to watch: a new idle glance soon)
+    this.glance = { yaw: 0, pitch: 0.06 };
+  }
+
+  // A blurry round shadow picture, made once and shared by all characters.
+  static shadowTexture(THREE) {
+    if (FruitCharacter._shadow) return FruitCharacter._shadow;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 64;
+    const ctx = canvas.getContext("2d");
+    const glow = ctx.createRadialGradient(32, 32, 2, 32, 32, 31);
+    glow.addColorStop(0, "rgba(20,30,10,1)");
+    glow.addColorStop(1, "rgba(20,30,10,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 64, 64);
+    FruitCharacter._shadow = new THREE.CanvasTexture(canvas);
+    return FruitCharacter._shadow;
+  }
+
+  // Each frame. seconds: time since last frame. speed: metres per second the person is walking.
+  // heading: which way they're walking along the floor (radians, 0 = towards the camera). rock: 0→1.
+  // arms (optional): { "-1": { upper, fore }, "1": { upper, fore } } — the person's arm angles for the arm on the
+  // left (-1) and right (1) of the screen (see skeleton-arms.js); missing = the fruit's own arm movements.
+  // lookAt (optional): a point in the room (THREE.Vector3) for the eyes to watch; missing = idle glances about.
+  update(seconds, { speed = 0, heading = 0, rock = 0, arms = null, lookAt = null }) {
+    const s = window.FRUIT_SETTINGS;
+    this.time += seconds;
+    this.rockAmount = rock;
+    const r = rock;
+    const fruitness = 1 - smooth(0, 0.55, r);         // limbs and face disappear in the first half of the change
+
+    // walking: legs swing, arms swing the other way, the body bobs
+    // (below 0.15 m/s it's just the camera's jiggle or someone shifting their weight: no stepping)
+    const walking = Math.min(1, Math.max(0, (speed - 0.15) / 0.45)) * fruitness;
+    this.walkPhase += (speed / s.walkStepLength) * Math.PI * seconds;
+    const swing = Math.sin(this.walkPhase) * 0.55 * walking;
+    // legs: walking swing, or copying the person's legs (from the skeleton) when we have them
+    const personLegs = arms && arms.legs;
+    this.legs.forEach((leg, i) => {
+      const l = leg.userData;
+      const person = personLegs && personLegs[l.side];
+      l.follow += ((person ? 1 : 0) - l.follow) * Math.min(1, seconds * (person ? 8 : 2));
+      leg.rotation.x = (i === 0 ? swing : -swing) * (1 - l.follow);
+      if (person) {
+        // turn the thigh from hanging straight down to the person's thigh direction; the shin likewise, measured
+        // from the thigh (the knee's own turn)
+        const down = this.down || (this.down = new this.THREE.Vector3(0, -1, 0));
+        const thighWorld = new this.THREE.Quaternion().setFromUnitVectors(down, new this.THREE.Vector3(...person.thigh));
+        const shinWorld = new this.THREE.Quaternion().setFromUnitVectors(down, new this.THREE.Vector3(...person.shin));
+        l.thighTurn.slerp(thighWorld, Math.min(1, seconds * 12));
+        l.kneeTurn.slerp(thighWorld.clone().invert().multiply(shinWorld), Math.min(1, seconds * 12));
+      }
+      const rest = this.rest || (this.rest = new this.THREE.Quaternion());
+      l.thigh.quaternion.copy(rest).slerp(l.thighTurn, l.follow);
+      l.knee.quaternion.copy(rest).slerp(l.kneeTurn, l.follow);
+    });
+    for (const arm of this.arms) {
+      const a = arm.userData;
+      // the fruit's own idle pose: hanging out to the side, a little fidget, swinging more when walking
+      const idle = 0.08 * Math.sin(this.time * 1.7 + a.side) + 0.15 * walking;
+      let upperWanted = a.side * (0.75 + idle), foreWanted = a.side * (1.0 + idle);
+      // copying the person's arm (from the skeleton), when we have it
+      const person = arms && arms[a.side];
+      a.follow += ((person ? 1 : 0) - a.follow) * Math.min(1, seconds * (person ? 8 : 2));
+      if (person) { a.personUpper = person.upper; a.personFore = person.fore; }
+      if (a.personUpper !== undefined) {
+        upperWanted += (a.personUpper - upperWanted) * a.follow;
+        foreWanted += (a.personFore - foreWanted) * a.follow;
+      }
+      const ease = Math.min(1, seconds * 14);       // (smooths the tracker's small jitter)
+      a.upperAngle += (upperWanted - a.upperAngle) * ease;
+      a.foreAngle += (foreWanted - a.foreAngle) * ease;
+      a.upper.rotation.z = a.upperAngle;
+      a.elbow.rotation.z = a.foreAngle - a.upperAngle;
+      arm.rotation.x = -swing * 0.8 * a.side * 0.5 * (1 - a.follow);
+      arm.scale.setScalar(Math.max(0.001, fruitness));
+    }
+    // (stretched so the feet touch the ground, except when copying a person's leg: then a lifted foot stays lifted)
+    for (const leg of this.legs) {
+      const reach = (leg.userData.reach || 1) * (1 - leg.userData.follow) + leg.userData.follow;
+      leg.scale.set(1, Math.max(0.001, fruitness * reach), 1);
+    }
+    for (const part of [...this.legs, ...this.arms]) part.visible = fruitness > 0.02;   // (gone once tucked away)
+    const bob = Math.abs(Math.sin(this.walkPhase)) * 0.025 * walking;
+    const breathe = 1 + 0.012 * Math.sin(this.time * 2.1) * fruitness;
+
+    // turn a little towards where they're walking (but mostly face the screen)
+    const turn = Math.max(-0.6, Math.min(0.6, Math.sin(heading) * walking * 0.8));
+    this.group.rotation.y += (turn - this.group.rotation.y) * Math.min(1, seconds * 5);
+
+    // the body: morphs to rock, sinks to the ground, and settles broad and low
+    const morph = smooth(0.15, 1, r);
+    this.body.morphTargetInfluences[0] = morph;
+    const sink = smooth(0, 0.6, r);
+    this.body.position.y = (this.legLength - 0.02) * (1 - sink) + bob;
+    const size = this.bodyHeight + (ROCK_SIZE - this.bodyHeight) * morph;
+    this.body.scale.set(size * breathe, size / breathe, size * breathe);
+    // arms and legs ride on the body: shoulders and hips are spots on its surface, wherever the body is now
+    const onBody = (spot) => [spot.x * this.body.scale.x, this.body.position.y + spot.y * this.body.scale.y, spot.z];
+    this.arms.forEach((arm, i) => arm.position.set(...onBody(this.shoulders[i])));
+    this.legs.forEach((leg, i) => {
+      const [x, y, z] = onBody(this.hips[i]);
+      leg.position.set(x, y, z);
+      leg.userData.reach = y / this.legLength;          // (how much to stretch the stick so the foot touches the ground)
+    });
+    setFruitRock(this.material, morph);
+
+    // gestures (held a third of a second, so a passing wave doesn't count): both arms straight out to the sides,
+    // one arm up and the other down, or both arms straight up. Only when copying a person's arms.
+    const [left, right] = this.arms.map((arm) => arm.userData);
+    const copying = Math.min(left.follow, right.follow) > 0.7;
+    const up = (a) => Math.abs(a.upperAngle) > 2.4 && Math.abs(a.foreAngle) > 2.2;
+    const down = (a) => Math.abs(a.upperAngle) < 1.0;
+    const out = (a) => Math.abs(a.upperAngle) > 1.15 && Math.abs(a.upperAngle) < 2.0 && Math.abs(a.foreAngle) > 1.0 && Math.abs(a.foreAngle) < 2.2;
+    let seen = null;
+    if (copying) {
+      if (up(left) && up(right)) seen = "bothUp";
+      else if ((up(left) && down(right)) || (up(right) && down(left))) seen = "oneUp";
+      else if (out(left) && out(right)) seen = "armsOut";
+    }
+    this.seenFor = seen === this.seenGesture ? (this.seenFor || 0) + seconds : 0;
+    this.seenGesture = seen;
+    if (this.seenFor > 0.35 || (seen === null && this.seenFor > 0.25)) {
+      if (this.gesture !== seen) this.gestureFor = 0;
+      this.gesture = seen;
+    }
+    this.gestureFor += seconds;
+    this.grin += ((this.gesture === "oneUp" ? 1 : 0) - this.grin) * Math.min(1, seconds * 8);
+    this.sing += ((this.gesture === "bothUp" ? 1 : 0) - this.sing) * Math.min(1, seconds * 8);
+
+    // mood from the arms: arms up = happy (eyes wide, smiling), arms down = grumpy (squinting, frowning).
+    // Without a skeleton to copy, a calm face in between.
+    let raised = 0, following = 0;
+    for (const arm of this.arms) {
+      raised += smooth(0.9, 2.3, Math.abs(arm.userData.upperAngle)) / 2;   // 0 = hanging down … 1 = straight up
+      following += arm.userData.follow / 2;
+    }
+    const moodWanted = following * raised + (1 - following) * 0.55;
+    this.mood = (this.mood ?? 0.55) + (moodWanted - (this.mood ?? 0.55)) * Math.min(1, seconds * 4);
+
+    // face, stem and leaves shrink away (turning to stone); blinking now and then
+    this.blinkIn -= seconds;
+    const blinking = this.blinkIn < 0.12;
+    if (this.blinkIn < 0) this.blinkIn = s.blinkEverySeconds * (0.5 + this.random());
+    const faceSize = Math.max(0.001, 1 - smooth(0.2, 0.6, r));
+    for (const eye of this.eyes) {
+      eye.scale.setScalar(eye.userData.size * faceSize);
+      // eyelid: rolled right back (-1.6) when happy, mostly open (-1.15) when calm, half down (0.25) and tilted in
+      // when grumpy, closed (1.5) to blink
+      const lid = eye.userData.lid;
+      const open = this.mood > 0.55 ? -1.15 - 0.45 * (this.mood - 0.55) / 0.45 : 0.25 - 1.4 * (this.mood / 0.55);
+      // (a toothy grin squints the eyes; singing closes them blissfully)
+      const lidNow = open + (0.15 - open) * this.grin + (0.95 - open) * this.sing;
+      lid.rotation.x = blinking ? 1.5 : lidNow;
+      eye.userData.tilt.rotation.z = -eye.userData.side * 0.35 * (1 - this.mood) * (1 - this.grin) * (1 - this.sing);   // (inner corners lower: a cross look)
+    }
+    this.moveEyes(seconds, lookAt);
+    // mouth: a smile when happy, flat in between, a frown when grumpy (the arc flips over)
+    let curve = (this.mood * 2 - 1) * 0.9;
+    if (Math.abs(curve) < 0.18) curve = curve < 0 ? -0.18 : 0.18;               // (never squashed flat to nothing)
+    const plain = Math.max(0.001, 1 - this.grin - this.sing);   // (the plain smile/frown gives way to the grin or the song)
+    this.mouth.scale.set(faceSize * (0.8 + 0.3 * this.mood) * plain, faceSize * curve * plain, faceSize);
+    this.grinMouth.scale.set(Math.max(0.001, faceSize * this.grin * 1.8), Math.max(0.001, faceSize * this.grin * 1.6), 1);   // (big, to read on the big screen)
+    const singing = 1 + 0.25 * Math.sin(this.time * 9);  // (the "O" opens and closes with the tune)
+    this.singMouth.scale.set(Math.max(0.001, faceSize * this.sing * 1.3), Math.max(0.001, faceSize * this.sing * 1.7 * singing), 1);
+    this.topParts.scale.setScalar(Math.max(0.001, 1 - smooth(0.1, 0.5, r)));
+    // a singing rock: once it has (nearly) turned to stone while its person still holds both arms up, its tiny
+    // face pops out and sings (the notes come from fruit-world.js); blinks now and then
+    const rockSinging = this.gesture === "bothUp" && r > 0.8 && (window.FRUIT_SETTINGS.singingRock !== false);
+    this.rockSing += ((rockSinging ? 1 : 0) - this.rockSing) * Math.min(1, seconds * 5);
+    this.rockFace.scale.setScalar(Math.max(0.001, this.rockSing * (1 + 0.04 * Math.sin(this.time * 9))));
+    for (const eye of this.rockEyes) eye.scale.y = blinking ? 0.15 : 1;
+    this.rockMouth.scale.set(1, 0.8 + 0.45 * Math.sin(this.time * 9), 1);          // (opens and closes with the tune)
+    this.shadow.material.opacity = 0.45 * (1 - morph * 0.5);
+  }
+
+  // The pupils roll towards what it's watching (each eye on its own, so they turn in a little for something close),
+  // or glance about now and then when there's nothing to watch.
+  moveEyes(seconds, lookAt) {
+    let wanted = null;
+    if (lookAt) {
+      // (measured from between the eyes, in the first eye's own directions: forward = +z)
+      const eye = this.eyes[0];
+      const local = eye.worldToLocal(lookAt.clone());
+      const across = Math.hypot(local.x, local.z);
+      wanted = { yaw: Math.atan2(local.x, Math.max(0.05, local.z)), pitch: -Math.atan2(local.y, across) };
+    } else {
+      this.glanceIn -= seconds;
+      if (this.glanceIn <= 0) {
+        this.glanceIn = 1.2 + this.random() * 3;
+        this.glance = this.random() < 0.5 ? { yaw: 0, pitch: 0.06 }      // (back to looking out at the room)
+          : { yaw: (this.random() - 0.5) * 1.2, pitch: (this.random() - 0.4) * 0.5 };
+      }
+      wanted = this.glance;
+    }
+    const yaw = Math.max(-0.75, Math.min(0.75, wanted.yaw));
+    const pitch = Math.max(-0.45, Math.min(0.5, wanted.pitch));
+    const ease = Math.min(1, seconds * (lookAt ? 10 : 14));            // (eyes dart quickly, then hold)
+    this.look.yaw += (yaw - this.look.yaw) * ease;
+    this.look.pitch += (pitch - this.look.pitch) * ease;
+    for (const eye of this.eyes) eye.userData.pupil.rotation.set(this.look.pitch, this.look.yaw, 0);
+  }
+
+  // Where a crow perched on this fruit stands right now, in the room. spot: { part, side, along } with part
+  // "hand", "upper" (upper arm), "fore" (forearm) or "head"; side -1 / 1 = which arm (or which side of the head);
+  // along = how far along the arm (0 = shoulder or elbow end, 1 = elbow or hand end).
+  perchPosition(spot) {
+    const THREE = this.THREE;
+    if (spot.part === "head") return this.attached.localToWorld(this.topSpot.clone().add(new THREE.Vector3(spot.side * 0.07, 0, 0)));
+    const arm = this.arms.find((a) => a.userData.side === spot.side).userData;
+    if (spot.part === "hand") return this.handPosition(spot.side);
+    const stick = spot.part === "upper" ? arm.upper : arm.fore;
+    return stick.localToWorld(new THREE.Vector3(0, -0.12 * spot.along, 0));
+  }
+
+  // Where a hand is in the room right now (for a crow to land on). side: -1 = the arm on the screen's left, 1 = right.
+  handPosition(side) {
+    const arm = this.arms.find((a) => a.userData.side === side);
+    const spot = new this.THREE.Vector3();
+    arm.userData.hand.getWorldPosition(spot);
+    return spot;
+  }
+
+  // Where the mouth is in the room right now (music notes come out of it).
+  mouthPosition() {
+    const spot = new this.THREE.Vector3();
+    (this.rockSing > 0.5 ? this.rockMouth : this.singMouth).getWorldPosition(spot);
+    return spot;
+  }
+
+  dispose() {
+    this.group.traverse((thing) => {
+      if (thing.geometry) thing.geometry.dispose();
+      if (thing.material && thing.material !== this.shadow.material) thing.material.dispose();
+    });
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/fruit-main.js
+
+```js
+// fruit-main.js — runs "Wild Fruit" (wild-fruit.html, game 3 of the Heartbeat Games) on the big screen:
+//   depth camera → people on the floor → fruit characters in a sunny meadow → draw it.
+// The meadow is seen from exactly where the real camera is (like a mirror), so it lies on the real floor; the far
+// hills, mountains and sky come from a second camera looking at the horizon (tv-view.js).
+// Without the depth camera helper running, pretend people play instead (or add ?demo to the address).
+
+// (three.js 0.170 is kept in this folder, vendor/three, so the game needs no internet)
+const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI).href;
+
+(async function fruitMain() {
+  const settings = window.FRUIT_SETTINGS;
+  const messageBox = document.getElementById("message");
+  const helpBox = document.getElementById("help");
+  let messageTimer = null, helpTimer = null;
+  const showMessage = (text, seconds) => {
+    messageBox.textContent = text;
+    messageBox.classList.add("visible");
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(() => messageBox.classList.remove("visible"), seconds * 1000);
+  };
+  const showHelp = (seconds) => {
+    helpBox.classList.add("visible");
+    clearTimeout(helpTimer);
+    helpTimer = setTimeout(() => helpBox.classList.remove("visible"), seconds * 1000);
+  };
+  if (!settings.showFooter) document.getElementById("footer").style.display = "none";
+  if (!settings.showLogo) document.getElementById("corner-logo").style.display = "none";
+
+  let THREE;
+  try { THREE = await import(FRUIT_THREE_URL); }
+  catch (error) { showMessage("Couldn't load the 3D library (vendor/three/three.module.js).", 30); return; }
+
+  // ---- people: the depth camera, or pretend people ----
+  const wantsDemo = new URLSearchParams(location.search).has("demo");
+  const depth = wantsDemo ? null : await DepthPeople.connect(settings.depthHelper, 1500, THREE, { ...settings, levelHorizon: true, buildOutline: false });
+  const pretend = depth ? null : new PretendPlayers();
+  // fruit arms copy people's arms: the colour camera and the skeleton tracker (only with the depth camera, which
+  // says whose skeleton is whose). Started without waiting, so the meadow shows straight away.
+  let skeletons = null;
+  let skeletonNote = depth ? (settings.armsFromSkeletons ? "Skeleton tracking: starting…" : "Skeleton tracking is turned off (armsFromSkeletons)")
+                           : "Skeleton tracking needs the depth camera helper";
+  if (depth && settings.armsFromSkeletons) {
+    SkeletonArms.start(settings, (text) => { skeletonNote = text; console.log(text); }).then((s) => { skeletons = s; });
+  }
+  showMessage(depth ? depth.status : wantsDemo ? "Demo: pretend people" : "Depth camera helper isn't running: showing pretend people", 6);
+
+  // ---- the 3D view, where the real camera is ----
+  const tilt = (settings.cameraTiltDegrees * Math.PI) / 180;
+  const mapper = new FloorMapper(THREE, {
+    fovDegrees: settings.cameraFovDegrees, cameraHeight: settings.cameraHeight, down: [0, Math.cos(tilt), Math.sin(tilt)]
+  });
+  const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.maxPixelRatio));   // (until the quality level is set)
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.NoToneMapping;          // (the finish pass does the tone curve)
+  document.getElementById("meadow").appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const tv = new TvView(THREE, mapper, settings);
+  const finish = new FinishPass(THREE, renderer, settings);
+  const landscape = new Landscape(THREE, scene, settings);
+  const world = new FruitWorld(THREE, scene, settings);
+  const crows = new Crows(THREE, scene, settings);
+  world.crows = crows;                                 // (so fruit can watch the crows)
+  const pictureAspect = 9 / 16;
+
+  let renderWidth = 1920;                              // (at most this many pixels across: set by the quality level)
+  function resize() {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, renderWidth / window.innerWidth));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    finish.setSize(window.innerWidth, window.innerHeight);
+    placeView();
+  }
+
+  // the near camera goes where the real one is; the far one looks at the horizon (tv-view.js)
+  const placeView = () => tv.place(window.innerWidth / window.innerHeight, pictureAspect);
+  window.addEventListener("resize", resize);
+  resize();
+
+  // ---- smoothness: quality levels, tested when the game opens (quality.js) ----
+  function applyQuality(level) {
+    renderWidth = level.renderWidth;
+    finish.setSmoothing(level.smoothEdges);
+    resize();
+    landscape.grass.geometry.instanceCount = Math.round(settings.grassBlades * level.grass);
+    if (landscape.flowers) landscape.flowers.count = Math.round((settings.flowerCount ?? 700) * level.flowers);
+    const rain = landscape.weather && landscape.weather.rainMesh;
+    if (rain) rain.geometry.instanceCount = Math.round((settings.rainDrops ?? 5000) * level.rain);
+    const sun = landscape.sun;
+    if (sun.shadow.mapSize.x !== level.shadows) {
+      sun.shadow.mapSize.set(level.shadows, level.shadows);
+      if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+    }
+  }
+  // get every shader ready now (a shader made mid-game is a hitch), with the storm's pieces showing too
+  try {
+    const rainMesh = landscape.weather && landscape.weather.rainMesh, wasShown = rainMesh && rainMesh.visible;
+    if (rainMesh) rainMesh.visible = true;
+    renderer.compile(scene, tv.near);
+    renderer.compile(scene, tv.far);
+    if (rainMesh) rainMesh.visible = wasShown;
+  } catch (error) { console.warn("Getting the shaders ready:", error); }
+  let qualityNote = "";
+  const quality = new QualityGovernor(settings, applyQuality, (text) => { qualityNote = text; console.log("Wild Fruit:", text); });
+  if (quality.testing) showMessage("Getting the meadow ready…", 30);
+
+  // ---- every frame ----
+  let lastTime = performance.now();
+  let lastFloor = "";
+  let lastConfirm = 0;
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const seconds = Math.min(0.1, (now - lastTime) / 1000);
+    lastTime = now;
+    const wasTesting = quality.testing;
+    if (!quality.frame(now) && wasTesting) messageBox.classList.remove("visible");   // (the start-up test is done)
+    if (renderer.getSize(new THREE.Vector2()).x !== window.innerWidth) resize();
+
+    let people = [], things = null;
+    if (depth) {
+      // line the meadow up with the floor the depth camera measured
+      const floor = depth.floor(settings.mirror);
+      const text = JSON.stringify(floor);
+      if (floor && text !== lastFloor) {
+        lastFloor = text;
+        mapper.cameraHeight = floor.cameraHeight;
+        mapper.setFov(floor.fovDegrees);
+        mapper.setDown(floor.down);
+        placeView();
+      }
+      people = depth.update(settings.mirror, seconds).map((p) => ({ id: p.id, x: p.x, z: p.z, height: p.height, width: p.width, deep: p.deep }));
+      const info = depth.latest && depth.latest.info;
+      if (info && info.things) {
+        things = info.things.map((t) => ({ x: settings.mirror ? -t.floor[0] : t.floor[0], z: -t.floor[1], width: t.width, deep: t.deep, top: t.top }));
+      }
+    } else {
+      people = pretend.update(seconds);
+      things = pretend.things;
+    }
+    const armsById = skeletons ? skeletons.update(depth, now) : null;
+    // people with a skeleton are real people: the helper must never learn them as furniture (tables have no skeleton)
+    if (armsById && now - lastConfirm > 400) { lastConfirm = now; depth.confirm([...armsById.keys()]); }
+    // (with skeleton tracking running, mark who has a skeleton: only they can become new fruit. Only while it's working:
+    // if it stops, everyone may become fruit until it's back, rather than people turning into rocks like tables, as
+    // happened once in the studio after a few hours)
+    if (skeletons && settings.requireSkeleton && skeletons.healthy) for (const p of people) p.hasSkeleton = armsById.has(p.id);
+    world.update(people, things, seconds, armsById);
+    crows.update(seconds, world);
+    landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
+    finish.renderTv(scene, tv);
+    finish.drawOnTop(world.notes.scene, tv.near);       // (music notes, on top of everything)
+    if (setupView) drawSetupView(armsById, people);
+  }
+
+  // Outlines on the meadow (for troubleshooting tables): orange = a shape with no skeleton, counting the seconds it
+  // has stayed still (it becomes a rock at blobToRockSeconds); green = a rock, with its size.
+  function drawFootprints(ctx) {
+    const outline = (x, z, w, d, colour, label) => {
+      const corners = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([a, b]) => {
+        const p = new THREE.Vector3(x + a / 2, 0.02, z + b / 2).project(tv.near);
+        return [((p.x + 1) / 2) * overlay.width, ((1 - p.y) / 2) * overlay.height, p.z];
+      });
+      if (corners.some((c) => c[2] > 1)) return;              // (behind the camera)
+      ctx.strokeStyle = colour; ctx.lineWidth = 3;
+      ctx.beginPath(); corners.forEach(([sx, sy], i) => (i ? ctx.lineTo(sx, sy) : ctx.moveTo(sx, sy))); ctx.closePath(); ctx.stroke();
+      ctx.font = "bold 15px system-ui, sans-serif";
+      const [lx, ly] = corners[0];
+      ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(lx, ly - 22, ctx.measureText(label).width + 10, 20);
+      ctx.fillStyle = colour; ctx.fillText(label, lx + 5, ly - 7);
+    };
+    for (const shape of world.stillShapes) {
+      if (shape.since < settings.blobToRockSeconds) {
+        outline(shape.x, shape.z, shape.width, shape.deep, "#ffa53a", `no skeleton · still ${shape.since.toFixed(1)} s of ${settings.blobToRockSeconds}`);
+      }
+    }
+    for (const rock of world.thingRocks) {
+      outline(rock.x, rock.z, rock.width, rock.depth, "#5dff8a", `rock ${rock.width.toFixed(1)} × ${rock.depth.toFixed(1)} m`);
+    }
+  }
+
+  // A list of every shape the depth camera sends, and what the game made of it.
+  function drawShapeList(ctx, people, armsById) {
+    const lines = ["Shapes from the depth camera (D to hide):"];
+    for (const p of people) {
+      const player = world.players.get(p.id);
+      const shape = world.stillShapes.find((s) => s.id === p.id);
+      let status = player ? `a ${player.kind}${armsById && armsById.has(p.id) ? " (skeleton)" : ""}${player.rock >= 1 ? ", turned to stone" : ""}`
+        : shape ? (shape.since >= settings.blobToRockSeconds ? "a rock (no skeleton, stayed still)" : `no skeleton, still ${shape.since.toFixed(1)} s`)
+        : "ignored";
+      lines.push(`#${p.id}: ${(-p.z).toFixed(1)} m away, ${(p.height || 0).toFixed(2)} m tall, ${(p.width || 0).toFixed(1)} × ${(p.deep || 0).toFixed(1)} m → ${status}`);
+    }
+    lines.push(`Rocks: ${world.thingRocks.length} (from learned furniture and still shapes, joined when they touch)`);
+    ctx.font = "13px system-ui, sans-serif";
+    const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 16;
+    const x = overlay.width - w - 16, y = 90;
+    ctx.fillStyle = "rgba(0,0,0,0.7)";
+    ctx.fillRect(x, y, w, lines.length * 18 + 10);
+    ctx.fillStyle = "#fff";
+    lines.forEach((line, i) => ctx.fillText(line, x + 8, y + 20 + i * 18));
+  }
+
+  // ---- setup view (key D): the camera picture with skeletons, the depth camera's people, and how it's going ----
+  // (the only place the camera picture is ever shown, for staff setting up)
+  const overlay = document.getElementById("overlay");
+  const overlayCtx = overlay.getContext("2d");
+  let setupView = false;
+  function drawSetupView(armsById, people) {
+    if (overlay.width !== window.innerWidth) { overlay.width = window.innerWidth; overlay.height = window.innerHeight; }
+    const ctx = overlayCtx;
+    ctx.clearRect(0, 0, overlay.width, overlay.height);
+    drawFootprints(ctx);
+    drawShapeList(ctx, people, armsById);
+    const w = Math.round(overlay.width * 0.34), h = Math.round((w * 9) / 16), x = 16, y = overlay.height - h - 60;
+    ctx.fillStyle = "#101418";
+    ctx.fillRect(x, y, w, h);
+    const video = skeletons && skeletons.video;
+    ctx.save();
+    if (settings.mirror) { ctx.translate(x * 2 + w, 0); ctx.scale(-1, 1); }
+    if (video && video.videoWidth) { ctx.globalAlpha = 0.75; ctx.drawImage(video, x, y, w, h); ctx.globalAlpha = 1; }
+    ctx.restore();
+    if (depth) { ctx.globalAlpha = 0.45; depth.paintMap(ctx, x, y, w, h, settings.mirror); ctx.globalAlpha = 1; }
+    if (skeletons) {
+      ctx.save();
+      ctx.translate(x, y);
+      skeletons.bodies.forEach((points, i) => {
+        const matched = skeletons.labels && skeletons.labels[i];
+        PoseDrawing.skeleton(ctx, points, w, h, settings.mirror, matched ? "#3cff7a" : "#bbbbbb");
+      });
+      ctx.restore();
+    }
+    const lines = [
+      skeletons ? skeletons.status : skeletonNote,
+      depth ? depth.status : "No depth camera helper",
+      `Fruit: ${world.players.size} · rocks for tables: ${world.thingRocks.length} · arms copied for: ${armsById ? armsById.size : 0}`,
+      qualityNote || `Quality: ${quality.name}`,
+      "Green skeleton = matched to a fruit · grey = no depth person under it (outside the play zone, or learned as furniture)"
+    ];
+    ctx.font = "14px system-ui, sans-serif";
+    ctx.fillStyle = "rgba(0,0,0,0.7)";
+    ctx.fillRect(x, y - lines.length * 20 - 10, Math.max(w, 640), lines.length * 20 + 8);
+    ctx.fillStyle = "#fff";
+    lines.forEach((line, i) => ctx.fillText(line, x + 8, y - (lines.length - i) * 20 + 4));
+  }
+  requestAnimationFrame(frame);
+
+  // For checking things from the browser's console.
+  // Left on all session: a health line a minute (health-log.txt) and a quiet reload after refreshAfterHours, the next
+  // time the meadow is empty for a minute (../js/health-report.js).
+  if (window.HealthReport) HealthReport.start({
+    source: "wild fruit",
+    idle: () => world.players.size === 0,
+    refreshAfterHours: settings.refreshAfterHours ?? 2,
+    extra: () => {
+      const r = renderer.info, sk = skeletons;
+      return `quality ${quality.name}, fruit ${world.players.size}, rocks ${world.thingRocks.length}, crows ${crows.crows.length}, ` +
+        `drawn pieces ${r.memory.geometries}, pictures ${r.memory.textures}` +
+        (sk ? `, ${sk.report}` : depth ? ", skeleton tracking not running" : "") +
+        (depth && depth.latest ? `, depth ok` : depth ? ", depth waiting" : ", pretend people");
+    }
+  });
+  window.fruitField = { world, crows, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
+
+  // ---- keys ----
+  showHelp(settings.helpSeconds || 10);
+  window.addEventListener("keydown", (event) => {
+    const key = event.key.toLowerCase();
+    if (key === "f") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+    else if (key === "h") showHelp(15);
+    else if (key === "r" && landscape.weather) landscape.weather.startStorm();   // (a storm now, for showing people)
+    else if (key === "d") { setupView = !setupView; if (!setupView) overlayCtx.clearRect(0, 0, overlay.width, overlay.height); }
+    else return;
+    event.preventDefault();
+  });
+})();
+```
+
+---
+
+## File: wild-fruit/fruit/fruit-settings.js
+
+```js
+// fruit-settings.js — every knob for "Wild Fruit" (game 3 of the Heartbeat Games): the fruit meadow game
+// (wild-fruit.html) and its Game Lab (wild-fruit-lab.html). Distances are in metres in the REAL room: the meadow is laid on the room's floor,
+// and each person becomes a fruit about as tall as they are.
+
+window.FRUIT_SETTINGS = {
+  // ---- The camera (used until the depth camera measures the real floor) ----
+  cameraHeight: 2.02,        // 79-80 inches above the floor, on top of the TV
+  cameraTiltDegrees: 34,     // pointing well down (measured on the real mount, 2026-12-16), so small children close by are seen
+  cameraFovDegrees: 75,      // the Astra 2's colour camera sees about 75° side to side
+  // The TV view is two cameras, like a stage set (tv-view.js): the meadow and the fruit are seen exactly as the real
+  // camera sees them (so small children close to the screen are in it), and the far hills, mountains and sky come
+  // from a second camera looking out at the horizon, shown in the top band of the screen.
+  skyBand: 0.27,             // share of the screen, from the top, that shows the far scenery
+  skyBlend: 0.12,            // how soft the blend between the meadow and the far scenery is
+  horizonFromTop: 0.17,      // where the horizon sits in that band (share of the screen from the top)
+  nearLiftDegrees: 4,        // tilt the meadow's camera up a touch from the real one (0 = an exact mirror)
+  mirror: true,              // like a mirror: step to your left, your fruit moves to the left of the screen
+
+  // ---- Finding people (the depth camera helper: depth-bridge/start-depth-helper.bat) ----
+  depthHelper: "ws://localhost:8792",
+  depthHeightSmoothing: 0.15,
+  depthWalkedDistance: 0.3,  // metres someone must move before they count as a real person (never "furniture")
+  confirmWalkers: false,     // false: anyone standing still for ~20 s is learned as furniture by the depth helper
+                             // (their rock then simply carries on as a furniture rock). This also stops flickering
+                             // tables being mistaken for people who "walked" and never learned.
+  tints: ["#f26b52", "#4d94f2", "#f2b33a", "#5cc46a", "#ac6cf2", "#f27fb2"],   // (needed by depth-people.js)
+
+  // ---- Fruit arms copy people's arms (skeleton tracking on the Astra's colour camera: skeleton-arms.js) ----
+  armsFromSkeletons: true,   // false: the fruit swing their arms (and legs) by themselves
+  legsFromSkeletons: false,  // true: the fruit's legs copy people's legs too (tried 2026-12-16: looked odd, so off)
+  legDepthTrust: 0.6,        // how much to believe the tracker's guess of how far forward a knee or foot is (0-1)
+  requireSkeleton: true,     // a new fruit only appears for someone the skeleton tracker sees (stops tables and chairs
+                             // in the background turning into fruit). Ignored when skeleton tracking isn't running.
+  poseModel: "lite",         // MediaPipe pose model: "lite" (quickest), "full" or "heavy" (most accurate)
+  trackerInBackground: true, // find skeletons in a background worker, so drawing never waits for it (false = the old way:
+                             // each new camera picture held up a frame by ~30 ms, and the meadow stuttered)
+  trackerOn: "processor",    // the background tracker uses the "processor" (leaves the graphics card free for the meadow;
+                             // ~80 ms a picture, so arms update ~12 times a second, eased) or the "graphics card"
+  maxSkeletons: 4,           // how many people's skeletons to look for at once
+  preferCamera: /orbbec|astra/i,          // which camera to use for skeletons (by its name)...
+  avoidCamera: /depth|\bir\b|infrared/i,  // ...and never one of these (the Astra's depth and infrared cameras)
+
+  // ---- Fruit characters ----
+  fruits: ["apple", "pear", "banana", "grapes", "carrot"],   // each new person gets one of these at random
+  fruitHeightShare: 0.95,    // a fruit (with its legs) stands this tall compared with the person
+  minFruitHeight: 0.8,       // ...but never smaller than this (small children) or bigger than this:
+  maxFruitHeight: 2.0,
+  walkStepLength: 0.55,      // metres per step: how fast the legs swing for a given walking speed
+  blinkEverySeconds: 4,
+  colourVariety: { hue: 0.015, saturation: 0.1, lightness: 0.05 },    // how different each fruit's colours can be
+  newFruitFromRock: true,    // a rock that wakes up comes out as a different fruit
+  lookAround: true,          // fruit watch another fruit or a crow with their eyes...
+  lookEverySeconds: [2, 5],  // ...and pick something new to watch after this many seconds (shortest, longest)
+
+  // ---- Gestures (with skeleton tracking): arms out = a crow lands on your hand, one arm up = a toothy grin,
+  //      both arms up = singing with music notes. Holding a gesture never turns you to stone. ----
+  noteEverySeconds: 0.4,     // a new music note this often while singing
+  noteSeconds: 2.6,          // how long each note floats before it fades away
+  noteSize: 0.18,            // metres
+  singingRock: true,         // sing (both arms up) and hold still: you turn into a singing rock with tiny eyes...
+  rockNoteSize: 0.5,         // ...and tiny notes (this share of a normal note's size)
+  crowArmWingspan: 0.7,      // a crow landing on a hand or head is smaller than one on the ground (metres)
+  crowFlockWingspan: 0.5,    // ...and the ones that squeeze in along the arms smaller still
+  crowOnArmAfterSeconds: 1.2,// arms held out this long and a crow comes to land on a hand
+  crowFlockEverySeconds: 2.5,// keep holding your arms out: another crow lands this often...
+  maxCrowsOnArms: 12,        // ...up to this many (hands, arms, shoulders and head)
+  crowScareSpeed: 0.35,      // walk faster than this (metres per second) and the crows on you scatter
+
+  // ---- Hold still = turn into a rock ----
+  stillSeconds: 3,           // hold still this long and you start turning into a rock
+  rockSeconds: 5,            // how long the change takes (fruit → lumpy fruit-rock → rock)
+  wakeSeconds: 0.8,          // move again and you pop back into a fruit this fast
+  stillTolerance: 0.15,      // metres you can sway and still count as "holding still" (more far away)
+  armsStillDegrees: 25,      // moving an arm more than this (degrees) counts as moving (only with skeleton tracking)
+
+  // ---- Crows: now and then one lands on the grass or a rock, and flies off when someone comes near ----
+  crows: true,
+  maxCrows: 3,
+  crowEverySeconds: [15, 40],   // a new crow comes after somewhere between these many seconds
+  crowScareDistance: 1.6,       // metres: anyone closer than this and the crow flies off
+  crowVisitAfterSeconds: 5,     // someone who's been a rock this long gets a crow on their rock (it flies off when they move)
+  crowWingspan: 1.3,            // metres (a real crow's is about 0.9; bigger reads better on the big screen).
+                                // The crow is the Heartbeat Games' (../games/lib/crow.js).
+
+  // ---- Rocks for the room's tables and chairs ----
+  thingRocks: true,          // the depth camera's still things (tables, chairs) appear as rocks
+  rockColor: "#8f8a80",
+  blobToRockSeconds: 4,      // with skeleton tracking: a shape with no skeleton that stays put this long becomes a rock
+                             // (a table the depth helper hasn't learned as furniture yet)
+  stillShapeTolerance: 0.5,  // metres a table's middle may wander (as the camera sees more or less of it) and still be "still"
+  rockKeepSeconds: 8,        // a table's rock stays this long after the camera stops seeing the table (no flicker)
+  minRockWidth: 0.25,        // still things narrower than this (table edges, legs) don't become rocks
+  maxRockHeight: 1.3,        // rocks are never taller than this (a tall shelf becomes a big boulder, not a spire)
+
+  // ---- The meadow ----
+  grassBlades: 70000,        // blades of grass near the camera (fewer = faster on slow computers)
+  grassReach: 16,            // grass blades grow out to this distance; beyond, the ground is painted grass
+  grassWidth: 12,            // ...and this wide each side at the far end
+  grassHeight: 0.22,         // a blade's height (varies ±50%)
+  flowerCount: 700,          // wildflowers in the grass (they sway with the grass)
+  flowerSize: 1,             // 1 = about as tall as the grass; bigger = taller flowers with bigger heads
+  windStrength: 1.0,         // 0 = still air, 1 = a gentle breeze, 2 = windy
+  windSpeed: 1.0,
+  pushGrassAside: true,      // fruit part the grass as they walk through it
+  groundColor: "#5c8c37",
+  grassBaseColor: "#3f6e2a",
+  grassTipColor: "#a7cf6a",
+
+  // ---- Far away: hills, mountains, sky ----
+  hillsFrom: 45,             // the rolling hills start about here (the camera can't see further than ~10 m anyway)
+  farm: true,                // a little farm far away: barn, silo, house, fields and a tractor (farm.js)
+  farmAt: null,              // where, as [x, z] in metres (z negative = away from the screen); null = pick a good spot
+  tractorSpeed: 2.5,         // metres per second round the wheat field
+  mountainsAt: 650,          // how far away the snowy mountains are (metres)
+  mountainHeight: 115,       // how tall the peaks are (metres)
+  snowLine: 0.55,            // snow above this share of mountainHeight
+  cloudCount: 14,
+
+  // ---- Weather: now and then a little storm passes over: dark clouds roll in, the wind picks up, it rains for a
+  //      few seconds, then it clears and a rainbow comes out (weather.js) ----
+  weather: true,             // false = always sunny
+  stormEverySeconds: [120, 120],  // a storm starts this many seconds after the last one started (shortest, longest).
+                                  // A storm takes about 70 s, so with 120 there's about 50 s of sunshine between.
+  firstStormAfterSeconds: null,   // a number = the first storm comes this soon after the page starts (null = as above)
+  stormCloudsSeconds: 20,    // how long the dark clouds take to roll in
+  rainSeconds: 12,           // how long it rains
+  stormClearSeconds: 14,     // how long it takes to clear up again
+  rainbowSeconds: 25,        // how long the rainbow stays (then fades)
+  stormWind: 2.5,            // how many times windier it gets during the storm
+  rainDrops: 5000,           // fewer = faster on slow computers
+  lightning: true,           // a soft flash or two while it rains (there's no thunder)
+  rainbow: true,
+  rainbowAt: -30,            // where the rainbow's middle is, left (-) or right (+) of straight ahead, in metres far away
+  rainbowSize: 330,          // the rainbow's radius (metres, as if 480 m away; bigger = wider and flatter)
+  rainbowHeight: 68,         // how high its top reaches above the ground (metres; the TV's strip of sky is low)
+
+  skyTopColor: "#5d9fe0",
+  skyHorizonColor: "#d6ebf7",
+  hazeColor: "#bcd6ec",      // distant things fade towards this (air haze)
+  sunDirection: [-0.5, 0.8, -0.35],   // where the sunlight comes from
+
+  // ---- Screen ----
+  showFooter: true,
+  showLogo: true,
+  maxPixelRatio: 1.5,        // (the Game Lab only: the game itself uses the quality levels below)
+
+  // ---- Smoothness: quality levels (quality.js). When the game opens it tests them, best first, and keeps the first
+  //      that keeps up with the screen; while playing it steps down one if frames keep coming late. ----
+  refreshAfterHours: 2,      // left on all session: reload after this many hours, the next time the meadow is empty
+                             // for a minute (clears anything the browser has built up; 0 = never). A health line a
+                             // minute goes to health-log.txt in the HeartbeatGames folder (../js/health-report.js).
+  autoQuality: true,         // false = always use startQuality (no test, no stepping down)
+  startQuality: 0,           // the best level to try (0 = the first below; 2 = start the test from "medium", etc.)
+  qualityTestSeconds: 1.5,   // how long each level is tried at the start
+  qualitySpare: 1.25,        // a level keeps up if even its slow frames (1 in 10) are within this many screen pictures
+  qualityLateShare: 0.2,     // while playing: step down if more than this share of the last 90 frames came late
+  qualityLevels: [
+    // renderWidth: at most this many pixels across are drawn (the picture is stretched to the screen: on a TV across the
+    //   room 1920 looks sharp); smoothEdges: 4, 2 or 0; grass, flowers, rain: share of grassBlades, flowerCount, rainDrops;
+    //   shadows: the shadow picture's size (bigger = crisper shadow edges)
+    { name: "best",    renderWidth: 1920, smoothEdges: 4, grass: 1.0,  flowers: 1.0, rain: 1.0, shadows: 2048 },
+    { name: "high",    renderWidth: 1600, smoothEdges: 4, grass: 0.8,  flowers: 1.0, rain: 0.8, shadows: 2048 },
+    { name: "medium",  renderWidth: 1440, smoothEdges: 2, grass: 0.65, flowers: 0.8, rain: 0.6, shadows: 1024 },
+    { name: "low",     renderWidth: 1280, smoothEdges: 2, grass: 0.5,  flowers: 0.6, rain: 0.5, shadows: 1024 },
+    { name: "lower",   renderWidth: 1024, smoothEdges: 0, grass: 0.35, flowers: 0.5, rain: 0.4, shadows: 1024 },
+    { name: "lowest",  renderWidth: 854,  smoothEdges: 0, grass: 0.25, flowers: 0.4, rain: 0.3, shadows: 512 }
+  ],
+  seed: 7                    // change for a different meadow (rocks, flowers, clouds)
+};
+```
+
+---
+
+## File: wild-fruit/fruit/fruit-shapes.js
+
+```js
+// fruit-shapes.js — the shapes of the fruit and the rocks, made in code (no model files to load).
+//
+// The trick: every fruit body and every rock starts as the SAME ball of points (a sphere), and a small
+// function pushes each point to where it belongs for that shape. Because they all have the same points in
+// the same order, a fruit can smoothly MORPH into a rock (three.js "morph targets"): each point slides from
+// its fruit place to its rock place. Halfway, you get the lumpy "fruit-rock" from the whiteboard drawing.
+//
+// A shape function gets a direction (x, y, z: a point on the ball, y = up) and gives back where that point
+// goes. Bodies are about 1 unit tall here; the character scales them.
+
+const FRUIT_LOOKS = {
+  // colour: the main colour; spots: a second colour mixed in by the colouring function
+  apple:  { colour: "#d8332b", second: "#f2c14e", stem: true,  leaf: true },
+  pear:   { colour: "#b8cc4a", second: "#e2d36a", stem: true,  leaf: true },
+  banana: { colour: "#f4d23c", second: "#6b4a22", stem: false, leaf: false },
+  grapes: { colour: "#6d3a8e", second: "#9b62b8", stem: true,  leaf: true },
+  carrot: { colour: "#ee7d22", second: "#c9611a", stem: false, leaf: false, tops: true }
+};
+
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+const FRUIT_SHAPES = {
+  // A round apple, a little wider than tall, with a dip at the top (where the stem goes) and at the bottom.
+  apple(x, y, z) {
+    const side = Math.hypot(x, z);
+    const dip = 0.16 * Math.exp(-(side * side) / 0.04);
+    const yy = y * 1.05 - (y > 0 ? dip : -dip * 0.5);
+    const wide = 0.5 * (1 + 0.08 * y);                  // a bit broader at the shoulders
+    return [x * wide, yy * 0.5, z * wide];
+  },
+
+  // A pear: a big round bottom, a narrow neck.
+  pear(x, y, z) {
+    const t = (y + 1) / 2;                                // 0 at the bottom, 1 at the top
+    const squeeze = 1 - 0.52 * smooth(0.42, 0.88, t);
+    return [x * 0.42 * squeeze, y * 0.62, z * 0.42 * squeeze];
+  },
+
+  // A banana: a long, slightly five-sided tube, tapered at both ends and bent into a crescent.
+  banana(x, y, z) {
+    const length = 0.8, bendRadius = 1.0;                 // half its length, and how tight the curve is
+    const t = (y + 1) / 2;
+    const ridges = 1 + 0.07 * Math.cos(5 * Math.atan2(z, x));   // bananas have flat-ish sides
+    const thick = 0.26 * ridges * Math.pow(Math.sin(Math.PI * Math.min(0.985, Math.max(0.015, t))), 0.6);
+    const side = Math.hypot(x, z) || 1e-6;
+    const out = (x / side) * thick, deep = (z / side) * thick;  // the point's place around the tube
+    // the tube's middle line follows an arc (centre at x = bendRadius), so both ends curl towards +x
+    const a = (y * length) / bendRadius;
+    const middleX = bendRadius * (1 - Math.cos(a)), middleY = bendRadius * Math.sin(a);
+    // (the point goes out from the middle line at right angles to it; written this way round so the surface still
+    // faces outwards: the other way mirrored it inside out, and the banana looked see-through from behind)
+    return [middleX + Math.cos(a) * out, middleY - Math.sin(a) * out, deep];
+  },
+
+  // A bunch of grapes: lots of little balls. The body's surface is the outermost grape in each direction.
+  grapes(x, y, z) {
+    let far = 0.18;
+    for (const [cx, cy, cz, r] of GRAPE_BALLS) {
+      const along = x * cx + y * cy + z * cz;
+      const gap = along * along - (cx * cx + cy * cy + cz * cz) + r * r;
+      if (gap > 0) far = Math.max(far, along + Math.sqrt(gap));
+    }
+    return [x * far, y * far, z * far];
+  },
+
+  // A carrot: a long cone, rounded at the top, with faint rings.
+  carrot(x, y, z) {
+    const t = (y + 1) / 2;
+    const thick = 0.25 * Math.pow(smooth(-0.05, 0.95, t), 0.75) * (1 - 0.035 * Math.sin(t * 46));
+    const side = Math.sqrt(Math.max(0, 1 - y * y)) || 1e-4;
+    const s = thick / Math.max(side, 0.25);               // (keeps the rounded top from bulging)
+    return [x * s, y * 0.78, z * s];
+  }
+};
+
+// The grapes in a bunch: [x, y, z, radius], wider at the top, pointed at the bottom (made once, the same always).
+const GRAPE_BALLS = (() => {
+  const balls = [];
+  const random = makeRandom(31);
+  const rows = [[0.32, 0.34, 7], [0.16, 0.36, 7], [0.0, 0.33, 6], [-0.16, 0.27, 5], [-0.3, 0.18, 4], [-0.42, 0.08, 1]];
+  rows.forEach(([y, spread, count], row) => {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + row * 0.6;
+      balls.push([Math.cos(a) * spread * 0.62, y * 1.05, Math.sin(a) * spread * 0.62, 0.13 + random() * 0.015]);
+    }
+  });
+  balls.push([0, 0.2, 0, 0.2]);                           // (a middle one, so there are no holes)
+  return balls;
+})();
+
+// A rock: a lumpy, faceted stone, flat on the bottom and broad (like the whiteboard's step 3).
+// Made by cutting a ball with random flat planes: each direction stops at the nearest plane, so you get flat faces.
+function makeRockShape(seed) {
+  const random = makeRandom(seed);
+  const planes = [];
+  for (let i = 0; i < 22; i++) {
+    const u = random() * 2 - 1, a = random() * Math.PI * 2;
+    const n = [Math.sqrt(1 - u * u) * Math.cos(a), u, Math.sqrt(1 - u * u) * Math.sin(a)];
+    planes.push([n, 0.78 + random() * 0.22]);
+  }
+  planes.push([[0, 1, 0], 0.62 + random() * 0.12]);      // a flattish top
+  const wide = 0.75 + random() * 0.25, deep = 0.65 + random() * 0.25;
+  return (x, y, z) => {
+    let far = 1.2;
+    for (const [n, d] of planes) {
+      const along = x * n[0] + y * n[1] + z * n[2];
+      if (along > 1e-3) far = Math.min(far, d / along);
+    }
+    const yy = Math.max(y * far, -0.05);                  // sits flat on the ground
+    return [x * far * wide, (yy + 0.05) * 0.62, z * far * deep];
+  };
+}
+
+// Colour of a fruit at a point (x, y, z on the ball): the main colour with a natural second colour mixed in.
+function fruitColourAt(kind, x, y, z, THREE) {
+  const look = FRUIT_LOOKS[kind];
+  const main = new THREE.Color(look.colour), second = new THREE.Color(look.second);
+  let mix = 0;
+  if (kind === "apple") mix = smooth(0.1, 0.9, x * 0.6 + y * 0.5) * 0.7;          // a yellow blush on one side
+  if (kind === "pear") mix = smooth(-0.6, 0.9, -x * 0.5 + y * 0.4) * 0.8;
+  if (kind === "banana") mix = smooth(0.9, 0.99, Math.abs(y));                  // brown tips
+  if (kind === "grapes") mix = 0.5 + 0.5 * Math.sin(x * 23 + y * 31 + z * 17);  // grape-to-grape shading
+  if (kind === "carrot") mix = 0.5 + 0.5 * Math.sin(y * 70);
+  return main.lerp(second, mix);
+}
+
+// Builds one body shape that can morph from the fruit into a rock.
+// Returns a BufferGeometry with: the fruit's points and colours, plus a morph target for the rock's.
+// variety (optional): { hue, saturation, lightness } nudges to this one fruit's colours, so no two look the same
+// (see fruitVariety). The rock depends only on rockSeed, not on the fruit, so any fruit can come out of the same rock.
+function makeMorphingBody(THREE, kind, rockSeed, variety = null) {
+  const ball = new THREE.SphereGeometry(1, 96, 64);       // (fine enough for smooth outlines up close)
+  const fruitShape = FRUIT_SHAPES[kind];
+  const rockShape = makeRockShape(rockSeed);
+  const rockColour = new THREE.Color(window.FRUIT_SETTINGS ? FRUIT_SETTINGS.rockColor : "#8f8a80");
+  const random = makeRandom(rockSeed + 1);
+  const start = ball.attributes.position;
+  const fruitPoints = [], rockPoints = [], fruitColours = [], rockColours = [];
+  // put the fruit's lowest point at 0, so it sits on its legs (found first)
+  let lowest = Infinity, highest = -Infinity;
+  for (let i = 0; i < start.count; i++) {
+    const p = fruitShape(start.getX(i), start.getY(i), start.getZ(i));
+    lowest = Math.min(lowest, p[1]); highest = Math.max(highest, p[1]);
+  }
+  const scale = 1 / (highest - lowest);                   // every fruit body ends up 1 unit tall
+  for (let i = 0; i < start.count; i++) {
+    const x = start.getX(i), y = start.getY(i), z = start.getZ(i);
+    const p = fruitShape(x, y, z);
+    fruitPoints.push(p[0] * scale, (p[1] - lowest) * scale, p[2] * scale);
+    const r = rockShape(x, y, z);
+    rockPoints.push(r[0], r[1], r[2]);
+    const c = fruitColourAt(kind, x, y, z, THREE);
+    if (variety) c.offsetHSL(variety.hue, variety.saturation, variety.lightness);
+    fruitColours.push(c.r, c.g, c.b);
+    const shade = 0.82 + random() * 0.08 + 0.12 * y;      // rocks: a bit lighter on top, speckled
+    rockColours.push(rockColour.r * shade, rockColour.g * shade, rockColour.b * shade);
+  }
+  const body = new THREE.BufferGeometry();
+  body.setIndex(ball.index);
+  body.setAttribute("position", new THREE.Float32BufferAttribute(fruitPoints, 3));
+  body.setAttribute("color", new THREE.Float32BufferAttribute(fruitColours, 3));
+  body.computeVertexNormals();
+  const rock = new THREE.BufferGeometry();                // (only to work out the rock's normals)
+  rock.setIndex(ball.index);
+  rock.setAttribute("position", new THREE.Float32BufferAttribute(rockPoints, 3));
+  rock.computeVertexNormals();
+  body.morphAttributes.position = [rock.attributes.position];
+  body.morphAttributes.normal = [rock.attributes.normal];
+  body.morphAttributes.color = [new THREE.Float32BufferAttribute(rockColours, 3)];
+  body.morphTargetsRelative = false;
+  ball.dispose();
+  return body;
+}
+
+// A random nudge to a fruit's colours, within the amounts in FRUIT_SETTINGS.colourVariety: a slightly redder or
+// yellower apple, a greener or riper banana, a darker or lighter grape. random: a makeRandom() function.
+function fruitVariety(random) {
+  const v = (window.FRUIT_SETTINGS && FRUIT_SETTINGS.colourVariety) || { hue: 0, saturation: 0, lightness: 0 };
+  const either = (amount) => (random() * 2 - 1) * amount;
+  return { hue: either(v.hue), saturation: either(v.saturation), lightness: either(v.lightness) };
+}
+
+// Where a point on the ball ends up on the fruit's surface (to place eyes, arms, stems).
+function fruitSurfacePoint(kind, x, y, z) {
+  const length = Math.hypot(x, y, z);
+  return FRUIT_SHAPES[kind](x / length, y / length, z / length);
+}
+```
+
+---
+
+## File: wild-fruit/fruit/fruit-skin.js
+
+```js
+// fruit-skin.js — makes the fruit look real: each kind gets its own skin, painted by the graphics card from where
+// each spot is on the fruit (no picture files): an apple's waxy shine, streaks and tiny pale dots, the dark star
+// at its bottom; a pear's brown speckles; a banana's sugar spots; the dusty bloom on grapes; a carrot's rings and
+// little root hairs. A fine bumpy surface catches the light. As the fruit turns to stone (setRock), the skin fades
+// into grainy, speckled rock.
+
+// How shiny and rough each fruit's skin is (rock is always rough and dull).
+const FRUIT_FINISH = {
+  apple:  { roughness: 0.32, clearcoat: 0.7, clearcoatRoughness: 0.22, sheen: 0 },
+  pear:   { roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.4, sheen: 0.15 },
+  banana: { roughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.5, sheen: 0 },
+  grapes: { roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.35, sheen: 0.6 },
+  carrot: { roughness: 0.78, clearcoat: 0, clearcoatRoughness: 0.6, sheen: 0 }
+};
+const FRUIT_KIND_NUMBER = { apple: 0, pear: 1, banana: 2, grapes: 3, carrot: 4 };
+
+function makeFruitMaterial(THREE, kind) {
+  const finish = FRUIT_FINISH[kind];
+  const material = new THREE.MeshPhysicalMaterial({
+    vertexColors: true, metalness: 0,
+    roughness: finish.roughness, clearcoat: finish.clearcoat, clearcoatRoughness: finish.clearcoatRoughness,
+    sheen: finish.sheen, sheenColor: new THREE.Color(0xdcd6ee), sheenRoughness: 0.6
+  });
+  const uniforms = { uKind: { value: FRUIT_KIND_NUMBER[kind] }, uRock: { value: 0 } };
+  material.userData.uniforms = uniforms;
+  material.userData.finish = finish;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    // pass each spot's place on the fruit (the fruit's own shape, so the pattern stays put as it moves)
+    shader.vertexShader = "varying vec3 vSkinSpot;\n" + shader.vertexShader.replace(
+      "#include <begin_vertex>", "#include <begin_vertex>\nvSkinSpot = position;");
+    // (the skin's maths goes after three.js's own declarations, which it uses)
+    shader.fragmentShader = shader.fragmentShader
+        .replace("#include <clipping_planes_pars_fragment>",
+                 "#include <clipping_planes_pars_fragment>\nvarying vec3 vSkinSpot;\nuniform float uKind, uRock;\n" + SKIN_GLSL)
+        .replace("#include <color_fragment>", `#include <color_fragment>
+          diffuseColor.rgb = skinColour(diffuseColor.rgb, vSkinSpot);`)
+        .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+          roughnessFactor = clamp(roughnessFactor + skinRoughness(vSkinSpot), 0.05, 1.0);`)
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+          normal = bumpNormal(normal, skinHeight(vSkinSpot));`);
+  };
+  return material;
+}
+
+// Turning to stone: 0 = fruit skin, 1 = rock.
+function setFruitRock(material, amount) {
+  const f = material.userData.finish;
+  material.userData.uniforms.uRock.value = amount;
+  material.roughness = f.roughness + (0.95 - f.roughness) * amount;
+  material.clearcoat = f.clearcoat * (1 - amount);
+  material.sheen = f.sheen * (1 - amount);
+}
+
+const SKIN_GLSL = `
+  float skinHash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+  float skinNoise(vec3 p) {                       // smooth 3D noise, 0..1
+    vec3 i = floor(p), f = fract(p);
+    vec3 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(mix(skinHash(i), skinHash(i + vec3(1,0,0)), u.x), mix(skinHash(i + vec3(0,1,0)), skinHash(i + vec3(1,1,0)), u.x), u.y),
+               mix(mix(skinHash(i + vec3(0,0,1)), skinHash(i + vec3(1,0,1)), u.x), mix(skinHash(i + vec3(0,1,1)), skinHash(i + vec3(1,1,1)), u.x), u.y), u.z);
+  }
+  float dots(vec3 p, float size, float howMany) { return smoothstep(1.0 - howMany, 1.0 - howMany * 0.4, skinNoise(p * size)); }
+
+  vec3 skinColour(vec3 c, vec3 p) {
+    vec3 fruit = c;
+    float side = length(p.xz);                    // (distance from the fruit's middle line)
+    if (uKind < 0.5) {                            // apple: streaks, pale lenticel dots, the calyx star, the stem dip
+      float streak = skinNoise(vec3(p.x * 9.0, p.y * 1.2, p.z * 9.0));
+      fruit *= mix(1.0, 0.72, smoothstep(0.45, 0.8, streak));
+      fruit = mix(fruit, vec3(0.95, 0.85, 0.55), dots(p, 95.0, 0.03) * 0.7);
+      float calyx = (1.0 - smoothstep(0.02, 0.09, side)) * (1.0 - smoothstep(0.03, 0.12, p.y));
+      fruit = mix(fruit, vec3(0.25, 0.2, 0.08), calyx * 0.8);
+      float cup = (1.0 - smoothstep(0.03, 0.16, side)) * smoothstep(0.82, 0.95, p.y);
+      fruit = mix(fruit, fruit * vec3(0.7, 0.85, 0.45), cup * 0.7);
+    } else if (uKind < 1.5) {                     // pear: brown speckles, russet near the stem
+      fruit = mix(fruit, vec3(0.45, 0.32, 0.15), dots(p, 70.0, 0.06) * 0.75);
+      fruit = mix(fruit, vec3(0.6, 0.45, 0.2), smoothstep(0.82, 1.0, p.y) * (0.5 + 0.5 * skinNoise(p * 14.0)));
+    } else if (uKind < 2.5) {                     // banana: a few brown sugar spots, faint lines along it
+      fruit = mix(fruit, vec3(0.32, 0.2, 0.08), dots(p, 22.0, 0.05) * 0.8);
+      fruit *= 0.94 + 0.06 * skinNoise(vec3(p.x * 40.0, p.y * 3.0, p.z * 40.0));
+    } else if (uKind < 3.5) {                     // grapes: the dusty white bloom
+      fruit = mix(fruit, vec3(0.72, 0.68, 0.82), 0.12 + 0.18 * skinNoise(p * 30.0));
+    } else {                                      // carrot: darker rings, little root-hair dots
+      fruit *= 0.86 + 0.14 * smoothstep(-0.6, 0.9, sin(p.y * 52.0 + skinNoise(p * 8.0) * 3.0));
+      fruit = mix(fruit, fruit * 0.55, dots(p, 60.0, 0.04));
+    }
+    // rock: grainy, with dark and light flecks
+    vec3 rock = c * (0.85 + 0.25 * skinNoise(p * 40.0));
+    rock = mix(rock, rock * 0.55, dots(p, 55.0, 0.08));
+    rock = mix(rock, rock * 1.35, dots(p + 3.1, 70.0, 0.05));
+    return mix(fruit, rock, uRock);
+  }
+
+  float skinRoughness(vec3 p) {
+    if (uKind < 0.5) return dots(p, 95.0, 0.03) * 0.3;          // (the apple's pale dots aren't waxy)
+    if (uKind > 2.5 && uKind < 3.5) return 0.15 * skinNoise(p * 30.0);
+    return 0.0;
+  }
+
+  // A tiny height for each spot (bumps); turned into a bumpy surface by bumpNormal.
+  float skinHeight(vec3 p) {
+    float h = 0.0;
+    if (uKind < 0.5) h = skinNoise(p * 45.0) * 0.00025;                 // (apples are smooth and waxy)
+    else if (uKind < 1.5) h = skinNoise(p * 60.0) * 0.0006 + dots(p, 70.0, 0.06) * 0.0008;
+    else if (uKind < 2.5) h = skinNoise(vec3(p.x * 50.0, p.y * 4.0, p.z * 50.0)) * 0.0005;
+    else if (uKind < 3.5) h = skinNoise(p * 35.0) * 0.0004;
+    else h = sin(p.y * 52.0 + skinNoise(p * 8.0) * 3.0) * 0.003 + dots(p, 60.0, 0.04) * 0.002;
+    float rock = skinNoise(p * 25.0) * 0.006 + skinNoise(p * 70.0) * 0.002;
+    return mix(h, rock, uRock);
+  }
+
+  // Tilts the surface by how the height changes across the screen (three.js's own bump-map maths).
+  vec3 bumpNormal(vec3 n, float h) {
+    vec2 dH = vec2(dFdx(h), dFdy(h)) * 6.0;
+    vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition);
+    vec3 r1 = cross(sy, n), r2 = cross(n, sx);
+    float det = dot(sx, r1);
+    vec3 grad = sign(det) * (dH.x * r1 + dH.y * r2);
+    return normalize(abs(det) * n - grad);
+  }
+`;
+```
+
+---
+
+## File: wild-fruit/fruit/fruit-world.js
+
+```js
+// fruit-world.js — the game's rules. Each person in front of the camera becomes a random fruit that walks
+// where they walk. Hold still for a few seconds and your fruit slowly hardens into a rock; move again and it
+// pops back out as a different fruit. The room's tables and chairs (things the depth camera sees that don't move)
+// are rocks. Each fruit's eyes watch another fruit or a crow until it leaves.
+//
+// People come in as { id, x, z, height } on the floor (metres, city-style directions: x right, z towards the
+// camera). Things come in as { x, z, width, top }.
+
+class FruitWorld {
+  constructor(THREE, scene, settings) {
+    this.THREE = THREE;
+    this.scene = scene;
+    this.settings = settings;
+    this.players = new Map();     // person id → player
+    this.thingRocks = [];         // rocks standing in for tables and chairs
+    this.stillShapes = [];        // shapes with no skeleton that stay put (they become rocks after a few seconds)
+    this.notes = new MusicNotes(THREE, settings);       // music notes from singing fruit
+    this.random = makeRandom(settings.seed + 100);
+    this.nextSeed = 1;
+    this.crows = null;            // the Crows (crows.js), set by the page: fruit like to watch them
+  }
+
+  // Which fruit a new person becomes: random, but not one that's already playing if that can be helped.
+  // notThis (optional): a fruit it mustn't be (a rock waking up comes out as something new).
+  pickFruit(notThis = null) {
+    const inUse = new Set([...this.players.values()].map((p) => p.kind));
+    const allowed = this.settings.fruits.filter((f) => f !== notThis);
+    const free = allowed.filter((f) => !inUse.has(f));
+    const choices = free.length ? free : allowed.length ? allowed : this.settings.fruits;
+    return choices[Math.floor(this.random() * choices.length)];
+  }
+
+  addPlayer(person, kind = this.pickFruit()) {
+    const character = new FruitCharacter(this.THREE, kind, this.nextSeed++ * 13 + 5);
+    character.group.position.set(person.x, 0, person.z);
+    character.group.scale.setScalar(0.001);
+    this.scene.add(character.group);   // (character.js puts it on the players' layer)
+    const player = {
+      id: person.id, kind, character,
+      x: person.x, z: person.z, speed: 0, heading: 0,
+      height: this.fruitHeight(person.height), size: 0,
+      anchorX: person.x, anchorZ: person.z, stillFor: 0, rock: 0,
+      missingFor: 0, leaving: false
+    };
+    this.players.set(person.id, player);
+    return player;
+  }
+
+  // The depth camera sometimes loses someone for a moment and finds them again under a new id. If a new id turns
+  // up right where a player just went missing, it's the same person: they keep their fruit.
+  adoptPlayer(person) {
+    for (const [oldId, player] of this.players) {
+      if (player.missingFor > 0 && player.missingFor < 2 && !player.leaving &&
+          Math.hypot(player.x - person.x, player.z - person.z) < 0.9) {
+        this.players.delete(oldId);
+        player.id = person.id;
+        this.players.set(person.id, player);
+        return player;
+      }
+    }
+    return null;
+  }
+
+  // Did this player's arms move clearly since they were last measured? (arms: { "-1": {upper, fore}, "1": ... })
+  armsMoved(player, arms) {
+    if (!arms) return false;
+    const now = [-1, 1].flatMap((side) => (arms[side] ? [arms[side].upper, arms[side].fore] : [null, null]));
+    // (legs count too: the angle of each thigh and shin from straight down)
+    for (const side of [-1, 1]) {
+      const leg = arms.legs && arms.legs[side];
+      now.push(leg ? Math.acos(-leg.thigh[1]) * Math.sign(leg.thigh[0] || 1) : null, leg ? Math.acos(-leg.shin[1]) * Math.sign(leg.shin[0] || 1) : null);
+    }
+    if (!player.armsAnchor) { player.armsAnchor = now; return false; }
+    const moved = now.some((angle, i) => angle !== null && player.armsAnchor[i] !== null && Math.abs(angle - player.armsAnchor[i]) > this.settings.armsStillDegrees * Math.PI / 180);
+    if (moved || now.some((a, i) => (a === null) !== (player.armsAnchor[i] === null))) player.armsAnchor = now;
+    return moved;
+  }
+
+  fruitHeight(personHeight) {
+    const s = this.settings;
+    return Math.min(s.maxFruitHeight, Math.max(s.minFruitHeight, (personHeight || 1.6) * s.fruitHeightShare));
+  }
+
+  // Each frame. people: [{ id, x, z, height }]; things: [{ x, z, width, top }] (or null to leave rocks as they are);
+  // armsById (optional): person id → their arm angles from the skeleton tracker (skeleton-arms.js).
+  update(people, things, seconds, armsById = null) {
+    const s = this.settings;
+    const seen = new Set();
+    const noSkeleton = [];                              // shapes the depth camera sees that aren't people
+    for (const person of people) {
+      seen.add(person.id);
+      let player = this.players.get(person.id) || this.adoptPlayer(person);
+      if (!player) {
+        // A new fruit only for someone the skeleton tracker has seen (when it's running): tables, chairs and other
+        // still things never have a skeleton. Once someone is a fruit, it keeps following them even if the skeleton
+        // drops out for a moment (turning around, holding still as a rock).
+        if (person.hasSkeleton === false) { noSkeleton.push(person); continue; }
+        player = this.addPlayer(person);
+      }
+      player.missingFor = 0;
+      player.leaving = false;
+      player.gesture = player.character.gesture;         // (from its arms: "armsOut", "oneUp", "bothUp" or null)
+      player.gestureFor = player.character.gestureFor;
+      // follow the person smoothly, and work out how fast and which way they're walking
+      const oldX = player.x, oldZ = player.z;
+      player.x += (person.x - player.x) * Math.min(1, seconds * 10);
+      player.z += (person.z - player.z) * Math.min(1, seconds * 10);
+      const step = Math.hypot(player.x - oldX, player.z - oldZ);
+      const speedNow = seconds > 0 ? step / seconds : 0;
+      player.speed += (speedNow - player.speed) * Math.min(1, seconds * 6);
+      if (step > 1e-4) player.heading = Math.atan2(player.x - oldX, player.z - oldZ);
+      player.height += (this.fruitHeight(person.height) - player.height) * Math.min(1, seconds * 0.5);
+
+      // holding still? (the camera's readings jiggle more far away, so more sway is allowed there). Moving your
+      // arms counts as moving too: you're only "still" when your arms are still as well.
+      const allowed = s.stillTolerance * Math.max(1, -player.z / 4);
+      const armsMoved = this.armsMoved(player, armsById ? armsById.get(person.id) : null);
+      // (holding a gesture isn't "holding still": a pose with your arms up or out never turns you to stone...
+      // except singing: sing and hold still, and you become a singing rock, with tiny eyes and tiny notes)
+      const gestureKeepsAwake = player.gesture && !(player.gesture === "bothUp" && s.singingRock);
+      if (armsMoved || gestureKeepsAwake || Math.hypot(person.x - player.anchorX, person.z - player.anchorZ) > allowed) {
+        player.anchorX = person.x; player.anchorZ = person.z; player.stillFor = 0;
+      } else {
+        player.stillFor += seconds;
+      }
+    }
+
+    for (const [id, player] of this.players) {
+      if (!seen.has(id)) player.missingFor += seconds;
+      const gone = player.missingFor > 1.5;
+      // a rock stays in the meadow a while after its person has gone; a fruit just shrinks away
+      if (gone && player.rock < 0.9) player.leaving = true;
+      if (gone && player.missingFor > 15) player.leaving = true;
+
+      // rock or fruit?
+      const becomingRock = player.stillFor > s.stillSeconds || (gone && player.rock >= 0.9);
+      if (becomingRock) player.rock = Math.min(1, player.rock + seconds / s.rockSeconds);
+      else player.rock = Math.max(0, player.rock - seconds / s.wakeSeconds);
+      // fully stone: swap in a different fruit inside the rock (both are the same rock now, so nobody sees the
+      // swap), and when the person moves, the new fruit comes out
+      // (not while it's a singing rock: it comes back out as the same fruit, still singing)
+      if (player.rock >= 1 && !player.swapped && s.newFruitFromRock && !player.leaving && player.gesture !== "bothUp") this.swapFruit(player);
+      if (player.rock <= 0) player.swapped = false;
+      player.rockFor = player.rock >= 1 ? (player.rockFor || 0) + seconds : 0;   // (how long they've been a rock: crows come)
+
+      // pop in with a little bounce; shrink away when leaving
+      const targetSize = player.leaving ? 0 : 1;
+      player.size += (targetSize - player.size) * Math.min(1, seconds * (player.leaving ? 6 : 4));
+      const bounce = player.leaving ? 1 : 1 + 0.12 * Math.sin(Math.min(1, player.size) * Math.PI);
+      const c = player.character;
+      c.group.position.set(player.x, 0, player.z);
+      c.group.scale.setScalar(Math.max(0.001, player.height * player.size * bounce));
+      c.update(seconds, { speed: player.rock > 0.05 ? 0 : player.speed, heading: player.heading, rock: player.rock,
+                          arms: armsById ? armsById.get(id) : null, lookAt: this.lookTarget(player, seconds) });
+
+      if (player.gesture === "bothUp" && player.rock < 0.05) this.notes.sing(c, seconds);   // (singing!)
+      else if (c.rockSing > 0.5) this.notes.sing(c, seconds, s.rockNoteSize ?? 0.5);       // (a singing rock: tiny notes)
+      if (player.leaving && player.size < 0.02) {
+        this.scene.remove(c.group);
+        c.dispose();
+        this.players.delete(id);
+      }
+    }
+
+    // Rocks: the helper's learned furniture, plus shapes with no skeleton that have stayed put a few seconds (a table
+    // the helper hasn't learned yet, because people keep moving near it). Pieces of one table become one rock.
+    const stillThings = this.updateStillShapes(noSkeleton, seconds);
+    this.notes.update(seconds);
+    if ((things || stillThings.length) && this.settings.thingRocks) {
+      this.updateThingRocks(this.mergeThings([...(things || []), ...stillThings]), seconds);
+    }
+    for (const rock of this.thingRocks) {
+      const gone = rock.missingFor > this.settings.rockKeepSeconds;     // (kept a while through the camera's blinks)
+      rock.size += ((gone ? 0 : 1) - rock.size) * Math.min(1, seconds * 1.5);
+      rock.mesh.scale.set(rock.width * rock.size, rock.top * rock.size, rock.depth * rock.size);
+    }
+    this.thingRocks = this.thingRocks.filter((rock) => {
+      if (rock.missingFor > this.settings.rockKeepSeconds && rock.size < 0.02) { this.scene.remove(rock.mesh); rock.mesh.geometry.dispose(); return false; }
+      return true;
+    });
+  }
+
+  // Swap a player's fruit for a different one, made with the same rock inside (see FruitCharacter's rockSeed).
+  swapFruit(player) {
+    const old = player.character;
+    const kind = this.pickFruit(player.kind);
+    const fresh = new FruitCharacter(this.THREE, kind, this.nextSeed++ * 13 + 5, old.rockSeed);
+    fresh.group.position.copy(old.group.position);
+    fresh.group.scale.copy(old.group.scale);
+    fresh.update(0, { rock: 1 });                       // (already stone, like the old one)
+    this.scene.remove(old.group);
+    old.dispose();
+    this.scene.add(fresh.group);
+    player.character = fresh;
+    player.kind = kind;
+    player.swapped = true;
+    player.armsAnchor = null;
+    player.watching = null;
+  }
+
+  // What a player's fruit is watching: another fruit or a crow, followed for a few seconds (lookEverySeconds), or
+  // until it leaves (a fruit shrinks away, a crow flies out of the picture), then something else. Returns a point
+  // or null.
+  lookTarget(player, seconds) {
+    if (!this.settings.lookAround || player.rock > 0.3) { player.watching = null; return null; }
+    const w = player.watching;
+    const stillHere = w && (w.player ? this.players.has(w.player.id) && !w.player.leaving && w.player.rock < 0.9
+                                     : w.crow.state !== "gone" && w.crow.group.position.y < 6 && Math.abs(w.crow.group.position.x) < 9);
+    player.watchFor = (player.watchFor || 0) - seconds;
+    const bored = stillHere && player.watchFor <= 0;      // (watched it long enough: something else now)
+    if (!stillHere || bored) {
+      const old = bored ? player.watching : null;
+      player.watching = null;
+      if (bored) player.lookAgainIn = 0;
+      player.lookAgainIn = (player.lookAgainIn || 0) - seconds;
+      if (player.lookAgainIn <= 0) {
+        player.lookAgainIn = 0.5 + this.random() * 1.5;   // (between things it gazes about for a moment)
+        const choices = [];
+        for (const other of this.players.values()) if (other !== player && !other.leaving && other.rock < 0.9 && other.size > 0.5) choices.push({ player: other });
+        if (this.crows) for (const crow of this.crows.crows) if (crow.state !== "gone" && crow.state !== "off") choices.push({ crow });
+        // (something other than what it just watched, if there's anything else)
+        const fresh = choices.filter((c) => !old || (c.player || c.crow) !== (old.player || old.crow));
+        const pool = fresh.length ? fresh : choices;
+        if (pool.length) {
+          player.watching = pool[Math.floor(this.random() * pool.length)];
+          const [shortest, longest] = this.settings.lookEverySeconds;
+          player.watchFor = shortest + this.random() * (longest - shortest);
+        }
+      }
+    }
+    const t = player.watching;
+    if (!t) return null;
+    if (t.crow) return t.crow.group.position;
+    // (another fruit: look at its face)
+    return new this.THREE.Vector3(t.player.x, t.player.height * 0.62, t.player.z);
+  }
+
+  // Shapes with no skeleton (only when skeleton tracking runs): remember each by where it stands; one that stays put
+  // for blobToRockSeconds is a thing (a table, a chair, a bag). Returns those as things: [{ x, z, width, deep, top }].
+  updateStillShapes(shapes, seconds) {
+    for (const old of this.stillShapes) old.seen = false;
+    for (const shape of shapes) {
+      // (a table's middle wobbles as the camera sees more or less of it: it counts as moved only if it shifts a lot
+      // from where it was first seen)
+      let match = this.stillShapes.find((old) => !old.seen && Math.hypot(old.x - shape.x, old.z - shape.z) < 0.9);
+      if (!match) { match = { x: shape.x, z: shape.z, homeX: shape.x, homeZ: shape.z, since: 0 }; this.stillShapes.push(match); }
+      if (Math.hypot(match.homeX - shape.x, match.homeZ - shape.z) > this.settings.stillShapeTolerance) {
+        match.since = 0; match.homeX = shape.x; match.homeZ = shape.z;          // (it really moved: start again)
+      }
+      Object.assign(match, { x: shape.x, z: shape.z, width: shape.width || 0.6, deep: shape.deep || 0.5, top: shape.height,
+                             seen: true, missingFor: 0, id: shape.id });
+      match.since += seconds;
+    }
+    for (const old of this.stillShapes) if (!old.seen) old.missingFor += seconds;
+    this.stillShapes = this.stillShapes.filter((old) => old.missingFor < 3);   // (pieces blink out now and then)
+    return this.stillShapes.filter((old) => old.since >= this.settings.blobToRockSeconds);
+  }
+
+  // Pieces close together are one thing (a table the camera sees in a few pieces): join their outlines.
+  mergeThings(things) {
+    const merged = [];
+    for (const t of things) {
+      const box = { x0: t.x - t.width / 2, x1: t.x + t.width / 2, z0: t.z - (t.deep || t.width * 0.8) / 2,
+                    z1: t.z + (t.deep || t.width * 0.8) / 2, top: t.top };
+      const near = merged.find((m) => box.x0 < m.x1 + 0.25 && box.x1 > m.x0 - 0.25 && box.z0 < m.z1 + 0.25 && box.z1 > m.z0 - 0.25);
+      if (near) {
+        near.x0 = Math.min(near.x0, box.x0); near.x1 = Math.max(near.x1, box.x1);
+        near.z0 = Math.min(near.z0, box.z0); near.z1 = Math.max(near.z1, box.z1);
+        near.top = Math.max(near.top, box.top);
+      } else merged.push(box);
+    }
+    return merged.map((m) => ({ x: (m.x0 + m.x1) / 2, z: (m.z0 + m.z1) / 2, width: m.x1 - m.x0, deep: m.z1 - m.z0, top: m.top }));
+  }
+
+  // Tables and chairs: match each thing to a rock already standing near it, or grow a new rock there.
+  updateThingRocks(things, seconds) {
+    for (const rock of this.thingRocks) rock.matched = false;
+    for (const thing of things) {
+      if (thing.width < this.settings.minRockWidth) continue;      // (slivers: table edges and legs)
+      let best = null, bestDistance = 1.0;
+      for (const rock of this.thingRocks) {
+        const d = Math.hypot(rock.x - thing.x, rock.z - thing.z);
+        if (!rock.matched && d < bestDistance) { best = rock; bestDistance = d; }
+      }
+      if (!best) {
+        // Someone who stood still long enough becomes "furniture" to the depth camera: their own rock is already
+        // here, so it simply carries on as this thing's rock (no second rock popping up on the same spot).
+        let takeOver = null;
+        for (const player of this.players.values()) {
+          if (player.rock >= 0.9 && player.missingFor > 0 && Math.hypot(player.x - thing.x, player.z - thing.z) < 0.8) takeOver = player;
+        }
+        const mesh = new this.THREE.Mesh(makeRockGeometry(this.THREE, this.nextSeed++ * 17), this.rockMaterial());
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.rotation.y = this.random() * Math.PI * 2;
+        mesh.layers.set(LAYER_ACTORS);
+        this.scene.add(mesh);
+        best = { mesh, x: thing.x, z: thing.z, width: thing.width, depth: this.rockDepth(thing),
+                 top: this.rockHeight(thing), size: 0 };
+        if (takeOver) {
+          // swap the person's rock for this one in place: same spot, full size straight away
+          this.scene.remove(takeOver.character.group);
+          takeOver.character.dispose();
+          this.players.delete(takeOver.id);
+          best.size = 1;
+          best.x = takeOver.x; best.z = takeOver.z;
+        }
+        this.thingRocks.push(best);
+      }
+      best.matched = true;
+      best.missingFor = 0;
+      // Steady rocks: the camera's idea of a table's middle and size jiggles as people pass and pieces join or
+      // split, so a rock ignores small changes and eases slowly towards big ones.
+      const steady = (now, wanted, deadband) => (Math.abs(wanted - now) > deadband ? now + (wanted - now) * 0.02 : now);
+      best.x = steady(best.x, thing.x, 0.2);
+      best.z = steady(best.z, thing.z, 0.2);
+      best.width = steady(best.width, Math.max(0.3, thing.width), 0.15);
+      best.depth = steady(best.depth, this.rockDepth(thing), 0.15);
+      best.top = steady(best.top, this.rockHeight(thing), 0.1);
+      best.mesh.position.set(best.x, 0, best.z);
+    }
+    for (const rock of this.thingRocks) if (!rock.matched) rock.missingFor = (rock.missingFor || 0) + seconds;
+  }
+
+  // How tall a table's or chair's rock is: about as tall as the thing, but never much taller than it is wide
+  // (so narrow things make chunky boulders, not standing stones), and never over maxRockHeight.
+  rockHeight(thing) {
+    return Math.max(0.2, Math.min(thing.top, this.settings.maxRockHeight, Math.max(0.35, thing.width) * 0.9));
+  }
+
+  // How deep (front to back) a thing's rock is: as measured, within sensible limits.
+  rockDepth(thing) {
+    return Math.min(1.6, Math.max(0.3, thing.deep || thing.width * 0.8));
+  }
+
+  rockMaterial() {
+    // (the very same stone skin as a fruit that has turned to rock: grainy, flecked and finely bumpy, fruit-skin.js)
+    if (!this._rockMaterial) {
+      this._rockMaterial = makeFruitMaterial(this.THREE, "apple");
+      setFruitRock(this._rockMaterial, 1);
+    }
+    return this._rockMaterial;
+  }
+
+  // Where each fruit stands, for the grass to bend out of the way.
+  pushers() {
+    return [...this.players.values()].slice(0, 8).map((p) => ({ x: p.x, z: p.z, radius: 0.25 * p.height * p.size }));
+  }
+}
+
+// A rock 1 unit wide, deep and tall (scaled to each table or chair), made just like a fruit's rock (fruit-shapes.js
+// makeMorphingBody): the same faceted rock shape on the same finely divided ball, smoothly shaded, and the same
+// speckled colouring, so table rocks and people's rocks look alike.
+function makeRockGeometry(THREE, seed) {
+  const ball = new THREE.SphereGeometry(1, 96, 64);
+  const shape = makeRockShape(seed);
+  const position = ball.attributes.position;
+  const colour = new THREE.Color(window.FRUIT_SETTINGS.rockColor);
+  const random = makeRandom(seed + 3);
+  const colours = [];
+  let minX = Infinity, maxX = -Infinity, maxY = 0, minZ = Infinity, maxZ = -Infinity;
+  const points = [];
+  for (let i = 0; i < position.count; i++) {
+    const v = new THREE.Vector3().fromBufferAttribute(position, i).normalize();
+    const p = shape(v.x, v.y, v.z);
+    points.push(p);
+    minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
+    minZ = Math.min(minZ, p[2]); maxZ = Math.max(maxZ, p[2]);
+    maxY = Math.max(maxY, p[1]);
+  }
+  points.forEach((p, i) => {
+    position.setXYZ(i, (p[0] - (minX + maxX) / 2) / (maxX - minX), p[1] / maxY, (p[2] - (minZ + maxZ) / 2) / (maxZ - minZ));
+    const shade = 0.82 + random() * 0.08 + 0.12 * (p[1] / maxY);      // a bit lighter on top, speckled
+    colours.push(colour.r * shade, colour.g * shade, colour.b * shade);
+  });
+  ball.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
+  ball.computeVertexNormals();
+  return ball;
+}
+```
+
+---
+
+## File: wild-fruit/fruit/fruit.css
+
+```css
+/* fruit.css — extra styles for the fruit meadow (the basics come from style.css). */
+
+#meadow canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* the JUMP logo, small in the top-right corner, on a soft dark patch so the white logo shows on a bright sky */
+#corner-logo {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  z-index: 5;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(20, 40, 30, 0.35);
+  line-height: 0;
+}
+#corner-logo img { height: 46px; }
+```
+
+---
+
+## File: wild-fruit/fruit/game-lab.css
+
+```css
+/* game-lab.css — extra styles for the Game Lab (basics come from depth/setup.css). */
+
+#lab-view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #9cc3e4;
+  cursor: crosshair;
+}
+#lab-view canvas { display: block; width: 100%; height: 100%; }
+
+.modes, .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.modes button.on { outline: 3px solid var(--accent); outline-offset: 1px; }
+label.radio { display: block; margin: 4px 0; }
+
+#people-list { list-style: none; padding: 0; margin: 8px 0; }
+#people-list li {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 4px 8px; margin: 3px 0; border-radius: 6px;
+  background: var(--bg); border-left: 5px solid var(--fruit, var(--border));
+}
+#people-list .state { color: var(--muted); }
+```
+
+---
+
+## File: wild-fruit/fruit/game-lab.js
+
+```js
+// game-lab.js — runs Wild Fruit's Game Lab (wild-fruit-lab.html): the same meadow, fruit and rocks as the game, plus ways to
+// explore them: look through the TV's camera, fly around, line up the fruit, and move pretend people with the mouse.
+// (A module, so it can use three.js's ready-made "orbit controls" for flying around.)
+
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const settings = window.FRUIT_SETTINGS;
+const holder = document.getElementById("lab-view");
+
+// ---- the 3D world, exactly as in the game ----
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, settings.maxPixelRatio));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+holder.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const finish = new FinishPass(THREE, renderer, settings);
+const landscape = new Landscape(THREE, scene, settings);
+const world = new FruitWorld(THREE, scene, settings);
+const crows = new Crows(THREE, scene, settings);
+world.crows = crows;                                   // (so fruit can watch the crows)
+
+// the TV's camera (where the real one is), and a free camera for flying around
+const tilt = (settings.cameraTiltDegrees * Math.PI) / 180;
+const mapper = new FloorMapper(THREE, { fovDegrees: settings.cameraFovDegrees, cameraHeight: settings.cameraHeight, down: [0, Math.cos(tilt), Math.sin(tilt)] });
+const tv = new TvView(THREE, mapper, settings);       // the TV's two cameras (near meadow + far scenery)
+const flyCamera = new THREE.PerspectiveCamera(50, 16 / 9, 0.05, 3000);
+flyCamera.position.set(4, 3.5, 2.5);
+const controls = new OrbitControls(flyCamera, renderer.domElement);
+controls.target.set(0, 0.6, -4);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;           // (don't go under the ground)
+flyCamera.layers.enableAll();
+let camera = null;                                   // null = the TV view; otherwise the free camera
+
+function resize() {
+  const width = holder.clientWidth, height = holder.clientHeight;
+  renderer.setSize(width, height, false);
+  finish.setSize(width, height);
+  flyCamera.aspect = width / height;
+  flyCamera.updateProjectionMatrix();
+  tv.place(width / height, 9 / 16);
+}
+new ResizeObserver(resize).observe(holder);
+resize();
+
+// ---- the fruit line-up: every fruit side by side, plus a rock, for a close look ----
+const lineup = new THREE.Group();
+const lineupFruit = settings.fruits.map((kind, i) => {
+  const character = new FruitCharacter(THREE, kind, 900 + i * 11);
+  character.group.position.set((i - (settings.fruits.length - 1) / 2) * 1.1, 0, -4);
+  character.group.scale.setScalar(1.25);
+  lineup.add(character.group);
+  return character;
+});
+const sampleRock = new THREE.Mesh(makeRockGeometry(THREE, 4242), world.rockMaterial());
+sampleRock.position.set(0, 0, -6);
+sampleRock.scale.set(1.4, 0.75, 1.1);
+sampleRock.castShadow = true;
+lineup.add(sampleRock);
+lineup.visible = false;
+scene.add(lineup);
+
+// ---- views ----
+const modeHelp = {
+  tv: "What the big screen shows: the meadow from the camera above the TV.",
+  fly: "Drag to look around, right-drag to slide, scroll to zoom. (Grass blades only grow where the TV camera looks, to save work.)",
+  lineup: "All the fruit side by side. Try the fruit → rock slider. Drag to look around."
+};
+let mode = "tv";
+function setMode(next) {
+  mode = next;
+  document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
+  document.getElementById("mode-help").textContent = modeHelp[mode];
+  document.getElementById("lineup-controls").hidden = mode !== "lineup";
+  lineup.visible = mode === "lineup";
+  camera = mode === "tv" ? null : flyCamera;
+  if (mode === "lineup") { flyCamera.position.set(0, 1.6, -0.6); controls.target.set(0, 0.7, -4); }
+  if (mode === "fly") { flyCamera.position.set(4, 3.5, 2.5); controls.target.set(0, 0.6, -4); }
+}
+document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+setMode("tv");
+
+// ---- people: clicked about, wandering, or from the depth camera ----
+let peopleMode = "click";
+const labPeople = [];                                // people moved by clicking: { id, x, z, height, goalX, goalZ }
+let nextId = 1, selected = null;
+const wanderers = new PretendPlayers();
+let depth = null;
+const heightInput = document.getElementById("person-height");
+
+function addPerson(x = (Math.random() * 2 - 1) * 2, z = -3 - Math.random() * 4) {
+  const person = { id: nextId++, x, z, height: Number(heightInput.value), goalX: x, goalZ: z };
+  labPeople.push(person);
+  selected = person;
+  return person;
+}
+document.getElementById("add-person").addEventListener("click", () => addPerson());
+document.getElementById("clear-people").addEventListener("click", () => { labPeople.length = 0; selected = null; });
+document.getElementById("call-crow").addEventListener("click", () => crows.callOne(world));
+document.getElementById("start-storm").addEventListener("click", () => landscape.weather && landscape.weather.startStorm());
+heightInput.addEventListener("input", () => {
+  document.querySelector('[data-for="person-height"]').textContent = heightInput.value;
+});
+
+document.querySelectorAll('input[name="people"]').forEach((radio) => radio.addEventListener("change", async () => {
+  peopleMode = radio.value;
+  if (peopleMode === "depth" && !depth) {
+    depth = await DepthPeople.connect(settings.depthHelper, 1500, THREE, { ...settings, levelHorizon: true, buildOutline: false });
+    if (!depth) { alert("The depth camera helper isn't running (depth-bridge/start-depth-helper.bat)."); }
+  }
+}));
+
+// clicking the meadow: pick a person near the click, or send the picked person walking there
+const pointer = new THREE.Vector2(), ray = new THREE.Raycaster(), floor = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+let downAt = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;   // (a drag, not a click)
+  if (peopleMode !== "click") return;
+  const box = renderer.domElement.getBoundingClientRect();
+  pointer.set(((e.clientX - box.left) / box.width) * 2 - 1, -((e.clientY - box.top) / box.height) * 2 + 1);
+  ray.setFromCamera(pointer, camera || tv.near);
+  const spot = new THREE.Vector3();
+  if (!ray.ray.intersectPlane(floor, spot)) return;
+  const near = labPeople.find((p) => Math.hypot(p.x - spot.x, p.z - spot.z) < 0.45);
+  if (near) { selected = near; return; }
+  if (!selected) { addPerson(spot.x, spot.z); return; }
+  selected.goalX = spot.x;
+  selected.goalZ = spot.z;
+});
+
+function peopleNow(seconds) {
+  if (peopleMode === "wander") return wanderers.update(seconds);
+  if (peopleMode === "depth") return depth ? depth.update(settings.mirror, seconds).map((p) => ({ id: p.id, x: p.x, z: p.z, height: p.height })) : [];
+  for (const p of labPeople) {                     // walk towards where they were sent, at a stroll
+    const dx = p.goalX - p.x, dz = p.goalZ - p.z, far = Math.hypot(dx, dz);
+    if (far > 0.01) { const step = Math.min(far, 0.9 * seconds); p.x += (dx / far) * step; p.z += (dz / far) * step; }
+  }
+  return labPeople;
+}
+
+// ---- sliders ----
+document.querySelectorAll("[data-setting]").forEach((input) => {
+  const name = input.dataset.setting, out = document.querySelector(`[data-for="${name}"]`);
+  input.value = settings[name];
+  out.textContent = settings[name];
+  input.addEventListener("input", () => { settings[name] = Number(input.value); out.textContent = input.value; });
+});
+const grassInput = document.getElementById("grass");
+grassInput.addEventListener("input", () => {
+  landscape.grass.geometry.instanceCount = Math.round(settings.grassBlades * Number(grassInput.value));
+  document.querySelector('[data-for="grass"]').textContent = Math.round(grassInput.value * 100) + "%";
+});
+const sunInput = document.getElementById("sun");
+const sunStart = landscape.sunDirection.clone();
+sunInput.addEventListener("input", () => {
+  const turn = (Number(sunInput.value) * Math.PI) / 180;
+  landscape.sunDirection.copy(sunStart).applyAxisAngle(new THREE.Vector3(0, 1, 0), turn);   // (shared with sky and grass)
+  landscape.sun.position.copy(landscape.sunDirection).multiplyScalar(30).add(new THREE.Vector3(0, 0, -6));
+  document.querySelector('[data-for="sun"]').textContent = sunInput.value + "°";
+});
+
+// fruit line-up: the fruit → rock slider, walking, and a played-out change
+const rockInput = document.getElementById("rock"), walkInput = document.getElementById("walk");
+let changeClock = -1;
+rockInput.addEventListener("input", () => { document.querySelector('[data-for="rock"]').textContent = rockInput.value; changeClock = -1; });
+document.getElementById("play-change").addEventListener("click", () => { changeClock = 0; walkInput.checked = false; });
+
+// ---- every frame ----
+const tableThings = [{ x: -2.2, z: -4.8, width: 1.3, top: 0.75 }, { x: 2.3, z: -7.2, width: 0.6, top: 0.9 }];
+let lastTime = performance.now(), frames = 0, fpsClock = 0, fps = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const seconds = Math.min(0.1, (now - lastTime) / 1000);
+  lastTime = now;
+  frames++; fpsClock += seconds;
+  if (fpsClock > 1) { fps = frames / fpsClock; frames = 0; fpsClock = 0; showPeople(); }
+
+  let things = document.getElementById("add-table").checked ? tableThings : [];
+  if (peopleMode === "depth" && depth && depth.latest && depth.latest.info.things) {
+    things = depth.latest.info.things.map((t) => ({ x: settings.mirror ? -t.floor[0] : t.floor[0], z: -t.floor[1], width: t.width, top: t.top }));
+  }
+  // pretend skeleton arms (for the line-up and the people in the meadow): the screen-left arm waves above the head, the right one reaches up and out
+  const t = now / 1000;
+  let waving = null;
+  if (document.getElementById("wave").checked) waving = { "-1": { upper: -2.8, fore: -2.9 + 0.15 * Math.sin(t * 6) }, "1": { upper: 2.8, fore: 2.9 } };
+  else if (document.getElementById("one-up").checked) waving = { "-1": { upper: -2.8, fore: -2.9 }, "1": { upper: 0.2, fore: 0.15 } };
+  else if (document.getElementById("arms-out").checked) waving = { "-1": { upper: -1.55, fore: -1.6 }, "1": { upper: 1.55, fore: 1.6 } };
+  else if (document.getElementById("arms-down").checked) waving = { "-1": { upper: -0.15, fore: -0.1 }, "1": { upper: 0.15, fore: 0.1 } };
+  if (document.getElementById("knee-up").checked) {
+    // pretend skeleton legs: the screen-left knee lifts up towards the camera and back, the other leg stands straight
+    const lift = 0.5 + 0.5 * Math.sin(t * 2.5);
+    const thigh = [0, -Math.cos(lift * 1.4), Math.sin(lift * 1.4)];
+    waving = { ...(waving || {}), legs: { "-1": { thigh, shin: [0, -1, 0] }, "1": { thigh: [0.08, -1, 0], shin: [0.04, -1, 0] } } };
+  }
+  const peopleHere = peopleNow(seconds);
+  world.update(peopleHere, things, seconds, waving ? new Map(peopleHere.map((p) => [p.id, waving])) : null);
+
+  // the line-up's fruit
+  if (changeClock >= 0) {                          // hold still → stone → move again → fruit
+    changeClock += seconds;
+    const r = Math.min(1, changeClock / settings.rockSeconds);
+    const back = changeClock > settings.rockSeconds + 2 ? Math.max(0, 1 - (changeClock - settings.rockSeconds - 2) / settings.wakeSeconds) : r;
+    rockInput.value = back;
+    document.querySelector('[data-for="rock"]').textContent = back.toFixed(2);
+    if (changeClock > settings.rockSeconds + 2 + settings.wakeSeconds) changeClock = -1;
+  }
+  for (const character of lineupFruit) {
+    character.update(seconds, { speed: walkInput.checked ? 0.8 : 0, heading: 0, rock: Number(rockInput.value), arms: waving });
+  }
+
+  crows.update(seconds, world);
+  landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
+  if (camera === flyCamera) controls.update();
+  for (const character of lineupFruit) if (character.gesture === "bothUp") world.notes.sing(character, seconds);
+  if (camera) finish.render(scene, camera); else finish.renderTv(scene, tv);
+  finish.drawOnTop(world.notes.scene, camera || tv.near);
+}
+requestAnimationFrame(frame);
+
+// ---- the people list and readout ----
+const fruitColours = { apple: "#d8332b", pear: "#b8cc4a", banana: "#f4d23c", grapes: "#6d3a8e", carrot: "#ee7d22" };
+function showPeople() {
+  const list = document.getElementById("people-list");
+  list.innerHTML = "";
+  for (const player of world.players.values()) {
+    const li = document.createElement("li");
+    li.style.setProperty("--fruit", fruitColours[player.kind]);
+    let state = player.speed > 0.15 ? "walking" : `still ${player.stillFor.toFixed(1)} s`;
+    if (player.rock > 0.02) state = player.rock >= 1 ? "a rock" : `turning to stone ${Math.round(player.rock * 100)}%`;
+    const picked = peopleMode === "click" && selected && selected.id === player.id ? " (picked)" : "";
+    li.innerHTML = `<span>${player.kind}${picked}</span><span class="state">${state}</span>`;
+    list.appendChild(li);
+  }
+  document.getElementById("readout").innerHTML =
+    `<dt>Pictures a second</dt><dd>${fps.toFixed(0)}</dd>` +
+    `<dt>Grass blades</dt><dd>${landscape.grass.geometry.instanceCount.toLocaleString()}</dd>` +
+    `<dt>People</dt><dd>${world.players.size}</dd>` +
+    `<dt>Rocks for tables</dt><dd>${world.thingRocks.length}</dd>` +
+    `<dt>Weather</dt><dd>${landscape.weather ? landscape.weather.describe() : "off"}</dd>`;
+}
+
+// for checking from the browser's console
+window.gameLab = { world, crows, landscape, scene, tv, flyCamera, controls, lineupFruit };
+```
+
+---
+
+## File: wild-fruit/fruit/landscape.js
+
+```js
+// landscape.js — the meadow: swaying grass on the room's floor, then rolling hills (with a little farm: farm.js),
+// snowy mountains, a blue sky
+// with fluffy clouds, and pollen drifting in the sunshine (and now and then a little storm and a rainbow: weather.js). Everything is made in code when the page starts.
+//
+// Several tricks come from "Abyssal Garden" by Maksymilian Dendura (MIT licence,
+// https://github.com/Noniv/abyssal-garden), rewritten here for three.js:
+//   - each blade of grass is a tiny strip bent and swayed by the graphics card (vertex shader), with its own
+//     random numbers, so 60,000 blades cost one draw;
+//   - the sway is two layers of waves keyed to where the blade stands, so neighbours move together like gusts;
+//   - grass glows where the sun shines through it (backlight), darker at the roots, brighter at the tips;
+//   - far things fade into the same soft haze as the sky's horizon, so the edge of the world never shows;
+//   - drifting pollen is moved entirely by the graphics card.
+// Directions: x = right, y = up, z = towards the camera (the camera stands at x = 0, z = 0, looking along -z).
+
+// The scene is sorted into three groups ("layers"), so the TV view can draw the near meadow and the far scenery
+// with different cameras (see tv-view.js): 0 = far scenery (sky, ground, hills, mountains, clouds),
+// 1 = the players and rocks (always drawn on top of the far scenery), 2 = the near meadow (grass, flowers, pollen),
+// 3 = things only the far camera draws (the rainbow: placed to suit the far camera's view, see weather.js).
+const LAYER_SCENERY = 0, LAYER_ACTORS = 1, LAYER_MEADOW = 2, LAYER_FAR_ONLY = 3;
+
+class Landscape {
+  constructor(THREE, scene, settings) {
+    this.THREE = THREE;
+    this.settings = settings;
+    this.scene = scene;
+    this.random = makeRandom(settings.seed);
+    this.time = 0;
+    const s = settings;
+
+    scene.fog = new THREE.Fog(new THREE.Color(s.hazeColor), 40, 1400);
+    scene.background = new THREE.Color(s.skyHorizonColor);
+
+    this.addLights();
+    this.addSky();
+    // (a little farm on the hills: farm.js. Made before the ground, because it tilts its patch of hillside
+    // towards us, so its fields can be seen)
+    if (s.farm) this.farm = new Farm(THREE, scene, s, this);
+    this.addGround();
+    this.addMountains();
+    this.addClouds();
+    this.grass = this.addGrass();
+    this.addFlowers();
+    this.addPollen();
+    // (now and then a little storm passes over, then a rainbow: weather.js)
+    if (s.weather !== false && typeof Weather !== "undefined") this.weather = new Weather(THREE, scene, s, this);
+  }
+
+  // ---- light: a warm sun (casts shadows from fruit and rocks) and soft sky light ----
+  addLights() {
+    const THREE = this.THREE, s = this.settings;
+    this.sunDirection = new THREE.Vector3(...s.sunDirection).normalize();
+    const skyLight = new THREE.HemisphereLight(0xcfe6ff, 0x5a7a34, 1.25);
+    skyLight.layers.enableAll();                         // (lights must shine on every layer)
+    this.scene.add(skyLight);
+    this.skyLight = skyLight;
+    const sun = new THREE.DirectionalLight(0xfff1d6, 2.6);
+    sun.position.copy(this.sunDirection).multiplyScalar(30).add(new THREE.Vector3(0, 0, -6));
+    sun.target.position.set(0, 0, -6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 70 });
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.02;
+    sun.layers.enableAll();
+    sun.shadow.camera.layers.enableAll();                // (so fruit and rocks on their own layer still cast shadows)
+    this.scene.add(sun, sun.target);
+    this.sun = sun;
+  }
+
+  // ---- the sky: blue overhead, pale at the horizon, a soft glow around the sun ----
+  addSky() {
+    const THREE = this.THREE, s = this.settings;
+    const material = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: {
+        uTop: { value: new THREE.Color(s.skyTopColor) },
+        uHorizon: { value: new THREE.Color(s.skyHorizonColor) },
+        uSun: { value: this.sunDirection },
+        uSunShow: { value: 1 }                             // (the storm hides the sun: weather.js)
+      },
+      vertexShader: `
+        varying vec3 vDirection;
+        void main() {
+          vDirection = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform vec3 uTop, uHorizon, uSun;
+        uniform float uSunShow;
+        varying vec3 vDirection;
+        void main() {
+          float up = max(vDirection.y, 0.0);
+          vec3 sky = mix(uHorizon, uTop, pow(up, 0.55));
+          float toSun = max(dot(vDirection, uSun), 0.0);
+          sky += vec3(1.0, 0.92, 0.75) * (pow(toSun, 400.0) * 3.0 + pow(toSun, 12.0) * 0.25) * uSunShow;
+          gl_FragColor = vec4(sky, 1.0);
+        }`
+    });
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(950, 32, 16), material);
+    sky.renderOrder = -1;
+    this.skyMaterial = material;
+    this.scene.add(sky);
+  }
+
+  // ---- the ground: flat where people play, rolling green hills beyond the camera's reach ----
+  addGround() {
+    const THREE = this.THREE, s = this.settings;
+    const size = 1500, cells = 300;
+    const geometry = new THREE.PlaneGeometry(size, size, cells, cells);
+    geometry.rotateX(-Math.PI / 2);
+    geometry.translate(0, 0, -size / 2 + 60);
+    const position = geometry.attributes.position;
+    const colours = [];
+    const grass = new THREE.Color(s.groundColor), dry = new THREE.Color("#a9b45a"), deep = new THREE.Color("#3d6b2b");
+    for (let i = 0; i < position.count; i++) {
+      const x = position.getX(i), z = position.getZ(i);
+      const h = this.hillHeight(x, z);
+      position.setY(i, h);
+      // greener in the dips, sunnier on the tops, a little drier far away
+      const c = grass.clone().lerp(deep, Math.max(0, 0.35 - h * 0.03)).lerp(dry, Math.min(0.35, Math.max(0, h * 0.02)));
+      colours.push(c.r, c.g, c.b);
+    }
+    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
+    geometry.computeVertexNormals();
+    const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
+    // patchy grass colour on the ground (a slow noise pattern), so the field isn't one flat green
+    material.onBeforeCompile = (shader) => {
+      shader.vertexShader = "varying vec3 vGroundSpot;\n" + shader.vertexShader.replace(
+        "#include <worldpos_vertex>", "#include <worldpos_vertex>\nvGroundSpot = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+      shader.fragmentShader = "varying vec3 vGroundSpot;\n" + NOISE_GLSL + shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        float patches = noise2(vGroundSpot.xz * 0.35) * 0.6 + noise2(vGroundSpot.xz * 2.1) * 0.4;
+        diffuseColor.rgb *= 0.82 + 0.32 * patches;
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.12, 1.08, 0.7), smoothstep(0.62, 0.8, patches) * 0.5);`);
+    };
+    const ground = new THREE.Mesh(geometry, material);
+    ground.receiveShadow = true;
+    this.scene.add(ground);
+  }
+
+  // Height of the land at (x, z): flat in the play area, rising into soft hills further out.
+  hillHeight(x, z) {
+    const s = this.settings;
+    const distance = Math.hypot(x, z);
+    const rise = smooth(s.hillsFrom, s.hillsFrom + 80, distance);
+    const big = valueNoise(x * 0.006 + 3.1, z * 0.006 + 1.7) * 15;
+    const small = valueNoise(x * 0.025, z * 0.025) * 4;
+    let height = rise * (big + small - 4) * smooth(0, 1, distance / 120);
+    // the farm's patch of hillside (farm.js sets farmLand): an even slope rising away from us, so its fields face
+    // the camera instead of lying edge-on, blending softly into the hills around it
+    const f = this.farmLand;
+    if (f) {
+      const inside = (1 - smooth(f.halfWidth, f.halfWidth + 40, Math.abs(x - f.x))) * (1 - smooth(f.halfDepth, f.halfDepth + 40, Math.abs(z - f.z)));
+      const slope = f.height + (f.z - z) * f.grade;
+      height += (slope - height) * inside;
+    }
+    return height;
+  }
+
+  // ---- snow-capped mountains: a jagged ring far away, beyond the hills ----
+  addMountains() {
+    const THREE = this.THREE, s = this.settings;
+    const around = 220, out = 26;
+    const inner = s.mountainsAt, outer = s.mountainsAt + 260;
+    const points = [], colours = [], index = [];
+    const rock = new THREE.Color("#7f8a99"), snow = new THREE.Color("#f6f8fb"), foot = new THREE.Color("#5f7a4c");
+    let highest = 0;
+    const heights = [];
+    for (let i = 0; i <= around; i++) {
+      const angle = -Math.PI * 0.62 + (i / around) * Math.PI * 1.24;       // a wide arc in front of the camera
+      for (let j = 0; j <= out; j++) {
+        const r = inner + (j / out) * (outer - inner);
+        const x = Math.sin(angle) * r, z = -Math.cos(angle) * r;
+        const ridge = 1 - Math.abs(valueNoise(x * 0.009 + 9, z * 0.009) * 2 - 1);    // sharp ridges
+        const peaks = Math.pow(ridge, 1.6) * s.mountainHeight + valueNoise(x * 0.03, z * 0.03) * s.mountainHeight * 0.2;
+        const envelope = Math.sin(Math.PI * (j / out)) ** 0.7;
+        const h = peaks * envelope + this.hillHeight(x, z) - 8;
+        heights.push(h);
+        highest = Math.max(highest, h);
+        points.push(x, h, z);
+      }
+    }
+    for (let k = 0; k < heights.length; k++) {
+      const h = heights[k];
+      const wobble = valueNoise(points[k * 3] * 0.05, points[k * 3 + 2] * 0.05) * 0.12;
+      // snow on every peak above the snow line (a little ragged), green foothills, grey rock between
+      const c = h > s.mountainHeight * (s.snowLine + wobble) ? snow : foot.clone().lerp(rock, smooth(0.05, 0.4, h / s.mountainHeight));
+      colours.push(c.r, c.g, c.b);
+    }
+    for (let i = 0; i < around; i++) {
+      for (let j = 0; j < out; j++) {
+        const a = i * (out + 1) + j, b = a + out + 1;
+        index.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setIndex(index);
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
+    geometry.computeVertexNormals();
+    const mountains = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true }));
+    this.scene.add(mountains);
+  }
+
+  // ---- fluffy clouds: bunches of soft white balls drifting slowly across ----
+  addClouds() {
+    const THREE = this.THREE, s = this.settings, random = this.random;
+    const material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, emissive: 0xdde8f2, emissiveIntensity: 0.55, fog: false });
+    const ball = new THREE.IcosahedronGeometry(1, 3);
+    this.clouds = [];
+    this.cloudMaterial = material;
+    for (let c = 0; c < s.cloudCount; c++) {
+      const cloud = new THREE.Group();
+      const puffs = 6 + Math.floor(random() * 6);
+      for (let p = 0; p < puffs; p++) {
+        const puff = new THREE.Mesh(ball, material);
+        const r = 9 + random() * 12;
+        puff.scale.set(r, r * 0.75, r);
+        puff.position.set((p - puffs / 2) * 11 + random() * 6, random() * 8 - r * 0.15, random() * 10);
+        cloud.add(puff);
+      }
+      const angle = (random() - 0.5) * Math.PI * 1.3;
+      const r = 380 + random() * 380;
+      cloud.position.set(Math.sin(angle) * r, 110 + random() * 120, -Math.cos(angle) * r);
+      cloud.scale.y = 0.8;
+      cloud.userData.speed = 1.5 + random() * 2;
+      this.scene.add(cloud);
+      this.clouds.push(cloud);
+    }
+  }
+
+  // ---- grass: tens of thousands of blades, each bent and swayed by the graphics card ----
+  addGrass() {
+    const THREE = this.THREE, s = this.settings, random = this.random;
+    const rows = 5;                                       // points up each blade
+    const strip = [], index = [];
+    for (let row = 0; row < rows; row++) {
+      const v = row / (rows - 1);
+      strip.push(-1, v, 0, 1, v, 0);
+      if (row < rows - 1) { const a = row * 2; index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const geometry = new THREE.InstancedBufferGeometry();
+    geometry.setIndex(index);
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(strip, 3));
+    const count = s.grassBlades;
+    const blade = new Float32Array(count * 4), look = new Float32Array(count * 4);
+    const halfView = Math.tan(((s.cameraFovDegrees / 2) * Math.PI) / 180) * 1.25;
+    for (let i = 0; i < count; i++) {
+      // scatter over the part of the floor the camera can see (wider further away); more blades up close
+      const d = 0.4 + Math.pow(random(), 1.25) * (s.grassReach - 0.4);
+      const half = Math.min(s.grassWidth, 0.6 + d * halfView);
+      blade[i * 4] = (random() * 2 - 1) * half;
+      blade[i * 4 + 1] = -d;
+      // (blades shrink away to nothing towards the far edge, so there's no line where they stop)
+      blade[i * 4 + 2] = s.grassHeight * (0.5 + random()) * (1 - 0.92 * smooth(s.grassReach * 0.55, s.grassReach, d));
+      blade[i * 4 + 3] = random() * Math.PI * 2;          // which way the blade faces
+      look[i * 4] = random(); look[i * 4 + 1] = random();
+      look[i * 4 + 2] = (random() - 0.4) * 0.6;           // resting lean
+      look[i * 4 + 3] = 0.012 + random() * 0.01;          // width at the root
+    }
+    geometry.setAttribute("aBlade", new THREE.InstancedBufferAttribute(blade, 4));
+    geometry.setAttribute("aLook", new THREE.InstancedBufferAttribute(look, 4));
+    geometry.instanceCount = count;
+
+    const pushers = [];
+    for (let i = 0; i < 8; i++) pushers.push(new THREE.Vector3(0, 0, 0));
+    const material = new THREE.ShaderMaterial({
+      side: THREE.DoubleSide, fog: true,
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
+        uTime: { value: 0 }, uWind: { value: s.windStrength }, uWindSpeed: { value: s.windSpeed },
+        uBase: { value: new THREE.Color(s.grassBaseColor) }, uTip: { value: new THREE.Color(s.grassTipColor) },
+        uSun: { value: this.sunDirection }, uPushers: { value: pushers },
+        uLight: { value: 1 }, uGlowShow: { value: 1 }       // (dimmed when a storm hides the sun: weather.js)
+      }]),
+      vertexShader: NOISE_GLSL + `
+        attribute vec4 aBlade;   // x, z, height, facing
+        attribute vec4 aLook;    // random 1, random 2, lean, width
+        uniform float uTime, uWind, uWindSpeed;
+        uniform vec3 uBase, uTip, uSun;
+        uniform vec3 uPushers[8];  // x, z, radius of each fruit (radius 0: none)
+        varying vec3 vColour;
+        varying float vUp, vAcross, vGlow;
+        #include <fog_pars_vertex>
+        void main() {
+          float v = position.y, u = position.x;
+          vec3 root = vec3(aBlade.x, 0.0, aBlade.y);
+          float h = aBlade.z;
+          vec2 face = vec2(cos(aBlade.w), sin(aBlade.w));
+          vec2 leanWay = vec2(-face.y, face.x);
+          // wind: slow gusts rolling across the field (keyed to where the blade stands, so neighbours move
+          // together), plus a small flutter of its own
+          float t = uTime * uWindSpeed;
+          float where = dot(root.xz, vec2(0.55, 0.31)) + noise2(root.xz * 0.15 + t * 0.12) * 4.0;
+          float gust = 0.5 + 0.5 * sin(t * 1.1 - where);
+          vec2 wind = vec2(0.85, 0.35) * uWind * (0.15 + 0.65 * gust * gust);
+          wind += uWind * 0.12 * vec2(sin(t * 2.9 + aLook.x * 6.28 + where), cos(t * 2.3 + aLook.y * 6.28));
+          // fruit walking through part the grass
+          vec2 push = vec2(0.0);
+          for (int i = 0; i < 8; i++) {
+            vec3 p = uPushers[i];
+            if (p.z > 0.0) {
+              vec2 away = root.xz - p.xy;
+              float near = 1.0 - smoothstep(p.z * 0.5, p.z, length(away));
+              push += normalize(away + 1e-4) * near * 1.6;
+            }
+          }
+          vec2 bend = leanWay * aLook.z + wind + push;
+          float curve = pow(v, 1.5);
+          float bendAmount = min(1.0, length(bend) * curve);
+          vec3 pos = root;
+          pos.xz += face * u * aLook.w * (1.0 - v);           // narrows to a point
+          pos.xz += bend * curve * h * 0.9;
+          pos.y = v * h * (1.0 - 0.4 * bendAmount);           // bent blades are lower
+          // colour: dark roots, bright tips, each blade a bit different, patches of yellower grass
+          float patches = noise2(root.xz * 0.35);
+          vec3 tip = mix(uTip, uTip * vec3(1.15, 1.05, 0.6), smoothstep(0.6, 0.85, patches) * 0.6);
+          vColour = mix(uBase, tip, v) * (0.8 + 0.4 * aLook.x);
+          vColour = mix(vColour, vColour * vec3(1.2, 1.1, 0.55), step(0.93, aLook.y) * 0.7);   // the odd dry blade
+          // sunlight shining through the blade when the sun is behind it (seen from the camera)
+          vec3 look = normalize(root - cameraPosition);
+          vGlow = pow(max(dot(look, uSun), 0.0), 3.0) * v;
+          vUp = v; vAcross = u;
+          vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+          gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `
+        varying vec3 vColour;
+        varying float vUp, vAcross, vGlow;
+        uniform float uLight, uGlowShow;
+        #include <fog_pars_fragment>
+        void main() {
+          float rib = 1.0 - 0.18 * smoothstep(0.0, 0.9, abs(vAcross));     // a lighter line down the middle
+          vec3 colour = vColour * (0.55 + 0.75 * vUp) * rib;
+          colour += vColour * vGlow * 1.1 * uGlowShow;
+          gl_FragColor = vec4(colour * uLight, 1.0);
+          #include <fog_fragment>
+        }`
+    });
+    const grass = new THREE.Mesh(geometry, material);
+    grass.frustumCulled = false;                          // (its blades are placed by the shader)
+    grass.layers.set(LAYER_MEADOW);
+    this.scene.add(grass);
+    return grass;
+  }
+
+  // ---- little wildflowers dotted through the grass: a thin stem with five petals round a yellow middle ----
+  // They sway with exactly the same wind (and part for walking fruit) as the grass: the graphics card bends them
+  // with the grass's own wind sums, sharing its time, wind and "pushers" numbers, so flowers and grass move together.
+  addFlowers() {
+    const THREE = this.THREE, s = this.settings, random = this.random;
+    const count = s.flowerCount ?? 700;
+    // One flower, 1 unit tall (each is then scaled to its own height). Parts are made separately and joined.
+    // aPetal = 1 on the petals (they take each flower's own colour), 0 on the stem and middle (their own colours).
+    const parts = [];
+    const add = (geometry, colour, petal) => {
+      const g = geometry.toNonIndexed();
+      const n = g.attributes.position.count, c = new THREE.Color(colour);
+      g.setAttribute("color", new THREE.Float32BufferAttribute(new Array(n).fill(0).flatMap(() => [c.r, c.g, c.b]), 3));
+      g.setAttribute("aPetal", new THREE.Float32BufferAttribute(new Array(n).fill(petal), 1));
+      g.deleteAttribute("uv");
+      parts.push(g);
+    };
+    add(new THREE.CylinderGeometry(0.012, 0.018, 1, 4, 1, true).translate(0, 0.5, 0), "#4d7a2a", 0);   // stem
+    const head = new THREE.Group();     // (the head: tilted a little towards the screen, so we see its face)
+    const petals = s.flowerPetals ?? 5;
+    for (let p = 0; p < petals; p++) {
+      const petal = new THREE.CircleGeometry(0.075, 10);
+      petal.scale(1, 0.55, 1).translate(0.085, 0, 0);             // an oval, out from the middle
+      petal.rotateX(-Math.PI / 2).rotateY((p / petals) * Math.PI * 2);
+      petal.rotateY(0.3).translate(0, 0.006 * (p % 2), 0);        // (alternate petals overlap without flickering)
+      petal.rotateX(0.45).translate(0, 1, 0);
+      add(petal, "#ffffff", 1);
+    }
+    add(new THREE.SphereGeometry(0.038, 8, 6).scale(1, 0.6, 1).rotateX(0.45).translate(0, 1.005, 0), "#ffcc33", 0);   // middle
+    // join the parts into one shape
+    const join = (name, size) => new THREE.Float32BufferAttribute(parts.flatMap((g) => Array.from(g.attributes[name].array)), size);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", join("position", 3));
+    geometry.setAttribute("normal", join("normal", 3));
+    geometry.setAttribute("color", join("color", 3));
+    geometry.setAttribute("aPetal", join("aPetal", 1));
+
+    const material = new THREE.MeshStandardMaterial({ roughness: 0.7, vertexColors: true, side: THREE.DoubleSide });
+    const grass = this.grass.material.uniforms;
+    material.onBeforeCompile = (shader) => {
+      // the very same uniform objects as the grass, so they always agree
+      Object.assign(shader.uniforms, { uTime: grass.uTime, uWind: grass.uWind, uWindSpeed: grass.uWindSpeed, uPushers: grass.uPushers });
+      shader.vertexShader = NOISE_GLSL + `
+        uniform float uTime, uWind, uWindSpeed;
+        uniform vec3 uPushers[8];
+        attribute float aPetal;
+      ` + shader.vertexShader
+        .replace("#include <color_vertex>", `#include <color_vertex>
+          vColor.xyz = mix(color.xyz, vColor.xyz, aPetal);    // stem and middle keep their own colours`)
+        .replace("#include <begin_vertex>", `#include <begin_vertex>
+          {
+            // the grass's wind (landscape.js addGrass), keyed to where the flower stands
+            vec3 root = vec3(instanceMatrix[3].x, 0.0, instanceMatrix[3].z);
+            float mine = fract(sin(dot(root.xz, vec2(12.9898, 78.233))) * 43758.5453);
+            float v = clamp(transformed.y, 0.0, 1.0);
+            float t = uTime * uWindSpeed;
+            float where = dot(root.xz, vec2(0.55, 0.31)) + noise2(root.xz * 0.15 + t * 0.12) * 4.0;
+            float gust = 0.5 + 0.5 * sin(t * 1.1 - where);
+            vec2 wind = vec2(0.85, 0.35) * uWind * (0.15 + 0.65 * gust * gust);
+            wind += uWind * 0.12 * vec2(sin(t * 2.9 + mine * 6.28 + where), cos(t * 2.3 + mine * 19.0));
+            vec2 push = vec2(0.0);
+            for (int i = 0; i < 8; i++) {
+              vec3 p = uPushers[i];
+              if (p.z > 0.0) {
+                vec2 away = root.xz - p.xy;
+                push += normalize(away + 1e-4) * (1.0 - smoothstep(p.z * 0.5, p.z, length(away))) * 1.6;
+              }
+            }
+            vec2 bend = wind + push + vec2(mine - 0.5, fract(mine * 7.0) - 0.5) * 0.25;   // (+ a little lean of its own)
+            float curve = pow(v, 1.5);
+            float bendAmount = min(1.0, length(bend) * curve);
+            transformed.xz += bend * curve * 0.9;               // (in the flower's own units: scaled by its height)
+            transformed.y *= 1.0 - 0.4 * bendAmount;            // bent flowers are lower
+          }`);
+    };
+    const flowers = new THREE.InstancedMesh(geometry, material, count);
+    const colours = ["#ffffff", "#ffe066", "#f6a8d0", "#b9a3f0", "#ffffff", "#ff9a7a"].map((c) => new THREE.Color(c));
+    const matrix = new THREE.Matrix4();
+    const halfView = Math.tan(((s.cameraFovDegrees / 2) * Math.PI) / 180) * 1.2;
+    for (let i = 0; i < count; i++) {
+      const d = 0.8 + random() * (s.grassReach - 1);
+      const x = (random() * 2 - 1) * Math.min(s.grassWidth, 0.6 + d * halfView);
+      // (no turning: the wind sums above are in the flower's own directions, which must be the room's)
+      const height = s.grassHeight * (0.7 + random() * 0.6) * (s.flowerSize ?? 1);
+      matrix.makeScale(height, height, height).setPosition(x, 0, -d);
+      flowers.setMatrixAt(i, matrix);
+      flowers.setColorAt(i, colours[Math.floor(random() * colours.length)]);
+    }
+    flowers.frustumCulled = false;                        // (the shader moves them)
+    flowers.layers.set(LAYER_MEADOW);
+    this.scene.add(flowers);
+    this.flowers = flowers;
+  }
+
+  // ---- pollen: tiny glints drifting over the meadow, moved by the graphics card ----
+  addPollen() {
+    const THREE = this.THREE, random = this.random;
+    const count = 160, spots = new Float32Array(count * 3), seeds = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      spots[i * 3] = (random() - 0.5) * 14;
+      spots[i * 3 + 1] = 0.1 + random() * 2.2;
+      spots[i * 3 + 2] = -1 - random() * 11;
+      seeds[i] = random();
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(spots, 3));
+    geometry.setAttribute("aSeed", new THREE.Float32BufferAttribute(seeds, 1));
+    this.pollen = new THREE.Points(geometry, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uTime: { value: 0 }, uWind: { value: this.settings.windStrength } },
+      vertexShader: `
+        attribute float aSeed;
+        uniform float uTime, uWind;
+        varying float vTwinkle;
+        void main() {
+          vec3 p = position;
+          float t = uTime * (0.3 + aSeed * 0.4);
+          p.x += uWind * uTime * 0.25 + sin(t + aSeed * 30.0) * 0.4;
+          p.y += sin(t * 1.3 + aSeed * 17.0) * 0.25;
+          p.z += cos(t * 0.9 + aSeed * 11.0) * 0.4;
+          p.x = mod(p.x + 7.0, 14.0) - 7.0;                   // drift off one side, come back on the other
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = clamp(50.0 / -mv.z, 1.5, 4.5);      // never too tiny to see, never huge
+          vTwinkle = 0.35 + 0.65 * pow(0.5 + 0.5 * sin(uTime * 2.0 + aSeed * 40.0), 4.0);
+        }`,
+      fragmentShader: `
+        varying float vTwinkle;
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          float glow = smoothstep(0.5, 0.0, d);
+          gl_FragColor = vec4(vec3(1.0, 0.88, 0.55) * glow * vTwinkle * 0.35, 1.0);
+        }`
+    }));
+    this.pollen.frustumCulled = false;
+    this.pollen.layers.set(LAYER_MEADOW);
+    this.scene.add(this.pollen);
+  }
+
+  // Each frame: time passes, wind blows, clouds drift, and fruit part the grass.
+  // pushers: [{ x, z, radius }] — where each fruit stands.
+  update(seconds, pushers = []) {
+    this.time += seconds;
+    if (this.weather) this.weather.update(seconds);
+    const wind = this.settings.windStrength * (this.weather ? this.weather.windBoost : 1);   // (storms blow harder)
+    const g = this.grass.material.uniforms;
+    g.uTime.value = this.time;
+    g.uWind.value = wind;
+    g.uWindSpeed.value = this.settings.windSpeed;
+    for (let i = 0; i < 8; i++) {
+      const p = pushers[i];
+      g.uPushers.value[i].set(p ? p.x : 0, p ? p.z : 0, p && this.settings.pushGrassAside ? p.radius : 0);
+    }
+    if (this.farm) this.farm.update(seconds);
+    this.pollen.material.uniforms.uTime.value = this.time;
+    this.pollen.material.uniforms.uWind.value = wind;
+    for (const cloud of this.clouds) {
+      cloud.position.x += cloud.userData.speed * seconds * wind;
+      if (cloud.position.x > 700) cloud.position.x = -700;
+    }
+  }
+}
+
+// Smooth random-looking "noise" (the same in JavaScript and in the shaders): soft blobs between 0 and 1.
+function valueNoise(x, y) {
+  const hash = (i, j) => { const n = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return n - Math.floor(n); };
+  const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
+  const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  const a = hash(i, j), b = hash(i + 1, j), c = hash(i, j + 1), d = hash(i + 1, j + 1);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+
+const NOISE_GLSL = `
+  float hash2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float noise2(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    float a = hash2(i), b = hash2(i + vec2(1.0, 0.0)), c = hash2(i + vec2(0.0, 1.0)), d = hash2(i + vec2(1.0, 1.0));
+    return a + (b - a) * u.x + (c - a) * u.y + (a - b - c + d) * u.x * u.y;
+  }
+`;
+```
+
+---
+
+## File: wild-fruit/fruit/music-notes.js
+
+```js
+// music-notes.js — little music notes (♪ ♫) that float up out of a singing fruit's mouth, sway, and fade away.
+// They live in their own small scene, drawn last, on top of everything (so notes rising into the sky band still
+// show; see finish-pass.js drawOnTop).
+
+class MusicNotes {
+  constructor(THREE, settings) {
+    this.THREE = THREE;
+    this.settings = settings;
+    this.scene = new THREE.Scene();
+    this.notes = [];
+    this.random = makeRandom(settings.seed + 77);
+    // the note pictures, drawn once: white notes with a dark edge, tinted per note
+    this.pictures = ["♪", "♫", "♬"].map((symbol) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 96;
+      const ctx = canvas.getContext("2d");
+      ctx.font = "bold 76px serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = "rgba(40,30,60,0.85)";
+      ctx.strokeText(symbol, 48, 52);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(symbol, 48, 52);
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      return texture;
+    });
+    this.colours = ["#ffd84d", "#ff8fc8", "#8fd4ff", "#b6ff8f", "#ffffff"].map((c) => new THREE.Color(c));
+    this.timers = new Map();                            // singer → seconds until their next note
+  }
+
+  // A singer (a fruit character) sings this frame: now and then a note comes out of its mouth.
+  // small (optional): how big the notes are compared with normal ones (a singing rock's are tiny).
+  sing(character, seconds, small = 1) {
+    const next = (this.timers.get(character) ?? 0) - seconds;
+    if (next > 0) { this.timers.set(character, next); return; }
+    this.timers.set(character, this.settings.noteEverySeconds * (0.7 + this.random() * 0.6));
+    const material = new this.THREE.SpriteMaterial({
+      map: this.pictures[Math.floor(this.random() * this.pictures.length)],
+      color: this.colours[Math.floor(this.random() * this.colours.length)],
+      transparent: true, depthWrite: false
+    });
+    const note = new this.THREE.Sprite(material);
+    const size = this.settings.noteSize * character.group.scale.x / 1.6 * small;
+    note.scale.setScalar(size);
+    note.position.copy(character.mouthPosition());
+    note.userData = { age: 0, size, start: note.position.clone(), drift: (this.random() - 0.5) * 0.6, wobble: this.random() * 6, rise: 0.4 + 0.6 * small };
+    this.scene.add(note);
+    this.notes.push(note);
+  }
+
+  // Each frame: notes rise, sway side to side, grow a little, then fade out.
+  update(seconds) {
+    for (const note of this.notes) {
+      const d = note.userData;
+      d.age += seconds;
+      const t = d.age / this.settings.noteSeconds;
+      note.position.set(d.start.x + (d.drift * t + Math.sin(d.age * 3 + d.wobble) * 0.08) * d.rise,
+                        d.start.y + (0.15 + t * 0.9) * d.rise, d.start.z + 0.05);
+      note.scale.setScalar(d.size * (0.6 + 0.6 * Math.min(1, t * 3)));
+      note.material.opacity = Math.min(1, t * 6) * (1 - Math.max(0, (t - 0.6) / 0.4));
+      note.material.rotation = Math.sin(d.age * 2 + d.wobble) * 0.3;
+    }
+    this.notes = this.notes.filter((note) => {
+      if (note.userData.age < this.settings.noteSeconds) return true;
+      this.scene.remove(note);
+      note.material.dispose();
+      return false;
+    });
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/pretend-players.js
+
+```js
+// pretend-players.js — made-up people for trying the fruit meadow without the depth camera: three people (two
+// grown-ups and a child) wander about the meadow, and now and then one stops long enough to turn into a rock.
+// Also two pretend tables (which become rocks). Positions are on the floor in metres (x right, z towards camera).
+
+class PretendPlayers {
+  constructor() {
+    this.walkers = [
+      { id: 101, height: 1.75, x: -1.2, z: -3.5, speed: 0.6, seed: 1 },
+      { id: 102, height: 1.62, x: 1.4, z: -5.0, speed: 0.45, seed: 2 },
+      { id: 103, height: 1.15, x: 0.2, z: -2.6, speed: 0.75, seed: 3 }
+    ];
+    for (const w of this.walkers) { w.goalX = w.x; w.goalZ = w.z; w.waitFor = 0; }
+    this.random = makeRandom(5);
+    this.things = [{ x: -2.2, z: -4.8, width: 1.3, top: 0.75 }, { x: 2.3, z: -7.2, width: 0.6, top: 0.9 }];
+  }
+
+  // People this moment: [{ id, x, z, height }]. Each walks to a random spot, then waits (sometimes long).
+  update(seconds) {
+    for (const w of this.walkers) {
+      const dx = w.goalX - w.x, dz = w.goalZ - w.z, far = Math.hypot(dx, dz);
+      if (far < 0.05) {
+        w.waitFor -= seconds;
+        if (w.waitFor <= 0) {
+          w.goalX = (this.random() * 2 - 1) * 2.6;
+          w.goalZ = -2.2 - this.random() * 6;
+          w.waitFor = this.random() < 0.35 ? 8 + this.random() * 4 : this.random() * 1.5;   // long waits = rocks
+        }
+      } else {
+        const step = Math.min(far, w.speed * seconds);
+        w.x += (dx / far) * step;
+        w.z += (dz / far) * step;
+      }
+    }
+    return this.walkers.map((w) => ({ id: w.id, x: w.x, z: w.z, height: w.height }));
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/quality.js
+
+```js
+// quality.js — keeps Wild Fruit smooth on whatever computer runs it.
+//
+// The meadow can be drawn at several quality levels (fruit-settings.js, qualityLevels): how many pixels are drawn,
+// how smooth the edges are, how much grass, flowers and rain, how sharp the shadows. When the game opens, it:
+//   1. measures how often the screen shows a new picture (60 a second on most TVs, 30 on some at 4K),
+//   2. gets every shader ready (so nothing has to be prepared mid-game, which would cause a hitch),
+//   3. tries the levels from the best down, about 1.5 seconds each, and keeps the first one that keeps up with the
+//      screen with room to spare (a storm and a crowd of fruit cost more than the empty meadow it tests on).
+// While playing, if frames start coming late for a few seconds, it steps down one level (never up: each change
+// costs a small hitch itself). The game is left on all session, so a few seconds' test at the start is worth it.
+//
+// The level names are shown in the setup view (key D) and the browser's console.
+
+class QualityGovernor {
+  // apply(level): sets one of settings.qualityLevels (an object) on the meadow.
+  constructor(settings, apply, onStatus = () => {}) {
+    this.settings = settings;
+    this.levels = settings.qualityLevels;
+    this.apply = apply;
+    this.onStatus = onStatus;
+    this.level = Math.min(settings.startQuality || 0, this.levels.length - 1);
+    this.phase = settings.autoQuality ? "refresh" : "fixed";
+    this.times = [];                                   // frame lengths (ms) for the current measurement
+    this.lastFrame = 0;
+    this.screenMs = 16.7;                              // how long the screen shows each picture (measured)
+    this.lateSince = null;
+    this.lastChange = 0;
+    this.apply(this.levels[this.level]);
+  }
+
+  get name() { return this.levels[this.level].name; }
+  get testing() { return this.phase === "refresh" || this.phase === "test" || this.phase === "settle"; }
+
+  // Call once per frame, before drawing. Returns true while the start-up test is still running.
+  frame(now) {
+    const ms = this.lastFrame ? now - this.lastFrame : 0;
+    this.lastFrame = now;
+    if (!ms || ms > 500) return this.testing;          // (the first frame, or the page was hidden)
+    const s = this.settings;
+    if (this.phase === "refresh") {
+      // 1. the screen's own pace: the quickest frames of the first second (drawing the meadow can only make frames
+      //    longer, so the quickest ones are the screen's own picture length)
+      this.times.push(ms);
+      if (this.times.length >= 60) {
+        const sorted = [...this.times].sort((a, b) => a - b);
+        this.screenMs = sorted[Math.floor(sorted.length * 0.1)] > 25 ? 33.3 : 16.7;
+        this.times = [];
+        this.phase = "settle"; this.phaseStart = now;
+        this.onStatus(`Screen: ${Math.round(1000 / this.screenMs)} pictures a second. Testing the quality levels…`);
+      }
+    } else if (this.phase === "settle") {
+      if (now - this.phaseStart > 400) { this.phase = "test"; this.phaseStart = now; this.times = []; }   // (let a change settle)
+    } else if (this.phase === "test") {
+      this.times.push(ms);
+      if (now - this.phaseStart > s.qualityTestSeconds * 1000) {
+        const sorted = [...this.times].sort((a, b) => a - b);
+        const typical = sorted[Math.floor(sorted.length / 2)], slow = sorted[Math.floor(sorted.length * 0.9)];
+        const keepsUp = typical < this.screenMs * 1.15 && slow < this.screenMs * s.qualitySpare;
+        console.log(`Wild Fruit quality "${this.name}": typical frame ${typical.toFixed(1)} ms, slow ${slow.toFixed(1)} ms → ${keepsUp ? "keeps up" : "too slow"}`);
+        if (keepsUp || this.level === this.levels.length - 1) {
+          this.phase = "play"; this.lastChange = now; this.times = [];
+          this.onStatus(`Quality: ${this.name}${keepsUp ? "" : " (the lowest)"}`);
+        } else {
+          this.level++; this.apply(this.levels[this.level]);
+          this.phase = "settle"; this.phaseStart = now;
+        }
+      }
+    } else if (this.phase === "play" && s.autoQuality) {
+      // while playing: frames late for a few seconds in a row → one level down
+      const late = ms > this.screenMs * 1.5;
+      this.times.push(late ? 1 : 0);
+      if (this.times.length > 90) this.times.shift();
+      const lateShare = this.times.reduce((a, b) => a + b, 0) / this.times.length;
+      if (this.times.length >= 90 && lateShare > s.qualityLateShare && now - this.lastChange > 8000 && this.level < this.levels.length - 1) {
+        this.level++; this.apply(this.levels[this.level]);
+        this.lastChange = now; this.times = [];
+        console.log(`Wild Fruit: frames were coming late (${Math.round(lateShare * 100)}%), so quality is now "${this.name}"`);
+        this.onStatus(`Quality: ${this.name} (stepped down while playing)`);
+      }
+    }
+    return this.testing;
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/skeleton-arms.js
+
+```js
+// skeleton-arms.js — lets each fruit's arms copy its person's arms.
+//
+// Chrome reads the Orbbec Astra 2's COLOUR camera (the depth helper only reads its depth camera: they share it)
+// and finds skeletons with Google's MediaPipe pose tracker (pose/pose-finder.js). Each skeleton is matched to a
+// person from the depth camera by looking at the helper's "who's where" map under its shoulders, hips and chest
+// (the same way JUMP's Heartbeat Games does it). Then the angles of the upper arm and forearm, as seen on the
+// screen (mirrored, like the fruit), go to that person's fruit.
+// Only body points are used: no picture of anyone is shown or kept.
+
+const ARM_JOINTS = { left: [11, 13, 15], right: [12, 14, 16] };   // MediaPipe's shoulder, elbow, wrist (the person's own left/right)
+const LEG_JOINTS = { left: [23, 25, 27], right: [24, 26, 28] };   // hip, knee, ankle
+
+class SkeletonArms {
+  static CAMERA_STALL_MS = 5000;                      // the colour picture hasn't changed for this long → open the camera again
+
+  // Opens the colour camera and starts the tracker. Resolves to a SkeletonArms, or null if it couldn't.
+  // onStatus gets plain-language progress (shown in the setup view, key D).
+  static async start(settings, onStatus = () => {}) {
+    let step = "opening the colour camera";
+    try {
+      onStatus("Opening the colour camera…");
+      const video = await SkeletonArms.openColourCamera(settings);
+      step = "loading the skeleton tracker";
+      // In the background (a worker), so finding skeletons never holds up drawing the meadow (it made the meadow
+      // stutter on the studio computer); the usual way if the background one can't start.
+      let finder = null;
+      if (settings.trackerInBackground) {
+        try {
+          finder = new PoseFinderWorker();
+          await finder.load(settings.poseModel, onStatus, settings.maxSkeletons, settings.trackerOn === "graphics card" ? "GPU" : "CPU");
+        } catch (error) {
+          console.warn("The background skeleton tracker didn't start, so using the usual one:", error);
+          if (finder && finder.worker) finder.worker.terminate();
+          finder = null;
+        }
+      }
+      if (!finder) {
+        finder = new PoseFinder();
+        await finder.load(settings.poseModel, onStatus, settings.maxSkeletons);
+      }
+      const arms = new SkeletonArms(video, finder, settings);
+      arms.cameraName = video.cameraName;
+      return arms;
+    } catch (error) {
+      console.warn("Skeleton arms are off:", error);
+      onStatus(`Skeleton tracking is off: problem ${step} (${error.name || ""} ${error.message})`);
+      return null;
+    }
+  }
+
+  // The Astra's colour camera, chosen by name. (Chrome's first choice can be the Astra's DEPTH camera, which
+  // won't open as a picture: that cost the Heartbeat Games hours.)
+  static async openColourCamera(settings) {
+    const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
+    let cameras = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    if (!cameras.some((c) => c.label)) {                 // (no names until the camera has been allowed once)
+      const first = await navigator.mediaDevices.getUserMedia({ audio: false, video: size }).catch(() => null);
+      if (first) first.getTracks().forEach((t) => t.stop());
+      cameras = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    }
+    const choice = cameras.find((c) => settings.preferCamera.test(c.label) && !settings.avoidCamera.test(c.label))
+      || cameras.find((c) => !settings.avoidCamera.test(c.label));
+    if (!choice) throw new Error("no colour camera found");
+    // (without permission yet, cameras have no names or ids: then just ask for "a camera")
+    const wanted = choice.deviceId ? { ...size, deviceId: { exact: choice.deviceId } } : size;
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: wanted });
+    console.log("Fruit arms use the camera:", choice.label, "· cameras:", cameras.map((c) => c.label).join(" | "));
+    const video = document.createElement("video");
+    video.cameraName = stream.getVideoTracks()[0].label;
+    video.srcObject = stream;
+    video.muted = true;
+    video.playsInline = true;
+    await video.play();
+    return video;
+  }
+
+  constructor(video, finder, settings) {
+    this.video = video;
+    this.finder = finder;
+    this.settings = settings;
+    this.bodies = [];
+    this.matched = 0;                                 // how many skeletons were matched to a depth person (last frame)
+    this.armsSeen = 0;                                // how many arms were clear enough to copy (last frame)
+  }
+
+  // The camera watchdog (since 2.36.4): the meadow is left on for hours, and a camera picture can freeze (a USB hiccup,
+  // the camera resetting). If the picture hasn't changed for CAMERA_STALL_MS, or the camera says it has stopped, open
+  // it again.
+  watchCamera(nowMs) {
+    const track = this.video.srcObject && this.video.srcObject.getVideoTracks()[0];
+    if (this.video.currentTime !== this.lastVideoTime) { this.lastVideoTime = this.video.currentTime; this.lastPictureAt = nowMs; }
+    if (this.lastPictureAt === undefined) this.lastPictureAt = nowMs;
+    const frozen = nowMs - this.lastPictureAt > SkeletonArms.CAMERA_STALL_MS;
+    const ended = !track || track.readyState === "ended";
+    if ((frozen || ended) && !this.reopening) this.reopenCamera(ended ? "the camera stopped" : "the camera picture froze");
+  }
+
+  async reopenCamera(why) {
+    this.reopening = true;
+    this.cameraReopens = (this.cameraReopens || 0) + 1;
+    console.warn("Skeleton arms: opening the colour camera again (" + why + ")");
+    try {
+      if (this.video.srcObject) for (const t of this.video.srcObject.getTracks()) t.stop();
+      const video = await SkeletonArms.openColourCamera(this.settings);
+      this.video = video;
+      this.cameraName = video.cameraName;
+    } catch (error) {
+      console.warn("Skeleton arms: the colour camera didn't open again:", error);
+    }
+    this.lastPictureAt = performance.now();            // (give it a moment before checking again)
+    this.reopening = false;
+  }
+
+  // Is skeleton tracking working right now? (Camera pictures coming, and the tracker answering.) While it isn't, the
+  // game lets everyone become fruit without a skeleton (fruit-main.js), so the meadow still works.
+  get healthy() {
+    const pictures = performance.now() - (this.lastPictureAt ?? 0) < 3000;
+    const answering = this.finder.quietFor === undefined || this.finder.quietFor < 5;
+    return pictures && answering && !this.reopening;
+  }
+
+  // For the health log: how the camera and tracker are doing.
+  get report() {
+    const f = this.finder;
+    const pictureAge = (performance.now() - (this.lastPictureAt ?? 0)) / 1000;
+    return `skeletons ${this.bodies.length}, tracker ${Math.round(f.trackerMs || 0)} ms` +
+      (f.quietFor !== undefined ? `, last answer ${f.quietFor.toFixed(1)} s ago, tracker restarts ${f.restarts}` : "") +
+      `, camera picture ${pictureAge.toFixed(1)} s old, camera reopened ${this.cameraReopens || 0}` +
+      (this.healthy ? "" : " (NOT WORKING: everyone becomes fruit meanwhile)");
+  }
+
+  // A plain-language summary for the setup view.
+  get status() {
+    return `Skeletons: ${this.bodies.length} found, ${this.matched} matched to a fruit, ${this.armsSeen} arms copied` +
+      ` · camera: ${this.cameraName} · tracker: ${this.finder.worker ? "in the background, " : ""}${this.finder.delegate === "GPU" ? "graphics card" : "processor"}` +
+      (this.finder.trackerMs ? ` (${Math.round(this.finder.trackerMs)} ms a picture)` : "");
+  }
+
+  // Each frame: find the skeletons, match them to the depth camera's people, and work out their arm angles.
+  // Returns a Map: depth person id → { "-1": { upper, fore }, "1": { upper, fore } } (screen-left and screen-right arms).
+  update(depth, nowMs) {
+    const result = new Map();
+    this.watchCamera(nowMs);
+    if (!depth || !depth.latest || !this.video.videoWidth) return result;
+    this.bodies = this.finder.detect(this.video, nowMs);
+    const { info } = depth.latest;
+    const people = new Map(info.people.map((p) => [p.label, p]));
+    const aspect = this.video.videoHeight / this.video.videoWidth;
+    this.matched = 0;
+    this.armsSeen = 0;
+    this.labels = [];                                 // (for the setup view: each skeleton's depth label, 0 = none)
+    for (const points of this.bodies) {
+      // which depth person is under this skeleton? (votes from the shoulders, hips, chest and belly)
+      const votes = new Map();
+      const vote = (x, y) => {
+        const label = labelAt(depth.latest, x, y);
+        if (label && people.has(label)) votes.set(label, (votes.get(label) || 0) + 1);
+      };
+      for (const i of [11, 12, 23, 24]) if (points[i].v > 0.3) vote(points[i].x, points[i].y);
+      vote((points[11].x + points[12].x) / 2, (points[11].y + points[12].y) / 2);
+      vote((points[11].x + points[12].x + points[23].x + points[24].x) / 4, (points[11].y + points[12].y + points[23].y + points[24].y) / 4);
+      let label = 0, most = 0;
+      for (const [l, n] of votes) if (n > most) { label = l; most = n; }
+      this.labels.push(label);
+      if (!label) continue;
+      this.matched++;
+      const arms = {};
+      for (const joints of Object.values(ARM_JOINTS)) {
+        const [shoulder, elbow, wrist] = joints.map((i) => points[i]);
+        if (shoulder.v < 0.5 || elbow.v < 0.5) continue;
+        // on the screen (mirrored, like the fruit): which side is this arm on?
+        const screenX = (p) => (this.settings.mirror ? 1 - p.x : p.x);
+        const side = screenX(shoulder) < screenX(midShoulder(points)) ? -1 : 1;
+        const angle = (a, b) => {                          // 0 = pointing down; + = towards the screen's right
+          const dx = screenX(b) - screenX(a);
+          const dyUp = -(b.y - a.y) * aspect;
+          return Math.atan2(dx, -dyUp);
+        };
+        const upper = angle(shoulder, elbow);
+        const fore = wrist.v > 0.5 ? angle(elbow, wrist) : upper;
+        arms[side] = { upper, fore };
+        this.armsSeen++;
+      }
+      // legs: directions in 3D (MediaPipe also guesses how far forward each joint is), so a knee lifted towards the
+      // camera lifts the fruit's knee too. Only when the leg is clearly seen (close to the TV, legs are out of view).
+      arms.legs = {};
+      for (const joints of this.settings.legsFromSkeletons ? Object.values(LEG_JOINTS) : []) {
+        const [hip, knee, ankle] = joints.map((i) => points[i]);
+        if (hip.v < 0.5 || knee.v < 0.5) continue;
+        const screenX = (p) => (this.settings.mirror ? 1 - p.x : p.x);
+        const midHips = { x: (points[23].x + points[24].x) / 2 };
+        const side = screenX(hip) < screenX(midHips) ? -1 : 1;
+        const direction = (a, b) => {                      // x = towards screen-right, y = up, z = towards the camera
+          const d = [screenX(b) - screenX(a), -(b.y - a.y) * aspect, -(b.z - a.z) * this.settings.legDepthTrust];
+          const length = Math.hypot(...d) || 1;
+          return d.map((v) => v / length);
+        };
+        const thigh = direction(hip, knee);
+        arms.legs[side] = { thigh, shin: ankle.v > 0.5 ? direction(knee, ankle) : thigh };
+      }
+      result.set(people.get(label).id, arms);
+    }
+    return result;
+  }
+}
+
+// The middle of the shoulders, as a point.
+function midShoulder(points) {
+  return { x: (points[11].x + points[12].x) / 2, y: (points[11].y + points[12].y) / 2 };
+}
+
+// The depth helper's "who's where" label at a spot (x, y from 0 to 1 across and down the colour picture). 0 = nobody.
+function labelAt(latest, x, y) {
+  const { info, labels } = latest;
+  const col = Math.floor(x * info.labelWidth), row = Math.floor(y * info.labelHeight);
+  if (col < 0 || row < 0 || col >= info.labelWidth || row >= info.labelHeight) return 0;
+  return labels[row * info.labelWidth + col];
+}
+```
+
+---
+
+## File: wild-fruit/fruit/tv-view.js
+
+```js
+// tv-view.js — the view on the big screen, made from two cameras, like a stage set with a painted backdrop.
+//
+// The real camera sits on top of the TV pointing well down (so it sees small children close to the screen). Seen
+// through that camera, the floor fills the whole picture and the horizon is far above the top edge, so there'd be
+// no hills, mountains or sky. So:
+//   - the NEAR camera is exactly where the real one is (tilted up only nearLiftDegrees): the meadow, the fruit and
+//     the rocks are drawn through it, so everyone stands where they really are, like a mirror;
+//   - the FAR camera stands in the same place but looks out towards the horizon (keeping it horizonFromTop from
+//     the top of the screen): the sky, hills, mountains and clouds are drawn through it;
+//   - the finish pass (finish-pass.js) shows the far view in the top band of the screen (skyBand), the near view
+//     below, blended softly, and always shows the fruit and rocks on top, even far-off ones up in the band.
+
+class TvView {
+  constructor(THREE, mapper, settings) {
+    this.THREE = THREE;
+    this.mapper = mapper;
+    this.settings = settings;
+    this.near = new THREE.PerspectiveCamera(50, 16 / 9, 0.05, 2000);
+    this.far = new THREE.PerspectiveCamera(50, 16 / 9, 0.05, 2000);
+    this.near.layers.enableAll();                     // near: everything (the far scenery in it is covered anyway)...
+    this.near.layers.disable(LAYER_FAR_ONLY);         // ...except the rainbow
+    this.far.layers.set(LAYER_SCENERY);               // far: only the sky, ground, hills, mountains and clouds
+    this.far.layers.enable(LAYER_FAR_ONLY);           // (and the rainbow)
+    this.mask = this.near.clone();                    // (for the finish pass: where the fruit and rocks are)
+    this.mask.layers.set(LAYER_ACTORS);
+  }
+
+  // Place both cameras. screenAspect: width ÷ height of the screen; pictureAspect: height ÷ width of the camera's picture.
+  place(screenAspect, pictureAspect = 9 / 16) {
+    const THREE = this.THREE, s = this.settings;
+    for (const camera of [this.near, this.far]) {
+      camera.aspect = screenAspect;
+      this.mapper.placeCamera(camera, pictureAspect);
+    }
+    // near: the real camera, lifted just a touch
+    this.near.rotateX(((s.nearLiftDegrees || 0) * Math.PI) / 180);
+    this.near.updateMatrixWorld();
+    // far: tilt up until the horizon sits horizonFromTop from the top of the screen
+    const camera = this.far;
+    camera.updateMatrixWorld();
+    const ahead = new THREE.Vector3();
+    for (let step = 0; step < 6; step++) {            // (a few small steps settle it exactly)
+      camera.getWorldDirection(ahead);
+      ahead.setY(0).normalize().multiplyScalar(5000).add(camera.position);
+      ahead.y = camera.position.y;                    // a point far away at eye height: where the horizon shows
+      const onScreen = ahead.project(camera).y;       // -1 bottom … 1 top
+      const wanted = 1 - 2 * s.horizonFromTop;
+      if (Math.abs(onScreen - wanted) < 0.002) break;
+      camera.rotateX(((onScreen - wanted) / 2) * ((camera.fov * Math.PI) / 180));
+      camera.updateMatrixWorld();
+    }
+    // ...but never tilt it further DOWN than the near camera. When the real camera is fairly level (the depth camera
+    // measured about 15° down on 2026-12-16), the near camera already shows its own horizon; a far camera looking
+    // further down then made the far ground rise up behind the meadow like a steep hill. Then both cameras simply look
+    // the same way, so the far scenery carries on the meadow's own floor.
+    const nearAhead = this.near.getWorldDirection(new THREE.Vector3());
+    camera.getWorldDirection(ahead);
+    if (ahead.y < nearAhead.y) {
+      camera.quaternion.copy(this.near.quaternion);
+      camera.updateMatrixWorld();
+    }
+    this.mask.copy(this.near);
+    this.mask.layers.set(LAYER_ACTORS);
+  }
+}
+```
+
+---
+
+## File: wild-fruit/fruit/weather.js
+
+```js
+// weather.js — now and then a little storm passes over the meadow. Most of the time it's sunny. Then, every few
+// minutes (stormEverySeconds in fruit-settings.js), the weather goes through these steps:
+//   1. "clouding":  dark clouds roll in across the sky, the light dims, and the wind picks up;
+//   2. "raining":   it rains for a few seconds (streaks of rain, little splashes on the ground, maybe a soft flash);
+//   3. "clearing":  the rain stops, the dark clouds drift away, the sun comes back and the wind drops;
+//   4. "rainbow":   a rainbow shines over the hills for a while, then fades.
+// Then it's sunny again until the next time. (stormEverySeconds counts from one storm starting to the next.)
+//
+// Everything is steered by a few numbers between 0 and 1 that glide towards where each step wants them:
+//   gloom (how dark and cloudy), rain (how hard it rains), rainbow (how bright the rainbow is),
+// plus windBoost (the landscape multiplies its wind by this). The landscape (landscape.js) makes the weather and
+// calls update() every frame; the Game Lab has a button that starts a storm straight away.
+
+// How dark the world gets at the height of the storm (the sunny colours come from fruit-settings.js).
+const STORM_COLOURS = {
+  skyTop: "#6c7886",
+  skyHorizon: "#a4adb5",
+  haze: "#9aa4ad",
+  clouds: "#59626c"
+};
+
+class Weather {
+  constructor(THREE, scene, settings, landscape) {
+    this.THREE = THREE;
+    this.scene = scene;
+    this.settings = settings;
+    this.landscape = landscape;
+    this.random = makeRandom((settings.seed || 1) * 13 + 5);
+    this.time = 0;
+
+    // the steps and how far through the current one we are
+    this.step = "sunny";
+    this.stepTime = 0;
+    this.nextStormIn = this.pickWait(settings.firstStormAfterSeconds ?? null);
+    this.gloom = 0;
+    this.rain = 0;
+    this.rainbow = 0;
+    this.windBoost = 1;
+    this.flash = 0;               // a soft flash of lightning, fading quickly
+    this.nextFlashIn = 99;
+
+    // the sunny colours and lights, remembered so the storm can blend away from them and back again
+    const L = landscape;
+    this.sunny = {
+      skyTop: L.skyMaterial.uniforms.uTop.value.clone(),
+      skyHorizon: L.skyMaterial.uniforms.uHorizon.value.clone(),
+      haze: scene.fog.color.clone(),
+      background: scene.background.clone(),
+      sun: L.sun.intensity,
+      skyLight: L.skyLight.intensity,
+      cloudColour: L.cloudMaterial.color.clone(),
+      cloudGlow: L.cloudMaterial.emissiveIntensity
+    };
+    this.stormy = {
+      skyTop: new THREE.Color(STORM_COLOURS.skyTop),
+      skyHorizon: new THREE.Color(STORM_COLOURS.skyHorizon),
+      haze: new THREE.Color(STORM_COLOURS.haze)
+    };
+
+    this.addStormClouds();
+    this.addRain();
+    this.addSplashes();
+    this.addRainbow();
+  }
+
+  // How long until the next storm: a random time between the two numbers of stormEverySeconds, counted from the
+  // start of the last storm (so the sunny wait is that minus how long a storm takes; always at least 10 s of sun).
+  pickWait(fixed) {
+    if (fixed != null) return fixed;
+    const [shortest, longest] = this.settings.stormEverySeconds || [120, 120];
+    const stormTakes = ["clouding", "raining", "clearing", "rainbow"].reduce((sum, step) => sum + this.stepLength(step), 0);
+    return Math.max(10, shortest + this.random() * (longest - shortest) - stormTakes);
+  }
+
+  // Start a storm now (the Game Lab's button; also handy from the browser's console).
+  startStorm() {
+    if (this.step !== "sunny" && this.step !== "rainbow") return;
+    this.goTo("clouding");
+  }
+
+  goTo(step) {
+    this.step = step;
+    this.stepTime = 0;
+    if (step === "raining") this.nextFlashIn = 2 + this.random() * 4;
+  }
+
+  // How long each step lasts (seconds).
+  stepLength(step) {
+    const s = this.settings;
+    return { clouding: s.stormCloudsSeconds ?? 20, raining: s.rainSeconds ?? 12, clearing: s.stormClearSeconds ?? 14,
+      rainbow: s.rainbowSeconds ?? 25 }[step] || Infinity;
+  }
+
+  // ---- dark storm clouds: a bank of big grey puffs that rolls in from the left and away to the right ----
+  addStormClouds() {
+    const THREE = this.THREE, random = this.random;
+    this.stormCloudMaterial = new THREE.MeshStandardMaterial({
+      color: STORM_COLOURS.clouds, roughness: 1, emissive: 0x7d8792, emissiveIntensity: 0.25, fog: false,
+      transparent: true, opacity: 0
+    });
+    // the grey curtains of rain hanging under the clouds, seen far away
+    this.veilMaterial = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: false,
+      uniforms: { uTime: { value: 0 }, uRain: { value: 0 }, uColour: { value: new THREE.Color("#8590a0") } },
+      vertexShader: `
+        varying vec2 vSpot;
+        void main() { vSpot = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `
+        uniform float uTime, uRain;
+        uniform vec3 uColour;
+        varying vec2 vSpot;
+        void main() {
+          float streaks = 0.6 + 0.4 * sin(vSpot.x * 90.0 + vSpot.y * 12.0 + sin(vSpot.x * 13.0) * 3.0);
+          float sides = smoothstep(0.0, 0.25, vSpot.x) * smoothstep(1.0, 0.75, vSpot.x);
+          float fall = smoothstep(0.0, 0.5, vSpot.y);                   // fades out before it reaches the ground
+          gl_FragColor = vec4(uColour, uRain * 0.35 * streaks * sides * fall);
+        }`
+    });
+    const ball = new THREE.IcosahedronGeometry(1, 3);
+    this.stormClouds = new THREE.Group();
+    const count = this.settings.stormCloudCount ?? 16;
+    for (let c = 0; c < count; c++) {
+      const cloud = new THREE.Group();
+      const puffs = 7 + Math.floor(random() * 6);
+      for (let p = 0; p < puffs; p++) {
+        const puff = new THREE.Mesh(ball, this.stormCloudMaterial);
+        const r = 14 + random() * 16;
+        puff.scale.set(r * 1.3, r * 0.7, r);
+        puff.position.set((p - puffs / 2) * 15 + random() * 8, random() * 10 - r * 0.2, random() * 14);
+        cloud.add(puff);
+      }
+      // spread across the strip of sky the TV shows (only about 3-8 degrees above the horizon, over the hills):
+      // from 300 to 640 m away (in front of the mountains), from left to right
+      const distance = 300 + random() * 340;
+      const across = ((c + random()) / count - 0.5) * 1.7;            // (spread evenly, a little jumbled)
+      cloud.position.set(across * distance, distance * (0.075 + random() * 0.05), -distance);
+      cloud.userData.drift = 0.6 + random() * 0.8;
+      if (random() < 0.6) {                                           // most clouds trail a curtain of rain
+        const veil = new THREE.Mesh(new THREE.PlaneGeometry(70 + random() * 40, cloud.position.y), this.veilMaterial);
+        veil.position.set(random() * 20 - 10, -cloud.position.y / 2, 0);
+        veil.rotation.z = -0.08;                                      // leaning a little with the wind
+        cloud.add(veil);
+      }
+      this.stormClouds.add(cloud);
+    }
+    this.stormClouds.visible = false;
+    this.scene.add(this.stormClouds);
+  }
+
+  // ---- rain: thin streaks falling (slanted by the wind) all around the camera, near and far ----
+  addRain() {
+    const THREE = this.THREE, random = this.random;
+    const count = this.settings.rainDrops ?? 5000;
+    const geometry = new THREE.InstancedBufferGeometry();
+    // one drop = a thin quad, 0..1 along its length (y) and -1..1 across (x)
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, -1, 1, 0, 1, 1, 0], 3));
+    geometry.setIndex([0, 1, 2, 1, 3, 2]);
+    const spots = new Float32Array(count * 4);
+    for (let i = 0; i < count; i++) {
+      const d = 1.2 + Math.pow(random(), 0.8) * 24;                   // distance from the camera
+      spots[i * 4] = (random() * 2 - 1) * (1 + d * 0.9);              // wider further away (the view widens)
+      spots[i * 4 + 1] = random();                                    // where in its fall it starts
+      spots[i * 4 + 2] = -d;
+      spots[i * 4 + 3] = random();                                    // its own random number
+    }
+    geometry.setAttribute("aSpot", new THREE.InstancedBufferAttribute(spots, 4));
+    geometry.instanceCount = count;
+    this.rainMesh = new THREE.Mesh(geometry, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: false,
+      uniforms: { uTime: { value: 0 }, uRain: { value: 0 }, uWind: { value: 1 } },
+      vertexShader: `
+        attribute vec4 aSpot;
+        uniform float uTime, uRain, uWind;
+        varying float vAlong;
+        varying float vShow;
+        void main() {
+          const float top = 9.0, speed = 9.0, len = 0.45, width = 0.006;
+          float y = top * (1.0 - fract(aSpot.y + uTime * speed / top * (0.85 + aSpot.w * 0.3)));
+          vec3 fall = normalize(vec3(uWind * 0.18, -1.0, 0.0));        // the wind blows the rain sideways
+          float slant = fall.x / -fall.y;                              // sideways metres per metre fallen
+          vec3 p = vec3(aSpot.x + (top * (1.0 - y / top) - top * 0.5) * slant, y, aSpot.z);
+          p -= fall * len * position.y;                                // the streak trails back up along its fall
+          p.x += position.x * width * (1.0 + -aSpot.z * 0.04);         // (far drops a bit thicker, so they show)
+          vAlong = position.y;
+          vShow = step(aSpot.w, uRain);                                // light rain = fewer drops
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: `
+        varying float vAlong;
+        varying float vShow;
+        void main() {
+          if (vShow < 0.5) discard;
+          gl_FragColor = vec4(0.82, 0.88, 0.96, 0.3 * (1.0 - 0.8 * vAlong));   // brightest at the falling end
+        }`
+    }));
+    this.rainMesh.frustumCulled = false;
+    this.rainMesh.visible = false;
+    this.rainMesh.layers.set(LAYER_SCENERY);   // (shown by both TV cameras: rain falls in the meadow and in the sky band)
+    this.scene.add(this.rainMesh);
+  }
+
+  // ---- splashes: tiny rings popping up on the grass where drops land ----
+  addSplashes() {
+    const THREE = this.THREE, random = this.random;
+    const count = 700, seeds = new Float32Array(count), spots = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) seeds[i] = random();
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(spots, 3));
+    geometry.setAttribute("aSeed", new THREE.Float32BufferAttribute(seeds, 1));
+    this.splashes = new THREE.Points(geometry, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { uTime: { value: 0 }, uRain: { value: 0 } },
+      vertexShader: `
+        attribute float aSeed;
+        uniform float uTime, uRain;
+        varying float vAge;
+        float hash(float n) { return fract(sin(n) * 43758.5453); }
+        void main() {
+          float t = uTime * (1.6 + aSeed) + aSeed * 10.0;
+          float round = floor(t);                                       // each splash pops up somewhere new
+          vAge = fract(t);
+          float d = 0.6 + pow(hash(round + aSeed * 71.0), 0.7) * 11.0;
+          vec3 p = vec3((hash(round * 1.7 + aSeed * 13.0) * 2.0 - 1.0) * (0.8 + d * 0.8), 0.03, -d);
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = step(aSeed, uRain) * clamp(70.0 / -mv.z, 2.0, 30.0);
+        }`,
+      fragmentShader: `
+        varying float vAge;
+        void main() {
+          vec2 q = (gl_PointCoord - 0.5) * vec2(1.0, 2.2);              // flattened: a ring lying on the ground
+          float r = length(q);
+          float ring = smoothstep(0.08, 0.0, abs(r - vAge * 0.45));
+          gl_FragColor = vec4(vec3(0.85, 0.92, 1.0), ring * (1.0 - vAge) * 0.6);
+        }`
+    }));
+    this.splashes.frustumCulled = false;
+    this.splashes.visible = false;
+    this.splashes.layers.set(LAYER_MEADOW);
+    this.scene.add(this.splashes);
+  }
+
+  // ---- the rainbow: a big soft arc over the hills (and a faint second one outside it, like real rainbows) ----
+  addRainbow() {
+    const THREE = this.THREE, s = this.settings;
+    // The TV's strip of sky is low (about 8 degrees above the horizon) and the farm's hill fills much of it, so the
+    // rainbow stands in front of the farm's hill (about 150 m away), its ends tucked behind the nearer hills.
+    // Its sizes are given as if it were 480 m away and then shrunk to fit at 150 m (it looks just the same size).
+    const radius = s.rainbowSize ?? 330, top = s.rainbowHeight ?? 68, shrink = 150 / 480;
+    this.rainbowMaterials = [];
+    const make = (inner, outer, strength, reverse) => {
+      const material = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, fog: false,
+        uniforms: { uShow: { value: 0 }, uInner: { value: inner }, uOuter: { value: outer },
+          uStrength: { value: strength }, uReverse: { value: reverse }, uLift: { value: 0 } },
+        vertexShader: `
+          varying vec2 vLocal;
+          varying float vHeight;
+          void main() {
+            vLocal = position.xy;
+            vHeight = (modelMatrix * vec4(position, 1.0)).y;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }`,
+        fragmentShader: `
+          uniform float uShow, uInner, uOuter, uStrength, uReverse;
+          varying vec2 vLocal;
+          varying float vHeight;
+          vec3 rainbowColour(float t) {          // 0 = violet (inside) … 1 = red (outside)
+            vec3 c = vec3(0.0);
+            c += vec3(0.55, 0.2, 0.9) * smoothstep(0.25, 0.0, abs(t - 0.05));
+            c += vec3(0.2, 0.35, 1.0) * smoothstep(0.22, 0.0, abs(t - 0.22));
+            c += vec3(0.15, 0.85, 0.35) * smoothstep(0.22, 0.0, abs(t - 0.45));
+            c += vec3(1.0, 0.9, 0.2) * smoothstep(0.2, 0.0, abs(t - 0.65));
+            c += vec3(1.0, 0.5, 0.1) * smoothstep(0.18, 0.0, abs(t - 0.8));
+            c += vec3(1.0, 0.15, 0.12) * smoothstep(0.2, 0.0, abs(t - 0.95));
+            return c;
+          }
+          void main() {
+            float t = (length(vLocal) - uInner) / (uOuter - uInner);
+            if (uReverse > 0.5) t = 1.0 - t;
+            float soft = pow(sin(clamp(t, 0.0, 1.0) * 3.14159), 0.7);          // soft at both edges
+            float low = smoothstep(0.0, 8.0, vHeight);                          // the ends fade away near the ground
+            gl_FragColor = vec4(rainbowColour(t), soft * low * uShow * uStrength);
+          }`
+      });
+      this.rainbowMaterials.push(material);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 128, 1, 0, Math.PI), material);
+      return ring;
+    };
+    this.rainbowArc = new THREE.Group();
+    this.rainbowArc.add(make(radius * 0.92, radius, 0.7, 0));                // the bright bow
+    this.rainbowArc.add(make(radius * 1.16, radius * 1.26, 0.16, 1));        // the faint one, colours the other way
+    this.rainbowArc.position.set((s.rainbowAt ?? -30) * shrink, (top - radius) * shrink, -480 * shrink);
+    this.rainbowArc.scale.setScalar(shrink);
+    this.rainbowArc.visible = false;
+    this.rainbowArc.traverse((part) => part.layers.set(LAYER_FAR_ONLY));   // (only the TV's far camera draws it)
+    this.scene.add(this.rainbowArc);
+  }
+
+  // ---- every frame ----
+  update(seconds) {
+    const THREE = this.THREE, s = this.settings;
+    this.time += seconds;
+    this.stepTime += seconds;
+    const length = this.stepLength(this.step);
+    const through = Math.min(1, this.stepTime / length);           // 0 … 1 through the current step
+
+    // what each step wants
+    let gloom = 0, rain = 0, rainbow = 0, cloudsAt = -1;           // cloudsAt: -1 = off to the left, 0 = overhead, 1 = gone right
+    if (this.step === "sunny") {
+      if (s.weather !== false) this.nextStormIn -= seconds;
+      if (this.nextStormIn <= 0) this.goTo("clouding");
+    } else if (this.step === "clouding") {
+      gloom = through; cloudsAt = easeInOut(through) - 1;
+    } else if (this.step === "raining") {
+      gloom = 1; cloudsAt = 0.08 * through;
+      rain = Math.min(1, this.stepTime / 2.5, (length - this.stepTime) / 2.5);   // starts and stops gently
+    } else if (this.step === "clearing") {
+      gloom = 1 - through; cloudsAt = 0.08 + easeInOut(through) * 0.92;
+      rainbow = smooth(0.45, 1, through);                           // shows as the sun comes back
+    } else if (this.step === "rainbow") {
+      cloudsAt = 1;
+      rainbow = 1 - smooth(0.7, 1, through);
+    }
+    if (this.step !== "sunny" && this.stepTime >= length) {
+      const next = { clouding: "raining", raining: "clearing", clearing: s.rainbow === false ? "sunny" : "rainbow", rainbow: "sunny" };
+      this.goTo(next[this.step]);
+      if (this.step === "sunny") this.nextStormIn = this.pickWait(null);
+    }
+    if (s.rainbow === false) rainbow = 0;
+
+    // glide towards what's wanted (so nothing ever jumps)
+    const glide = (now, want, rate) => now + (want - now) * Math.min(1, seconds * rate);
+    this.gloom = glide(this.gloom, gloom, 2);
+    this.rain = glide(this.rain, rain, 3);
+    this.rainbow = glide(this.rainbow, rainbow, 1.5);
+    this.windBoost = 1 + ((s.stormWind ?? 2.5) - 1) * this.gloom * (0.75 + 0.25 * Math.sin(this.time * 1.3));
+
+    // a soft flash of lightning now and then while it rains (no thunder: it's a friendly storm)
+    if (this.step === "raining" && s.lightning !== false) {
+      this.nextFlashIn -= seconds;
+      if (this.nextFlashIn <= 0) { this.flash = 1; this.nextFlashIn = 4 + this.random() * 6; }
+    }
+    this.flash = Math.max(0, this.flash - seconds * 4);
+    const flash = this.flash * (0.6 + 0.4 * Math.sin(this.time * 60));   // (a little flicker)
+
+    // dim the sky, the haze, the sun and the friendly white clouds
+    const L = this.landscape, g = this.gloom * 0.9, sunny = this.sunny, stormy = this.stormy;
+    L.skyMaterial.uniforms.uTop.value.copy(sunny.skyTop).lerp(stormy.skyTop, g);
+    L.skyMaterial.uniforms.uHorizon.value.copy(sunny.skyHorizon).lerp(stormy.skyHorizon, g);
+    if (L.skyMaterial.uniforms.uSunShow) L.skyMaterial.uniforms.uSunShow.value = 1 - this.gloom;
+    this.scene.fog.color.copy(sunny.haze).lerp(stormy.haze, g);
+    this.scene.background.copy(sunny.background).lerp(stormy.skyHorizon, g);
+    L.sun.intensity = sunny.sun * (1 - 0.75 * g);
+    L.skyLight.intensity = sunny.skyLight * (1 - 0.35 * g) + flash * 2.5;
+    const grass = L.grass.material.uniforms;
+    grass.uLight.value = 1 - 0.4 * g;
+    grass.uGlowShow.value = 1 - this.gloom;
+    L.cloudMaterial.color.copy(sunny.cloudColour).lerp(stormy.skyHorizon, g * 0.6);
+    L.cloudMaterial.emissiveIntensity = sunny.cloudGlow * (1 - 0.6 * g) + flash * 0.8;
+
+    // the storm clouds roll in, then away
+    this.stormClouds.visible = this.gloom > 0.01;
+    this.stormClouds.position.x = cloudsAt * 1100;
+    this.stormCloudMaterial.opacity = Math.min(1, this.gloom * 1.6);
+    this.stormCloudMaterial.emissiveIntensity = 0.25 + flash * 1.5;
+    for (const cloud of this.stormClouds.children) cloud.position.x += cloud.userData.drift * seconds * this.windBoost;
+    this.veilMaterial.uniforms.uRain.value = this.rain;
+
+    // rain and splashes
+    const wind = (s.windStrength ?? 1) * this.windBoost;
+    for (const mesh of [this.rainMesh, this.splashes]) {
+      mesh.visible = this.rain > 0.01;
+      mesh.material.uniforms.uTime.value = this.time;
+      mesh.material.uniforms.uRain.value = this.rain;
+    }
+    this.rainMesh.material.uniforms.uWind.value = wind;
+
+    // the rainbow
+    this.rainbowArc.visible = this.rainbow > 0.01;
+    for (const material of this.rainbowMaterials) material.uniforms.uShow.value = this.rainbow;
+  }
+
+  // For the Game Lab's readout.
+  describe() {
+    if (this.step === "sunny") return `sunny (storm in ${Math.round(this.nextStormIn)} s)`;
+    return { clouding: "clouds rolling in", raining: "raining", clearing: "clearing up", rainbow: "rainbow" }[this.step];
+  }
+}
+
+// 0 … 1 → 0 … 1, starting and ending slowly.
+function easeInOut(t) { return t * t * (3 - 2 * t); }
+```
+
+---
+
+## File: wild-fruit/pose/pose-drawing.js
+
+```js
+// pose-drawing.js — draws what the pose test page shows: stick figures with
+// labels, a tilt dial, and a little graph of the pretend sensor's readings.
+
+const PoseDrawing = {
+  // One stick figure. colour: the player's colour (or grey for bystanders).
+  skeleton(ctx, points, width, height, mirror, colour) {
+    const X = (p) => (mirror ? 1 - p.x : p.x) * width;
+    const Y = (p) => p.y * height;
+    const shoulders = Math.hypot(
+      (points[BODY.leftShoulder].x - points[BODY.rightShoulder].x) * width,
+      (points[BODY.leftShoulder].y - points[BODY.rightShoulder].y) * height
+    );
+    ctx.lineCap = "round";
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = Math.max(3, shoulders * 0.12);
+    for (const [a, b] of BONES) {
+      if (points[a].v < 0.3 || points[b].v < 0.3) continue;
+      ctx.beginPath();
+      ctx.moveTo(X(points[a]), Y(points[a]));
+      ctx.lineTo(X(points[b]), Y(points[b]));
+      ctx.stroke();
+    }
+    // head
+    ctx.beginPath();
+    ctx.arc(X(points[BODY.nose]), Y(points[BODY.nose]), shoulders * 0.4, 0, Math.PI * 2);
+    ctx.stroke();
+    // hands as dots
+    ctx.fillStyle = colour;
+    for (const i of [BODY.leftWrist, BODY.rightWrist]) {
+      ctx.beginPath();
+      ctx.arc(X(points[i]), Y(points[i]), ctx.lineWidth * 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    return { headX: X(points[BODY.nose]), headY: Y(points[BODY.nose]) - shoulders * 0.6, size: shoulders };
+  },
+
+  // A label above someone's head, with an optional "joining" progress ring.
+  label(ctx, x, y, text, colour, progress = null) {
+    ctx.font = "bold 18px system-ui, sans-serif";
+    const w = ctx.measureText(text).width + 20 + (progress !== null ? 26 : 0);
+    ctx.fillStyle = "rgba(0,0,0,0.65)";
+    ctx.beginPath();
+    ctx.roundRect(x - w / 2, y - 32, w, 28, 14);
+    ctx.fill();
+    ctx.fillStyle = colour;
+    ctx.textAlign = "left";
+    ctx.fillText(text, x - w / 2 + 10 + (progress !== null ? 26 : 0), y - 12);
+    if (progress !== null) {
+      const cx = x - w / 2 + 20;
+      ctx.strokeStyle = "rgba(255,255,255,0.3)";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(cx, y - 18, 8, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = colour;
+      ctx.beginPath(); ctx.arc(cx, y - 18, 8, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2); ctx.stroke();
+    }
+  },
+
+  // A half-circle dial showing tilt (+ = leaning left, drawn as the needle tipping left).
+  tiltDial(canvas, tilt, maxDegrees, colour) {
+    const ctx = canvas.getContext("2d");
+    const w = (canvas.width = 220);
+    const h = (canvas.height = 120);
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2;
+    const cy = h - 12;
+    const r = h - 28;
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = "rgba(128,128,128,0.3)";
+    ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 0); ctx.stroke();
+    const angle = -Math.PI / 2 - (tilt / maxDegrees) * (Math.PI / 2);
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = 6;
+    ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r); ctx.stroke();
+    ctx.fillStyle = "#888";
+    ctx.font = "12px system-ui, sans-serif";
+    ctx.textAlign = "left"; ctx.fillText("left", 6, h - 2);
+    ctx.textAlign = "right"; ctx.fillText("right", w - 6, h - 2);
+    ctx.textAlign = "center"; ctx.fillStyle = colour; ctx.font = "bold 16px system-ui, sans-serif";
+    ctx.fillText(`${Math.round(Math.abs(tilt))}°`, cx, cy - r / 2.5);
+  },
+
+  // The last few seconds of pretend sensor readings: x red, y green, z blue (milli-G).
+  sensorGraph(canvas, history) {
+    const ctx = canvas.getContext("2d");
+    const w = (canvas.width = 300);
+    const h = (canvas.height = 80);
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(128,128,128,0.4)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+    if (history.length < 2) return;
+    ["#e5484d", "#30a46c", "#3e63dd"].forEach((colour, axis) => {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      history.forEach((sample, i) => {
+        const x = (i / (history.length - 1)) * w;
+        const y = h / 2 - (sample[axis] / 1300) * (h / 2);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    });
+  }
+};
+```
+
+---
+
+## File: wild-fruit/pose/pose-finder.js
+
+```js
+// pose-finder.js — finds people's skeletons in the camera picture using Google's
+// free MediaPipe Pose tracker (kept in the Heartbeat Games folder, js/vendor/mediapipe: no internet needed).
+//
+// Each body comes back as 33 points ("landmarks"): nose, shoulders, elbows,
+// wrists, hips, knees, ankles and more. x and y go from 0 to 1 across and down
+// the picture (NOT mirrored); "v" is how sure the tracker is that point is visible.
+// Only these points are used: no picture of anyone is kept.
+
+// (the Heartbeat Games' own copy, one folder up: the same version, 0.10.14, with the lite and full models)
+const POSE_MEDIAPIPE_URL = new URL("../js/vendor/mediapipe", document.baseURI).href;
+// (this file's own address, read while it loads: the background worker, pose-worker.js, sits next to it)
+const POSE_FOLDER_URL = new URL(".", (document.currentScript && document.currentScript.src) || new URL("pose/", document.baseURI)).href;
+const POSE_MODEL_URLS = {
+  lite: POSE_MEDIAPIPE_URL + "/models/pose_landmarker_lite.task",
+  full: POSE_MEDIAPIPE_URL + "/models/pose_landmarker_full.task",
+  heavy: POSE_MEDIAPIPE_URL + "/models/pose_landmarker_full.task"     // (no heavy model kept: the full one stands in)
+};
+
+// The landmark numbers we use (MediaPipe's numbering). "Left" means the PERSON's left.
+const BODY = {
+  nose: 0,
+  leftShoulder: 11, rightShoulder: 12,
+  leftElbow: 13, rightElbow: 14,
+  leftWrist: 15, rightWrist: 16,
+  leftHip: 23, rightHip: 24,
+  leftKnee: 25, rightKnee: 26,
+  leftAnkle: 27, rightAnkle: 28
+};
+
+// Lines to draw for a stick figure.
+const BONES = [
+  [11, 12], [11, 13], [13, 15], [12, 14], [14, 16],
+  [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]
+];
+
+class PoseFinder {
+  constructor() {
+    this.landmarker = null;
+    this.lastTime = 0;
+  }
+
+  // maxPeople: how many bodies to look for (defaults to the pose test page's setting).
+  async load(modelName, onStatus = () => {}, maxPeople = window.POSE_SETTINGS.maxPeople) {
+    onStatus("Loading the pose tracker…");
+    const vision = await import(`${POSE_MEDIAPIPE_URL}/vision_bundle.mjs`);
+    const files = await vision.FilesetResolver.forVisionTasks(`${POSE_MEDIAPIPE_URL}/wasm`);
+    for (const delegate of ["GPU", "CPU"]) {   // graphics card first, plain processor if that fails
+      try {
+        this.landmarker = await vision.PoseLandmarker.createFromOptions(files, {
+          baseOptions: { modelAssetPath: POSE_MODEL_URLS[modelName] || POSE_MODEL_URLS.full, delegate },
+          runningMode: "VIDEO",
+          numPoses: maxPeople,
+          minPoseDetectionConfidence: 0.5,
+          minPosePresenceConfidence: 0.5,
+          minTrackingConfidence: 0.5
+        });
+        this.delegate = delegate;
+        break;
+      } catch (error) {
+        console.warn(`Pose tracker could not use ${delegate}:`, error);
+      }
+    }
+    if (!this.landmarker) throw new Error("The pose tracker could not start.");
+    onStatus(`Pose tracker ready (${this.delegate === "GPU" ? "graphics card" : "processor"}, ${modelName} model).`);
+  }
+
+  // Returns a list of bodies; each body is a list of 33 points { x, y, z, v }.
+  detect(video, timeMs) {
+    if (!this.landmarker || !video.videoWidth) return [];
+    // MediaPipe needs the time to always go up
+    const time = Math.max(timeMs, this.lastTime + 1);
+    this.lastTime = time;
+    const result = this.landmarker.detectForVideo(video, time);
+    return result.landmarks.map((points) =>
+      points.map((p) => ({ x: p.x, y: p.y, z: p.z, v: p.visibility ?? 1 }))
+    );
+  }
+}
+
+// The same tracker, run in a background worker (pose/pose-worker.js), so finding skeletons never holds up drawing.
+// detect() never waits: it hands the worker the newest camera picture (when the worker is free) and returns the most
+// recent skeletons it has sent back (a camera picture or so behind: about 30-60 ms). Same answers as PoseFinder.
+// A watchdog (since 2.36.4): the meadow is left on for hours, and in the studio the tracker once stopped answering after a
+// few hours (fruit stopped appearing: people became rocks like tables). So if the worker crashes, or doesn't answer a
+// picture within STALL_MS, it's shut down and a fresh one started, and the bodies are cleared (no stale skeletons).
+class PoseFinderWorker {
+  static STALL_MS = 4000;                             // no answer for this long → start a fresh tracker
+  constructor() {
+    this.bodies = [];
+    this.busy = false;
+    this.lastVideoTime = -1;
+    this.trackerMs = 0;                               // how long the tracker takes per picture (smoothed)
+    this.lastAnswer = performance.now();              // when the tracker last sent skeletons (for the watchdog and the log)
+    this.restarts = 0;                                // how many times the watchdog started a fresh tracker
+  }
+
+  // modelName: "lite" / "full"; delegate: "CPU" (the processor: leaves the graphics card to the meadow) or "GPU".
+  load(modelName, onStatus = () => {}, maxPeople = 4, delegate = "CPU") {
+    this.options = { modelName, onStatus, maxPeople, delegate };
+    onStatus("Loading the pose tracker (in the background)…");
+    this.loading = true;
+    const worker = this.worker = new Worker(new URL("pose-worker.js", POSE_FOLDER_URL), { type: "module" });
+    return new Promise((resolve, reject) => {
+      worker.onmessage = (event) => {
+        const m = event.data;
+        if (m.type === "ready") {
+          this.delegate = m.delegate;
+          this.loading = false; this.busy = false; this.lastAnswer = performance.now();
+          worker.onmessage = (e) => this.receive(e.data);
+          worker.onerror = (e) => this.restart("it crashed: " + (e.message || "no reason given"));
+          onStatus(`Pose tracker ready (in the background, on the ${m.delegate === "GPU" ? "graphics card" : "processor"}, ${modelName} model).`);
+          resolve();
+        } else if (m.type === "failed") reject(new Error(m.message));
+      };
+      worker.onerror = (event) => reject(new Error(event.message || "the background tracker didn't start"));
+      worker.postMessage({ type: "load", base: POSE_MEDIAPIPE_URL, model: modelName, maxPeople, delegate });
+    });
+  }
+
+  // Shut the tracker down and start a fresh one (tries again a few seconds later if that fails).
+  restart(why) {
+    if (this.restarting) return;
+    this.restarting = true;
+    this.restarts++;
+    this.lastProblem = why;
+    console.warn("Background pose tracker: starting a fresh one (" + why + ")");
+    try { this.worker.terminate(); } catch (error) { /* already gone */ }
+    this.bodies = [];
+    const o = this.options;
+    this.load(o.modelName, o.onStatus, o.maxPeople, o.delegate)
+      .catch((error) => { console.warn("Background pose tracker didn't restart:", error); this.lastAnswer = performance.now(); })
+      .finally(() => { this.restarting = false; });
+  }
+
+  receive(m) {
+    if (m.type === "problem") { this.problem = m.message; this.busy = false; this.lastAnswer = performance.now(); return; }
+    if (m.type !== "bodies") return;
+    this.busy = false;
+    this.lastAnswer = performance.now();
+    this.trackerMs = this.trackerMs ? this.trackerMs + (m.ms - this.trackerMs) * 0.1 : m.ms;
+    (this.recent = this.recent || []).push(m.ms); if (this.recent.length > 30) this.recent.shift();   // (for checking speed)
+    this.bodies = m.bodies.map((points) => points.map(([x, y, z, v]) => ({ x, y, z, v })));
+  }
+
+  // Seconds since the tracker last answered (for the health log).
+  get quietFor() { return (performance.now() - this.lastAnswer) / 1000; }
+
+  detect(video, timeMs) {
+    if (!this.worker || this.loading || this.restarting) return this.bodies;
+    // the watchdog: a picture handed over and no answer for too long
+    if (this.busy && performance.now() - this.sentAt > PoseFinderWorker.STALL_MS) {
+      this.restart(`no answer to a picture for ${Math.round((performance.now() - this.sentAt) / 1000)} s`);
+      return this.bodies;
+    }
+    if (!this.busy && video.videoWidth && video.currentTime !== this.lastVideoTime) {
+      this.busy = true;
+      this.sentAt = performance.now();                 // (the watchdog's clock for this picture)
+      this.lastVideoTime = video.currentTime;
+      const worker = this.worker;
+      // (the whole picture: a smaller copy lost accuracy on people far away; handing it over costs almost nothing)
+      createImageBitmap(video)
+        .then((picture) => { if (worker === this.worker) worker.postMessage({ type: "frame", picture, time: timeMs }, [picture]); else picture.close(); })
+        .catch(() => { this.busy = false; });
+    }
+    return this.bodies;
+  }
+}
+```
+
+---
+
+## File: wild-fruit/pose/pose-worker.js
+
+```js
+// pose-worker.js — runs Google's MediaPipe pose tracker in a background "worker" (a second thread), so finding
+// skeletons never holds up drawing the meadow. (Run in the middle of drawing, each new camera picture made that
+// frame late: on the studio computer the meadow stuttered.) Started by PoseFinderWorker in pose-finder.js.
+//
+// Messages in:  { type: "load", base, model, maxPeople, delegate }   base = the js/vendor/mediapipe folder's address
+//               { type: "frame", picture, time }                     picture = an ImageBitmap (closed here)
+// Messages out: { type: "ready", delegate } or { type: "failed", message }
+//               { type: "bodies", bodies, time, ms }                 bodies = lists of 33 [x, y, z, v]
+//
+// One catch: MediaPipe loads part of itself with importScripts(), which this kind of worker (a "module" worker,
+// needed to load MediaPipe's own module file) doesn't allow. So importScripts is stood in for: fetch the script and
+// run it, as importScripts would. (Only MediaPipe's own file from this computer is ever loaded this way.)
+
+self.importScripts = (...urls) => {
+  for (const url of urls) {
+    const request = new XMLHttpRequest();
+    request.open("GET", url, false);                 // (a worker may wait: this is what importScripts does too)
+    request.send();
+    if (request.status !== 200) throw new Error("couldn't load " + url);
+    (0, eval)(request.responseText + "\n//# sourceURL=" + url);
+  }
+};
+
+let landmarker = null, lastTime = 0;
+
+self.onmessage = async (event) => {
+  const message = event.data;
+  if (message.type === "load") {
+    try {
+      const vision = await import(`${message.base}/vision_bundle.mjs`);
+      const files = await vision.FilesetResolver.forVisionTasks(`${message.base}/wasm`);
+      const models = { lite: "pose_landmarker_lite.task", full: "pose_landmarker_full.task", heavy: "pose_landmarker_full.task" };
+      const tries = message.delegate === "GPU" ? ["GPU", "CPU"] : ["CPU", "GPU"];
+      for (const delegate of tries) {
+        try {
+          const options = {
+            baseOptions: { modelAssetPath: `${message.base}/models/${models[message.model] || models.full}`, delegate },
+            runningMode: "VIDEO", numPoses: message.maxPeople,
+            minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5
+          };
+          if (delegate === "GPU") options.canvas = new OffscreenCanvas(1, 1);   // (a worker has no page to draw on)
+          landmarker = await vision.PoseLandmarker.createFromOptions(files, options);
+          self.postMessage({ type: "ready", delegate });
+          return;
+        } catch (error) {
+          console.warn(`Pose tracker (background) could not use ${delegate}:`, error);
+        }
+      }
+      self.postMessage({ type: "failed", message: "the pose tracker could not start" });
+    } catch (error) {
+      self.postMessage({ type: "failed", message: String(error && error.message || error) });
+    }
+    return;
+  }
+  if (message.type === "frame") {
+    const picture = message.picture;
+    if (!landmarker) { picture.close(); return; }
+    const started = performance.now();
+    const time = Math.max(message.time, lastTime + 1);   // (MediaPipe needs the time to always go up)
+    lastTime = time;
+    let bodies = [];
+    try {
+      const result = landmarker.detectForVideo(picture, time);
+      bodies = result.landmarks.map((points) => points.map((p) => [p.x, p.y, p.z, p.visibility ?? 1]));
+    } catch (error) {
+      console.warn("Pose tracker (background):", error);
+      self.postMessage({ type: "problem", message: String(error && error.message || error) });
+    }
+    picture.close();
+    self.postMessage({ type: "bodies", bodies, time: message.time, ms: performance.now() - started });
+  }
+};
+```
+
+---
+
+## File: wild-fruit/shared/load-heartbeat-creatures.js
+
+```js
+// load-heartbeat-creatures.js — loads the Heartbeat Games' own creatures (the crow, the cat, the chameleon) from
+// their folder, ../games/lib/ (Wild Fruit lives inside the Heartbeat Games folder), into a page.
+//
+// Those files expect the 3D library as a global called THREE and put each creature on a global called HG
+// (HG.Crow, HG.Cat, HG.Chameleon), and some of them use THREE the moment they load. So this hands them the
+// library first, then loads them one after another:
+//   await loadHeartbeatCreatures(THREE);     then   const crow = new HG.Crow({ style: "none" });
+
+const HEARTBEAT_CREATURE_FILES = [
+  "creature-kit.js", "glow.js",
+  "crow-model.js", "crow.js",
+  "cat-model.js", "cat.js",
+  "chameleon-model.js", "chameleon.js"
+];
+
+function loadHeartbeatCreatures(THREE, folder = "../games/lib/") {
+  window.THREE = THREE;                   // (the Heartbeat Games load three.js as a global; these files expect that)
+  window.HG = window.HG || {};
+  if (loadHeartbeatCreatures.done) return loadHeartbeatCreatures.done;
+  loadHeartbeatCreatures.done = HEARTBEAT_CREATURE_FILES.reduce((previous, file) => previous.then(() =>
+    new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = folder + file;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("couldn't load " + folder + file));
+      document.head.appendChild(script);
+    })), Promise.resolve());
+  return loadHeartbeatCreatures.done;
+}
+```
+
+---
+
+## File: wild-fruit/style.css
+
+```css
+/* style.css — full-screen canvas plus the small text boxes on top of it. */
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: system-ui, sans-serif;
+  cursor: none; /* hide the mouse on the big screen */
+}
+
+#stage {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Big friendly message in the middle-top (scene names, "learning the room") */
+#message {
+  position: fixed;
+  top: 6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5em 1.2em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: clamp(18px, 3vw, 48px);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+#help {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.8;
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+#message.visible,
+#help.visible {
+  opacity: 1;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.2em;
+  padding: 0 0.35em;
+  border-radius: 4px;
+  background: #fff;
+  color: #000;
+  text-align: center;
+  font-family: inherit;
+}
+
+#footer {
+  position: fixed;
+  right: 12px;
+  bottom: 8px;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+}
+
+#footer a {
+  color: inherit;
+}
+
+/* 3D city page (city3d.html): the 3D view fills the screen, the setup overlay sits on top */
+#city canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+```
+
+---
+
+## File: wild-fruit/wild-fruit-lab.html
+
+```html
+<!doctype html>
+<!-- wild-fruit-lab.html — the Game Lab for "Wild Fruit" (wild-fruit.html): explore the meadow world and the
+     game's pieces. Look through the TV's camera, fly around, line up the fruit and turn them to stone, and
+     play with pretend people by clicking on the meadow. A tool for staff and designers. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Lab</title>
+  <link rel="stylesheet" href="depth/setup.css">
+  <link rel="stylesheet" href="fruit/game-lab.css">
+  <!-- three.js and its "orbit controls" add-on, from a CDN (the first visit needs the internet) -->
+  <script type="importmap">
+    { "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js"
+    } }
+  </script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Game Lab: Wild Fruit</h1>
+      <p>Explore the fruit meadow and its pieces. People become walking fruit; hold still and you turn into a rock.
+        Tables and chairs are rocks too. <a href="wild-fruit.html">Open the game</a>.</p>
+    </div>
+    <a class="logo" href="https://jumpboise.org/" target="_blank" rel="noopener">
+      <img src="images/JUMP_Logo_Alt_White.png" alt="JUMP: Jack's Urban Meeting Place">
+    </a>
+  </header>
+
+  <main>
+    <section class="controls">
+      <h2>Look</h2>
+      <div class="modes" role="group" aria-label="View">
+        <button data-mode="tv" class="on">TV view</button>
+        <button data-mode="fly">Fly around</button>
+        <button data-mode="lineup">Fruit line-up</button>
+      </div>
+      <p class="small" id="mode-help"></p>
+
+      <div id="lineup-controls" hidden>
+        <h2>Fruit</h2>
+        <label>Fruit → rock: <output data-for="rock">0</output>
+          <input id="rock" type="range" min="0" max="1" step="0.01" value="0">
+        </label>
+        <label><input id="walk" type="checkbox"> Walking</label>
+        <label><input id="wave" type="checkbox"> Both arms up (as if copying a person: singing, with music notes)</label>
+        <label><input id="one-up" type="checkbox"> One arm up (a squint and a toothy grin)</label>
+        <label><input id="arms-out" type="checkbox"> Arms out to the sides (crows land on the arms, one every few seconds, up to 12)</label>
+        <label><input id="arms-down" type="checkbox"> Arms down (as if copying a person: grumpy face)</label>
+        <label><input id="knee-up" type="checkbox"> Lift a knee (as if copying a person's legs)</label>
+        <p class="small">These poses apply to the people in the meadow too (switch back to TV view to watch the crows come).</p>
+        <button id="play-change" class="secondary">Watch the change (hold still, then move)</button>
+      </div>
+
+      <h2>People</h2>
+      <label class="radio"><input type="radio" name="people" value="click" checked> Click the meadow to walk a person there</label>
+      <label class="radio"><input type="radio" name="people" value="wander"> Pretend people wander about</label>
+      <label class="radio"><input type="radio" name="people" value="depth"> The depth camera (needs the helper running)</label>
+      <div class="row">
+        <button id="add-person">Add a person</button>
+        <button id="clear-people" class="secondary">Clear</button>
+        <button id="call-crow" class="secondary">Call a crow</button>
+        <button id="start-storm" class="secondary">Start a storm</button>
+      </div>
+      <label>New person's height: <output data-for="person-height">1.7</output> m
+        <input id="person-height" type="range" min="0.9" max="2" step="0.05" value="1.7">
+      </label>
+      <label><input id="add-table" type="checkbox" checked> Pretend tables (rocks)</label>
+      <ul id="people-list"></ul>
+
+      <h2>Meadow</h2>
+      <label>Wind: <output data-for="windStrength"></output>
+        <input data-setting="windStrength" type="range" min="0" max="2.5" step="0.05">
+      </label>
+      <label>Wind speed: <output data-for="windSpeed"></output>
+        <input data-setting="windSpeed" type="range" min="0.2" max="3" step="0.05">
+      </label>
+      <label>Grass blades shown: <output data-for="grass">100%</output>
+        <input id="grass" type="range" min="0.05" max="1" step="0.05" value="1">
+      </label>
+      <label>Sun around: <output data-for="sun">0°</output>
+        <input id="sun" type="range" min="-180" max="180" step="5" value="0">
+      </label>
+      <label>Hold still for (seconds): <output data-for="stillSeconds"></output>
+        <input data-setting="stillSeconds" type="range" min="1" max="10" step="0.5">
+      </label>
+      <dl id="readout"></dl>
+    </section>
+
+    <section class="view">
+      <div id="lab-view"></div>
+      <p class="small">Settings here are for trying things out; to keep them, change <code>fruit/fruit-settings.js</code>.</p>
+    </section>
+  </main>
+
+  <footer>
+    Free and open source under the <a href="../LICENSE">MIT License</a> ·
+    Built with Claude Code 2.1.347 (model: claude-opus-5-5) ·
+    Ideas from <a href="https://github.com/Noniv/abyssal-garden" target="_blank" rel="noopener">Abyssal Garden</a> (MIT) ·
+    Crow from JUMP's Heartbeat Games (art: <a href="../LICENSE-ART.txt">CC BY-SA 4.0</a>)
+  </footer>
+
+  <script src="draw-helpers.js"></script>
+  <script src="fruit/fruit-settings.js"></script>
+  <script src="city3d/floor-mapper.js"></script>
+  <script src="city3d/depth-people.js"></script>
+  <script src="fruit/fruit-shapes.js"></script>
+  <script src="fruit/fruit-skin.js"></script>
+  <script src="fruit/fruit-character.js"></script>
+  <script src="fruit/farm.js"></script>
+  <script src="fruit/landscape.js"></script>
+  <script src="fruit/weather.js"></script>
+  <script src="fruit/finish-pass.js"></script>
+  <script src="fruit/tv-view.js"></script>
+  <script src="pose/pose-finder.js"></script>
+  <script src="fruit/skeleton-arms.js"></script>
+  <script src="fruit/music-notes.js"></script>
+  <script src="fruit/fruit-world.js"></script>
+  <script src="shared/load-heartbeat-creatures.js"></script>
+  <script src="fruit/crows.js"></script>
+  <script src="fruit/pretend-players.js"></script>
+  <script type="module" src="fruit/game-lab.js"></script>
+</body>
+</html>
+```
+
+---
+
+## File: wild-fruit/wild-fruit.html
+
+```html
+<!doctype html>
+<!-- wild-fruit.html — "Wild Fruit", game 3 of the Heartbeat Games: people in front of the big screen become walking
+     fruit in a sunny meadow. Hold still and your fruit turns into a rock; the room's tables and chairs are rocks too.
+     At the studio, the Heartbeat Games menu opens it (button 3) and the launcher swaps in its depth helper
+     (wild-fruit/depth-bridge). By hand: start depth-bridge/start-depth-helper.bat, then open
+     http://localhost:8793/wild-fruit/wild-fruit.html. Without it, pretend people play (or add ?demo).
+     Explore the parts in wild-fruit-lab.html. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wild Fruit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fruit/fruit.css">
+</head>
+<body>
+  <div id="meadow"></div>
+  <canvas id="overlay"></canvas>
+  <a id="corner-logo" href="https://jumpboise.org/" target="_blank" rel="noopener">
+    <img src="images/JUMP_Logo_Alt_White.png" alt="JUMP: Jack's Urban Meeting Place">
+  </a>
+  <div id="message"></div>
+  <div id="help">
+    <strong>Wild Fruit</strong>
+    <div>Walk into the meadow to become a fruit. Hold still for 3 seconds… and you turn into a rock!</div>
+    <div><kbd>F</kbd> full screen &nbsp; <kbd>D</kbd> setup view (camera, skeletons) &nbsp; <kbd>R</kbd> a rain shower now &nbsp; <kbd>H</kbd> show this help</div>
+    <div>Explore the world and the fruit in the <a href="wild-fruit-lab.html">Game Lab</a>.</div>
+  </div>
+  <footer id="footer">
+    Free and open source under the <a href="../LICENSE">MIT License</a> ·
+    Built with Claude Code 2.1.347 (model: claude-opus-5-5) · Pose tracking: Google MediaPipe ·
+    Crow from JUMP's Heartbeat Games (art: <a href="../LICENSE-ART.txt">CC BY-SA 4.0</a>)
+  </footer>
+
+  <script src="draw-helpers.js"></script>
+  <script src="fruit/fruit-settings.js"></script>
+  <script src="city3d/floor-mapper.js"></script>
+  <script src="city3d/depth-people.js"></script>
+  <script src="fruit/fruit-shapes.js"></script>
+  <script src="fruit/fruit-skin.js"></script>
+  <script src="fruit/fruit-character.js"></script>
+  <script src="fruit/farm.js"></script>
+  <script src="fruit/landscape.js"></script>
+  <script src="fruit/weather.js"></script>
+  <script src="fruit/finish-pass.js"></script>
+  <script src="fruit/quality.js"></script>
+  <script src="../js/health-report.js"></script>   <!-- health log and quiet refresh, shared with the games -->
+  <script src="fruit/tv-view.js"></script>
+  <script src="pose/pose-finder.js"></script>
+  <script src="pose/pose-drawing.js"></script>
+  <script src="fruit/skeleton-arms.js"></script>
+  <script src="fruit/music-notes.js"></script>
+  <script src="fruit/fruit-world.js"></script>
+  <script src="shared/load-heartbeat-creatures.js"></script>
+  <script src="fruit/crows.js"></script>
+  <script src="fruit/pretend-players.js"></script>
+  <script src="fruit/fruit-main.js"></script>
+  <script src="fruit/heartbeat-door.js"></script>   <!-- BACK returns to the Heartbeat Games menu -->
+</body>
+</html>
 ```

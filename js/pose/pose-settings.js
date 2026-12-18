@@ -37,6 +37,8 @@ window.POSE_SETTINGS = {
   tiltSmoothing: 0.3,             // 0-1: lower = smoother but slower to react
   climbThreshold: 1.0,            // hand speed (shoulder widths per second) that counts as climbing
   climbSmoothing: 0.15,           // 0-1: lower = smoother
+  climbLeanGain: 2.5,             // climbing, steering: the hips-to-hands lean is multiplied by this (a sideways reach of a
+                                  // few degrees should steer; the games learn each player's "left" anyway)
   flapThreshold: 1.5,             // both hands moving up and down together this fast = a flap
 
   // ---- The pretend wrist sensor (what the games receive, as from a real Polar sensor) ----
@@ -46,7 +48,7 @@ window.POSE_SETTINGS = {
   idleNoise: 3,                   // a free player spot sends "a sensor lying on a table" (the games leave it out)
 
   // ---- The little camera picture in the corner ----
-  showDelay: true,                // (on while testing; set false for the public) true (or "&delay" in the page's address) = show how old the camera picture is when the
+  showDelay: false,               // (true while testing delay) true (or "&delay" in the page's address) = show how old the camera picture is when the
                                   // game uses it, and the game's frame time, on the little picture (for checking delay)
   previewWidth: 0.24,             // its width, as a share of the screen's width
   showCameraPicture: true,        // false = stick figures only, on a dark background (no picture of anyone shown)

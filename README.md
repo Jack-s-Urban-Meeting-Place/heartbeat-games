@@ -45,6 +45,7 @@ players who overlap or stand close apart, and to ignore people outside the play 
 |---|---|---|---|
 | 1 | **Fly Together** | 1 or 2 | Two birds leave the nest in search of a better life together! Arms out like wings; tilt to steer a bird down a winding canyon. Flying close together speeds you up. The canyon narrows and changes as you go: Alpine → High Desert → Box Canyon. Each round starts in a nest, where the game learns each player's arm pose, and ends with a "photo" of the two birds. |
 | 2 | **Climb Together** | 1 or 2 | Two chameleons escape captivity together! Hands up and climb on the spot to climb as a chameleon; lean the climb to steer. Push the front off your tank, then climb past books, potted plants, and through an open window to freedom. When a cat or a crow comes, **freeze**: a chameleon that holds still camouflages into the background. Climbing close together is faster. |
+| 3 | **Wild Fruit** | everyone | Everyone in front of the screen becomes a walking fruit (apple, pear, banana, grapes or carrot) in a sunny meadow, with hills, a little farm and snowy mountains far away. **Hold still and your fruit turns into a rock**; move and it pops out as a different fruit. Raise both arms to sing, one arm for a toothy grin, arms out and crows land on you. Now and then a little storm blows through, then a rainbow. The room's tables and chairs are rocks too. No rounds: play as long as you like, and press Back for the menu. Needs the depth camera (online it plays with pretend people). |
 
 ## What you need
 
@@ -85,7 +86,7 @@ At closing time press **Alt + F4**. This also switches the sensors back to their
 | X | Closing time, the same as Alt + F4 (staff) |
 | F9 | Demo mode: simulated sensors |
 
-**Online (keyboard mode):** the plain number keys are the buttons instead: 1 and 2 open the games, 0 is Start, 9 is Back.
+**Online (keyboard mode):** the plain number keys are the buttons instead: 1, 2 and 3 open the games, 0 is Start, 9 is Back.
 The players' keys stand in for the sensors (see [Play online](#play-online)); `index.html` opens the games this way.
 
 ## How it works
@@ -145,6 +146,7 @@ heartbeat-games.html    the page: layout, styling, and the list of scripts
 config.js               settings: sensor IDs, sample rate, round length
 js/                     sensor connection, the shell, and three.js
 games/                  one file per game; lib/ for shared parts; art/ for pictures; examples/ for templates
+wild-fruit/             game 3, Wild Fruit: its own page, Game Lab, depth helper (depth-bridge/) and a copy of three.js 0.170
 tools/                  the Game Lab (every 3D piece, to look at and mark up), troubleshooting pages (sensor tests), test scripts
 lab-notes/              notes left in the Game Lab (only its README is published)
 storyboards/            the storyboards each game was designed from
@@ -168,7 +170,8 @@ The project is set up so that any AI model can get up to speed quickly:
 
 ## Credits
 
-- [three.js](https://threejs.org), MIT licence (`js/vendor/three-LICENSE.txt`).
+- [three.js](https://threejs.org), MIT licence (`js/vendor/three-LICENSE.txt`; Wild Fruit uses version 0.170, kept in `wild-fruit/vendor/three/`).
+- Wild Fruit's grass and finishing touches borrow ideas from [Abyssal Garden](https://github.com/Noniv/abyssal-garden) by Maksymilian Dendura (MIT).
 - [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), SIL Open Font Licence, loaded from Google Fonts (falls back to a system font offline).
 - [UIA-v2](https://github.com/Descolada/UIA-v2) by Descolada, used by the launcher and downloaded separately (see its licence there).
 - [MediaPipe](https://ai.google.dev/edge/mediapipe) Pose Landmarker (Google), the body tracker in camera mode: `@mediapipe/tasks-vision` 0.10.14 and the
@@ -190,7 +193,7 @@ licences, one for code and one for everything else:
   including commercially, as long as you **give credit** to Heartbeat Games and **share what you make
   from them under the same terms**.
 
-Built with Claude Code 2.1.341 (model: Claude Opus 5.5).
+Built with Claude Code 2.1.347 (model: Claude Opus 5.5).
 
 The third-party parts keep their own licences: three.js (MIT, `js/vendor/three-LICENSE.txt`),
 Bricolage Grotesque (SIL Open Font Licence) and UIA-v2 (downloaded separately; see its own licence).

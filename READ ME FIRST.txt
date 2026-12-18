@@ -1,4 +1,4 @@
-HEARTBEAT GAMES  (version 2.35.4; the version also shows in the corner of the screen)
+HEARTBEAT GAMES  (version 2.36.4; the version also shows in the corner of the screen)
 =================================================================================
 
 FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
@@ -10,7 +10,14 @@ FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
      Player 1 on the left, Player 2 on the right. Tilt to steer.
   If the screen says "Waiting for the depth camera", check its cable, then press
   Ctrl + Alt + Shift + R.
+  WILD FRUIT (button 3): everyone just walks into the meadow and becomes a fruit; hold still to turn into a rock.
+  It takes about 15-25 seconds to open (the depth camera switches over, and it tests how smoothly this computer
+  can draw the meadow: "Getting the meadow ready…"). Press BACK to return to the menu
+  (about 15 seconds again).
   At closing time: press Alt + F4.
+  Left on all session: every 2 hours the games reload themselves the next time nobody is playing (a few seconds).
+  If they get jittery: health-log.txt in this folder has a line a minute (smoothness, memory, and how fast the
+  computer is running); send it to whoever looks after the games.
 
 FOR THE VOLUNTEER (with the wrist sensors: config.js says controls: "sensors")
   1. Turn on the laptop.
@@ -19,6 +26,16 @@ FOR THE VOLUNTEER (with the wrist sensors: config.js says controls: "sensors")
   4. Wait until the screen says "All set!" (about two minutes). Meanwhile the games
      get themselves ready in the background, so they play smoothly from the start.
   At closing time: press Alt + F4, then switch both sensors off.
+
+UPDATING THE STUDIO COMPUTER (from a HeartbeatGames-studio zip)
+  1. If the games are open, press Alt + F4 to close them.
+  2. Right-click the zip > Extract All... > Extract. (Don't open the games from inside the zip.)
+  3. Open the extracted folder: inside is a HeartbeatGames folder. Copy everything INSIDE it into
+     C:\HeartbeatGames, and choose "Replace the files in the destination". Your own files there
+     (UIA.ahk, the Chrome settings, the logs) are kept.
+  4. Check the depth camera is plugged in, then double-click "Start Heartbeat Games" as usual.
+     The version in the corner of the screen should match the zip's name.
+  (Only if the shortcut is missing, or the folder is somewhere new: double-click setup.bat once.)
 
 INSTALLING ON A NEW LAPTOP (once)
   1. Install Google Chrome, and AutoHotkey v2 from https://www.autohotkey.com
@@ -47,7 +64,9 @@ WHAT'S IN THE FOLDER
   games\                  one file per game (the game contract is at the top of app.js)
                             fly-together.js (button 1: one or two players),
                             climb-together.js (button 2: one or two players),
-                            (the menu shows just these two)
+                            wild-fruit.js (button 3: opens Wild Fruit, in the wild-fruit folder)
+  wild-fruit\             game 3, Wild Fruit: wild-fruit.html (the game), wild-fruit-lab.html (its Game Lab),
+                            depth-bridge\ (its own depth camera helper; the launcher swaps it in), vendor\ (three.js)
   streamdeck\             pictures for the Stream Deck keys, and how to put them on
   games\lib\flight.js     gameplay shared by the flying games: the valley, wings and nest start
   games\lib\flight3d.js   the 3D world for the flying games: terrain, trees, sky, birds, nest
@@ -73,8 +92,9 @@ WHAT'S IN THE FOLDER
   heartbeat-log.txt       the launcher's log (created when it runs)
 
 CONTROLLER BUTTONS (Stream Deck sends Ctrl + Alt + Shift + key)
-  1, 2         open a game        S  start        B  back (twice during a round)
-  With the camera, the number keys work too: 1, 2 open a game, 0 starts, 9 goes back.
+  1, 2, 3      open a game        S  start        B  back (twice during a round)
+  With the camera, the number keys work too: 1, 2, 3 open a game, 0 starts, 9 goes back.
+  (Key 3 on the Stream Deck needs setting up once: see streamdeck\README.txt.)
 
 STAFF SHORTCUTS
   Ctrl + Alt + Shift + R   camera: restart the depth camera helper; sensors: connect a sensor that never connected

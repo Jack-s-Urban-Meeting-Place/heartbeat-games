@@ -1,0 +1,264 @@
+# Wild Fruit: notes for AI assistants (and people)
+
+Game 3 of the Heartbeat Games. **This folder (`HeartbeatGames/wild-fruit/`) is Wild Fruit's main copy** since 2026-12-18: the
+designer keeps all game work in one place. Wild Fruit was made in JUMP's Detection Games project (`Desktop/Detection Games`,
+`fruit-field.html`), and these notes were brought over from that project's AGENTS.md; the copy there is older and no longer
+updated. How Wild Fruit fits into the Heartbeat Games (the menu tile, the helper swap, the launcher) is in the main
+[AGENTS.md](../AGENTS.md), section "Wild Fruit".
+
+In this copy the files are named `wild-fruit.html` (was `fruit-field.html`) and `wild-fruit-lab.html` (was `Game-Lab.html`);
+three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Games' own `../js/vendor/mediapipe`, and the crow is
+`../games/lib/crow.js`. Wild Fruit's depth helper is `depth-bridge/` (ports 8792/8793), run with the Heartbeat Games' Python
+(`../tools/depth-bridge/python`).
+
+## Files
+
+| File | What it does |
+|---|---|
+| `city3d/floor-mapper.js` | Loads the saved floor calibration (or a typical default) and maps picture spots onto the floor, plus person height. |
+| `wild-fruit.html` | **Wild Fruit** (was "Low Hanging Fruit"), the fruit meadow game: people become walking fruit in a sunny meadow; hold still 3 s and you turn into a rock; tables and chairs are rocks. Depth camera (or pretend people, `?demo`). |
+| `wild-fruit-lab.html` | The Game Lab for the fruit meadow: TV view, fly around, fruit line-up with a fruit → rock slider, people moved by clicking / wandering / depth camera, meadow sliders. Uses an import map for three.js + OrbitControls. |
+| `fruit/fruit-settings.js` | Every setting for the fruit meadow (camera, fruit, rock timing, grass, hills, mountains, sky, screen). |
+| `fruit/fruit-shapes.js` | Fruit and rock shapes made in code: every body is the same sphere pushed into shape, so a fruit can morph into a rock (morph targets for position, normal and colour). |
+| `fruit/fruit-skin.js` | Realistic fruit skins painted in the shader from each spot's place on the fruit: apple streaks, pale dots, calyx star, waxy clearcoat; pear speckles and russet; banana sugar spots; grape bloom and sheen; carrot rings and root-hair dots; fine bumps; fades into grainy rock as the fruit turns to stone (`setFruitRock`). |
+| `fruit/fruit-character.js` | One fruit character: morphing body, face (eyes, blink, smile), stem/leaf/carrot top, stick arms and legs with drawn-style hands and feet, walking, turning to stone. |
+| `fruit/fruit-world.js` | The game's rules: a random fruit per person, following them, stillness → rock → back to fruit, rocks for tables and chairs (`things` from the depth helper). |
+| `fruit/landscape.js` | The meadow: shader-bent swaying grass (70,000 blades, one draw, parted by fruit), patchy ground, rolling hills, snowy mountains, sky with sun glow, clouds, flowers, pollen. |
+| `fruit/weather.js` | Now and then a little storm: dark clouds roll in, the light dims and the wind picks up, it rains for a few seconds (streaks, splashes, a soft flash), then it clears and a rainbow comes out. Made and updated by the landscape. |
+| `fruit/farm.js` | A little farm far off on the hills: red barn, silo, farmhouse, trees, a patchwork of fields (wheat, ploughed, green rows) and a red tractor driving round the wheat field. Far scenery layer. |
+| `fruit/finish-pass.js` | The final photo-filter pass: ACES tone curve, gentle S-curve, slight desaturation, warmth, vignette, dither. |
+| `fruit/tv-view.js` | The TV view's two cameras: near (exactly the real camera, for the meadow and fruit) and far (looking at the horizon, for hills, mountains and sky). |
+| `fruit/skeleton-arms.js` | Fruit arms copy people's arms: Chrome opens the Astra's colour camera (chosen by name), MediaPipe finds skeletons, each is matched to a depth person by voting on the helper's label map under its torso, and the upper-arm and forearm angles (mirrored, on screen) go to that person's fruit. |
+| `fruit/crows.js` | When and where crows come: now and then one (sometimes two) glides in and lands on the grass or a rock, pecks, hops, turns, caws; flies off away from anyone within `crowScareDistance` or when its rock turns back into a fruit. The crow itself is the Heartbeat Games' `HG.Crow`. |
+| `shared/load-heartbeat-creatures.js` | Loads the Heartbeat Games' own creatures (crow, cat, chameleon) from `../games/lib/` into the page, after three.js (they expect a global `THREE` and put themselves on `HG`). |
+| `fruit/music-notes.js` | Music notes (♪ ♫ ♬ pictures as sprites) floating up out of singing fruit's mouths; their own small scene, drawn on top of everything (`FinishPass.drawOnTop`). |
+| `fruit/pretend-players.js` | Made-up wandering people (and two tables) for trying the meadow without the depth camera. |
+| `fruit/fruit-main.js`, `fruit/game-lab.js` | The game's and the Game Lab's main loops. |
+| `city3d/depth-people.js` | People from the Orbbec Astra 2 depth helper: measured floor spots and heights, the real floor's tilt and camera height, the setup view's "who's where" map. |
+| `fruit/quality.js` | (since Heartbeat Games 2.36.2) Tests the quality levels when the game opens and keeps the best that keeps up; steps down while playing if frames come late. |
+| `pose/pose-worker.js` | (since 2.36.2) The skeleton tracker in a background worker, so drawing never waits for it; `PoseFinderWorker` in `pose/pose-finder.js`, with a watchdog (2.36.4). |
+| `fruit/heartbeat-door.js` | BACK to the Heartbeat Games menu (and the helper swap). |
+| `depth-bridge/` | Wild Fruit's own depth helper (a 10 m play zone, the room's furniture as `things`). |
+
+## Since moving to the studio (Heartbeat Games 2.36.x)
+
+- **2.36.2, smoothness on the studio computer** (HP Z2 Mini G5, i7-10700, built-in Intel graphics): the skeleton tracker runs in
+  a background worker on the processor (`trackerInBackground`, `trackerOn`), drawing never waits for it (it held up a frame by
+  ~31-34 ms each camera picture before); shadows drawn once per frame, the far scenery only in its strip (finish-pass.js); quality
+  levels tested at the start (`qualityLevels`, `autoQuality`, `fruit/quality.js`; "Getting the meadow ready…").
+- **2.36.3, left on all session:** a health line a minute in `../health-log.txt` (`../js/health-report.js`) and a quiet reload
+  after `refreshAfterHours` (2) the next time the meadow is empty for a minute.
+- **2.36.4, it stopped making fruit after a few hours:** a tracker watchdog (no answer within 4 s or a crash → a fresh tracker), a
+  camera watchdog (picture frozen 5 s or the camera stopped → reopen it), and while either is down everyone may become fruit
+  (`skeletons.healthy`), instead of people turning into table-rocks.
+- Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.4.
+
+## How Wild Fruit works (from the Detection Games notes)
+
+**Since 0.17.0 (2026-12-17) Wild Fruit is "done for now" and plays at the studio as game 3 of the Heartbeat Games.**
+This folder is its main copy (since 2026-12-18). Compared with the Detection Games copy it was made in: the files are
+`wild-fruit.html` / `wild-fruit-lab.html`, three.js 0.170 is kept in `vendor/three/` (no internet), the crow comes from
+`../games/lib/` and MediaPipe from `../js/vendor/mediapipe/`, `fruit/heartbeat-door.js` takes BACK to the menu, and its depth
+helper serves the Heartbeat Games folder and falls back to the Heartbeat Games' saved camera calibration.
+
+Built from the designer's whiteboard drawings, now in `../storyboards/wild-fruit/` (2026-12-16). The camera sits on top of the TV, 79-80"
+up, pointing down a little; people of all heights walk in front of it.
+- **People → fruit.** Each person the depth camera finds (`city3d/depth-people.js`, shared with the city) becomes a
+  random fruit (apple, pear, banana, grapes, carrot; not one already playing if possible), as tall as they are × 0.95
+  (0.8-2.0 m). It follows them, its legs swing with their speed (below 0.15 m/s counts as standing), it turns a little
+  towards where it walks, blinks, and pops in with a bounce.
+- **Hold still = rock.** After `stillSeconds` (3) within `stillTolerance` (more allowed far away), the fruit hardens
+  over `rockSeconds` (5): limbs and face tuck away, the body sinks and morphs into a faceted grey rock; moving again
+  brings it back in `wakeSeconds` (0.8). Checked by driving the rules from the console: still at 3 s, rock by 8 s,
+  fruit again within a second of walking. A rock whose person has gone stays 15 s.
+- **Morphing.** Every fruit body and rock is the same 64×44 sphere pushed into shape by a function
+  (`FRUIT_SHAPES`, `makeRockShape`: a ball cut by random flat planes, flat on the bottom), so three.js morph targets
+  slide each point (and its colour and normal) from fruit to rock. Halfway is the lumpy "fruit-rock" of the drawing.
+- **Arms from skeletons** (`armsFromSkeletons`, since 0.10.3). Same split as the Heartbeat Games: Chrome reads the
+  colour camera (by name: `preferCamera` /orbbec|astra/, never `avoidCamera` depth/IR), the helper only depth. Each
+  skeleton votes on the label map (shoulders, hips, chest, belly) for its depth person; the arm on the left of the
+  (mirrored) screen drives the fruit's screen-left arm. Fruit arms have elbows now: angles in the screen plane
+  (0 = hanging down, + = towards screen-right), eased in and blended back to the fruit's own idle swing over ~0.5 s when
+  the skeleton is lost. Checked with a made-up skeleton (left arm out → -90°, right arm down → 0°) and the Lab's
+  "Wave arms" test; not yet with a real person (the browser pane blocks cameras: try it in Chrome, which asks to allow
+  the camera the first time). The tracker starts in the background; without it the game runs as before.
+- **Only people with a skeleton become fruit** (`requireSkeleton`, since 0.11.0): a new fruit is made only for a depth
+  person a matched skeleton is on (tables and chairs never have one); an existing fruit keeps following its depth
+  person even if the skeleton drops out. Without skeleton tracking (camera not allowed, or turned off), every depth
+  person becomes a fruit as before. Far people: the "lite" pose model may miss people beyond ~6 m; "full" reaches further.
+- **Faces follow the arms** (since 0.11.0): each eye has an upper eyelid (a half-dome in the fruit's skin colour,
+  darker) that rolls down: arms up = lids rolled back, big smile; arms down = half-closed lids tilted in (a cross
+  squint) and a frown (the mouth arc flips). Without a skeleton the face is calm in between. Blinks use the lids.
+  Lab: "Arms up" / "Arms down" checkboxes in the fruit line-up.
+- **Crows** (`crows.js`, since 0.11.0; the Heartbeat Games' crow since 0.11.1): every `crowEverySeconds` (15-40 s), up
+  to `maxCrows` (3); land on table rocks or people-rocks half the time. The bird is `HG.Crow` (../games/lib/crow.js,
+  `style: "none"` = all black, faces -z, wingspan 1 unit × `crowWingspan` 1.3 m); crows.js only steers it: `controls.mode`
+  fly → land → perch, `flap`, `bank`, `peck`, `caw()`, and `footHeight()` to stand it on the ground or a rock. The grass
+  parts around landed crows. Lab: "Call a crow". Checked: loads on three 0.170 (made for r158) with no errors; lands
+  with its feet on the ground (0.5 cm) or on a rock, folds its wings; flies off when someone comes near.
+- **Tables become rocks even when the helper never learns them** (since 0.11.2): on the real camera a table kept being
+  re-found as a "person" (new ids, never learned as furniture), so with skeletons it showed as nothing. Now any shape
+  with no skeleton that stays within 0.3 m for `blobToRockSeconds` (4 s) becomes a rock (`updateStillShapes`), the
+  helper sends each shape's floor `width` and `deep` (5th-95th percentile across / along), learned things are centred
+  on their median and send `deep` too, and pieces whose footprints touch (within 0.25 m) are merged into one rock
+  (`mergeThings`) sized to the joined footprint. Checked by driving the rules: two table pieces → one 1.5 × 0.75 m rock
+  after 4 s, a person with a skeleton → a fruit.
+- **Limbs always attached** (since 0.11.2): shoulders and hips are found on the body's own surface (outermost point at
+  that height near the middle, 10 % inside the skin; hips where the body is at least 5 cm wide, legs no wider than
+  55 % of it), placed every frame from the body's current position and scale (bob, breathing, morph), and legs stretch
+  so the feet stay on the ground.
+- **More realistic fruit** (since 0.11.2): `fruit-skin.js` (MeshPhysicalMaterial per fruit), bodies 96×64 points.
+  Eyes sit on the skin's most forward point across the eye and a little below it (the camera looks down), so bulging
+  skin never covers them; the pear's eyes are lower, on its fuller part. The calm face (no skeleton) is more open.
+- **Eyelids rebuilt** (since 0.11.3): the whole eye (eyeball, pupil and highlight as caps lying on the eyeball, lid as a
+  slightly bigger half-shell) is in one group flattened together (`flat`, z 0.55); the lid rolls inside it (tilt group
+  for the cross look, then the roll), so it always wraps the eyeball and never cuts through it (before, the lid was
+  flattened then rolled, so it bulged through the eye). Lab: Arms up / Arms down.
+- **Nothing floating** (since 0.11.3): stems, leaves and carrot tops sit on the fruit's real top (the top of the middle,
+  so the apple's stem rises out of its dip); the banana's stalk sits on its top end, pointing along the curve.
+- **Legs from skeletons** (since 0.11.3): legs have knees (thigh + shin); MediaPipe hips, knees and ankles give 3D
+  directions (x screen-right, y up, z towards the camera from the tracker's depth guess × `legDepthTrust` 0.6), turned
+  into quaternions from "hanging down". Copied legs aren't stretched to the ground (a lifted foot stays up); walking
+  swing otherwise. Leg movement counts as moving (no turning to stone). Lab: "Lift a knee".
+- **Troubleshooting tables** (since 0.11.3): setup view (D) outlines on the meadow: orange = a shape with no skeleton,
+  "still x s of 4"; green = a rock with its size; plus a list of every shape the helper sends (distance, height,
+  footprint) and what it became. The helper now sends up to `MAX_PEOPLE` 10 shapes (4 left tables further back unsent
+  in a busy room); a still shape may wander `stillShapeTolerance` 0.5 m from where it was first seen, and is kept 3 s
+  through blinks.
+- **Crows roam and visit** (since 0.11.3): on the grass a crow sometimes explores: a row of hops (0.25 m, 0.32 s each) to
+  a spot 0.6-2 m away in view and away from people, then pecks. Someone who has been a rock for `crowVisitAfterSeconds`
+  (5 s) gets a crow on their rock: a crow on the grass within 5 m flutters up (1.3 s), otherwise one flies in; it flies
+  off when they move. Checked by running the crows with a pretend rock-person: flew in, perched, flew off when they moved.
+- **Gestures** (since 0.12.0; with skeleton tracking, recognised in `FruitCharacter.update` from the copied arm
+  angles, held 0.35 s): **both arms out** to the sides (`armsOut`) → after `crowOnArmAfterSeconds` (1.2 s) a crow lands on
+  one hand (smaller: `crowArmWingspan` 0.7 m; follows the hand each frame via `handPosition`; flies off when the arms
+  drop, the person leaves, or someone else comes near); **one arm up, one down** (`oneUp`) → squinting lids and a big
+  toothy grin (dark open mouth, row of teeth); **both arms straight up** (`bothUp`) → singing: eyes closed, a pulsing
+  "O" mouth, music notes every `noteEverySeconds` (0.4 s) for `noteSeconds` (2.6 s). Holding any gesture never turns
+  you to stone. Lab line-up: Both arms up / One arm up / Arms out / Arms down. Checked: all five fruit recognise each
+  pose; a crow landed exactly on an apple's outstretched hand (feet 0.000 m from it).
+- **A flock on your arms** (since 0.13.0): keep your arms out and another crow lands every `crowFlockEverySeconds`
+  (2.5 s, ±30%) up to `maxCrowsOnArms` (12), filling `CROW_PERCHES` in `crows.js` in order: hands, forearms, top of the
+  head, upper arms, near the shoulders, then a second head spot. Hands and head get `crowArmWingspan` (0.7 m) crows, the
+  ones along the arms `crowFlockWingspan` (0.5 m). Each follows its spot via `FruitCharacter.perchPosition(spot)`. Arm
+  crows don't count towards `maxCrows`. Drop your arms for 0.3 s and the whole flock takes off, each up to 0.5 s apart.
+  The Lab's test poses now apply to meadow people too, so "Arms out" shows the flock. Checked: 12 crows on each of two
+  fruit, every crow's feet within 2 mm of its spot; all 24 flew off when the arms came down.
+- **Eyes watch things** (`lookAround`, since 0.13.0): each fruit picks another fruit or a crow (`FruitWorld.lookTarget`)
+  and its pupils follow it (`FruitCharacter.moveEyes`; yaw up to ±0.75 rad, pitch −0.45…0.5) until it leaves: a fruit
+  shrinks away or turns to stone, or a crow flies out of the picture. With nothing to watch, idle glances every 1-4 s.
+  The pupils roll over the eyeball inside the flattened eye group, so they never leave the eye or poke through the lid.
+- **A rock wakes up as a different fruit** (`newFruitFromRock`, since 0.13.0): once fully stone, `FruitWorld.swapFruit`
+  swaps in a new `FruitCharacter` of another kind built with the old one's `rockSeed`. The rock shape only depends on
+  that seed, and every fruit's rock is now the same size (`ROCK_SIZE` 0.41), so the swap can't be seen. Crows on the rock
+  stay. Checked: grapes → apple, banana → grapes.
+- **Crows scatter** (since 0.14.0): crows on someone's arms or head also leave when that person walks faster than
+  `crowScareSpeed` (0.35 m/s), and no new ones come while they walk. Off a body, each crow bursts away in its own random
+  direction (any way round, 1.5-4 m/s out, 1.2-3.4 m/s up) instead of away from the nearest person (who was the person
+  it sat on). Checked: 11 crows went off in 11 different directions when the Lab person walked away.
+- **Eyes switch targets** (`lookEverySeconds` [2, 5], since 0.14.0): a fruit watches one thing for 2-5 s, then picks
+  something else (not the same thing again, if there's a choice), with a short idle gaze in between.
+- **Far camera never looks further down than the near one** (since 0.15.1, `TvView.place`): with a fairly level real
+  camera (measured about 15° down on 2026-12-16) the near camera already shows its own horizon at about 27% from the
+  top. Aiming the far camera lower, to keep its horizon at `horizonFromTop`, made the far ground rise like a wall behind
+  the meadow, so then the far camera copies the near one's direction and the scenery continues the meadow's floor.
+  With the 34° mount in the settings the two-camera stage set works as before.
+- **Flowers** (since 0.16.0, `addFlowers`, `flowerCount`, `flowerSize`): one instanced mesh of daisy-like flowers
+  (a thin stem, five oval petals round a yellow middle, the head tilted towards the screen), joined by hand from
+  simple shapes. Petals take each flower's instance colour; the attribute `aPetal` keeps the stem and middle their own
+  colours. `onBeforeCompile` adds the grass's wind sums to MeshStandardMaterial, sharing the grass's very uniform
+  objects (`uTime`, `uWind`, `uWindSpeed`, `uPushers`), so flowers sway and part exactly like the grass. Instances
+  must not be turned (the wind is added in the flower's own directions).
+- **Singing rock** (since 0.16.0, `singingRock`, `rockNoteSize`): singing (both arms up) no longer keeps you awake,
+  so a singer who holds still turns to stone. Once `rock > 0.8` with the gesture still held, `FruitCharacter.rockFace`
+  (two beady eyes with glints and an "O" mouth, placed on the front of the rock shape's own points, 86% of the way
+  up so the grass doesn't hide them) pops out; `mouthPosition()` then gives the rock's mouth, and fruit-world.js
+  sings half-size notes. No fruit swap while singing, so it comes back out as the same fruit when the arms drop. In
+  the Lab use "Arms down" (not just unticking) to wake it, as unticking just stops copying arms.
+- **Weather** (`weather.js`, settings `weather` … `rainbowHeight`, since 0.15.0): steps sunny → clouding (20 s) →
+  raining (12 s) → clearing (14 s) → rainbow (25 s) → sunny. `stormEverySeconds` (120 since 0.16.0) counts from one
+  storm's start to the next, so the sunny wait is that minus the ~71 s a storm takes (at least 10 s). Three
+  values glide towards what each step wants: `gloom` (lerps sky top/horizon, fog, background, sun ×0.25, sky light,
+  white clouds, grass `uLight`/`uGlowShow`, the sky shader's `uSunShow`), `rain` (instanced streak quads around the
+  camera on the scenery layer, so both TV cameras see them; splash rings as points on the meadow layer; fewer drops
+  when light) and `rainbow`. `windBoost` (up to `stormWind`) multiplies the landscape's wind for grass, pollen and
+  clouds. A storm-cloud bank (one group) slides from x = -1100 to 0 to +1100. **The TV's sky strip is only ~8° above
+  the horizon, and the farm's hill fills much of it,** so storm clouds sit 300-640 m away at 4-7° up, and the rainbow
+  (a RingGeometry half ring with a spectrum shader, plus a faint reversed second bow) is placed 150 m away, in front
+  of the farm's hill, sized as if 480 m away and scaled down; its ends tuck behind the nearer hills. It is on
+  `LAYER_FAR_ONLY` (3), which the TV's near camera leaves out. Drawing it over everything (no depth test) was tried:
+  the far band is mostly painted ground, so it spilled into the "meadow". Start one: the Lab's **Start a storm**
+  button, **R** in the game, or `landscape.weather.startStorm()`.
+- **The farm** (`farm.js`, `farm`, `farmAt`, `tractorSpeed`, since 0.14.0): `findSpot` picks a place 200-320 m away
+  where the whole farm is in view and least hidden by nearer hills. The farm then sets `landscape.farmLand`, and
+  `Landscape.hillHeight` blends that patch into an even slope rising away from the camera (grade 0.22), high enough
+  (`clearOfHills`) to be seen over the hills in front. Without the tilt the fields were a thin line at the horizon.
+  Fields are draped on the ground's own 5 m grid points (so they lie exactly on it) with polygonOffset. Buildings sink
+  to the lowest ground under their corners, with walls carrying on below ground. The tractor follows a rounded
+  rectangle inside the wheat field at 2.5 m/s (about 90 s a lap), turning and tipping with the slope, wheels turning.
+  Built 1.4x real size so it shows. Farm is made before the ground, because the ground depends on its slope.
+- **Colour variety** (`colourVariety`, since 0.13.0): each fruit's colours get a small random hue, saturation and
+  lightness nudge (`fruitVariety` in `fruit-shapes.js`; the eyelids match). Kept small: at a hue of ±0.025, apples
+  ranged from pink to orange.
+- **Legs no longer copy the skeleton** (`legsFromSkeletons: false`, since 0.12.0): tried, but the copied legs dragged
+  behind the fruit and looked bad. They keep their knees and walk on their own.
+- **The banana was inside out** (fixed 0.12.0): bending it mirrored its surface, so its back was see-through (limbs and
+  eyes showed through). Now the cross-section goes out at right angles the other way round; every body checked: all
+  triangles face outward (the banana's inner curve counts as "inward" by the simple test, correctly). Eyes, mouth,
+  shoulders and hips are placed from the body's slice at their height (`slice`), not the overall middle, so they sit on
+  the curved banana.
+- **Steadier table rocks** (since 0.12.0): a rock ignores small changes (0.2 m in place, 0.15 m in size) and eases
+  slowly (2 % a frame) towards big ones; it stays `rockKeepSeconds` (8 s) after its table stops being seen; matched
+  within 1 m.
+- **Tables and chairs → rocks.** The depth helper now also sends `things`: pieces of what it has learned as furniture
+  inside the play zone (every `THINGS_EVERY` s; floor spot, width, top). `FruitWorld` grows a rock for each, matched by
+  position, and shrinks it away 3 s after it's gone.
+- **The view: two cameras, like a stage set** (`tv-view.js`, since 0.10.2). The camera stays tilted ~34° down so it
+  catches small children near the TV (the designer's call), which leaves no horizon in its picture. So the near meadow,
+  fruit and rocks are drawn through a camera exactly where the real one is (+`nearLiftDegrees` 4°: the screen's bottom
+  edge is ~1.5 m out), and the sky, hills, mountains and clouds through a second camera at the same spot looking out
+  (horizon `horizonFromTop` 0.17 from the top). `FinishPass.renderTv` shows the far picture in the top `skyBand` (0.27)
+  of the screen, blended over `skyBlend` (0.12), and always shows fruit and rocks on top using a small white-on-black
+  mask picture (layer `LAYER_ACTORS`; mask material has `vertexColors` so the morphing fruit compile). Layers:
+  0 scenery, 1 actors, 2 near meadow (grass, flowers, pollen, fruit ground shadows). Lights and the sun's shadow camera
+  see all layers.
+- **The meadow** (ideas from Abyssal Garden, below): grass blades only where the TV camera looks (a wedge out to
+  `grassReach` 16 m, shrinking to nothing at the edge so there's no line); hills from `hillsFrom` 45 m; a jagged ring
+  of mountains at `mountainsAt` 650 m, `mountainHeight` 115 m, snow above `snowLine`; fog/haze 40-1400 m in the sky's
+  horizon colour, so the layers blend; clouds without fog; 700 flowers; 160 pollen glints.
+- **Ideas borrowed from "Abyssal Garden"** (Maksymilian Dendura, MIT, https://github.com/Noniv/abyssal-garden; raw
+  WebGPU, so rewritten for three.js, no code copied): instanced grass bent and swayed in the vertex shader with
+  per-blade random numbers; sway as layered waves keyed to position (gusts); root-to-tip colour and backlit glow; haze
+  that ties far layers into the horizon; GPU-moved particles with a minimum size; a final grade pass with dither.
+  Not done yet from their list: bloom, adaptive quality (lower resolution when slow), a rock detail texture.
+- **Testing:** `wild-fruit.html?demo` (pretend people in the page), the helper's `--pretend` (two people, one stops
+  9 s of every 20, plus a table and a chair), and the Game Lab. `window.fruitField` / `window.gameLab` for console
+  checks. Not yet tried with real people on the Astra (it was unplugged on 2026-12-16).
+- **The depth helper no longer quits without a camera:** Orbbec's SDK ends the program (exit 127, no message) if a
+  Pipeline starts with no camera plugged in, so `astra.camera_connected()` asks first and the helper keeps waiting.
+  (The Heartbeat Games' copy has the same problem.)
+
+
+## History (from the Detection Games project, where it was made)
+
+Newer changes are in the main [AGENTS.md](../AGENTS.md) History (Heartbeat Games 2.36.0 onward).
+
+| Version | Date | What changed |
+|---|---|---|
+| 0.10.0 | 2026-12-16 | **Low Hanging Fruit**: the fruit meadow game (`wild-fruit.html`) and its Game Lab (`wild-fruit-lab.html`), from the designer's whiteboard concepts. Code-made 3D fruit (apple, pear, banana, grapes, carrot) with stick limbs and faces that morph into rocks when their person holds still; tables and chairs as rocks (the helper now sends `things`); shader grass, hills, snowy mountains, clouds, pollen and a grade pass, with ideas from Abyssal Garden (MIT). Depth helper: waits instead of quitting when no camera is plugged in. Tested with pretend people; not yet on the Astra. |
+| 0.10.1 | 2026-12-16 | First check on the real Astra (camera 2.02-2.03 m up, **34° down**, 30 fps): the helper picked the camera up by itself after waiting. Furniture was never learned while the game page confirmed "walkers" (flickering table pieces looked like people who walked), so the fruit game sets `confirmWalkers: false` (anyone still ~20 s becomes furniture, and their rock hands over to a furniture rock in place). Things narrower than `minRockWidth` 0.25 m are left out; rocks capped at `maxRockHeight` 1.3 m; a new id where a player just vanished keeps that player's fruit. With 34° tilt the view lifts ~19° for the horizon, so the screen's bottom edge is ~3.4 m out (the camera itself sees from ~1.3 m). |
+| 0.10.2 | 2026-12-16 | The camera stays at ~34° down (to catch kids), so the TV view became two cameras: the meadow and fruit seen exactly as the real camera sees them (bottom edge ~1.5 m out), the far scenery from a second camera looking at the horizon in the top band, blended, fruit and rocks always on top. Starting tilt 34°. Furniture rocks are never much taller than wide (no standing stones). Checked on the real Astra. |
+| 0.10.3 | 2026-12-16 | Fruit arms copy people's arms: skeleton tracking on the Astra's colour camera matched to depth people (`skeleton-arms.js`); fruit arms got elbows; Lab line-up "Wave arms" test. Checked with a made-up skeleton; not yet with a real person. |
+| 0.10.4 | 2026-12-16 | The designer saw the arms not moving. Likely cause: standing in one spot to test arms counted as holding still (fruit → rock, and after ~20 s the helper learned them as furniture, so the skeleton had no person). Now moving an arm more than `armsStillDegrees` (25°) counts as moving, and people with a matched skeleton are confirmed to the helper (`DepthPeople.confirm`), so they're never learned as furniture (tables have no skeleton). New setup view in the game (key D): camera picture with skeletons (green = matched), the depth people, and status lines. Camera opening no longer asks for a blank device id (OverconstrainedError when names aren't known yet). |
+| 0.11.0 | 2026-12-16 | Arms work on the real camera (the designer). Fewer false people: new fruit only for depth people with a skeleton (`requireSkeleton`). Fruit faces follow the arms: modelled eyelids squint and the mouth frowns with arms down, eyes open wide and smile with arms up. Crows land on the grass and rocks now and then and fly off when someone comes near (`crows.js`). Lab: arms up/down tests, Call a crow. |
+| 0.11.1 | 2026-12-16 | **Reuse, don't rebuild** (the designer): the Heartbeat Games' creatures (crow, cat, chameleon, Blender skins) are now shared through `shared/heartbeat-games/` (`tools/sync-heartbeat-assets.py`, `shared/load-heartbeat-creatures.js`); the meadow's crows are the Heartbeat Games' crow instead of a hand-built one. CC BY-SA credit for the crow art in the footers. New ground rule: check other JUMP projects for assets first. |
+| 0.11.2 | 2026-12-16 | Tables as rocks even if the helper never learns them (still no-skeleton shapes → rocks after 4 s, footprint from new `width`/`deep`, pieces merged). Arms and legs always attached (placed on the body surface every frame; legs reach the ground). More realistic fruit skins (`fruit-skin.js`) and eyes that bulging skin can't cover. |
+| 0.11.3 | 2026-12-16 | Eyelids rebuilt to wrap the eyes; stems and the banana's stalk on the real surface; leg tracking with knees (3D directions from the skeleton); table troubleshooting in the setup view (outlines and a shape list), helper sends 10 shapes, still shapes more forgiving; crows explore by hopping and visit people who've been rocks for 5 s, flying off when they move. |
+| 0.12.0 | 2026-12-16 | Gestures: arms out → a crow lands on your hand; one arm up → squint and toothy grin; both arms up → singing with floating music notes (`music-notes.js`). Leg copying turned off (looked bad). Banana fixed (was inside out, see-through from behind); face and limbs placed from the body's slice. Steadier table rocks. |
+| 0.13.0 | 2026-12-16 | A flock on your arms: keep them out and another crow lands every few seconds, up to 12 (hands, arms, head). Eyes watch another fruit or a crow until it leaves. A rock wakes up as a different fruit. Every fruit's colours slightly different. Lab test poses apply to meadow people too. |
+| 0.14.0 | 2026-12-16 | Crows on your arms scatter in random directions when you drop your arms or walk off. Eyes pick something new to watch every 2-5 s. A little farm in the far distance (`farm.js`): barn, silo, farmhouse, trees, patchwork fields and a tractor slowly driving round. |
+| 0.15.0 | 2026-12-16 | Now and then a little storm (`weather.js`): dark clouds roll in, the wind picks up, it rains for a few seconds, then it clears and a rainbow arches over the farm. Lab button **Start a storm**; **R** in the game. |
+| 0.15.1 | 2026-12-16 | The far scenery no longer rises like a steep hill behind the meadow: the TV's far camera never tilts further down than the near one (`tv-view.js`). The depth camera measured the real camera at about 15° down (not the 34° in the settings), so the near camera already showed its own horizon, and the far camera, aimed lower, made the far ground climb up behind the meadow. Now both look the same way and the ground is one plane. |
+| 0.16.0 | 2026-12-16 | Flowers have petals and stems and sway with the same wind as the grass (and part for walking fruit). Storms start every 2 minutes. Sing and hold still: you turn into a singing rock with tiny eyes and tiny notes. |
+| 0.16.1 | 2026-12-16 | Table and chair rocks now look just like the rocks people turn into: the same finely divided, smoothly shaded rock shape (`makeRockGeometry`, SphereGeometry 96×64, was a flat-shaded icosahedron) and the same stone skin (`makeFruitMaterial` with `setFruitRock(…, 1)`: grain, flecks, fine bumps). |
+| 0.17.0 | 2026-12-17 | Renamed **Wild Fruit** and moved to the studio as **game 3 of the Heartbeat Games** (`HeartbeatGames/wild-fruit/`): its own depth helper there, three.js kept locally, the Heartbeat Games' crow and body tracker used directly; the menu's button 3 opens it and BACK returns. This folder keeps the development copy (file names unchanged). |
