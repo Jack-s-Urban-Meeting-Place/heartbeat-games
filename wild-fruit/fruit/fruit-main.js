@@ -62,6 +62,10 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
   const world = new FruitWorld(THREE, scene, settings);
   const crows = new Crows(THREE, scene, settings);
   world.crows = crows;                                 // (so fruit can watch the crows)
+  const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps not yet a fruit or a rock)
+  // with pretend people (no depth camera), the mouse is a person too, and W, A, D move its arms
+  const mouse = pretend && settings.mousePerson !== false ? new MousePerson(THREE, renderer.domElement, () => tv.near) : null;
+  if (mouse) { document.getElementById("help-mouse").hidden = false; document.getElementById("help-setup").hidden = true; }
   const pictureAspect = 9 / 16;
 
   let renderWidth = 1920;                              // (at most this many pixels across: set by the quality level)
@@ -101,6 +105,14 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     if (rainMesh) rainMesh.visible = wasShown;
   } catch (error) { console.warn("Getting the shaders ready:", error); }
   let qualityNote = "";
+  // After a graphics crash (the page reloaded itself, ../js/health-report.js), start one quality level lighter than
+  // the level that crashed, for the next GRAPHICS_CRASH_MEMORY minutes.
+  const crashes = window.HealthReport ? HealthReport.recentGraphicsCrashes() : [];
+  const ours = crashes.filter((c) => Number.isInteger(c.quality));       // (crashes in the other games have no level)
+  const crashedAt = ours.length ? ours[ours.length - 1].quality : undefined;
+  if (Number.isInteger(crashedAt) && settings.lighterAfterCrash !== false) {
+    settings.startQuality = Math.max(settings.startQuality || 0, Math.min(crashedAt + 1, settings.qualityLevels.length - 1));
+  }
   const quality = new QualityGovernor(settings, applyQuality, (text) => { qualityNote = text; console.log("Wild Fruit:", text); });
   if (quality.testing) showMessage("Getting the meadow ready…", 30);
 
@@ -137,18 +149,27 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
       people = pretend.update(seconds);
       things = pretend.things;
     }
-    const armsById = skeletons ? skeletons.update(depth, now) : null;
+    let armsById = skeletons ? skeletons.update(depth, now) : null;
+    // the mouse person (pretend mode: playing on a laptop, or online; fruit/mouse-person.js): where the mouse is, and
+    // its arms from the W, A and D keys once the pretend tracker has caught it
+    const you = mouse ? mouse.update(seconds) : null;
+    if (you) {
+      people.push(you);
+      if (you.hasSkeleton) { armsById = armsById || new Map(); armsById.set(you.id, mouse.armAngles()); }
+    }
     // people with a skeleton are real people: the helper must never learn them as furniture (tables have no skeleton)
-    if (armsById && now - lastConfirm > 400) { lastConfirm = now; depth.confirm([...armsById.keys()]); }
+    if (armsById && depth && now - lastConfirm > 400) { lastConfirm = now; depth.confirm([...armsById.keys()]); }
     // (with skeleton tracking running, mark who has a skeleton: only they can become new fruit. Only while it's working:
     // if it stops, everyone may become fruit until it's back, rather than people turning into rocks like tables, as
     // happened once in the studio after a few hours)
     if (skeletons && settings.requireSkeleton && skeletons.healthy) for (const p of people) p.hasSkeleton = armsById.has(p.id);
     world.update(people, things, seconds, armsById);
     crows.update(seconds, world);
+    butterflies.update(world.lumps(), world.takePoofs(), seconds);
     landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
     finish.renderTv(scene, tv);
     finish.drawOnTop(world.notes.scene, tv.near);       // (music notes, on top of everything)
+    if (butterflies.puffs.length) finish.drawOnTop(butterflies.smokeScene, tv.near);   // (puffs of smoke, likewise)
     if (setupView) drawSetupView(armsById, people);
   }
 
@@ -258,7 +279,13 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
         (depth && depth.latest ? `, depth ok` : depth ? ", depth waiting" : ", pretend people");
     }
   });
-  window.fruitField = { world, crows, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
+  // A graphics crash (white screen, little sad face): log it with what was happening, then reload (../js/health-report.js).
+  if (window.HealthReport) HealthReport.watchGraphics(renderer.domElement, {
+    source: "wild fruit",
+    describe: () => `quality ${quality.name}, fruit ${world.players.size}, rocks ${world.thingRocks.length}, crows ${crows.crows.length}`,
+    remember: () => ({ quality: quality.level })
+  });
+  window.fruitField = { world, crows, butterflies, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
 
   // ---- keys ----
   showHelp(settings.helpSeconds || 10);

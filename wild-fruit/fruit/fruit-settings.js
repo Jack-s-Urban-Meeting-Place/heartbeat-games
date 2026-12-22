@@ -82,6 +82,27 @@ window.FRUIT_SETTINGS = {
   crowWingspan: 1.3,            // metres (a real crow's is about 0.9; bigger reads better on the big screen).
                                 // The crow is the Heartbeat Games' (../games/lib/crow.js).
 
+  // ---- Butterflies: an answer for "lumps" the game hasn't decided about yet (butterflies.js) ----
+  // Someone the depth camera sees but the skeleton tracker hasn't caught yet (running in, half hidden), or a thing
+  // that might become a rock, gets a little cloud of butterflies that follows it. When it's decided (a fruit or a
+  // rock) there's a poof of smoke and the butterflies fly off. Every new fruit appears in a poof.
+  butterflies: true,         // false = no butterflies
+  butterfliesFew: 5,         // butterflies round a lump when it's first seen
+  butterfliesMany: 12,       // ...and when it's nearly decided
+  lumpSureSeconds: 4,        // a lump seen moving this long counts as lumpSureShare of the way to decided
+  lumpSureShare: 0.7,        // (holding still takes it the rest of the way: a rock at blobToRockSeconds, or a fruit)
+  butterflySize: 0.2,        // metres from wing tip to wing tip (real ones are 5-10 cm; bigger reads on the big screen)
+  butterflyTopSpeed: 4.5,    // metres a second: fast enough to keep up with someone running
+  butterflyColours: ["#ff9a1f", "#ffe14d", "#ffffff", "#7fc8ff", "#ff8fc8", "#b38bff"],
+  butterfliesMost: 150,      // never more than this many at once
+  poofs: true,               // false = no puff of smoke when a fruit or rock appears
+  poofSeconds: 0.9,          // how long the smoke takes to swell and fade
+  poofPuffs: 9,              // soft puffs in each poof
+
+  // With pretend people (no depth camera: a laptop, or online), the mouse is a person and W, A, D move its arms
+  // (fruit/mouse-person.js, where its own numbers are). false = pretend people only.
+  mousePerson: true,
+
   // ---- Rocks for the room's tables and chairs ----
   thingRocks: true,          // the depth camera's still things (tables, chairs) appear as rocks
   rockColor: "#8f8a80",
@@ -151,6 +172,8 @@ window.FRUIT_SETTINGS = {
                              // minute goes to health-log.txt in the HeartbeatGames folder (../js/health-report.js).
   autoQuality: true,         // false = always use startQuality (no test, no stepping down)
   startQuality: 0,           // the best level to try (0 = the first below; 2 = start the test from "medium", etc.)
+  lighterAfterCrash: true,   // after a graphics crash (white screen, sad face) the page reloads itself; true = then
+                             // start one level lighter than the one that crashed (for 30 minutes)
   qualityTestSeconds: 1.5,   // how long each level is tried at the start
   qualitySpare: 1.25,        // a level keeps up if even its slow frames (1 in 10) are within this many screen pictures
   qualityLateShare: 0.2,     // while playing: step down if more than this share of the last 90 frames came late

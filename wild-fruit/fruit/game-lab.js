@@ -20,6 +20,7 @@ const landscape = new Landscape(THREE, scene, settings);
 const world = new FruitWorld(THREE, scene, settings);
 const crows = new Crows(THREE, scene, settings);
 world.crows = crows;                                   // (so fruit can watch the crows)
+const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps: the pretend people at first)
 
 // the TV's camera (where the real one is), and a free camera for flying around
 const tilt = (settings.cameraTiltDegrees * Math.PI) / 180;
@@ -212,11 +213,13 @@ function frame(now) {
   }
 
   crows.update(seconds, world);
+  butterflies.update(world.lumps(), world.takePoofs(), seconds);
   landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
   if (camera === flyCamera) controls.update();
   for (const character of lineupFruit) if (character.gesture === "bothUp") world.notes.sing(character, seconds);
   if (camera) finish.render(scene, camera); else finish.renderTv(scene, tv);
   finish.drawOnTop(world.notes.scene, camera || tv.near);
+  if (butterflies.puffs.length) finish.drawOnTop(butterflies.smokeScene, camera || tv.near);
 }
 requestAnimationFrame(frame);
 

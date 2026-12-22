@@ -1255,6 +1255,11 @@ HG.climb3d = (function () {
       r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
       if (SHADOWS) { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; }
       this.canvas = r.domElement;
+      // A graphics crash (white screen, little sad face): log it and reload the page, back to the menu (js/health-report.js).
+      // Not with the wrist sensors: a reload would disconnect them, so there it waits for Chrome to give the drawing back.
+      if (window.HealthReport) HealthReport.watchGraphics(this.canvas, {
+        source: "games", describe: () => "in Climb Together", reload: () => !!(HG.keyboardMode || HG.playingByCamera)
+      });
       this.canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1";
       this.camoTarget = new THREE.WebGLRenderTarget(4, 4);
 

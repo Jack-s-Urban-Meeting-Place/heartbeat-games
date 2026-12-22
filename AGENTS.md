@@ -22,6 +22,9 @@ Otherwise, read in this order:
 
 [`llms.txt`](llms.txt) is a short index of the project in the llms.txt format.
 
+**Working while the designer is away (holidays 2026)?** Read [`holiday/BRIEF.md`](holiday/BRIEF.md) first: the goal, the rules
+(side branches only) and the tasks. **Game 4, Living City,** is designed but not built: [`living-city/AGENTS.md`](living-city/AGENTS.md).
+
 ## Ground rules for changing things
 
 - **The page runs from `file:///`, with no server.** So: no ES modules (Chrome blocks them on file://), only
@@ -56,7 +59,7 @@ double-click "Start Heartbeat Games", wait for "All set!".
 **Since 2.33.0 the studio is moving to the Orbbec Astra 2 depth camera** (`controls: "camera"` in config.js; see
 "Camera mode" below): turn on the laptop, double-click "Start Heartbeat Games", and players hold their arms out to join.
 
-Current version: **2.36.4** (shown bottom-right on screen; set in `js/app.js`).
+Current version: **2.36.7** (shown bottom-right on screen; set in `js/app.js`).
 
 ## Folder layout
 
@@ -229,7 +232,11 @@ The designer's fruit meadow from JUMP's Detection Games project, "done for now" 
 Everyone the depth camera sees becomes a walking 3D fruit (apple, pear, banana, grapes, carrot) with stick limbs and a
 face; holding still for 3 s turns it into a rock (it wakes as a different fruit); gestures from the skeleton's arms:
 both up = singing (and a singing rock if you also hold still), one up = toothy grin, arms out = crows land on you
-(the Heartbeat Games' crow, `games/lib/crow.js`). The room's tables and chairs become rocks; a little storm and a
+(the Heartbeat Games' crow, `games/lib/crow.js`). **Since 2.36.6:** a "lump" (a shape the depth camera sees that isn't a fruit or a
+rock yet: someone running in, half hidden) gets a cloud of butterflies, 5 growing to 12 as it gets closer to decided
+(`wild-fruit/fruit/butterflies.js`), and each new fruit or rock appears in a puff of smoke while the butterflies fly off. **Since 2.36.7:** with pretend people (no depth camera: a laptop, or online) the
+mouse is a person too (`wild-fruit/fruit/mouse-person.js`): a lump while it moves fast, caught as a fruit once slow for 1 s;
+hold W both arms up, A+D arms out, A or D one arm up (D is an arm then: the setup view is Shift+D). The room's tables and chairs become rocks; a little storm and a
 rainbow every 2 minutes; a farm with a tractor far away. No rounds: it plays until BACK. Its full notes are in
 **[`wild-fruit/AGENTS.md`](wild-fruit/AGENTS.md)** (brought over from the Detection Games project on 2026-12-18: this folder is now
 Wild Fruit's main copy; the Detection Games copy is older and no longer updated), its storyboards in `storyboards/wild-fruit/`, and
@@ -269,6 +276,13 @@ every setting is in `wild-fruit/fruit/fruit-settings.js`.
   `qualityLevels` when the game opens ("Getting the meadow ready…") and keeps the best that keeps up, stepping down while playing
   if frames come late. Shown in the setup view (D). **Not yet run:** the real swap by the launcher on
   the studio computer with the Astra (the helpers stopping and starting, ~15 s each way).
+- **Graphics crashes (since 2.36.5):** with four players the drawing died once (white screen, little sad face; the page itself
+  and the tracking kept going). `HealthReport.watchGraphics()` in js/health-report.js now watches Wild Fruit's, Fly Together's and
+  Climb Together's 3D canvases: on a lost WebGL drawing it writes "GRAPHICS CRASHED" and what was happening in health-log.txt and
+  reloads the page after `GRAPHICS_RELOAD_WAIT` (3 s): Wild Fruit then starts one quality level lighter (`lighterAfterCrash`);
+  the games come back to the menu. With the wrist sensors the games don't reload (it would disconnect them): Chrome gives the
+  drawing back by itself. Likely causes on the studio computer (not yet confirmed): built-in Intel graphics sharing memory, an
+  old graphics driver, or Windows resetting the graphics after a frame over ~2 s.
 
 ## Play online: keyboard mode (since 2.30.0)
 
@@ -961,6 +975,31 @@ were all made in October 2026. The sections above say more about each.
 
 | Version | Date | What changed |
 |---|---|---|
+| 2.36.7 | 2026-12-18 | **Wild Fruit: play with the mouse and keys** (the designer's idea, to try new features on a laptop without the
+  depth camera or the TV, like keyboard mode for the other games). With pretend people (`?demo`, no depth helper, and the online
+  version), the mouse is a person standing where the pointer meets the grass (`wild-fruit/fruit/mouse-person.js`): moving fast it's a
+  lump with butterflies; slower than 0.8 m/s for 1 s and the pretend tracker catches it, a fruit in a poof. Hold W: both arms slowly
+  up (singing); A+D: arms out (crows land); A or D: one arm up (grin); let go and they come down. Off the page and it leaves. A
+  line in the help box; D is an arm then (setup view: Shift+D). Checked in a test browser driving the mouse and keys: lump with 14
+  butterflies while zigzagging, grapes after stopping, singing, crows on the outstretched arms, grin, rock after holding still,
+  gone when the mouse left; no errors (one found and fixed: the depth-camera confirm line ran without a depth camera). |
+| 2.36.6 | 2026-12-18 | **Wild Fruit: butterflies for the "lumps"** (the designer's idea: people who aren't a fruit yet got no answer from the
+  meadow). A shape the depth camera sees with no skeleton yet (running in too fast, half hidden, or a chair that may become a rock)
+  gets a little cloud of butterflies that follows it: 5 at first, more as it gets closer to decided, 12 at most
+  (`wild-fruit/fruit/butterflies.js`; `FruitWorld.lumps()`, `takePoofs()`). When it becomes a fruit or a rock: a puff of smoke, the
+  fruit or rock appears in it, and the butterflies fly off in all directions; every new fruit now appears in a poof. Pretend
+  people arrive as lumps too, some leave and come back, and a runner dashes across now and then, so the demo and the online
+  version show it. Also in the Wild Fruit Lab. Checked in a test browser with real graphics: arrivals → butterflies → poof →
+  fruit; a runner's cloud grew 6 → 10 and flew off when it left; a still lump → 12 → poof → rock; 60 frames a second at "best",
+  no errors. **Not yet seen** with real people and the depth camera. |
+| 2.36.5 | 2026-12-18 | **The graphics crashed in Wild Fruit with four players** (a white screen with a little sad face; pressing
+  D still showed bodies being tracked, so only the 3D drawing had died: Chrome loses a page's WebGL drawing when the graphics chip
+  is reset or runs out of memory). New `HealthReport.watchGraphics()` (js/health-report.js), used by Wild Fruit, flight3d.js and
+  climb3d.js: logs "GRAPHICS CRASHED" with what was happening (Wild Fruit: quality, fruit, rocks, crows) and reloads after 3 s
+  (not with the wrist sensors); Wild Fruit then starts one quality level lighter (`lighterAfterCrash`). Checked by losing the
+  drawing on purpose (`WEBGL_lose_context`): Wild Fruit went white like the studio's, reloaded and came back at "high"; Fly
+  Together came back to the menu; both lines in health-log.txt; Climb Together still runs. **Not yet known:** what crashed it in
+  the studio (the log will now say how often, and at what quality and crowd). |
 | 2.36.4 | 2026-12-17 | **Wild Fruit stopped making fruit after a few hours** (the designer's photo: the meadow running, rocks and
   crows, but standing in front of it made no fruit; standing still made a table-like rock). The depth camera still worked; the
   skeleton path had stopped, and with `requireSkeleton` a person with no skeleton is treated as a table. Found: if the background

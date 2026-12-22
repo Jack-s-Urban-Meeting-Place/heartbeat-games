@@ -14,6 +14,8 @@ class FruitWorld {
     this.players = new Map();     // person id → player
     this.thingRocks = [];         // rocks standing in for tables and chairs
     this.stillShapes = [];        // shapes with no skeleton that stay put (they become rocks after a few seconds)
+    this.poofs = [];              // lumps just decided, and new fruit: a puff of smoke there (butterflies.js)
+    this.nextLump = 1;
     this.notes = new MusicNotes(THREE, settings);       // music notes from singing fruit
     this.random = makeRandom(settings.seed + 100);
     this.nextSeed = 1;
@@ -96,6 +98,7 @@ class FruitWorld {
         // drops out for a moment (turning around, holding still as a rock).
         if (person.hasSkeleton === false) { noSkeleton.push(person); continue; }
         player = this.addPlayer(person);
+        this.lumpBecameFruit(person, player);
       }
       player.missingFor = 0;
       player.leaving = false;
@@ -243,18 +246,53 @@ class FruitWorld {
       // (a table's middle wobbles as the camera sees more or less of it: it counts as moved only if it shifts a lot
       // from where it was first seen)
       let match = this.stillShapes.find((old) => !old.seen && Math.hypot(old.x - shape.x, old.z - shape.z) < 0.9);
-      if (!match) { match = { x: shape.x, z: shape.z, homeX: shape.x, homeZ: shape.z, since: 0 }; this.stillShapes.push(match); }
+      if (!match) { match = { x: shape.x, z: shape.z, homeX: shape.x, homeZ: shape.z, since: 0, seenFor: 0, key: this.nextLump++ }; this.stillShapes.push(match); }
       if (Math.hypot(match.homeX - shape.x, match.homeZ - shape.z) > this.settings.stillShapeTolerance) {
         match.since = 0; match.homeX = shape.x; match.homeZ = shape.z;          // (it really moved: start again)
       }
       Object.assign(match, { x: shape.x, z: shape.z, width: shape.width || 0.6, deep: shape.deep || 0.5, top: shape.height,
                              seen: true, missingFor: 0, id: shape.id });
       match.since += seconds;
+      match.seenFor += seconds;
+      // decided: it stayed put long enough (and is big enough) to be a rock: a poof, and its butterflies fly off
+      if (!match.rock && match.since >= this.settings.blobToRockSeconds && match.width >= this.settings.minRockWidth) {
+        match.rock = true;
+        this.poofs.push({ key: match.key, x: match.x, z: match.z, width: match.width,
+                          height: Math.min(match.top || 1, this.settings.maxRockHeight) });
+      }
     }
     for (const old of this.stillShapes) if (!old.seen) old.missingFor += seconds;
     this.stillShapes = this.stillShapes.filter((old) => old.missingFor < 3);   // (pieces blink out now and then)
     return this.stillShapes.filter((old) => old.since >= this.settings.blobToRockSeconds);
   }
+
+  // The lumps: shapes with no skeleton the game hasn't decided about yet (not a fruit, not yet a rock), for the
+  // butterflies (butterflies.js). sure (0..1): how close it is to being decided: the larger of how long it has
+  // stayed put (it becomes a rock at blobToRockSeconds) and how long it has been seen (up to lumpSureShare after
+  // lumpSureSeconds: a lump that keeps moving is probably a person the skeleton tracker hasn't caught yet).
+  lumps() {
+    const s = this.settings;
+    if (s.butterflies === false) return [];
+    return this.stillShapes.filter((shape) => !shape.rock && shape.missingFor < 1).map((shape) => ({
+      key: shape.key, x: shape.x, z: shape.z, height: shape.top || 1.5, width: shape.width,
+      sure: Math.max(shape.since / s.blobToRockSeconds, Math.min(1, shape.seenFor / s.lumpSureSeconds) * s.lumpSureShare)
+    }));
+  }
+
+  // A new fruit: a puff of smoke where it appears, and if it was a lump a moment ago, that lump's butterflies fly off.
+  lumpBecameFruit(person, player) {
+    let lump = null, nearest = 0.9;                    // (the lump it was: the nearest, within 0.9 m)
+    for (const shape of this.stillShapes) {
+      const d = Math.hypot(shape.x - person.x, shape.z - person.z);
+      if (!shape.rock && d < nearest) { nearest = d; lump = shape; }
+    }
+    if (lump) this.stillShapes.splice(this.stillShapes.indexOf(lump), 1);
+    if (this.poofs.length > 50) this.poofs.shift();     // (if nobody is taking them)
+    this.poofs.push({ key: lump ? lump.key : undefined, x: person.x, z: person.z, height: player.height, width: person.width || 0.6 });
+  }
+
+  // The poofs asked for since last time (and forget them).
+  takePoofs() { const list = this.poofs; this.poofs = []; return list; }
 
   // Pieces close together are one thing (a table the camera sees in a few pieces): join their outlines.
   mergeThings(things) {

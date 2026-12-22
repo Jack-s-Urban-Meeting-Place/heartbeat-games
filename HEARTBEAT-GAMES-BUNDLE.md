@@ -1,6 +1,6 @@
 # Heartbeat Games: the whole project in one file
 
-Version 2.36.4, bundled 2026-12-18 by `tools/make-ai-bundle.mjs`.
+Version 2.36.7, bundled 2026-12-18 by `tools/make-ai-bundle.mjs`.
 This is a snapshot for AI tools and readers: if it disagrees with the real files, the real files win.
 Start with AGENTS.md (the first file below). Each file appears under a heading with its path.
 
@@ -88,6 +88,7 @@ Start with AGENTS.md (the first file below). Each file appears under a heading w
 - games/examples/freeze.js
 - games/examples/tilt-zone.js
 - games/examples/valley-flight.js
+- health-log.txt
 - images/download-button.svg
 - images/play-online-button.svg
 - js/health-report.js
@@ -109,6 +110,7 @@ Start with AGENTS.md (the first file below). Each file appears under a heading w
 - wild-fruit/depth-bridge/start-depth-helper.bat
 - wild-fruit/depth/setup.css
 - wild-fruit/draw-helpers.js
+- wild-fruit/fruit/butterflies.js
 - wild-fruit/fruit/crows.js
 - wild-fruit/fruit/farm.js
 - wild-fruit/fruit/finish-pass.js
@@ -122,6 +124,7 @@ Start with AGENTS.md (the first file below). Each file appears under a heading w
 - wild-fruit/fruit/game-lab.css
 - wild-fruit/fruit/game-lab.js
 - wild-fruit/fruit/landscape.js
+- wild-fruit/fruit/mouse-person.js
 - wild-fruit/fruit/music-notes.js
 - wild-fruit/fruit/pretend-players.js
 - wild-fruit/fruit/quality.js
@@ -207,7 +210,7 @@ double-click "Start Heartbeat Games", wait for "All set!".
 **Since 2.33.0 the studio is moving to the Orbbec Astra 2 depth camera** (`controls: "camera"` in config.js; see
 "Camera mode" below): turn on the laptop, double-click "Start Heartbeat Games", and players hold their arms out to join.
 
-Current version: **2.36.4** (shown bottom-right on screen; set in `js/app.js`).
+Current version: **2.36.7** (shown bottom-right on screen; set in `js/app.js`).
 
 ## Folder layout
 
@@ -380,7 +383,11 @@ The designer's fruit meadow from JUMP's Detection Games project, "done for now" 
 Everyone the depth camera sees becomes a walking 3D fruit (apple, pear, banana, grapes, carrot) with stick limbs and a
 face; holding still for 3 s turns it into a rock (it wakes as a different fruit); gestures from the skeleton's arms:
 both up = singing (and a singing rock if you also hold still), one up = toothy grin, arms out = crows land on you
-(the Heartbeat Games' crow, `games/lib/crow.js`). The room's tables and chairs become rocks; a little storm and a
+(the Heartbeat Games' crow, `games/lib/crow.js`). **Since 2.36.6:** a "lump" (a shape the depth camera sees that isn't a fruit or a
+rock yet: someone running in, half hidden) gets a cloud of butterflies, 5 growing to 12 as it gets closer to decided
+(`wild-fruit/fruit/butterflies.js`), and each new fruit or rock appears in a puff of smoke while the butterflies fly off. **Since 2.36.7:** with pretend people (no depth camera: a laptop, or online) the
+mouse is a person too (`wild-fruit/fruit/mouse-person.js`): a lump while it moves fast, caught as a fruit once slow for 1 s;
+hold W both arms up, A+D arms out, A or D one arm up (D is an arm then: the setup view is Shift+D). The room's tables and chairs become rocks; a little storm and a
 rainbow every 2 minutes; a farm with a tractor far away. No rounds: it plays until BACK. Its full notes are in
 **[`wild-fruit/AGENTS.md`](wild-fruit/AGENTS.md)** (brought over from the Detection Games project on 2026-12-18: this folder is now
 Wild Fruit's main copy; the Detection Games copy is older and no longer updated), its storyboards in `storyboards/wild-fruit/`, and
@@ -420,6 +427,13 @@ every setting is in `wild-fruit/fruit/fruit-settings.js`.
   `qualityLevels` when the game opens ("Getting the meadow ready…") and keeps the best that keeps up, stepping down while playing
   if frames come late. Shown in the setup view (D). **Not yet run:** the real swap by the launcher on
   the studio computer with the Astra (the helpers stopping and starting, ~15 s each way).
+- **Graphics crashes (since 2.36.5):** with four players the drawing died once (white screen, little sad face; the page itself
+  and the tracking kept going). `HealthReport.watchGraphics()` in js/health-report.js now watches Wild Fruit's, Fly Together's and
+  Climb Together's 3D canvases: on a lost WebGL drawing it writes "GRAPHICS CRASHED" and what was happening in health-log.txt and
+  reloads the page after `GRAPHICS_RELOAD_WAIT` (3 s): Wild Fruit then starts one quality level lighter (`lighterAfterCrash`);
+  the games come back to the menu. With the wrist sensors the games don't reload (it would disconnect them): Chrome gives the
+  drawing back by itself. Likely causes on the studio computer (not yet confirmed): built-in Intel graphics sharing memory, an
+  old graphics driver, or Windows resetting the graphics after a frame over ~2 s.
 
 ## Play online: keyboard mode (since 2.30.0)
 
@@ -1112,6 +1126,31 @@ were all made in October 2026. The sections above say more about each.
 
 | Version | Date | What changed |
 |---|---|---|
+| 2.36.7 | 2026-12-18 | **Wild Fruit: play with the mouse and keys** (the designer's idea, to try new features on a laptop without the
+  depth camera or the TV, like keyboard mode for the other games). With pretend people (`?demo`, no depth helper, and the online
+  version), the mouse is a person standing where the pointer meets the grass (`wild-fruit/fruit/mouse-person.js`): moving fast it's a
+  lump with butterflies; slower than 0.8 m/s for 1 s and the pretend tracker catches it, a fruit in a poof. Hold W: both arms slowly
+  up (singing); A+D: arms out (crows land); A or D: one arm up (grin); let go and they come down. Off the page and it leaves. A
+  line in the help box; D is an arm then (setup view: Shift+D). Checked in a test browser driving the mouse and keys: lump with 14
+  butterflies while zigzagging, grapes after stopping, singing, crows on the outstretched arms, grin, rock after holding still,
+  gone when the mouse left; no errors (one found and fixed: the depth-camera confirm line ran without a depth camera). |
+| 2.36.6 | 2026-12-18 | **Wild Fruit: butterflies for the "lumps"** (the designer's idea: people who aren't a fruit yet got no answer from the
+  meadow). A shape the depth camera sees with no skeleton yet (running in too fast, half hidden, or a chair that may become a rock)
+  gets a little cloud of butterflies that follows it: 5 at first, more as it gets closer to decided, 12 at most
+  (`wild-fruit/fruit/butterflies.js`; `FruitWorld.lumps()`, `takePoofs()`). When it becomes a fruit or a rock: a puff of smoke, the
+  fruit or rock appears in it, and the butterflies fly off in all directions; every new fruit now appears in a poof. Pretend
+  people arrive as lumps too, some leave and come back, and a runner dashes across now and then, so the demo and the online
+  version show it. Also in the Wild Fruit Lab. Checked in a test browser with real graphics: arrivals → butterflies → poof →
+  fruit; a runner's cloud grew 6 → 10 and flew off when it left; a still lump → 12 → poof → rock; 60 frames a second at "best",
+  no errors. **Not yet seen** with real people and the depth camera. |
+| 2.36.5 | 2026-12-18 | **The graphics crashed in Wild Fruit with four players** (a white screen with a little sad face; pressing
+  D still showed bodies being tracked, so only the 3D drawing had died: Chrome loses a page's WebGL drawing when the graphics chip
+  is reset or runs out of memory). New `HealthReport.watchGraphics()` (js/health-report.js), used by Wild Fruit, flight3d.js and
+  climb3d.js: logs "GRAPHICS CRASHED" with what was happening (Wild Fruit: quality, fruit, rocks, crows) and reloads after 3 s
+  (not with the wrist sensors); Wild Fruit then starts one quality level lighter (`lighterAfterCrash`). Checked by losing the
+  drawing on purpose (`WEBGL_lose_context`): Wild Fruit went white like the studio's, reloaded and came back at "high"; Fly
+  Together came back to the menu; both lines in health-log.txt; Climb Together still runs. **Not yet known:** what crashed it in
+  the studio (the log will now say how often, and at what quality and crowd). |
 | 2.36.4 | 2026-12-17 | **Wild Fruit stopped making fruit after a few hours** (the designer's photo: the meadow running, rocks and
   crows, but standing in front of it made no fruit; standing still made a table-like rock). The depth camera still worked; the
   skeleton path had stopped, and with `requireSkeleton` a person with no skeleton is treated as a table. Found: if the background
@@ -1294,7 +1333,7 @@ players who overlap or stand close apart, and to ignore people outside the play 
 |---|---|---|---|
 | 1 | **Fly Together** | 1 or 2 | Two birds leave the nest in search of a better life together! Arms out like wings; tilt to steer a bird down a winding canyon. Flying close together speeds you up. The canyon narrows and changes as you go: Alpine → High Desert → Box Canyon. Each round starts in a nest, where the game learns each player's arm pose, and ends with a "photo" of the two birds. |
 | 2 | **Climb Together** | 1 or 2 | Two chameleons escape captivity together! Hands up and climb on the spot to climb as a chameleon; lean the climb to steer. Push the front off your tank, then climb past books, potted plants, and through an open window to freedom. When a cat or a crow comes, **freeze**: a chameleon that holds still camouflages into the background. Climbing close together is faster. |
-| 3 | **Wild Fruit** | everyone | Everyone in front of the screen becomes a walking fruit (apple, pear, banana, grapes or carrot) in a sunny meadow, with hills, a little farm and snowy mountains far away. **Hold still and your fruit turns into a rock**; move and it pops out as a different fruit. Raise both arms to sing, one arm for a toothy grin, arms out and crows land on you. Now and then a little storm blows through, then a rainbow. The room's tables and chairs are rocks too. No rounds: play as long as you like, and press Back for the menu. Needs the depth camera (online it plays with pretend people). |
+| 3 | **Wild Fruit** | everyone | Everyone in front of the screen becomes a walking fruit (apple, pear, banana, grapes or carrot) in a sunny meadow, with hills, a little farm and snowy mountains far away. **Hold still and your fruit turns into a rock**; move and it pops out as a different fruit. Raise both arms to sing, one arm for a toothy grin, arms out and crows land on you. Now and then a little storm blows through, then a rainbow. The room's tables and chairs are rocks too. Run in before the camera has worked out who you are and a little cloud of butterflies follows you; when you become a fruit, it's in a puff of smoke. Online (or on any laptop without the camera), the mouse is you: hold W for arms up, A and D for arms out, A or D for one arm. No rounds: play as long as you like, and press Back for the menu. Needs the depth camera (online it plays with pretend people). |
 
 ## What you need
 
@@ -1453,7 +1492,7 @@ Bricolage Grotesque (SIL Open Font Licence) and UIA-v2 (downloaded separately; s
 ## File: READ ME FIRST.txt
 
 ```text
-HEARTBEAT GAMES  (version 2.36.4; the version also shows in the corner of the screen)
+HEARTBEAT GAMES  (version 2.36.7; the version also shows in the corner of the screen)
 =================================================================================
 
 FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
@@ -1473,6 +1512,8 @@ FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
   Left on all session: every 2 hours the games reload themselves the next time nobody is playing (a few seconds).
   If they get jittery: health-log.txt in this folder has a line a minute (smoothness, memory, and how fast the
   computer is running); send it to whoever looks after the games.
+  If the screen goes white (a little sad face in a corner): the graphics crashed. The games now notice, write it
+  in health-log.txt and reload themselves after a few seconds. If it keeps happening, update the graphics driver.
 
 FOR THE VOLUNTEER (with the wrist sensors: config.js says controls: "sensors")
   1. Turn on the laptop.
@@ -2611,7 +2652,7 @@ window.HG_CONFIG = {
 // games through the game contract below. Games live in the games/ folder.
 // ============================================================================
 
-const VERSION = "2.36.4";
+const VERSION = "2.36.7";
 const CONFIG = Object.assign({ sensors: { 1: "", 2: "" }, sampleRate: 416, roundSeconds: 30 }, window.HG_CONFIG || {});
 // Keyboard mode (the "play online" version, since 2.30.0): keys instead of sensors (js/keyboard.js), and number
 // keys instead of the Stream Deck: 1, 2 and 3 open the games, 0 is START, 9 is BACK. On when the address has ?keys.
@@ -6634,6 +6675,11 @@ HG.flight3d = (function () {
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 1.05;
       this.canvas = this.renderer.domElement;
+      // A graphics crash (white screen, little sad face): log it and reload the page, back to the menu (js/health-report.js).
+      // Not with the wrist sensors: a reload would disconnect them, so there it waits for Chrome to give the drawing back.
+      if (window.HealthReport) HealthReport.watchGraphics(this.canvas, {
+        source: "games", describe: () => "in Fly Together", reload: () => !!(HG.keyboardMode || HG.playingByCamera)
+      });
       this.canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1";
       shared = shared || makeShared();
 
@@ -9992,6 +10038,11 @@ HG.climb3d = (function () {
       r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
       if (SHADOWS) { r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; }
       this.canvas = r.domElement;
+      // A graphics crash (white screen, little sad face): log it and reload the page, back to the menu (js/health-report.js).
+      // Not with the wrist sensors: a reload would disconnect them, so there it waits for Chrome to give the drawing back.
+      if (window.HealthReport) HealthReport.watchGraphics(this.canvas, {
+        source: "games", describe: () => "in Climb Together", reload: () => !!(HG.keyboardMode || HG.playingByCamera)
+      });
       this.canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1";
       this.camoTarget = new THREE.WebGLRenderTarget(4, 4);
 
@@ -16552,6 +16603,17 @@ HG.registerGame({
 
 ---
 
+## File: health-log.txt
+
+```text
+2026-12-18 16:13:34  fruit help started
+2026-12-18 16:13:46  wild fruit GRAPHICS CRASHED (1 in the last 30 min); quality best, fruit 0, rocks 0, crows 0; reloading in 3 s
+2026-12-18 16:14:27  games      GRAPHICS CRASHED (2 in the last 30 min); in Fly Together; reloading in 3 s
+2026-12-18 16:14:36  fruit help processor busy 18%, running at 188% of its normal speed, free memory 11458 MB;
+```
+
+---
+
 ## File: images/download-button.svg
 
 ```svg
@@ -16601,10 +16663,55 @@ HG.registerGame({
 // 2. A quiet refresh: after refreshAfterHours, the page reloads itself the next time nobody is playing (for a whole
 //    minute), clearing anything Chrome has built up over the hours. (Wild Fruit then re-tests its quality levels.)
 // Used by heartbeat-games.html (js/app.js starts it) and wild-fruit/wild-fruit.html (fruit-main.js starts it).
-// Does nothing when the page is opened straight from the folder (file://: there's no helper to write the log).
+// 1 and 2 do nothing when the page is opened straight from the folder (file://: there's no helper to write the log).
+// 3. Graphics crashes (watchGraphics, since 2.36.5): if the graphics chip stops drawing for the page (Chrome shows a
+//    white screen with a little sad face; the rest of the page keeps running), write it in the log and reload the page
+//    after GRAPHICS_RELOAD_WAIT seconds, so the screen comes back by itself. Seen in the studio with four players in
+//    Wild Fruit (built-in Intel graphics, which share the computer's memory).
 // ============================================================================
 
+const GRAPHICS_RELOAD_WAIT = 3;        // seconds after a graphics crash before reloading (Chrome needs a moment to reset)
+const GRAPHICS_CRASH_MEMORY = 30;      // minutes a crash is remembered (across reloads): recentGraphicsCrashes() lists them
+
 window.HealthReport = {
+  // Write one line into health-log.txt now (only when the page came from the helper, http://).
+  note(source, text) {
+    console.warn(`${source}: ${text}`);
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch("/health", { method: "POST", body: `${source}: ${text}`, keepalive: true }).catch(() => {});
+  },
+
+  // The crashes remembered from the last GRAPHICS_CRASH_MEMORY minutes (this browser tab only): [{ at, ...remember }].
+  recentGraphicsCrashes() {
+    let list = [];
+    try { list = JSON.parse(sessionStorage.getItem("hg-graphics-crashes") || "[]"); } catch (error) { list = []; }
+    return list.filter((c) => Date.now() - c.at < GRAPHICS_CRASH_MEMORY * 60000);
+  },
+
+  // Watch a 3D canvas for a graphics crash.
+  //   source: the log's name for the page; describe(): what was happening (text), e.g. how many players;
+  //   remember(): a small object kept across the reload (e.g. the quality level), read back with recentGraphicsCrashes();
+  //   reload(): true to reload the page to recover (false: wait for Chrome to give the drawing back by itself, e.g.
+  //   with the wrist sensors, which a reload would disconnect).
+  watchGraphics(canvas, { source, describe = () => "", remember = () => ({}), reload = () => true }) {
+    canvas.addEventListener("webglcontextlost", (event) => {
+      event.preventDefault();                          // (tells Chrome we'd like the drawing back)
+      let what = "", kept = {};
+      try { what = describe(); } catch (error) { what = "(" + error.message + ")"; }
+      try { kept = remember() || {}; } catch (error) { kept = {}; }
+      const crashes = this.recentGraphicsCrashes();
+      crashes.push({ at: Date.now(), ...kept });
+      try { sessionStorage.setItem("hg-graphics-crashes", JSON.stringify(crashes)); } catch (error) { /* (private mode) */ }
+      let reloading = true;
+      try { reloading = reload(); } catch (error) { reloading = true; }
+      this.note(source, `GRAPHICS CRASHED (${crashes.length} in the last ${GRAPHICS_CRASH_MEMORY} min)` +
+        `${what ? "; " + what : ""}; ${reloading ? `reloading in ${GRAPHICS_RELOAD_WAIT} s` : "waiting for it to come back"}`);
+      if (reloading) setTimeout(() => location.reload(), GRAPHICS_RELOAD_WAIT * 1000);
+    });
+    canvas.addEventListener("webglcontextrestored", () => this.note(source, "graphics came back"));
+  },
+
+
   // source: a short name for the log ("games", "wild fruit"); extra(): more to say (text); idle(): true when nobody is
   // playing; refreshAfterHours: 0 = never refresh.
   start({ source, extra = () => "", idle = () => false, refreshAfterHours = 2 }) {
@@ -16865,7 +16972,9 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
 | `fruit/crows.js` | When and where crows come: now and then one (sometimes two) glides in and lands on the grass or a rock, pecks, hops, turns, caws; flies off away from anyone within `crowScareDistance` or when its rock turns back into a fruit. The crow itself is the Heartbeat Games' `HG.Crow`. |
 | `shared/load-heartbeat-creatures.js` | Loads the Heartbeat Games' own creatures (crow, cat, chameleon) from `../games/lib/` into the page, after three.js (they expect a global `THREE` and put themselves on `HG`). |
 | `fruit/music-notes.js` | Music notes (♪ ♫ ♬ pictures as sprites) floating up out of singing fruit's mouths; their own small scene, drawn on top of everything (`FinishPass.drawOnTop`). |
-| `fruit/pretend-players.js` | Made-up wandering people (and two tables) for trying the meadow without the depth camera. |
+| `fruit/butterflies.js` | (since 2.36.6) Butterflies round the "lumps" (shapes not yet a fruit or a rock; `FruitWorld.lumps()`), 5 growing to 12 as each gets surer; a puff of smoke when one is decided or a fruit appears (`FruitWorld.takePoofs()`), and the butterflies fly off. Drawn as three instanced shapes (right wings, left wings, bodies), unlit; the smoke in its own scene drawn on top. |
+| `fruit/mouse-person.js` | (since 2.36.7) With pretend people, the mouse is a person: where the pointer meets the grass (a ray from the TV's near camera); a lump (`hasSkeleton: false`) until slower than `catchSpeed` for `catchSeconds`; arms from held keys (W both up, A+D out, A / D one up; eased at `armSpeed`) given as `armsById` like the skeleton tracker's; off the page = gone, back = someone new. Its numbers are in `MOUSE_PERSON` at its top; `mousePerson` in fruit-settings.js turns it off. |
+| `fruit/pretend-players.js` | Made-up wandering people (and two tables) for trying the meadow without the depth camera. Each arrives as a lump for a few seconds (`hasSkeleton: false`), some walk out and come back as someone new, and a runner dashes across now and then (a lump the whole way). |
 | `fruit/fruit-main.js`, `fruit/game-lab.js` | The game's and the Game Lab's main loops. |
 | `city3d/depth-people.js` | People from the Orbbec Astra 2 depth helper: measured floor spots and heights, the real floor's tilt and camera height, the setup view's "who's where" map. |
 | `fruit/quality.js` | (since Heartbeat Games 2.36.2) Tests the quality levels when the game opens and keeps the best that keeps up; steps down while playing if frames come late. |
@@ -16884,7 +16993,20 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
 - **2.36.4, it stopped making fruit after a few hours:** a tracker watchdog (no answer within 4 s or a crash → a fresh tracker), a
   camera watchdog (picture frozen 5 s or the camera stopped → reopen it), and while either is down everyone may become fruit
   (`skeletons.healthy`), instead of people turning into table-rocks.
-- Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.4.
+- **2.36.5, the graphics crashed with four players** (a white screen with a little sad face; the D view still showed bodies
+  tracked, so only the drawing had died): `HealthReport.watchGraphics()` (../js/health-report.js) notices the lost WebGL drawing,
+  writes "GRAPHICS CRASHED" with the quality, fruit, rocks and crows in `../health-log.txt`, and reloads after 3 s; after the
+  reload the quality test starts one level lighter than the one that crashed (`lighterAfterCrash`, for 30 minutes).
+- **2.36.6, butterflies for lumps** (the designer's idea: the camera sees a lump long before it's a fruit, so show it): a lump is one of
+  `FruitWorld.stillShapes` (a depth person with no skeleton) that isn't yet a rock. Its `sure` (0..1) is the larger of how long it has
+  stayed put (`since / blobToRockSeconds`: a rock at 1) and how long it has been seen (`seenFor / lumpSureSeconds`, at most
+  `lumpSureShare` 0.7): so a runner climbs to about 10 butterflies, and holding still takes it to 12 and then a rock or a fruit.
+  `lumpBecameFruit()` takes the nearest lump within 0.9 m when a fruit is made (every new fruit gets a poof, lump or not; not
+  a fruit re-found under a new id, `adoptPlayer`). Settings: "Butterflies" in fruit-settings.js.
+- **2.36.7, the mouse person** (the designer's idea, for trying new features on a laptop without the camera or TV, like keyboard
+  mode for the other games): see `fruit/mouse-person.js` above. The help box gets a line for it, and plain D is an arm (Shift+D the
+  setup view) while it's on.
+- Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.7.
 
 ## How Wild Fruit works (from the Detection Games notes)
 
@@ -18426,6 +18548,282 @@ function drawCuteFace(ctx, x, y, size, track, t, ink = "#2a1a1a") {
 
 ---
 
+## File: wild-fruit/fruit/butterflies.js
+
+```js
+// butterflies.js — little butterflies for the "lumps": shapes the depth camera sees that the game hasn't decided
+// about yet (someone running in too fast for the skeleton tracker, someone half hidden, a chair just put down).
+// Each lump gets a small cloud of butterflies that follows it about: 5 at first (butterfliesFew), more the closer
+// the lump is to being decided, up to 12 (butterfliesMany). When it's decided (a person: a fruit; a still thing: a
+// rock) there's a poof of smoke where it stands, the fruit or rock appears in it, and the butterflies fly off.
+//
+// Why: before, nothing at all showed until a skeleton was found, so someone walking in got no answer from the
+// meadow for a second or two. Now the meadow notices them straight away.
+//
+// How it's drawn (cheap, for the studio's built-in graphics): every butterfly is one shape drawn many times
+// (three.js "instancing"): one list for all the right wings, one for the left wings, one for the bodies. The wing
+// picture is painted in code (white with a dark edge), and each butterfly tints it its own colour. They aren't lit
+// by the sun, so they stay bright from every side. The smoke is a
+// few soft puffs (sprites) in their own little scene, drawn on top like the music notes.
+// The lumps themselves come from fruit-world.js (lumps(), and the poofs it asks for when one is decided).
+
+class Butterflies {
+  constructor(THREE, scene, settings) {
+    this.THREE = THREE;
+    this.scene = scene;
+    this.settings = settings;
+    this.random = makeRandom(settings.seed + 303);
+    this.time = 0;
+    this.flock = [];                                    // every butterfly: following a lump, or flying off
+    this.swarms = new Map();                            // lump → its butterflies
+    this.most = settings.butterfliesMost ?? 150;        // never more than this many at once (drawing room)
+
+    // ---- the shapes ----
+    const wing = new THREE.PlaneGeometry(1, 1);
+    wing.translate(0.5, 0, 0);                          // (hinged at the body: x 0 → 1 outward)
+    wing.rotateX(-Math.PI / 2);                         // (lying flat: x outward, z along the body, forewing at +z)
+    // (not lit by the sun: lit wings went dark seen from the shady side; instead each wing shimmers a little
+    // brighter and darker as it beats, in place())
+    const material = new THREE.MeshBasicMaterial({ map: this.wingPicture(), side: THREE.DoubleSide, alphaTest: 0.5 });
+    const bodyShape = new THREE.CylinderGeometry(0.06, 0.04, 1, 6);
+    bodyShape.rotateX(Math.PI / 2);                     // (along the body: z)
+    const bodyMaterial = new THREE.MeshBasicMaterial({ color: "#2a2230" });
+    const list = (geometry, mat) => {
+      const mesh = new THREE.InstancedMesh(geometry, mat, this.most);
+      mesh.count = 0;
+      mesh.frustumCulled = false;                       // (they're spread all over: always draw)
+      mesh.layers.set(LAYER_ACTORS);                    // (with the fruit: drawn over the far scenery, landscape.js)
+      scene.add(mesh);
+      return mesh;
+    };
+    this.rightWings = list(wing, material);
+    this.leftWings = list(wing, material);
+    this.bodies = list(bodyShape, bodyMaterial);
+    this.colours = settings.butterflyColours.map((c) => new THREE.Color(c));
+
+    // ---- the smoke ----
+    this.smokeScene = new THREE.Scene();                // (drawn on top: finish-pass.js drawOnTop)
+    this.smokePicture = this.puffPicture();
+    this.puffs = [];
+
+    // (reused each frame)
+    this.m = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.e = new THREE.Euler(0, 0, 0, "YXZ");
+    this.v = new THREE.Vector3(); this.sc = new THREE.Vector3(); this.tint = new THREE.Color();
+  }
+
+  // The wing picture: a forewing and a hindwing, white with a dark edge and a few pale spots (tinted per butterfly).
+  wingPicture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    const lobe = (cx, cy, rx, ry, turn) => {
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, turn, 0, Math.PI * 2);
+      ctx.fillStyle = "#2a2030"; ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx, cy, rx - 9, ry - 9, turn, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff"; ctx.fill();
+    };
+    // (canvas top = the back of the butterfly, bottom = the front: see the wing shape above)
+    lobe(44, 40, 40, 32, -0.5);                         // hindwing (rounder, behind)
+    lobe(58, 86, 58, 36, 0.35);                         // forewing (bigger, in front)
+    ctx.fillStyle = "#2a2030";                          // (dark veins near the body)
+    ctx.fillRect(0, 54, 30, 6);
+    ctx.fillStyle = "rgba(255,255,255,0.9)";            // (pale spots in the dark edge)
+    for (const [x, y] of [[104, 72], [110, 92], [96, 112], [70, 14], [20, 22]]) { ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 7); ctx.fill(); }
+    const texture = new this.THREE.CanvasTexture(canvas);
+    texture.colorSpace = this.THREE.SRGBColorSpace;
+    return texture;
+  }
+
+  // A soft puff of smoke: a few overlapping round blobs, white in the middle, fading out.
+  puffPicture() {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    for (const [x, y, r] of [[64, 64, 44], [44, 54, 28], [84, 52, 30], [56, 82, 28], [82, 80, 26]]) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, "rgba(255,255,255,0.85)");
+      g.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+    }
+    const texture = new this.THREE.CanvasTexture(canvas);
+    texture.colorSpace = this.THREE.SRGBColorSpace;
+    return texture;
+  }
+
+  // How many butterflies a lump gets: butterfliesFew, more as it gets surer (0..1), up to butterfliesMany.
+  howMany(sure) {
+    const s = this.settings;
+    return Math.round(s.butterfliesFew + Math.max(0, Math.min(1, sure)) * (s.butterfliesMany - s.butterfliesFew));
+  }
+
+  // A new butterfly near a lump: it flutters in from a little way off.
+  addButterfly(lump) {
+    if (this.flock.length >= this.most) return null;
+    const r = this.random, around = r() * Math.PI * 2, far = 1.2 + r() * 1.5;
+    const b = {
+      lump, leaving: false, life: 0, size: 0,
+      x: lump.x + Math.cos(around) * far, y: 0.6 + r() * 1.4, z: lump.z + Math.sin(around) * far,
+      vx: 0, vy: 0, vz: 0,
+      angle: r() * Math.PI * 2, orbit: (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.9),      // (circling the lump, either way)
+      ring: 0.25 + r() * 0.45, high: 0.25 + r() * 0.85, bob: r() * 6,
+      flap: r() * 6, flapRate: 30 + r() * 14, heading: around,
+      colour: this.colours[Math.floor(r() * this.colours.length)],
+      scale: this.settings.butterflySize * (0.8 + r() * 0.4)
+    };
+    this.flock.push(b);
+    return b;
+  }
+
+  // Send one butterfly away: up and out in a random direction, then it fades.
+  release(b) {
+    const r = this.random, away = r() * Math.PI * 2, speed = 1.2 + r() * 1.4;
+    b.leaving = true; b.lump = null; b.life = 0;
+    b.goX = Math.cos(away) * speed; b.goZ = Math.sin(away) * speed; b.goY = 0.4 + r() * 0.9;
+  }
+
+  // A puff of smoke at a spot on the floor: about as tall as what appears in it (metres).
+  poof(x, z, height = 1, width = 0.6) {
+    const s = this.settings, r = this.random, count = s.poofPuffs ?? 9;
+    for (let i = 0; i < count; i++) {
+      const material = new this.THREE.SpriteMaterial({ map: this.smokePicture, transparent: true, depthWrite: false, depthTest: false, opacity: 0 });
+      material.rotation = r() * Math.PI * 2;
+      const puff = new this.THREE.Sprite(material);
+      const around = r() * Math.PI * 2, out = r() * Math.max(width, height * 0.35) * 0.5;
+      puff.position.set(x + Math.cos(around) * out, height * (0.15 + r() * 0.8), z + Math.sin(around) * out * 0.6);
+      puff.userData = { age: -r() * 0.12, size: height * (0.55 + r() * 0.35), spin: (r() - 0.5) * 1.5,
+                        driftX: Math.cos(around) * 0.5, driftZ: Math.sin(around) * 0.3 };
+      this.smokeScene.add(puff);
+      this.puffs.push(puff);
+    }
+  }
+
+  // Each frame. lumps: [{ key, x, z, height, sure }] (key: anything that stays the same for one lump);
+  // poofs: [{ key?, x, z, height, width }]: lumps just decided (their butterflies fly off) or a fruit appearing.
+  update(lumps, poofs, seconds) {
+    this.time += seconds;
+    const s = this.settings;
+    const live = new Set();
+    for (const lump of lumps) {
+      live.add(lump.key);
+      let swarm = this.swarms.get(lump.key);
+      if (!swarm) { swarm = { lump: {}, birds: [] }; this.swarms.set(lump.key, swarm); }
+      Object.assign(swarm.lump, lump);
+      const want = this.howMany(lump.sure);
+      swarm.birds = swarm.birds.filter((b) => !b.leaving);
+      // (more: one comes every so often, not all at once, so the cloud thickens as the lump gets surer)
+      swarm.addIn = (swarm.addIn || 0) - seconds;
+      if (swarm.birds.length < want && (swarm.addIn <= 0 || swarm.birds.length < s.butterfliesFew)) {
+        const b = this.addButterfly(swarm.lump);
+        if (b) swarm.birds.push(b);
+        swarm.addIn = 0.25;
+      }
+      while (swarm.birds.length > want + 1) this.release(swarm.birds.pop());
+    }
+    // decided lumps (and new fruit): smoke, and their butterflies fly off
+    for (const p of poofs) {
+      if (s.poofs !== false) this.poof(p.x, p.z, p.height, p.width);
+      const swarm = p.key !== undefined && this.swarms.get(p.key);
+      if (swarm) { for (const b of swarm.birds) this.release(b); this.swarms.delete(p.key); }
+    }
+    // lumps that went away without being decided (walked out of view): their butterflies wander off too
+    for (const [key, swarm] of this.swarms) {
+      if (live.has(key)) continue;
+      for (const b of swarm.birds) this.release(b);
+      this.swarms.delete(key);
+    }
+
+    this.moveAll(seconds);
+    this.moveSmoke(seconds);
+  }
+
+  moveAll(seconds) {
+    const t = this.time, ease = Math.min(1, seconds * 3);
+    this.flock = this.flock.filter((b) => !(b.leaving && b.size <= 0.01 && b.life > 0.5));
+    let n = 0;
+    for (const b of this.flock) {
+      b.life += seconds;
+      let wantX, wantY, wantZ;
+      if (!b.leaving) {
+        // circle the lump, bobbing up and down, the ring wider for wider lumps
+        const L = b.lump, ring = b.ring * Math.max(1, (L.width || 0.5) / 0.6);
+        b.angle += b.orbit * seconds;
+        const tx = L.x + Math.cos(b.angle) * ring, tz = L.z + Math.sin(b.angle) * ring * 0.7;
+        const ty = Math.max(0.2, b.high * (L.height || 1.5)) + Math.sin(t * 2.3 + b.bob) * 0.15;
+        // (steer toward the spot: quick enough to keep up with someone running)
+        wantX = (tx - b.x) * 3; wantY = (ty - b.y) * 3; wantZ = (tz - b.z) * 3;
+        b.size = Math.min(1, b.size + seconds * 2.5);
+      } else {
+        wantX = b.goX; wantY = b.goY; wantZ = b.goZ;
+        if (b.life > 1.6) b.size = Math.max(0, b.size - seconds * 0.8);        // (fade away once well off)
+      }
+      // (a flutter: butterflies never fly straight)
+      wantX += Math.sin(t * 5.1 + b.bob * 3) * 0.6; wantY += Math.sin(t * 7.3 + b.bob) * 0.5; wantZ += Math.cos(t * 4.7 + b.bob * 2) * 0.6;
+      b.vx += (wantX - b.vx) * ease; b.vy += (wantY - b.vy) * ease; b.vz += (wantZ - b.vz) * ease;
+      const speed = Math.hypot(b.vx, b.vy, b.vz), top = this.settings.butterflyTopSpeed;
+      if (speed > top) { b.vx *= top / speed; b.vy *= top / speed; b.vz *= top / speed; }
+      b.x += b.vx * seconds; b.y = Math.max(0.12, b.y + b.vy * seconds); b.z += b.vz * seconds;
+      if (Math.hypot(b.vx, b.vz) > 0.05) {
+        let turn = Math.atan2(b.vx, b.vz) - b.heading;
+        turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+        b.heading += turn * Math.min(1, seconds * 6);
+      }
+      // wings: fast beats, wide open to nearly closed above the back
+      b.flap += b.flapRate * seconds;
+      const open = 0.1 + 1.25 * (0.5 + 0.5 * Math.sin(b.flap));
+      if (b.size > 0.01) { this.place(n, b, open); n++; }
+    }
+    for (const mesh of [this.rightWings, this.leftWings, this.bodies]) {
+      mesh.count = n;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+  }
+
+  // Put butterfly b's two wings and body in slot n.
+  place(n, b, open) {
+    const size = b.scale * b.size, m = this.m, q = this.q, e = this.e;
+    const pitch = Math.max(-0.5, Math.min(0.5, -b.vy * 0.25));
+    for (const side of [1, -1]) {
+      e.set(pitch, b.heading, side * open);             // (turned to face where it flies, then the wing raised)
+      q.setFromEuler(e);
+      this.sc.set(side * size * 0.5, size * 0.5, size * 0.5);
+      m.compose(this.v.set(b.x, b.y, b.z), q, this.sc);
+      const mesh = side === 1 ? this.rightWings : this.leftWings;
+      mesh.setMatrixAt(n, m);
+      mesh.setColorAt(n, this.tint.copy(b.colour).multiplyScalar(0.72 + 0.28 * Math.cos(open)));
+    }
+    e.set(pitch, b.heading, 0); q.setFromEuler(e);
+    this.sc.set(size * 0.5, size * 0.5, size * 0.45);
+    m.compose(this.v.set(b.x, b.y, b.z), q, this.sc);
+    this.bodies.setMatrixAt(n, m);
+  }
+
+  // Smoke puffs swell, drift and fade out over poofSeconds.
+  moveSmoke(seconds) {
+    const life = this.settings.poofSeconds ?? 0.9;
+    for (const puff of this.puffs) {
+      const d = puff.userData;
+      d.age += seconds;
+      const t = Math.max(0, d.age / life);
+      puff.scale.setScalar(d.size * (0.45 + 0.75 * Math.sqrt(t)));
+      puff.position.x += d.driftX * seconds; puff.position.z += d.driftZ * seconds; puff.position.y += 0.35 * seconds;
+      puff.material.rotation += d.spin * seconds;
+      puff.material.opacity = d.age < 0 ? 0 : t < 0.15 ? t / 0.15 : Math.max(0, 1 - (t - 0.15) / 0.85);
+    }
+    this.puffs = this.puffs.filter((puff) => {
+      if (puff.userData.age < life) return true;
+      this.smokeScene.remove(puff);
+      puff.material.dispose();
+      return false;
+    });
+  }
+
+  get count() { return this.flock.length; }
+}
+```
+
+---
+
 ## File: wild-fruit/fruit/crows.js
 
 ```js
@@ -19884,6 +20282,10 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
   const world = new FruitWorld(THREE, scene, settings);
   const crows = new Crows(THREE, scene, settings);
   world.crows = crows;                                 // (so fruit can watch the crows)
+  const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps not yet a fruit or a rock)
+  // with pretend people (no depth camera), the mouse is a person too, and W, A, D move its arms
+  const mouse = pretend && settings.mousePerson !== false ? new MousePerson(THREE, renderer.domElement, () => tv.near) : null;
+  if (mouse) { document.getElementById("help-mouse").hidden = false; document.getElementById("help-setup").hidden = true; }
   const pictureAspect = 9 / 16;
 
   let renderWidth = 1920;                              // (at most this many pixels across: set by the quality level)
@@ -19923,6 +20325,14 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     if (rainMesh) rainMesh.visible = wasShown;
   } catch (error) { console.warn("Getting the shaders ready:", error); }
   let qualityNote = "";
+  // After a graphics crash (the page reloaded itself, ../js/health-report.js), start one quality level lighter than
+  // the level that crashed, for the next GRAPHICS_CRASH_MEMORY minutes.
+  const crashes = window.HealthReport ? HealthReport.recentGraphicsCrashes() : [];
+  const ours = crashes.filter((c) => Number.isInteger(c.quality));       // (crashes in the other games have no level)
+  const crashedAt = ours.length ? ours[ours.length - 1].quality : undefined;
+  if (Number.isInteger(crashedAt) && settings.lighterAfterCrash !== false) {
+    settings.startQuality = Math.max(settings.startQuality || 0, Math.min(crashedAt + 1, settings.qualityLevels.length - 1));
+  }
   const quality = new QualityGovernor(settings, applyQuality, (text) => { qualityNote = text; console.log("Wild Fruit:", text); });
   if (quality.testing) showMessage("Getting the meadow ready…", 30);
 
@@ -19959,18 +20369,27 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
       people = pretend.update(seconds);
       things = pretend.things;
     }
-    const armsById = skeletons ? skeletons.update(depth, now) : null;
+    let armsById = skeletons ? skeletons.update(depth, now) : null;
+    // the mouse person (pretend mode: playing on a laptop, or online; fruit/mouse-person.js): where the mouse is, and
+    // its arms from the W, A and D keys once the pretend tracker has caught it
+    const you = mouse ? mouse.update(seconds) : null;
+    if (you) {
+      people.push(you);
+      if (you.hasSkeleton) { armsById = armsById || new Map(); armsById.set(you.id, mouse.armAngles()); }
+    }
     // people with a skeleton are real people: the helper must never learn them as furniture (tables have no skeleton)
-    if (armsById && now - lastConfirm > 400) { lastConfirm = now; depth.confirm([...armsById.keys()]); }
+    if (armsById && depth && now - lastConfirm > 400) { lastConfirm = now; depth.confirm([...armsById.keys()]); }
     // (with skeleton tracking running, mark who has a skeleton: only they can become new fruit. Only while it's working:
     // if it stops, everyone may become fruit until it's back, rather than people turning into rocks like tables, as
     // happened once in the studio after a few hours)
     if (skeletons && settings.requireSkeleton && skeletons.healthy) for (const p of people) p.hasSkeleton = armsById.has(p.id);
     world.update(people, things, seconds, armsById);
     crows.update(seconds, world);
+    butterflies.update(world.lumps(), world.takePoofs(), seconds);
     landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
     finish.renderTv(scene, tv);
     finish.drawOnTop(world.notes.scene, tv.near);       // (music notes, on top of everything)
+    if (butterflies.puffs.length) finish.drawOnTop(butterflies.smokeScene, tv.near);   // (puffs of smoke, likewise)
     if (setupView) drawSetupView(armsById, people);
   }
 
@@ -20080,7 +20499,13 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
         (depth && depth.latest ? `, depth ok` : depth ? ", depth waiting" : ", pretend people");
     }
   });
-  window.fruitField = { world, crows, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
+  // A graphics crash (white screen, little sad face): log it with what was happening, then reload (../js/health-report.js).
+  if (window.HealthReport) HealthReport.watchGraphics(renderer.domElement, {
+    source: "wild fruit",
+    describe: () => `quality ${quality.name}, fruit ${world.players.size}, rocks ${world.thingRocks.length}, crows ${crows.crows.length}`,
+    remember: () => ({ quality: quality.level })
+  });
+  window.fruitField = { world, crows, butterflies, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
 
   // ---- keys ----
   showHelp(settings.helpSeconds || 10);
@@ -20185,6 +20610,27 @@ window.FRUIT_SETTINGS = {
   crowWingspan: 1.3,            // metres (a real crow's is about 0.9; bigger reads better on the big screen).
                                 // The crow is the Heartbeat Games' (../games/lib/crow.js).
 
+  // ---- Butterflies: an answer for "lumps" the game hasn't decided about yet (butterflies.js) ----
+  // Someone the depth camera sees but the skeleton tracker hasn't caught yet (running in, half hidden), or a thing
+  // that might become a rock, gets a little cloud of butterflies that follows it. When it's decided (a fruit or a
+  // rock) there's a poof of smoke and the butterflies fly off. Every new fruit appears in a poof.
+  butterflies: true,         // false = no butterflies
+  butterfliesFew: 5,         // butterflies round a lump when it's first seen
+  butterfliesMany: 12,       // ...and when it's nearly decided
+  lumpSureSeconds: 4,        // a lump seen moving this long counts as lumpSureShare of the way to decided
+  lumpSureShare: 0.7,        // (holding still takes it the rest of the way: a rock at blobToRockSeconds, or a fruit)
+  butterflySize: 0.2,        // metres from wing tip to wing tip (real ones are 5-10 cm; bigger reads on the big screen)
+  butterflyTopSpeed: 4.5,    // metres a second: fast enough to keep up with someone running
+  butterflyColours: ["#ff9a1f", "#ffe14d", "#ffffff", "#7fc8ff", "#ff8fc8", "#b38bff"],
+  butterfliesMost: 150,      // never more than this many at once
+  poofs: true,               // false = no puff of smoke when a fruit or rock appears
+  poofSeconds: 0.9,          // how long the smoke takes to swell and fade
+  poofPuffs: 9,              // soft puffs in each poof
+
+  // With pretend people (no depth camera: a laptop, or online), the mouse is a person and W, A, D move its arms
+  // (fruit/mouse-person.js, where its own numbers are). false = pretend people only.
+  mousePerson: true,
+
   // ---- Rocks for the room's tables and chairs ----
   thingRocks: true,          // the depth camera's still things (tables, chairs) appear as rocks
   rockColor: "#8f8a80",
@@ -20254,6 +20700,8 @@ window.FRUIT_SETTINGS = {
                              // minute goes to health-log.txt in the HeartbeatGames folder (../js/health-report.js).
   autoQuality: true,         // false = always use startQuality (no test, no stepping down)
   startQuality: 0,           // the best level to try (0 = the first below; 2 = start the test from "medium", etc.)
+  lighterAfterCrash: true,   // after a graphics crash (white screen, sad face) the page reloads itself; true = then
+                             // start one level lighter than the one that crashed (for 30 minutes)
   qualityTestSeconds: 1.5,   // how long each level is tried at the start
   qualitySpare: 1.25,        // a level keeps up if even its slow frames (1 in 10) are within this many screen pictures
   qualityLateShare: 0.2,     // while playing: step down if more than this share of the last 90 frames came late
@@ -20616,6 +21064,8 @@ class FruitWorld {
     this.players = new Map();     // person id → player
     this.thingRocks = [];         // rocks standing in for tables and chairs
     this.stillShapes = [];        // shapes with no skeleton that stay put (they become rocks after a few seconds)
+    this.poofs = [];              // lumps just decided, and new fruit: a puff of smoke there (butterflies.js)
+    this.nextLump = 1;
     this.notes = new MusicNotes(THREE, settings);       // music notes from singing fruit
     this.random = makeRandom(settings.seed + 100);
     this.nextSeed = 1;
@@ -20698,6 +21148,7 @@ class FruitWorld {
         // drops out for a moment (turning around, holding still as a rock).
         if (person.hasSkeleton === false) { noSkeleton.push(person); continue; }
         player = this.addPlayer(person);
+        this.lumpBecameFruit(person, player);
       }
       player.missingFor = 0;
       player.leaving = false;
@@ -20845,18 +21296,53 @@ class FruitWorld {
       // (a table's middle wobbles as the camera sees more or less of it: it counts as moved only if it shifts a lot
       // from where it was first seen)
       let match = this.stillShapes.find((old) => !old.seen && Math.hypot(old.x - shape.x, old.z - shape.z) < 0.9);
-      if (!match) { match = { x: shape.x, z: shape.z, homeX: shape.x, homeZ: shape.z, since: 0 }; this.stillShapes.push(match); }
+      if (!match) { match = { x: shape.x, z: shape.z, homeX: shape.x, homeZ: shape.z, since: 0, seenFor: 0, key: this.nextLump++ }; this.stillShapes.push(match); }
       if (Math.hypot(match.homeX - shape.x, match.homeZ - shape.z) > this.settings.stillShapeTolerance) {
         match.since = 0; match.homeX = shape.x; match.homeZ = shape.z;          // (it really moved: start again)
       }
       Object.assign(match, { x: shape.x, z: shape.z, width: shape.width || 0.6, deep: shape.deep || 0.5, top: shape.height,
                              seen: true, missingFor: 0, id: shape.id });
       match.since += seconds;
+      match.seenFor += seconds;
+      // decided: it stayed put long enough (and is big enough) to be a rock: a poof, and its butterflies fly off
+      if (!match.rock && match.since >= this.settings.blobToRockSeconds && match.width >= this.settings.minRockWidth) {
+        match.rock = true;
+        this.poofs.push({ key: match.key, x: match.x, z: match.z, width: match.width,
+                          height: Math.min(match.top || 1, this.settings.maxRockHeight) });
+      }
     }
     for (const old of this.stillShapes) if (!old.seen) old.missingFor += seconds;
     this.stillShapes = this.stillShapes.filter((old) => old.missingFor < 3);   // (pieces blink out now and then)
     return this.stillShapes.filter((old) => old.since >= this.settings.blobToRockSeconds);
   }
+
+  // The lumps: shapes with no skeleton the game hasn't decided about yet (not a fruit, not yet a rock), for the
+  // butterflies (butterflies.js). sure (0..1): how close it is to being decided: the larger of how long it has
+  // stayed put (it becomes a rock at blobToRockSeconds) and how long it has been seen (up to lumpSureShare after
+  // lumpSureSeconds: a lump that keeps moving is probably a person the skeleton tracker hasn't caught yet).
+  lumps() {
+    const s = this.settings;
+    if (s.butterflies === false) return [];
+    return this.stillShapes.filter((shape) => !shape.rock && shape.missingFor < 1).map((shape) => ({
+      key: shape.key, x: shape.x, z: shape.z, height: shape.top || 1.5, width: shape.width,
+      sure: Math.max(shape.since / s.blobToRockSeconds, Math.min(1, shape.seenFor / s.lumpSureSeconds) * s.lumpSureShare)
+    }));
+  }
+
+  // A new fruit: a puff of smoke where it appears, and if it was a lump a moment ago, that lump's butterflies fly off.
+  lumpBecameFruit(person, player) {
+    let lump = null, nearest = 0.9;                    // (the lump it was: the nearest, within 0.9 m)
+    for (const shape of this.stillShapes) {
+      const d = Math.hypot(shape.x - person.x, shape.z - person.z);
+      if (!shape.rock && d < nearest) { nearest = d; lump = shape; }
+    }
+    if (lump) this.stillShapes.splice(this.stillShapes.indexOf(lump), 1);
+    if (this.poofs.length > 50) this.poofs.shift();     // (if nobody is taking them)
+    this.poofs.push({ key: lump ? lump.key : undefined, x: person.x, z: person.z, height: player.height, width: person.width || 0.6 });
+  }
+
+  // The poofs asked for since last time (and forget them).
+  takePoofs() { const list = this.poofs; this.poofs = []; return list; }
 
   // Pieces close together are one thing (a table the camera sees in a few pieces): join their outlines.
   mergeThings(things) {
@@ -21068,6 +21554,7 @@ const landscape = new Landscape(THREE, scene, settings);
 const world = new FruitWorld(THREE, scene, settings);
 const crows = new Crows(THREE, scene, settings);
 world.crows = crows;                                   // (so fruit can watch the crows)
+const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps: the pretend people at first)
 
 // the TV's camera (where the real one is), and a free camera for flying around
 const tilt = (settings.cameraTiltDegrees * Math.PI) / 180;
@@ -21260,11 +21747,13 @@ function frame(now) {
   }
 
   crows.update(seconds, world);
+  butterflies.update(world.lumps(), world.takePoofs(), seconds);
   landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
   if (camera === flyCamera) controls.update();
   for (const character of lineupFruit) if (character.gesture === "bothUp") world.notes.sing(character, seconds);
   if (camera) finish.render(scene, camera); else finish.renderTv(scene, tv);
   finish.drawOnTop(world.notes.scene, camera || tv.near);
+  if (butterflies.puffs.length) finish.drawOnTop(butterflies.smokeScene, camera || tv.near);
 }
 requestAnimationFrame(frame);
 
@@ -21831,6 +22320,122 @@ const NOISE_GLSL = `
 
 ---
 
+## File: wild-fruit/fruit/mouse-person.js
+
+```js
+// mouse-person.js — play Wild Fruit with a mouse and three keys, for trying it on a laptop (no depth camera, no big
+// TV), and in the "play online" version. Works whenever pretend people are playing (no depth camera helper, or ?demo).
+//
+//   - The mouse is a person standing on the meadow, where the pointer touches the grass. Move it in and you arrive.
+//   - Like the real skeleton tracker, it only "catches" you once you slow down: move fast and you're a lump with
+//     a cloud of butterflies (butterflies.js); go slowly (or stop) for a moment and you become a fruit in a puff of
+//     smoke. Hold still a few seconds more and your fruit turns into a rock, as usual.
+//   - Arms (hold the keys; let go and they come back down, slowly, like real arms):
+//       W       both arms slowly up (hold them up: singing)
+//       A + D   both arms out to the sides (crows come and land on you)
+//       A or D  one arm up, the left (A) or the right (D) (a toothy grin)
+//   - Take the mouse off the page and you leave; come back and you're someone new (a lump again).
+// While the mouse person is on, D is an arm: the setup view is Shift + D.
+
+const MOUSE_PERSON = {
+  height: 1.6,            // metres: how tall the mouse person is (fruit grow to suit)
+  catchSpeed: 0.8,        // metres a second: slower than this and the pretend skeleton tracker can catch you...
+  catchSeconds: 1.0,      // ...after this long
+  armSpeed: 1.6,          // how fast arms swing up or down (radians a second: about 2 seconds from down to straight up)
+  armDown: 0.15,          // arm angles in radians from hanging straight down: resting,
+  armOut: 1.57,           //   straight out to the side,
+  armUp: 2.85,            //   straight up
+  area: { left: -6, right: 6, near: -1.5, far: -12 }    // where on the meadow it can stand (metres; z away from camera)
+};
+
+class MousePerson {
+  // canvas: what the meadow is drawn on; camera(): the camera it's drawn with (the TV's near camera).
+  constructor(THREE, canvas, camera) {
+    this.THREE = THREE;
+    this.canvas = canvas;
+    this.camera = camera;
+    this.raycaster = new THREE.Raycaster();
+    this.ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+    this.hit = new THREE.Vector3();
+    this.pointer = null;              // where the mouse is on the page (-1..1 each way), or null when it's off the page
+    this.here = false;                // standing on the meadow?
+    this.id = 900;                    // (a new id each time they arrive)
+    this.x = 0; this.z = -4; this.speed = 0;
+    this.slowFor = 0;
+    this.caught = false;
+    this.keys = new Set();
+    this.arms = { "-1": 0.15, "1": 0.15 };  // each arm's angle from straight down (side -1 = screen left)
+
+    // (on the whole page, not the canvas: the setup view and the help box lie on top of it)
+    window.addEventListener("pointermove", (e) => {
+      const box = canvas.getBoundingClientRect();
+      this.pointer = { x: ((e.clientX - box.left) / box.width) * 2 - 1, y: -((e.clientY - box.top) / box.height) * 2 + 1 };
+    });
+    document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) this.pointer = null; });   // (off the page)
+    window.addEventListener("blur", () => { this.keys.clear(); });
+    // (capture, so these keys are the arms', not the page's: D is the setup view only with Shift)
+    window.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if ((k === "w" || k === "a" || k === "d") && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        this.keys.add(k); e.stopImmediatePropagation(); e.preventDefault();
+      }
+    }, true);
+    window.addEventListener("keyup", (e) => { this.keys.delete(e.key.toLowerCase()); }, true);
+  }
+
+  // Each frame. Returns the person ({ id, x, z, height, hasSkeleton }) or null when the mouse is off the meadow.
+  update(seconds) {
+    const s = MOUSE_PERSON;
+    let spot = null;
+    if (this.pointer) {
+      this.raycaster.setFromCamera(this.pointer, this.camera());
+      if (this.raycaster.ray.intersectPlane(this.ground, this.hit)) {
+        spot = { x: Math.max(s.area.left, Math.min(s.area.right, this.hit.x)), z: Math.max(s.area.far, Math.min(s.area.near, this.hit.z)) };
+      }
+    }
+    if (!spot) {                                        // (off the page, or pointing at the sky: gone)
+      this.here = false;
+      return null;
+    }
+    if (!this.here) {                                   // just arrived: someone new, not caught yet
+      this.here = true; this.id++; this.caught = false; this.slowFor = 0; this.speed = 0;
+      this.x = spot.x; this.z = spot.z;
+    }
+    const step = Math.hypot(spot.x - this.x, spot.z - this.z);
+    const speedNow = seconds > 0 ? step / seconds : 0;
+    this.speed += (speedNow - this.speed) * Math.min(1, seconds * 5);   // (smoothed: one jerky frame isn't running)
+    this.x = spot.x; this.z = spot.z;
+    // the pretend skeleton tracker: once you've been slow for a moment, it has you (and keeps you)
+    this.slowFor = this.speed < s.catchSpeed ? this.slowFor + seconds : 0;
+    if (this.slowFor >= s.catchSeconds) this.caught = true;
+    this.moveArms(seconds);
+    return { id: this.id, x: this.x, z: this.z, height: s.height, hasSkeleton: this.caught };
+  }
+
+  // Arms swing toward where the keys say, at armSpeed.
+  moveArms(seconds) {
+    const s = MOUSE_PERSON, k = this.keys;
+    let left = s.armDown, right = s.armDown;
+    if (k.has("w")) { left = right = s.armUp; }
+    else if (k.has("a") && k.has("d")) { left = right = s.armOut; }
+    else if (k.has("a")) left = s.armUp;
+    else if (k.has("d")) right = s.armUp;
+    const toward = (now, goal) => now + Math.sign(goal - now) * Math.min(Math.abs(goal - now), s.armSpeed * seconds);
+    this.arms["-1"] = toward(this.arms["-1"], left);
+    this.arms["1"] = toward(this.arms["1"], right);
+  }
+
+  // The arms as the skeleton tracker gives them (fruit-world.js / fruit-character.js): angles from straight down,
+  // negative on the left. The forearm carries on almost in line with the upper arm.
+  armAngles() {
+    const l = this.arms["-1"], r = this.arms["1"];
+    return { "-1": { upper: -l, fore: -Math.min(3.0, l * 1.03) }, "1": { upper: r, fore: Math.min(3.0, r * 1.03) } };
+  }
+}
+```
+
+---
+
 ## File: wild-fruit/fruit/music-notes.js
 
 ```js
@@ -21916,6 +22521,16 @@ class MusicNotes {
 // pretend-players.js — made-up people for trying the fruit meadow without the depth camera: three people (two
 // grown-ups and a child) wander about the meadow, and now and then one stops long enough to turn into a rock.
 // Also two pretend tables (which become rocks). Positions are on the floor in metres (x right, z towards camera).
+//
+// Like real people, each one is a "lump" for a few seconds when they arrive (no skeleton yet: hasSkeleton false,
+// so butterflies follow them; butterflies.js), then becomes a fruit in a puff of smoke. Now and then one walks out
+// of the picture and comes back later as someone new, and every so often a runner dashes across too fast to be
+// caught (a lump the whole way: just butterflies).
+
+const PRETEND_LUMP_SECONDS = [2.5, 5];   // how long a new arrival is a lump before the "skeleton" is found
+const PRETEND_RUN_EVERY = [14, 24];      // seconds between runners dashing across
+const PRETEND_RUN_SPEED = 2.6;           // metres a second (a running child)
+const PRETEND_LEAVE_CHANCE = 0.12;       // after each stop, the chance a walker walks out of the picture for a while
 
 class PretendPlayers {
   constructor() {
@@ -21924,21 +22539,40 @@ class PretendPlayers {
       { id: 102, height: 1.62, x: 1.4, z: -5.0, speed: 0.45, seed: 2 },
       { id: 103, height: 1.15, x: 0.2, z: -2.6, speed: 0.75, seed: 3 }
     ];
-    for (const w of this.walkers) { w.goalX = w.x; w.goalZ = w.z; w.waitFor = 0; }
     this.random = makeRandom(5);
+    this.nextId = 200;
+    for (const w of this.walkers) { w.goalX = w.x; w.goalZ = w.z; w.waitFor = 0; w.lumpFor = this.lumpTime(); }
+    this.runner = null;
+    this.runIn = 6;                                      // (the first runner comes soon, so it's seen in the demo)
     this.things = [{ x: -2.2, z: -4.8, width: 1.3, top: 0.75 }, { x: 2.3, z: -7.2, width: 0.6, top: 0.9 }];
   }
 
-  // People this moment: [{ id, x, z, height }]. Each walks to a random spot, then waits (sometimes long).
+  lumpTime() { const [a, b] = PRETEND_LUMP_SECONDS; return a + this.random() * (b - a); }
+
+  // People this moment: [{ id, x, z, height, hasSkeleton }]. Each walks to a random spot, then waits (sometimes long).
   update(seconds) {
+    const r = this.random;
     for (const w of this.walkers) {
+      w.lumpFor -= seconds;
+      if (w.away > 0) {                                  // (out of the picture for a while)
+        w.away -= seconds;
+        if (w.away <= 0) {                               // back, as someone new, from the side
+          w.id = this.nextId++; w.x = w.goalX = (r() < 0.5 ? -1 : 1) * 4.5; w.z = w.goalZ = -3 - r() * 4;
+          w.goalX = (r() * 2 - 1) * 2; w.waitFor = 0; w.lumpFor = this.lumpTime();
+        }
+        continue;
+      }
       const dx = w.goalX - w.x, dz = w.goalZ - w.z, far = Math.hypot(dx, dz);
       if (far < 0.05) {
+        if (w.leaving) { w.leaving = false; w.away = 5 + r() * 8; continue; }
         w.waitFor -= seconds;
         if (w.waitFor <= 0) {
-          w.goalX = (this.random() * 2 - 1) * 2.6;
-          w.goalZ = -2.2 - this.random() * 6;
-          w.waitFor = this.random() < 0.35 ? 8 + this.random() * 4 : this.random() * 1.5;   // long waits = rocks
+          if (r() < PRETEND_LEAVE_CHANCE) { w.leaving = true; w.goalX = (w.x < 0 ? -1 : 1) * 6; w.goalZ = w.z; }
+          else {
+            w.goalX = (r() * 2 - 1) * 2.6;
+            w.goalZ = -2.2 - r() * 6;
+            w.waitFor = r() < 0.35 ? 8 + r() * 4 : r() * 1.5;   // long waits = rocks
+          }
         }
       } else {
         const step = Math.min(far, w.speed * seconds);
@@ -21946,7 +22580,24 @@ class PretendPlayers {
         w.z += (dz / far) * step;
       }
     }
-    return this.walkers.map((w) => ({ id: w.id, x: w.x, z: w.z, height: w.height }));
+    // a runner now and then: straight across, never caught
+    this.runIn -= seconds;
+    if (!this.runner && this.runIn <= 0) {
+      const from = r() < 0.5 ? -1 : 1;
+      this.runner = { id: this.nextId++, height: 1.2 + r() * 0.3, x: from * 5.5, z: -3 - r() * 3, dir: -from, wiggle: r() * 6 };
+      const [a, b] = PRETEND_RUN_EVERY;
+      this.runIn = a + r() * (b - a);
+    }
+    const people = this.walkers.filter((w) => !(w.away > 0))
+      .map((w) => ({ id: w.id, x: w.x, z: w.z, height: w.height, hasSkeleton: w.lumpFor <= 0 }));
+    if (this.runner) {
+      const run = this.runner;
+      run.x += run.dir * PRETEND_RUN_SPEED * seconds;
+      run.wiggle += seconds;
+      people.push({ id: run.id, x: run.x, z: run.z + Math.sin(run.wiggle * 1.3) * 0.4, height: run.height, hasSkeleton: false });
+      if (Math.abs(run.x) > 6) this.runner = null;
+    }
+    return people;
   }
 }
 ```
@@ -23361,6 +24012,7 @@ kbd {
   <script src="pose/pose-finder.js"></script>
   <script src="fruit/skeleton-arms.js"></script>
   <script src="fruit/music-notes.js"></script>
+  <script src="fruit/butterflies.js"></script>
   <script src="fruit/fruit-world.js"></script>
   <script src="shared/load-heartbeat-creatures.js"></script>
   <script src="fruit/crows.js"></script>
@@ -23400,7 +24052,9 @@ kbd {
   <div id="help">
     <strong>Wild Fruit</strong>
     <div>Walk into the meadow to become a fruit. Hold still for 3 seconds… and you turn into a rock!</div>
-    <div><kbd>F</kbd> full screen &nbsp; <kbd>D</kbd> setup view (camera, skeletons) &nbsp; <kbd>R</kbd> a rain shower now &nbsp; <kbd>H</kbd> show this help</div>
+    <div id="help-mouse" hidden>On a laptop: <b>the mouse is you</b> (move slowly to be caught: a fruit!). Hold <kbd>W</kbd> arms up (sing),
+      <kbd>A</kbd>+<kbd>D</kbd> arms out (crows), <kbd>A</kbd> or <kbd>D</kbd> one arm up (grin). <kbd>Shift</kbd>+<kbd>D</kbd> setup view.</div>
+    <div><kbd>F</kbd> full screen &nbsp; <span id="help-setup"><kbd>D</kbd> setup view (camera, skeletons) &nbsp;</span> <kbd>R</kbd> a rain shower now &nbsp; <kbd>H</kbd> show this help</div>
     <div>Explore the world and the fruit in the <a href="wild-fruit-lab.html">Game Lab</a>.</div>
   </div>
   <footer id="footer">
@@ -23427,6 +24081,8 @@ kbd {
   <script src="pose/pose-drawing.js"></script>
   <script src="fruit/skeleton-arms.js"></script>
   <script src="fruit/music-notes.js"></script>
+  <script src="fruit/butterflies.js"></script>
+  <script src="fruit/mouse-person.js"></script>
   <script src="fruit/fruit-world.js"></script>
   <script src="shared/load-heartbeat-creatures.js"></script>
   <script src="fruit/crows.js"></script>

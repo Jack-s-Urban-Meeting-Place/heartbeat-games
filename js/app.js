@@ -6,7 +6,7 @@
 // games through the game contract below. Games live in the games/ folder.
 // ============================================================================
 
-const VERSION = "2.36.4";
+const VERSION = "2.36.7";
 const CONFIG = Object.assign({ sensors: { 1: "", 2: "" }, sampleRate: 416, roundSeconds: 30 }, window.HG_CONFIG || {});
 // Keyboard mode (the "play online" version, since 2.30.0): keys instead of sensors (js/keyboard.js), and number
 // keys instead of the Stream Deck: 1, 2 and 3 open the games, 0 is START, 9 is BACK. On when the address has ?keys.

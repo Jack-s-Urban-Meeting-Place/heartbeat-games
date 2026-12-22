@@ -32,7 +32,9 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
 | `fruit/crows.js` | When and where crows come: now and then one (sometimes two) glides in and lands on the grass or a rock, pecks, hops, turns, caws; flies off away from anyone within `crowScareDistance` or when its rock turns back into a fruit. The crow itself is the Heartbeat Games' `HG.Crow`. |
 | `shared/load-heartbeat-creatures.js` | Loads the Heartbeat Games' own creatures (crow, cat, chameleon) from `../games/lib/` into the page, after three.js (they expect a global `THREE` and put themselves on `HG`). |
 | `fruit/music-notes.js` | Music notes (♪ ♫ ♬ pictures as sprites) floating up out of singing fruit's mouths; their own small scene, drawn on top of everything (`FinishPass.drawOnTop`). |
-| `fruit/pretend-players.js` | Made-up wandering people (and two tables) for trying the meadow without the depth camera. |
+| `fruit/butterflies.js` | (since 2.36.6) Butterflies round the "lumps" (shapes not yet a fruit or a rock; `FruitWorld.lumps()`), 5 growing to 12 as each gets surer; a puff of smoke when one is decided or a fruit appears (`FruitWorld.takePoofs()`), and the butterflies fly off. Drawn as three instanced shapes (right wings, left wings, bodies), unlit; the smoke in its own scene drawn on top. |
+| `fruit/mouse-person.js` | (since 2.36.7) With pretend people, the mouse is a person: where the pointer meets the grass (a ray from the TV's near camera); a lump (`hasSkeleton: false`) until slower than `catchSpeed` for `catchSeconds`; arms from held keys (W both up, A+D out, A / D one up; eased at `armSpeed`) given as `armsById` like the skeleton tracker's; off the page = gone, back = someone new. Its numbers are in `MOUSE_PERSON` at its top; `mousePerson` in fruit-settings.js turns it off. |
+| `fruit/pretend-players.js` | Made-up wandering people (and two tables) for trying the meadow without the depth camera. Each arrives as a lump for a few seconds (`hasSkeleton: false`), some walk out and come back as someone new, and a runner dashes across now and then (a lump the whole way). |
 | `fruit/fruit-main.js`, `fruit/game-lab.js` | The game's and the Game Lab's main loops. |
 | `city3d/depth-people.js` | People from the Orbbec Astra 2 depth helper: measured floor spots and heights, the real floor's tilt and camera height, the setup view's "who's where" map. |
 | `fruit/quality.js` | (since Heartbeat Games 2.36.2) Tests the quality levels when the game opens and keeps the best that keeps up; steps down while playing if frames come late. |
@@ -51,7 +53,20 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
 - **2.36.4, it stopped making fruit after a few hours:** a tracker watchdog (no answer within 4 s or a crash → a fresh tracker), a
   camera watchdog (picture frozen 5 s or the camera stopped → reopen it), and while either is down everyone may become fruit
   (`skeletons.healthy`), instead of people turning into table-rocks.
-- Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.4.
+- **2.36.5, the graphics crashed with four players** (a white screen with a little sad face; the D view still showed bodies
+  tracked, so only the drawing had died): `HealthReport.watchGraphics()` (../js/health-report.js) notices the lost WebGL drawing,
+  writes "GRAPHICS CRASHED" with the quality, fruit, rocks and crows in `../health-log.txt`, and reloads after 3 s; after the
+  reload the quality test starts one level lighter than the one that crashed (`lighterAfterCrash`, for 30 minutes).
+- **2.36.6, butterflies for lumps** (the designer's idea: the camera sees a lump long before it's a fruit, so show it): a lump is one of
+  `FruitWorld.stillShapes` (a depth person with no skeleton) that isn't yet a rock. Its `sure` (0..1) is the larger of how long it has
+  stayed put (`since / blobToRockSeconds`: a rock at 1) and how long it has been seen (`seenFor / lumpSureSeconds`, at most
+  `lumpSureShare` 0.7): so a runner climbs to about 10 butterflies, and holding still takes it to 12 and then a rock or a fruit.
+  `lumpBecameFruit()` takes the nearest lump within 0.9 m when a fruit is made (every new fruit gets a poof, lump or not; not
+  a fruit re-found under a new id, `adoptPlayer`). Settings: "Butterflies" in fruit-settings.js.
+- **2.36.7, the mouse person** (the designer's idea, for trying new features on a laptop without the camera or TV, like keyboard
+  mode for the other games): see `fruit/mouse-person.js` above. The help box gets a line for it, and plain D is an arm (Shift+D the
+  setup view) while it's on.
+- Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.7.
 
 ## How Wild Fruit works (from the Detection Games notes)
 

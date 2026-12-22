@@ -1,4 +1,4 @@
-HEARTBEAT GAMES  (version 2.36.4; the version also shows in the corner of the screen)
+HEARTBEAT GAMES  (version 2.36.7; the version also shows in the corner of the screen)
 =================================================================================
 
 FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
@@ -18,6 +18,8 @@ FOR THE VOLUNTEER (with the depth camera: config.js says controls: "camera")
   Left on all session: every 2 hours the games reload themselves the next time nobody is playing (a few seconds).
   If they get jittery: health-log.txt in this folder has a line a minute (smoothness, memory, and how fast the
   computer is running); send it to whoever looks after the games.
+  If the screen goes white (a little sad face in a corner): the graphics crashed. The games now notice, write it
+  in health-log.txt and reload themselves after a few seconds. If it keeps happening, update the graphics driver.
 
 FOR THE VOLUNTEER (with the wrist sensors: config.js says controls: "sensors")
   1. Turn on the laptop.
