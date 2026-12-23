@@ -17,6 +17,11 @@ npx playwright install chromium
 Add `node_modules/`, `package.json`, `package-lock.json` and `test-output/` to
 `.gitignore` if they shouldn't be committed. They aren't needed to run the games.
 
+## Wild Fruit: tools/try-wild-fruit.mjs
+
+Wild Fruit is its own page, so it has its own script: `node tools/try-wild-fruit.mjs` plays it with a pretend depth camera
+helper (options at the top of the file). Skeletons and arms aren't pretended.
+
 ## The script: tools/try-game.mjs
 
 ```

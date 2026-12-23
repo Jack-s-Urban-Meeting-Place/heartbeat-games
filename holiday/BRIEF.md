@@ -81,7 +81,7 @@ Order: A1, A2, then B1, then alternate between A and B. C happens along the way.
 
 ### A. Wild Fruit (`wild-fruit/`)
 
-- [ ] **A1. Clean-up.** Look for vestigial or unnecessary code from old versions, especially anything from the Bluetooth
+- [x] **A1. Clean-up.** Look for vestigial or unnecessary code from old versions, especially anything from the Bluetooth
   sensors. Prove each piece is unused before removing it, one commit per removal. **Only inside `wild-fruit/`:** Fly
   Together and Climb Together still have a sensor mode, so list candidates there without removing them.
 - [ ] **A2. A sturdier testing routine,** run by one command with pretend people, covering:
