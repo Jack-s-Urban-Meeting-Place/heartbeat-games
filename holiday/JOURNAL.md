@@ -2,6 +2,17 @@
 
 What each run asked, tried and learned. Newest run first. How it works: [`BRIEF.md`](BRIEF.md).
 
+## Notes from the designer
+
+These outrank everything except the brief's rules. Mark each one done, with the run's number. (None yet.)
+
+## Pushes
+
+At most 5 a day, 2 for each run. Add a line **before** each push, so it's counted in it.
+
+| Date | Run | Push of the day | What it holds |
+|---|---|---|---|
+
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. (Nothing yet.)
@@ -13,6 +24,13 @@ Best first. A run with no task left takes the top one.
 1. In Living City, can one person alone reach the full city by running between spots? (If so, where does the need for
    others come from?)
 2. In Wild Fruit, what could happen *between* two people that neither could make happen alone?
+
+## Finds
+
+New ideas from the daily look online, newest first.
+
+| Date | Find and link | Licence | What it could change here | Tried? |
+|---|---|---|---|---|
 
 ## The map
 
