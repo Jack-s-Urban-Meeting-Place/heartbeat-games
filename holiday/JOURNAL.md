@@ -64,6 +64,21 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 2 (trial), 2026-12-23, `claude/holiday-2026`
+**Question (task A1, next part):** Wild Fruit works out every person's outline from each depth picture. Can that go, along with the
+unused parts of `city3d/floor-mapper.js`, without the game getting different people?
+
+**Possible answers** (written before building):
+1. Yes: nothing reads the outlines, and the people come out exactly the same without them.
+2. Yes, but the time saved is too small to notice.
+3. No: the setup view (D) or the Game Lab uses them in its depth mode, which the demo never shows.
+4. (Unlikely) Making the outlines holds the page up enough to change when fruit appear, so removing them changes the game's timing.
+
+**Trying:** a pretend depth helper that lives inside the test page and sends messages in the real helper's format (people, tables, and a
+"who's where" map that isn't empty). Feed the same messages to the old and new code and compare every person, then play the game with it.
+**It fails if:** any person differs in anything but the outline, any page reports a new error, the setup view's coloured map
+changes, or no fruit appear from the pretend helper (then the test proves nothing).
+
 ### Run 1 (trial), 2026-12-23, `claude/holiday-2026`
 **Question (task A1):** is anything in `wild-fruit/` left over from the Bluetooth sensors or older projects, and can the first of
 it go without changing what the game draws?
