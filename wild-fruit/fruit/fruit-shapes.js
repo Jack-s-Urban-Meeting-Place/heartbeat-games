@@ -179,9 +179,3 @@ function fruitVariety(random) {
   const either = (amount) => (random() * 2 - 1) * amount;
   return { hue: either(v.hue), saturation: either(v.saturation), lightness: either(v.lightness) };
 }
-
-// Where a point on the ball ends up on the fruit's surface (to place eyes, arms, stems).
-function fruitSurfacePoint(kind, x, y, z) {
-  const length = Math.hypot(x, y, z);
-  return FRUIT_SHAPES[kind](x / length, y / length, z / length);
-}
