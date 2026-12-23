@@ -30,8 +30,6 @@ class DepthPeople {
     this.closed = false;
     this.people = new Map();         // id → { x, z, height, firstX, firstZ, walked, missingFor }
     this.lastConfirm = 0;
-    this.outlines = null;            // each person's outline (worked out once per message): label → tops
-    this.outlinesFrom = null;
     socket.onmessage = (event) => this.receive(event.data);
     socket.onclose = () => { this.closed = true; };
   }
@@ -84,8 +82,6 @@ class DepthPeople {
       // move needed grows with distance; and a blip (seen only a moment) doesn't count.
       const needed = s.depthWalkedDistance * Math.max(1, p.floor[1] / 3);
       if (person.seenFor > 1.5 && Math.hypot(x - person.firstX, z - person.firstZ) > needed) person.walked = true;
-      person.outline = this.outlineOf(p.label, mirror);
-      person.along = p.floor[1];
       seen.add(p.id);
     }
     for (const [id, person] of this.people) {
@@ -97,29 +93,6 @@ class DepthPeople {
     return [...this.people.values()]
       .filter((person) => person.missingFor < 0.3)
       .map((person) => ({ ...person, tint: this.tints[person.id % this.tints.length] }));
-  }
-
-  // A person's outline as the camera sees it (like their reflection): for each column across the picture, how
-  // far down their top edge is (0 = top of the picture, 1 = bottom; 2 = they're not in that column). In the
-  // city's left-right order (mirrored if the city is). The city raises buildings up to this outline.
-  outlineOf(label, mirror) {
-    const { info, labels } = this.latest;
-    if (this.outlinesFrom !== this.latest) {           // (new map: work out every person's tops once)
-      this.outlinesFrom = this.latest;
-      this.outlines = {};
-      const w = info.labelWidth, h = info.labelHeight;
-      for (let row = h - 1; row >= 0; row--) {         // bottom to top, so each column ends with its topmost spot
-        for (let col = 0; col < w; col++) {
-          const l = labels[row * w + col];
-          if (!l) continue;
-          const tops = this.outlines[l] || (this.outlines[l] = new Float32Array(w).fill(2));
-          tops[col] = row / h;
-        }
-      }
-    }
-    const tops = this.outlines[label];
-    if (!tops) return null;
-    return mirror ? tops.slice().reverse() : tops;
   }
 
   // The helper slowly learns anything that stays still as "furniture" and stops reporting it. People who have

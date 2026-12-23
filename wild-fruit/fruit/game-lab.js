@@ -108,7 +108,7 @@ heightInput.addEventListener("input", () => {
 document.querySelectorAll('input[name="people"]').forEach((radio) => radio.addEventListener("change", async () => {
   peopleMode = radio.value;
   if (peopleMode === "depth" && !depth) {
-    depth = await DepthPeople.connect(settings.depthHelper, 1500, THREE, { ...settings, levelHorizon: true, buildOutline: false });
+    depth = await DepthPeople.connect(settings.depthHelper, 1500, THREE, { ...settings, levelHorizon: true });
     if (!depth) { alert("The depth camera helper isn't running (depth-bridge/start-depth-helper.bat)."); }
   }
 }));

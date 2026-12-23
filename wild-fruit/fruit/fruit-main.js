@@ -32,7 +32,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
 
   // ---- people: the depth camera, or pretend people ----
   const wantsDemo = new URLSearchParams(location.search).has("demo");
-  const depth = wantsDemo ? null : await DepthPeople.connect(settings.depthHelper, 1500, THREE, { ...settings, levelHorizon: true, buildOutline: false });
+  const depth = wantsDemo ? null : await DepthPeople.connect(settings.depthHelper, 1500, THREE, { ...settings, levelHorizon: true });
   const pretend = depth ? null : new PretendPlayers();
   // fruit arms copy people's arms: the colour camera and the skeleton tracker (only with the depth camera, which
   // says whose skeleton is whose). Started without waiting, so the meadow shows straight away.
