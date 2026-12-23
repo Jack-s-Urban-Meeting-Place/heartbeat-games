@@ -12,6 +12,7 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 
 | Date | Run | Push of the day | What it holds |
 |---|---|---|---|
+| 2026-12-23 | 1 (trial) | 1 | Section D (free passes) in the brief; a check that pushing from the cloud works |
 
 ## For the designer
 

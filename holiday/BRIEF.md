@@ -115,3 +115,17 @@ Read [`living-city/AGENTS.md`](../living-city/AGENTS.md) and the
   `holiday/videos/`, at most 10 MB each. One per finished feature, not per run.
 - [ ] **With fresh eyes:** note anything a newer model would do differently in the older code. Suggest it in the
   journal; don't rewrite working games.
+
+### D. Free passes
+
+Occasionally, between tasks (the designer's newest ideas). They come after the numbered tasks' next step, **at most one pass
+in every three runs**, and each kind takes turns.
+
+- [ ] **Optimization pass.** Look for places to clean up code, and make sure the games play smoothly in a browser on a computer
+  with the studio's specs (HP Z2 Mini G5, Intel i7-10700, built-in Intel graphics). The cloud computer has no graphics chip, so
+  compare before and after (frame times in software, draw calls, triangles) and list what to confirm at the studio.
+- [ ] **Graphics optimization.** See how much detail can go into a scene and still run smoothly.
+- [ ] **Character and asset optimization.** Compare characters and assets with real-life examples, and find ways to make the
+  motion, details and texture a better fit. Study reference pictures online, but never copy them into the repo.
+- [ ] **Experimental level design,** on an experiment branch: for example waterfalls on the river in Fly Together that you fly
+  up and over, or weather effects.
