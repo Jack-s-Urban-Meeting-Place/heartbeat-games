@@ -51,3 +51,18 @@ Copy this for each run:
 > **What happened** (with screenshots):
 > **Not checked:**
 > **Next question, and why:**
+
+### Run 1 (trial), 2026-12-23, `claude/holiday-2026`
+**Question (task A1):** is anything in `wild-fruit/` left over from the Bluetooth sensors or older projects, and can the first of
+it go without changing what the game draws?
+
+**Possible answers** (written before building):
+1. Yes: drawing code for a "pretend sensor" test page is still loaded, and nothing calls it.
+2. Yes, but only comments and names; the code itself is all in use.
+3. The leftovers are used by the Game Lab or the setup view (D), not the game, so they look unused but aren't.
+4. (Unlikely) A leftover changes how the game looks, for example by using up random numbers, so removing it moves the flowers.
+
+**Trying:** two files only, `pose/pose-drawing.js` and `draw-helpers.js`: search for every use of each function, remove the unused ones
+one file at a time, and run the game, the setup view and the Game Lab before and after.
+**It fails if:** any page reports a new error, a removed name is mentioned anywhere, the stick figure in the setup view is
+drawn differently by even one dot, or the meadow looks different.
