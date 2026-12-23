@@ -4,7 +4,13 @@ What each run asked, tried and learned. Newest run first. How it works: [`BRIEF.
 
 ## Notes from the designer
 
-These outrank everything except the brief's rules. Mark each one done, with the run's number. (None yet.)
+These outrank everything except the brief's rules. Mark each one done, with the run's number.
+
+- **2026-12-23, Living City: one person alone can build the whole city.** Hold still for a second or more to start a spot, run to
+  a new place and start another, and so on. When there are a few spots, run all around activating each one, and they grow into a
+  whole city. `living-city/AGENTS.md` now says this. For B1 and B2 (not done yet).
+- **2026-12-23, old wrist sensor test files: remove them.** Done the same day, outside the runs: nine files in `tools/`. Leave
+  `js/sensor.js`, `heartbeat-launcher.ahk` and the sensor mode in Fly Together and Climb Together alone.
 
 ## Pushes
 
@@ -15,6 +21,7 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-23 | 1 (trial) | 1 | Section D (free passes) in the brief; a check that pushing from the cloud works |
 | 2026-12-23 | 1 (trial) | 2 | Wild Fruit clean-up, first part (two files), and this journal |
 | 2026-12-23 | 2 (trial) | 3 | The rest of the Wild Fruit clean-up, a test script for Wild Fruit, and this journal |
+| 2026-12-23 | none (with the designer) | 4 | Old wrist sensor test files removed; the designer's decision about Living City |
 
 ## For the designer
 
@@ -25,10 +32,6 @@ Decisions, and things to watch for with real people or the studio hardware.
   allowed in the cloud environment's network settings. Reddit may stay closed: the reader itself refused it.
 - **Far fruit lose their heads:** with pretend people, fruit about 6-7 m away are cut off by the top of the screen. Run 2 saw the
   same in the Wild Fruit Lab, with a carrot. Not looked into. Does it happen at the studio too?
-- **Old sensor test pages: keep or remove?** Nothing in the games opens these; only `tools/ABOUT-TOOLS.txt` mentions them. In `tools/`:
-  `fast-motion.html`, `heart-rate-test.html`, `motion-test.html`, `motion-viewer.html`, `two-player-motion.html`,
-  `auto-allow-polar-pairing.ahk`, `polar-auto-pair.ahk`, `popup-inspector.ahk`, `popup-logger.ahk`. They only matter if the wrist
-  sensors might come back. Left alone. (Fly Together and Climb Together still need `js/sensor.js` for their sensor mode.)
 
 ## Open questions
 
@@ -38,8 +41,8 @@ Best first. A run with no task left takes the top one.
    spell followed by a sudden crowd?
 2. Why are far fruit cut off at the top of the screen? It happens in the Lab as well as the demo; both start from the camera height and
    tilt typed in `fruit-settings.js`, not measured ones. Is it only those numbers?
-3. In Living City, can one person alone reach the full city by running between spots? (If so, where does the need for
-   others come from?)
+3. In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
+   them want to build it together?
 4. In Wild Fruit, what could happen *between* two people that neither could make happen alone?
 
 ## Finds

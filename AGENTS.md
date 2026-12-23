@@ -138,8 +138,8 @@ tools/depth-bridge/     the depth helper (Python + Orbbec's SDK): finds people i
 third-party/            NOT published: Orbbec's SDK source and examples (pyorbbecsdk, OrbbecSDK_v2), for reference
 tools/                  Game-Lab.html (every 3D piece and both whole levels, to look at and mark up; its parts in
                         tools/game-lab/; see "Game Lab" below), try-game.mjs (simulated-sensor test runs),
-                        make-ai-bundle.mjs, crow-skeleton.cjs (joint positions for Blender), and sensor test pages
-                        and old scripts for troubleshooting
+                        try-wild-fruit.mjs (the same for Wild Fruit), make-ai-bundle.mjs, and crow-skeleton.cjs
+                        (joint positions for Blender)
 lab-notes/              notes the designer leaves in the Game Lab (a picture + a notes file per save); only its
                         README (how to read them) is published
 .claude/skills/new-game/  a pointer for Claude Code to docs/making-games/ (the real playbook)

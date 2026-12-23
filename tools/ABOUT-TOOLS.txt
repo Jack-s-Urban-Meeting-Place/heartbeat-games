@@ -1,10 +1,5 @@
 TOOLS (for troubleshooting and experiments; the games don't use these)
 
-  heart-rate-test.html      one sensor, heart rate only
-  motion-test.html          one sensor, movement level and drift (normal mode)
-  motion-viewer.html        one sensor, live X/Y/Z chart and tilting cube (normal mode)
-  fast-motion.html          one sensor, fast motion mode, choice of sample rate
-  two-player-motion.html    both sensors, cubes side by side (fast motion mode)
   Game-Lab.html             no sensors: every 3D piece of the games on its own (the animals doing
                             their actions, each part of Climb Together's climb, Fly Together's trees,
                             rocks, nest and arch) and both whole levels. Drag to turn, scroll to zoom.
@@ -12,10 +7,5 @@ TOOLS (for troubleshooting and experiments; the games don't use these)
                             notes), then "Save for Claude" (into lab-notes\). Its parts are in game-lab\.
                             (It replaced bird-lab.html and creature-lab.html in version 2.29.0.)
 
-  polar-auto-pair.ahk       clicks the pairing popups for the test pages above
-  popup-logger.ahk          records every window that appears (for diagnosing popups)
-  popup-inspector.ahk       hover over a window and press Ctrl+Alt+Shift+I to inspect it
-  auto-allow-polar-pairing.ahk   an early version, kept for reference
-
-The .ahk tools need a copy of UIA.ahk in this folder. Quit the main launcher
-before using them, so two helpers don't click the same popups.
+The old wrist sensor test pages and pairing helpers were removed in December 2026; they're still in
+GitHub's history. The games' own sensor mode doesn't need them.

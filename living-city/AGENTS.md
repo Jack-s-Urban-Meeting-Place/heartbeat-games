@@ -7,6 +7,7 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 
 - **Moving = a truck** at your feet, leaving tracks, with a few crows circling your body and head.
 - **Standing still = a house.** Little trees spring up, then gardens. The tracks to it slowly become dirt roads.
+- **Starting a spot takes a second or more of holding still.** Then run somewhere new and start another.
 - **Walk away and you're a truck again.** The house stays, then slowly sinks into the field. The trees stay and keep growing
   slowly; the garden grows wild.
 - **Come back, even just passing through,** and that spot carries on developing.
@@ -15,6 +16,8 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 - **The key to collaboration: buildings decay more slowly than they grow.** People can pass through old spots and "juice them
   up", so they build several and run between them.
 - **Everything becomes city** (storyboard 4) only when many spots are kept active.
+- **One person alone can build the whole city** (decided 2026-12-23): start a few spots, then run all around, activating each
+  one so it grows, until they join into a whole city.
 - **Later ages:** smoky industrial, futuristic space age, eco solarpunk, stone-temple magical technology, then almost
   transparent "ghost" buildings, half in our dimension and half in another. Open to more ideas.
 
@@ -25,7 +28,7 @@ Run the same length of game with pretend people:
 | Pretend people | Should reach |
 |---|---|
 | One, standing still | Storyboard 3 at most |
-| One, running between spots | To find out: how far should one person get? (a question for the designer) |
+| One, starting a few spots, then running round them all | Storyboard 4: the whole city |
 | Four, each staying put | Storyboard 3 in four places, not a full city |
 | Four, sharing and revisiting spots | Storyboard 4 |
 
