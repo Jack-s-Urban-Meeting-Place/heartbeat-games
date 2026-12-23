@@ -17,6 +17,7 @@
 //   --people N     people the pretend helper sends, 1-10 (default 3). Every third one stops now and then.
 //   --seconds N    seconds to run (default 25; real seconds, and drawing in software is slow)
 //   --every N      a picture every N seconds (default 8)
+//   --lab          the Wild Fruit Lab in its depth camera mode, instead of the game
 //   --setup        open the setup view (D) first
 //   --out DIR      where pictures go (default test-output/)
 //   --size WxH     browser size (default 640x360; bigger is very slow without a graphics chip)
@@ -109,16 +110,17 @@ page.setDefaultTimeout(120000);
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 if (!flag("demo")) await page.addInitScript(pretendDepthHelper, people);
-await page.goto(`http://127.0.0.1:${server.address().port}/wild-fruit/wild-fruit.html${flag("demo") ? "?demo" : ""}`);
-await page.waitForFunction(() => window.fruitField);
-if (flag("setup")) await page.keyboard.press(flag("demo") ? "Shift+D" : "d");
+await page.goto(`http://127.0.0.1:${server.address().port}/wild-fruit/${flag("lab") ? "wild-fruit-lab.html" : "wild-fruit.html" + (flag("demo") ? "?demo" : "")}`);
+await page.waitForFunction(() => window.fruitField || window.gameLab);
+if (flag("lab")) await page.evaluate(() => document.querySelector('input[name="people"][value="depth"]').click());
+if (flag("setup") && !flag("lab")) await page.keyboard.press(flag("demo") ? "Shift+D" : "d");
 let mostFruit = 0;
 const began = Date.now();
 for (let at = Math.min(every, seconds), n = 1; ; at = Math.min(at + every, seconds), n++) {
   await page.waitForTimeout(Math.max(0, began + at * 1000 - Date.now()));
   const now = await page.evaluate(() => {
-    const f = window.fruitField;
-    return { depth: f.depth ? f.depth.status : "pretend people", messages: window.pretendHelper ? window.pretendHelper.sent : 0,
+    const f = window.fruitField || window.gameLab;
+    return { depth: f.depth ? f.depth.status : window.gameLab ? "the Lab" : "pretend people", messages: window.pretendHelper ? window.pretendHelper.sent : 0,
       fruit: f.world.players.size, rocks: f.world.thingRocks.length };
   });
   mostFruit = Math.max(mostFruit, now.fruit);

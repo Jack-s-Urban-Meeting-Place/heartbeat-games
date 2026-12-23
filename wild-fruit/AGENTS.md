@@ -15,7 +15,7 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
 
 | File | What it does |
 |---|---|
-| `city3d/floor-mapper.js` | Loads the saved floor calibration (or a typical default) and maps picture spots onto the floor, plus person height. |
+| `city3d/floor-mapper.js` | Lines the 3D camera up with the real one: its height, tilt and how wide it sees. |
 | `wild-fruit.html` | **Wild Fruit** (was "Low Hanging Fruit"), the fruit meadow game: people become walking fruit in a sunny meadow; hold still 3 s and you turn into a rock; tables and chairs are rocks. Depth camera (or pretend people, `?demo`). |
 | `wild-fruit-lab.html` | The Game Lab for the fruit meadow: TV view, fly around, fruit line-up with a fruit → rock slider, people moved by clicking / wandering / depth camera, meadow sliders. Uses an import map for three.js + OrbitControls. |
 | `fruit/fruit-settings.js` | Every setting for the fruit meadow (camera, fruit, rock timing, grass, hills, mountains, sky, screen). |
