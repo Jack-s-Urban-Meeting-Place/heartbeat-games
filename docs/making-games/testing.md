@@ -22,6 +22,11 @@ Add `node_modules/`, `package.json`, `package-lock.json` and `test-output/` to
 Wild Fruit is its own page, so it has its own script: `node tools/try-wild-fruit.mjs` plays it with a pretend depth camera
 helper (options at the top of the file). Skeletons and arms aren't pretended.
 
+**The long test:** `node tools/test-wild-fruit.mjs` runs the same page on a pretend clock without drawing, with a pretend helper *and* a
+pretend skeleton tracker: an hour of quiet spells and crowds, 1 to 10 people, every distance, things that aren't people, and people
+crossing. It takes a little over a minute and fails if a rule is broken. Run it after any change to how Wild Fruit follows people.
+`--break NAME` puts a fault in on purpose, to check that the test notices.
+
 ## The script: tools/try-game.mjs
 
 ```
