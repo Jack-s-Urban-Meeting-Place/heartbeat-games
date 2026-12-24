@@ -75,6 +75,27 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 3, 2026-12-24, `claude/holiday-2026`
+**Question (task A2, first part):** does Wild Fruit stay right with 1 to 10 people, at every distance, through long quiet spells and sudden
+crowds, and with busy things that aren't people?
+
+**Possible answers** (written before building):
+1. Yes, at every number of people.
+2. Up to 4 people. From 5 up, someone the skeleton tracker has no room for, who stands still, turns into a table rock instead of a fruit.
+3. Yes at first, but something builds up over hours. Reading the code, `music-notes.js` seems to remember every fruit that ever sang.
+4. (Unlikely) When people cross or blink out, two of them swap fruit, so it looks right by the numbers but not to the people.
+
+**Trying:** a test that runs the game's real code on a pretend clock, without drawing, so an hour takes minutes. A pretend depth helper
+and a pretend skeleton tracker (4 bodies at most, as now) feed it. Drawing is switched on only for a few pictures.
+**It fails if** (limits chosen now):
+- the page has an error, or a fruit's place isn't a number;
+- with 4 people or fewer, someone walking in isn't a fruit within 3 s, or a fruit is over 0.5 m from its person once they've settled;
+- there are ever more fruit than people, or a thing that isn't a person becomes a fruit;
+- 30 s after everyone leaves, any fruit, lump, butterfly, smoke or music note is left, or anything still remembers them;
+- memory, 3D pieces or pictures keep growing from one busy spell to the next.
+
+**The test itself fails if** it can't catch a fault put in on purpose, or an hour takes more than about 5 minutes.
+
 ### Run 2 (trial), 2026-12-23, `claude/holiday-2026`
 **Question (task A1, next part):** Wild Fruit works out every person's outline from each depth picture. Can that go, along with the
 unused parts of `city3d/floor-mapper.js`, without the game getting different people?
