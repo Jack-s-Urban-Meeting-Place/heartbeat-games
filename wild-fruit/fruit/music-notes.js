@@ -27,7 +27,8 @@ class MusicNotes {
       return texture;
     });
     this.colours = ["#ffd84d", "#ff8fc8", "#8fd4ff", "#b6ff8f", "#ffffff"].map((c) => new THREE.Color(c));
-    this.timers = new Map();                            // singer → seconds until their next note
+    this.timers = new WeakMap();                        // singer → seconds until their next note (a WeakMap forgets fruit that
+                                                        // have gone: a Map kept every fruit that ever sang, about 1 MB each)
   }
 
   // A singer (a fruit character) sings this frame: now and then a note comes out of its mouth.
