@@ -22,6 +22,7 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-23 | 1 (trial) | 2 | Wild Fruit clean-up, first part (two files), and this journal |
 | 2026-12-23 | 2 (trial) | 3 | The rest of the Wild Fruit clean-up, a test script for Wild Fruit, and this journal |
 | 2026-12-23 | none (with the designer) | 4 | Old wrist sensor test files removed; the designer's decision about Living City |
+| 2026-12-24 | 3 | 1 | Wild Fruit's long test, the fix for fruit that were never forgotten, and this journal |
 
 ## For the designer
 
@@ -30,20 +31,23 @@ Decisions, and things to watch for with real people or the studio hardware.
 - **Websites:** the cloud computer can search the web and open GitHub, but not dev.to or arxiv.org (its network settings
   don't allow them), and its page reader refuses Reddit. If forum posts matter for the daily look, dev.to and arxiv.org can be
   allowed in the cloud environment's network settings. Reddit may stay closed: the reader itself refused it.
-- **Far fruit lose their heads:** with pretend people, fruit about 6-7 m away are cut off by the top of the screen. Run 2 saw the
-  same in the Wild Fruit Lab, with a carrot. Not looked into. Does it happen at the studio too?
+- **How far down does the camera point?** The notes give two answers: 34 degrees (settings) and about 15 (measured on 16 December).
+  It matters a lot. By the sums, at 34 degrees a grown-up's shoulders leave the picture past about 3 m, so they'd get butterflies but never
+  become a fruit. It's also why far fruit lose their heads in the demo and the Lab, which use 34. **To check:** stand 5 m away. Do you become a fruit?
+- **More than four people:** the skeleton tracker looks for 4. In the test, a 5th person who stands and watches turns into a table's rock.
+  Choices: look for more people (`maxSkeletons`; its cost in speed can only be measured at the studio), let people wait as butterflies
+  instead of stone, or let everyone be a fruit when it's full (but then chairs could be too).
 
 ## Open questions
 
 Best first. A run with no task left takes the top one.
 
-1. (A2, first part) With the new `tools/try-wild-fruit.mjs`, does Wild Fruit stay right with 1 to 10 people, and after a long quiet
-   spell followed by a sudden crowd?
-2. Why are far fruit cut off at the top of the screen? It happens in the Lab as well as the demo; both start from the camera height and
-   tilt typed in `fruit-settings.js`, not measured ones. Is it only those numbers?
+1. (A2, last part) Can a filter remove arm movements a person couldn't make, without making real ones feel late? How many milliseconds does it add?
+2. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
+   This matters for any game where people do something *together*, Living City too.
 3. In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together?
-4. In Wild Fruit, what could happen *between* two people that neither could make happen alone?
+4. In Wild Fruit, what could happen *between* two people that neither could make happen alone? Could it need them to move in time with each other?
 
 ## Finds
 
@@ -51,6 +55,8 @@ New ideas from the daily look online, newest first.
 
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
+| 2026-12-24 | [Finding Our Tempo](https://researchportal.plymouth.ac.uk/en/publications/finding-our-tempo-exploring-embodied-synchrony-through-full-body-/), March 2026: a study of children aged 9-10 playing a whole-body game together. Its summary says the design can help or hinder moving in time. Only the summary was seen, not the results | A paper: ideas only | A3: a reward for two people moving *in time*, not just being close | No |
+| 2026-12-24 | [1 Euro filter](https://cristal.univ-lille.fr/~casiez/1euro): smooths slow movement a lot and quick movement a little, so it adds little delay. It doesn't remove impossible jumps, so that needs its own step. An older idea; seen in search results only | Not checked | A2's arm filter: a starting point for open question 1 | No |
 | 2026-12-23 | [MediaPipe 1.5.0](https://github.com/google-ai-edge/mediapipe/releases), 18 December: the body tracker's newest version (the games use 0.10.14). No pose changes are listed for it | Apache 2.0 | Little for now: no reason to update seen in this version's notes. The versions between weren't read | No |
 
 ## The map
@@ -61,6 +67,7 @@ Ideas tried, and areas nobody has looked at yet.
 |---|---|---|
 | Clean-up of `wild-fruit/` | Run 1: `pose/pose-drawing.js`, `draw-helpers.js` | About 150 unused lines gone, nothing looks different |
 | Clean-up of `wild-fruit/` | Run 2: people's outlines, `floor-mapper.js`, one shape function | About 115 more lines gone, people exactly the same. No speed-up worth having |
+| Testing Wild Fruit | Run 3: an hour on a pretend clock, 1 to 10 people, distances, things, crossing | Works, in 75 s. Found one build-up (fixed), swapped fruit, and what a 5th person gets |
 | Testing Wild Fruit | Run 2: a pretend depth helper inside the test page | Works: the depth camera code can now be tried without the camera. No skeletons or arms yet |
 
 ## Runs
@@ -95,6 +102,38 @@ and a pretend skeleton tracker (4 bodies at most, as now) feed it. Drawing is sw
 - memory, 3D pieces or pictures keep growing from one busy spell to the next.
 
 **The test itself fails if** it can't catch a fault put in on purpose, or an hour takes more than about 5 minutes.
+
+**What happened:** a bit of all four. The game never broke a rule about who is a fruit, but it did three things worth knowing.
+
+| Test | Result |
+|---|---|
+| 1 to 4 people | Everyone a fruit within half a second, never more than 0.08 m from their person |
+| 5 to 10 people, wandering | All became fruit in the end, but the slowest waited up to 25 s for a place in the tracker |
+| 5 to 10 people, standing to watch | 1 to 3 of them **became a table's rock**, never a fruit |
+| 1 to 9 m, camera pointing 15 degrees down | Fruit everywhere, except a 1 m child at 1 m (below the camera's picture) |
+| 1 to 9 m, camera pointing 34 degrees down | Grown-ups are fruit only to 3 m and a 1 m child to 5 m; then just butterflies; past 6 m, nothing |
+| 1 hour: 10 crowds of 8 with quiet spells between | **Memory grew from 25 to 103 MB.** Fixed: now 18 to 21 MB, and level after the third crowd |
+| 1 hour of chairs, flickering tables and a rolling ball | No fruit. About 5 rocks for 6 things |
+| 60 pairs crossing while the camera blinks | Both lost while changing who's in front: **swapped fruit 16 times out of 16**. Otherwise: kept, 44 of 44 |
+
+- **Fixed:** `music-notes.js` kept every fruit that ever sang, about 1 MB each. Now it forgets them. This may have added to the jitter after hours at
+  the studio, but nothing here shows that it did.
+- **Not fixed, on purpose:** the swap and the waiting. Both need a choice, and this run had one question.
+- **Why they swap:** a lost person is matched to the *first* lost fruit within 0.9 m, not the most likely one. The nearest would be wrong too, as they've
+  walked past each other. Which way each was walking would tell them apart.
+
+**New tool:** `node tools/test-wild-fruit.mjs`, all of it in about 75 seconds. Its first version was too kind: the pairs always came in the same
+order (so nobody could swap), and a wrong name counted butterflies as 0. Both were caught by results that looked too good. Then four faults
+were put in on purpose. Three were caught at once; the fourth showed that the crossing test never checked for an empty meadow. It does now.
+
+**Pictures looked at:** ten people wandering (fruit, with a storm behind), four and ten watching (all stone, as designed), and the things (rocks
+and butterflies). The crowd pictures came from before the memory fix; the quick test was run again after it, with no errors.
+
+**Not checked:** the real camera, helper and tracker. The pretend tracker is a guess: it keeps the 4 people it has, finds anyone whose shoulders are in
+the picture, and answers 80 ms late. Real speed, the page's own refresh after 2 hours, and what happens while the tracker is broken weren't tested.
+`HEARTBEAT-GAMES-BUNDLE.md` still wasn't rebuilt.
+
+**Next question, and why:** open question 1, the arm filter. It's the last part of A2, and A3 and A4 both depend on arms that can be trusted.
 
 ### Run 2 (trial), 2026-12-23, `claude/holiday-2026`
 **Question (task A1, next part):** Wild Fruit works out every person's outline from each depth picture. Can that go, along with the
