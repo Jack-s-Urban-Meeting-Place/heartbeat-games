@@ -204,6 +204,13 @@ class SkeletonArms {
   }
 }
 
+// How far to turn to get from one angle to another, the short way round (radians, + or -). An arm pointing straight up is
+// both +180 and -180 degrees, so without this a hand swaying overhead swung the fruit's arm all the way round.
+function turnTo(from, to) {
+  const d = (to - from) % (2 * Math.PI);
+  return d > Math.PI ? d - 2 * Math.PI : d < -Math.PI ? d + 2 * Math.PI : d;
+}
+
 // The middle of the shoulders, as a point.
 function midShoulder(points) {
   return { x: (points[11].x + points[12].x) / 2, y: (points[11].y + points[12].y) / 2 };

@@ -73,7 +73,7 @@ class FruitWorld {
       now.push(leg ? Math.acos(-leg.thigh[1]) * Math.sign(leg.thigh[0] || 1) : null, leg ? Math.acos(-leg.shin[1]) * Math.sign(leg.shin[0] || 1) : null);
     }
     if (!player.armsAnchor) { player.armsAnchor = now; return false; }
-    const moved = now.some((angle, i) => angle !== null && player.armsAnchor[i] !== null && Math.abs(angle - player.armsAnchor[i]) > this.settings.armsStillDegrees * Math.PI / 180);
+    const moved = now.some((angle, i) => angle !== null && player.armsAnchor[i] !== null && Math.abs(turnTo(player.armsAnchor[i], angle)) > this.settings.armsStillDegrees * Math.PI / 180);
     if (moved || now.some((a, i) => (a === null) !== (player.armsAnchor[i] === null))) player.armsAnchor = now;
     return moved;
   }

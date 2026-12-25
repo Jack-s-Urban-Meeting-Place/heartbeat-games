@@ -400,12 +400,12 @@ class FruitCharacter {
       a.follow += ((person ? 1 : 0) - a.follow) * Math.min(1, seconds * (person ? 8 : 2));
       if (person) { a.personUpper = person.upper; a.personFore = person.fore; }
       if (a.personUpper !== undefined) {
-        upperWanted += (a.personUpper - upperWanted) * a.follow;
-        foreWanted += (a.personFore - foreWanted) * a.follow;
+        upperWanted += turnTo(upperWanted, a.personUpper) * a.follow;   // (turnTo: the short way round, skeleton-arms.js)
+        foreWanted += turnTo(foreWanted, a.personFore) * a.follow;
       }
       const ease = Math.min(1, seconds * 14);       // (smooths the tracker's small jitter)
-      a.upperAngle += (upperWanted - a.upperAngle) * ease;
-      a.foreAngle += (foreWanted - a.foreAngle) * ease;
+      a.upperAngle = turnTo(0, a.upperAngle + turnTo(a.upperAngle, upperWanted) * ease);    // (kept between -180 and 180)
+      a.foreAngle = turnTo(0, a.foreAngle + turnTo(a.foreAngle, foreWanted) * ease);
       a.upper.rotation.z = a.upperAngle;
       a.elbow.rotation.z = a.foreAngle - a.upperAngle;
       arm.rotation.x = -swing * 0.8 * a.side * 0.5 * (1 - a.follow);
