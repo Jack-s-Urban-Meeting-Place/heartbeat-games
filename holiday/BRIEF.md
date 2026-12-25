@@ -84,8 +84,8 @@ Order: A1, A2, then B1, then alternate between A and B. C happens along the way.
 - [x] **A1. Clean-up.** Look for vestigial or unnecessary code from old versions, especially anything from the Bluetooth
   sensors. Prove each piece is unused before removing it, one commit per removal. **Only inside `wild-fruit/`:** Fly
   Together and Climb Together still have a sensor mode, so list candidates there without removing them.
-- [ ] **A2. A sturdier testing routine,** run by one command with pretend people, covering (run 3 did all but the last line,
-  in `tools/test-wild-fruit.mjs`; the arm filter is left):
+- [x] **A2. A sturdier testing routine,** run by one command with pretend people (done in runs 3 and 4: `tools/test-wild-fruit.mjs`; the
+  arm filter adds no delay we could measure, and removes about 65% of short mistakes), covering:
   - long quiet periods broken by moments of high activity;
   - long periods of activity at every distance the camera sees;
   - long periods of activity that doesn't register as people;

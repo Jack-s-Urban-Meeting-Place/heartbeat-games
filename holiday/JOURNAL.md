@@ -23,6 +23,7 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-23 | 2 (trial) | 3 | The rest of the Wild Fruit clean-up, a test script for Wild Fruit, and this journal |
 | 2026-12-23 | none (with the designer) | 4 | Old wrist sensor test files removed; the designer's decision about Living City |
 | 2026-12-24 | 3 | 1 | Wild Fruit's long test, the fix for fruit that were never forgotten, and this journal |
+| 2026-12-24 | 4 | 2 | Wild Fruit's arms: the overhead spin fixed, the arm filter and its test, and this journal |
 
 ## For the designer
 
@@ -37,17 +38,24 @@ Decisions, and things to watch for with real people or the studio hardware.
 - **More than four people:** the skeleton tracker looks for 4. In the test, a 5th person who stands and watches turns into a table's rock.
   Choices: look for more people (`maxSkeletons`; its cost in speed can only be measured at the studio), let people wait as butterflies
   instead of stone, or let everyone be a fruit when it's full (but then chairs could be too).
+- **Arms, to try at the studio:** put both hands straight up and sway them. Before, the fruit's arms could spin right round; now they shouldn't. Then
+  wave very fast: does it feel late? `armFilter: false` in `fruit-settings.js` turns the new filter off, to compare. Watch for a fruit arm that
+  sticks while someone bows or reaches towards the camera: if it does, raise `armLongest`.
+- **Swaying while you sing:** gently swaying raised hands (about 15 degrees) now count as holding still, so you become a singing rock. Before, the
+  spinning fault kept you awake. If swaying should keep you a fruit, lower `armsStillDegrees` (now 25).
 
 ## Open questions
 
 Best first. A run with no task left takes the top one.
 
-1. (A2, last part) Can a filter remove arm movements a person couldn't make, without making real ones feel late? How many milliseconds does it add?
+1. (B1, next) What is the smallest Living City that one person can already enjoy: hold still to start a spot, run to start another, and see them grow?
 2. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
    This matters for any game where people do something *together*, Living City too.
 3. In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together?
-4. In Wild Fruit, what could happen *between* two people that neither could make happen alone? Could it need them to move in time with each other?
+4. (A3) In Wild Fruit, what could happen *between* two people that neither could make happen alone? Could it need them to move in time with each other?
+5. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
+   raised arms lean outwards, or start higher, without looking wrong?
 
 ## Finds
 
@@ -56,7 +64,7 @@ New ideas from the daily look online, newest first.
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
 | 2026-12-24 | [Finding Our Tempo](https://researchportal.plymouth.ac.uk/en/publications/finding-our-tempo-exploring-embodied-synchrony-through-full-body-/), March 2026: a study of children aged 9-10 playing a whole-body game together. Its summary says the design can help or hinder moving in time. Only the summary was seen, not the results | A paper: ideas only | A3: a reward for two people moving *in time*, not just being close | No |
-| 2026-12-24 | [1 Euro filter](https://cristal.univ-lille.fr/~casiez/1euro): smooths slow movement a lot and quick movement a little, so it adds little delay. It doesn't remove impossible jumps, so that needs its own step. An older idea; seen in search results only | Not checked | A2's arm filter: a starting point for open question 1 | No |
+| 2026-12-24 | [1 Euro filter](https://cristal.univ-lille.fr/~casiez/1euro): smooths slow movement a lot and quick movement a little, so it adds little delay. It doesn't remove impossible jumps, so that needs its own step. An older idea; seen in search results only | Not checked | A2's arm filter: a starting point | Not needed: run 4 found the small jitter is already smoothed (about 2 degrees); the trouble was big jumps |
 | 2026-12-23 | [MediaPipe 1.5.0](https://github.com/google-ai-edge/mediapipe/releases), 18 December: the body tracker's newest version (the games use 0.10.14). No pose changes are listed for it | Apache 2.0 | Little for now: no reason to update seen in this version's notes. The versions between weren't read | No |
 
 ## The map
@@ -65,6 +73,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Arms in Wild Fruit | Run 4: known movements with jitter and mistakes; the overhead spin; a filter | Spin fixed. Filter removes about 65% of short mistakes with no delay measured; the goal was 80% |
 | Clean-up of `wild-fruit/` | Run 1: `pose/pose-drawing.js`, `draw-helpers.js` | About 150 unused lines gone, nothing looks different |
 | Clean-up of `wild-fruit/` | Run 2: people's outlines, `floor-mapper.js`, one shape function | About 115 more lines gone, people exactly the same. No speed-up worth having |
 | Testing Wild Fruit | Run 3: an hour on a pretend clock, 1 to 10 people, distances, things, crossing | Works, in 75 s. Found one build-up (fixed), swapped fruit, and what a 5th person gets |
@@ -104,6 +113,49 @@ compared with the true ones. Then the smallest filter: a big jump is only believ
 - any of run 3's tests stops passing.
 
 **The test itself fails if** it can't tell a filter that's too slow, or no filter at all, from a good one.
+
+**What happened:** answers 2 and 3. The biggest fault was the game's own and is fixed completely. The filter helps and adds no delay we could measure, but
+**it missed one of the limits above**: it removes about 65% of short mistakes, not 80%.
+
+**1. Arms spun the wrong way round (fixed).** The tracker was perfect in this test, so these were all the game's doing:
+
+| Movement | Arm over 45 degrees wrong, before | After |
+|---|---|---|
+| Hands swaying overhead | 10% of the time | 0 |
+| Full circles, one a second | 9.9% | 0 |
+| Waving a raised hand | 6.1% | 0 |
+
+**2. The filter** makes two checks. An arm can't stretch, so one that's too long for its body is ignored at once. And a turn of over 90 degrees
+between two answers waits for the next answer (about 0.1 s), unless the arm was already going that way.
+
+| Version tried (4 runs each) | Short mistakes removed | Two-answer mistakes removed | Delay on the quickest raise (0.25 s) |
+|---|---|---|---|
+| Stretch check only | 33% | 35% | none |
+| Both, waiting from 45 degrees | 74% | 23% | **60 ms: too late** |
+| Both, waiting from 60 degrees | 63% | 29% | 18 ms |
+| **Both, waiting from 90 degrees (kept)** | **66%** | **33%** | **none** |
+
+- **Why not 80%:** at 10 answers a second, a very quick arm and a mistake look the same until the next answer comes. Removing more means making
+  quick arms late, and a child would notice that sooner than a twitch. The kept version removes 82% when someone stands still.
+- **It also helps a little with turning to stone.** With these mistakes, someone standing still never became a rock in 24 seconds, as each twitch
+  counts as moving. With the filter they did in 7 of 8 tries, but after 14 to 24 s instead of the usual 6 s. If people at the studio are slow to
+  turn to stone, twitching arms may be why.
+- **The whole path is slower than the filter:** arms arrive about 170 ms after the person, made of the pretend tracker's 80 ms, waiting for its next
+  answer, and the game's own smoothing (about 70 ms). If arms feel late, look there first.
+
+**The test changed along the way.** Raises first started at the same moment each time, which hid some delays. The mistakes were too easy for the
+stretch check, so half now keep a believable arm length. One 24-second run varied from 21% to 52%, so versions were compared over four. The lasting limit
+in the test is 50%, to catch a filter that breaks; it isn't the goal. No filter, and a slow filter, both make it fail, as they should.
+
+**Pictures looked at:** a grin, arms out and singing, before and after. The poses are the same. In both, **the raised arms of the carrot and the grapes can't be
+seen**: they're hidden in the fruit's wide top. All of run 3's tests still pass, and the Lab opens without errors.
+
+**Not checked:** real mistakes. How often the tracker makes them, how long they last and where the arm goes are all guesses here, and so is the 0.25 s for the
+quickest raise (I looked for a measured speed and found none). The stretch check wasn't tried with someone bowing, sitting or reaching towards the camera.
+The bundle still wasn't rebuilt.
+
+**Next question, and why:** task B1, a rough playable Living City. The brief says it's next, A has had two runs in a row, and the designer has answered what
+one person can do. It can reuse the pretend helper and clock from Wild Fruit's tests.
 
 ### Run 3, 2026-12-24, `claude/holiday-2026`
 **Question (task A2, first part):** does Wild Fruit stay right with 1 to 10 people, at every distance, through long quiet spells and sudden

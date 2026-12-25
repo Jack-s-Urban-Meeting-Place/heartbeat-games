@@ -97,6 +97,10 @@ up, pointing down a little; people of all heights walk in front of it.
   the skeleton is lost. Checked with a made-up skeleton (left arm out → -90°, right arm down → 0°) and the Lab's
   "Wave arms" test; not yet with a real person (the browser pane blocks cameras: try it in Chrome, which asks to allow
   the camera the first time). The tracker starts in the background; without it the game runs as before.
+- **Arms that make sense** (holiday 2026, not released yet; `armFilter`, `armLongest`, `armJumpDegrees`, `armKeepGoing`). Straight up is both +180
+  and -180 degrees, so every difference between arm angles goes through `turnTo()` (the short way round); before that, a hand
+  swaying overhead spun the fruit's arm right round. `ArmFilter` leaves out arms too long for the body, and holds a jump of over 90
+  degrees for one answer in case it goes straight back. Tested with pretend mistakes only: `tools/test-wild-fruit.mjs --only arms`.
 - **Only people with a skeleton become fruit** (`requireSkeleton`, since 0.11.0): a new fruit is made only for a depth
   person a matched skeleton is on (tables and chairs never have one); an existing fruit keeps following its depth
   person even if the skeleton drops out. Without skeleton tracking (camera not allowed, or turned off), every depth

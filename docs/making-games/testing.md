@@ -24,7 +24,8 @@ helper (options at the top of the file). Skeletons and arms aren't pretended.
 
 **The long test:** `node tools/test-wild-fruit.mjs` runs the same page on a pretend clock without drawing, with a pretend helper *and* a
 pretend skeleton tracker: an hour of quiet spells and crowds, 1 to 10 people, every distance, things that aren't people, and people
-crossing. It takes a little over a minute and fails if a rule is broken. Run it after any change to how Wild Fruit follows people.
+crossing. It also makes known arm movements, with mistakes added, and measures how wrong and how late the fruit's arms are (`--only arms`;
+`--set NAME=N` tries another number from the settings). It takes a little over a minute and fails if a rule is broken. Run it after any change to how Wild Fruit follows people.
 `--break NAME` puts a fault in on purpose, to check that the test notices.
 
 ## The script: tools/try-game.mjs
