@@ -8,7 +8,8 @@ These outrank everything except the brief's rules. Mark each one done, with the 
 
 - **2026-12-23, Living City: one person alone can build the whole city.** Hold still for a second or more to start a spot, run to
   a new place and start another, and so on. When there are a few spots, run all around activating each one, and they grow into a
-  whole city. `living-city/AGENTS.md` now says this. For B1 and B2 (not done yet).
+  whole city. `living-city/AGENTS.md` now says this. Half done in run 5 (starting spots, running round, growing to a hotel or factory). The whole
+  city is B2.
 - **2026-12-23, old wrist sensor test files: remove them.** Done the same day, outside the runs: nine files in `tools/`. Leave
   `js/sensor.js`, `heartbeat-launcher.ahk` and the sensor mode in Fly Together and Climb Together alone.
 
@@ -24,13 +25,19 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-23 | none (with the designer) | 4 | Old wrist sensor test files removed; the designer's decision about Living City |
 | 2026-12-24 | 3 | 1 | Wild Fruit's long test, the fix for fruit that were never forgotten, and this journal |
 | 2026-12-24 | 4 | 2 | Wild Fruit's arms: the overhead spin fixed, the arm filter and its test, and this journal |
+| 2026-12-25 | 5 | 1 | Living City's rough first version, its test, and this journal |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **Living City can be tried.** On the studio computer, with this branch: start `wild-fruit/depth-bridge/start-depth-helper.bat`, then open
+  `http://localhost:8793/living-city/living-city.html`. Without the camera, the mouse is a truck. **Watch for:** do people find out by themselves that
+  holding still does something? Does anyone start a house by accident, or fail to when they mean to (`stopSeconds`, `stopTolerance` in
+  `living-city/city/city-settings.js`)? Is about 45 seconds of standing to a hotel too long?
+- **Living City, houses and people:** a player walking behind a hotel disappears, and only their crows show where they are. Lower buildings, or see-through ones? 
 - **Websites:** the cloud computer can search the web and open GitHub, but not dev.to or arxiv.org (its network settings
-  don't allow them), and its page reader refuses Reddit. If forum posts matter for the daily look, dev.to and arxiv.org can be
+  don't allow them; run 5 found the same for discourse.threejs.org, stackoverflow.blog and pearl.plymouth.ac.uk), and its page reader refuses Reddit. If forum posts matter for the daily look, dev.to and arxiv.org can be
   allowed in the cloud environment's network settings. Reddit may stay closed: the reader itself refused it.
 - **How far down does the camera point?** The notes give two answers: 34 degrees (settings) and about 15 (measured on 16 December).
   It matters a lot. By the sums, at 34 degrees a grown-up's shoulders leave the picture past about 3 m, so they'd get butterflies but never
@@ -48,14 +55,16 @@ Decisions, and things to watch for with real people or the studio hardware.
 
 Best first. A run with no task left takes the top one.
 
-1. (B1, next) What is the smallest Living City that one person can already enjoy: hold still to start a spot, run to start another, and see them grow?
+1. (B2, next) What takes a town to a whole city (storyboard 4)? Idea: *trips between spots* fill the land between them with buildings. Standing still
+   makes no trips, one person running makes some, and four people sharing make the most. Would four people then look different from one?
 2. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
    This matters for any game where people do something *together*, Living City too.
 3. In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
-   them want to build it together?
+   them want to build it together? (Run 5: today four people make exactly what one makes, only sooner.)
 4. (A3) In Wild Fruit, what could happen *between* two people that neither could make happen alone? Could it need them to move in time with each other?
 5. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
    raised arms lean outwards, or start higher, without looking wrong?
+6. (B3) A truck behind a hotel can't be seen. Should buildings go see-through, stay low, or grow only at the back of the field?
 
 ## Finds
 
@@ -63,6 +72,8 @@ New ideas from the daily look online, newest first.
 
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
+| 2026-12-25 | [Together in Sync](https://pearl.plymouth.ac.uk/psy-research/1257), 2026: how moving in time in a whole-body game shapes how children aged 9-10 help each other. Search summary only; the page wouldn't open | A paper: ideas only | A3: more reason to try rewarding two people who move *in time* | No |
+| 2026-12-25 | ["Your coding agent shouldn't grade its own homework"](https://stackoverflow.blog/2026/11/13/your-coding-agent-shouldn-t-grade-its-own-homework/), 13 November 2026: a separate checker gets the original request and the running app, not the builder's opinion. Search summary only | An article: ideas only | How runs work: one run could play an earlier run's game with only the brief and the storyboards in hand | No |
 | 2026-12-24 | [Finding Our Tempo](https://researchportal.plymouth.ac.uk/en/publications/finding-our-tempo-exploring-embodied-synchrony-through-full-body-/), March 2026: a study of children aged 9-10 playing a whole-body game together. Its summary says the design can help or hinder moving in time. Only the summary was seen, not the results | A paper: ideas only | A3: a reward for two people moving *in time*, not just being close | No |
 | 2026-12-24 | [1 Euro filter](https://cristal.univ-lille.fr/~casiez/1euro): smooths slow movement a lot and quick movement a little, so it adds little delay. It doesn't remove impossible jumps, so that needs its own step. An older idea; seen in search results only | Not checked | A2's arm filter: a starting point | Not needed: run 4 found the small jitter is already smoothed (about 2 degrees); the trouble was big jumps |
 | 2026-12-23 | [MediaPipe 1.5.0](https://github.com/google-ai-edge/mediapipe/releases), 18 December: the body tracker's newest version (the games use 0.10.14). No pose changes are listed for it | Apache 2.0 | Little for now: no reason to update seen in this version's notes. The versions between weren't read | No |
@@ -73,6 +84,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Living City, first version | Run 5: truck, tracks, house, trees, garden, roads, hotel or factory, coming back | Plays, and looks like storyboards 1 to 3. More people make no difference yet |
 | Arms in Wild Fruit | Run 4: known movements with jitter and mistakes; the overhead spin; a filter | Spin fixed. Filter removes about 65% of short mistakes with no delay measured; the goal was 80% |
 | Clean-up of `wild-fruit/` | Run 1: `pose/pose-drawing.js`, `draw-helpers.js` | About 150 unused lines gone, nothing looks different |
 | Clean-up of `wild-fruit/` | Run 2: people's outlines, `floor-mapper.js`, one shape function | About 115 more lines gone, people exactly the same. No speed-up worth having |
@@ -112,6 +124,38 @@ boxes, roofs and balls. Truck, tracks, house, trees, garden, road, hotel or fact
 - in the pictures at 640x360, I can't tell the truck, its tracks, the house and the road apart.
 
 **The test itself fails if** it passes with coming back switched off, or with sinking made faster than growing.
+
+**What happened:** answer 1, mostly. One person can build a little town alone, and every limit was met except the last, which was met only in part.
+
+| Check | Result | Limit |
+|---|---|---|
+| Something appears after stopping | 1.0 s | 2 s |
+| Three spots growing, alone | 20.8 s | 30 s |
+| Standing still for 5 minutes | a hotel (storyboard 3), after 44 s, and no further | storyboard 3 |
+| Run back through 6 times, against left alone | 3 stages against 0 | 1 stage ahead |
+| Sinking | grew in 41 s, gone after 135 s; its trees stayed | slower than growing |
+| A chair for 5 minutes | nothing | nothing |
+| An hour of four busy people | 12 spots, 24 roads: nothing builds up | (added while building) |
+
+Four faults put in on purpose (no coming back, fast sinking, chairs as people, slow starts) were each caught.
+
+**Pictures looked at,** next to storyboards 1 to 3: the truck with its dotted tracks and crows, the house with a dirt road, then a town with a hotel, a
+smoking factory, gardens, little cars and a grey road. A spot left alone goes from hotel to house to a clump of trees with a wild garden. All
+clear at 640x360, except that **a truck behind a hotel can't be seen**. That's the part of the last limit that wasn't met.
+
+**Changed after looking:** the sun now lights the fronts of the houses (they were dark), trees no longer grow in front (they hid the roads), and tracks go
+under roads (on top, they looked like railways). The test also found that turning round far from the camera could start a house by accident, so
+the "still" distance is smaller there.
+
+**What it doesn't do yet:** four people get the same as one, only sooner, and after about 100 seconds nothing more happens. By the test in
+`living-city/AGENTS.md` that's a failure of the whole game, and it's what B2 is for. Answer 2 may turn out right: roads are the best thing to build on.
+
+**Not checked:** the real camera and helper, real speed, real people, and whether it's fun. The live page was tried for about 15 seconds each with a
+pretend depth helper, with the mouse and without a helper: no errors. The whole town takes 47 draws a picture, counted, not timed. How much the real
+camera's readings jiggle far away decides whether 0.2 m is right for "still". No summary video was made, and the bundle still wasn't rebuilt.
+
+**Next question, and why:** open question 1, B2. The rough version shows where it stops being interesting, and that's exactly where the designer's
+idea begins: everything becomes city when many spots are kept going. After that it's A3's turn.
 
 ### Run 4, 2026-12-24, `claude/holiday-2026`
 **Question (task A2, last part):** can a filter remove arm movements a person couldn't make, without making real ones feel late? How

@@ -23,7 +23,7 @@ Otherwise, read in this order:
 [`llms.txt`](llms.txt) is a short index of the project in the llms.txt format.
 
 **Working while the designer is away (holidays 2026)?** Read [`holiday/BRIEF.md`](holiday/BRIEF.md) first: the goal, the rules
-(side branches only) and the tasks. **Game 4, Living City,** is designed but not built: [`living-city/AGENTS.md`](living-city/AGENTS.md).
+(side branches only) and the tasks. **Game 4, Living City,** has a rough first version, not on the menu: [`living-city/AGENTS.md`](living-city/AGENTS.md).
 
 ## Ground rules for changing things
 

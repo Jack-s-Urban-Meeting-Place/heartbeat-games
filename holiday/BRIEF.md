@@ -104,7 +104,7 @@ Order: A1, A2, then B1, then alternate between A and B. C happens along the way.
 Read [`living-city/AGENTS.md`](../living-city/AGENTS.md) and the
 [storyboards](../storyboards/living-city/README.md).
 
-- [ ] **B1. A rough playable version,** with plain shapes and pretend people: field, trucks and tracks, stopping, a house, leaving
+- [x] **B1. A rough playable version** (run 5: `living-city/living-city.html`), with plain shapes and pretend people: field, trucks and tracks, stopping, a house, leaving
   and coming back. Built from Wild Fruit's people tracking, with its lessons and checks.
 - [ ] **B2. Tune growth and decay** (the test is in `living-city/AGENTS.md`).
 - [ ] **B3. Make the four storyboards look right,** one at a time.
