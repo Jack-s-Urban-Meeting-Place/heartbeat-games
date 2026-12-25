@@ -82,6 +82,29 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 4, 2026-12-24, `claude/holiday-2026`
+**Question (task A2, last part):** can a filter remove arm movements a person couldn't make, without making real ones feel late? How
+many milliseconds does it add?
+
+**Possible answers** (written before building):
+1. Yes, a speed limit does it, for next to no delay.
+2. Partly. The tracker answers only 10 to 12 times a second, so a really quick arm moves as far between two answers as a glitch does. Only waiting
+   for the next answer (about 80 to 100 ms) can tell them apart.
+3. The worst jumps aren't the tracker's. Reading the code, an arm pointing straight up is both +180 and -180 degrees, and nothing joins the two, so
+   a hand swaying overhead may swing the fruit's arm all the way round through its body.
+4. (Unlikely) The smoothing already there hides single glitches, and no filter is worth adding.
+
+**Trying:** a new test, `arms`: a pretend person makes known movements (slow, quick and very quick raises, waving, hands swaying overhead, full
+circles, standing still) while the pretend tracker adds small jitter and now and then throws an elbow or wrist somewhere wrong. The fruit's arms are
+compared with the true ones. Then the smallest filter: a big jump is only believed if the next answer doesn't take it straight back.
+**It fails if** (limits chosen now):
+- a real movement reaches the fruit over 40 ms later than without the filter, or a gesture starts over 0.1 s later;
+- it removes less than 80% of the time an arm is over 45 degrees wrong because of a glitch;
+- any real movement makes the fruit's arm more than 45 degrees wrong, once its usual lag is allowed for;
+- any of run 3's tests stops passing.
+
+**The test itself fails if** it can't tell a filter that's too slow, or no filter at all, from a good one.
+
 ### Run 3, 2026-12-24, `claude/holiday-2026`
 **Question (task A2, first part):** does Wild Fruit stay right with 1 to 10 people, at every distance, through long quiet spells and sudden
 crowds, and with busy things that aren't people?
