@@ -81,6 +81,7 @@ class SkeletonArms {
     this.bodies = [];
     this.matched = 0;                                 // how many skeletons were matched to a depth person (last frame)
     this.armsSeen = 0;                                // how many arms were clear enough to copy (last frame)
+    this.filter = new ArmFilter();                    // leaves out arm jumps nobody could make
   }
 
   // The camera watchdog (since 2.36.4): the meadow is left on for hours, and a camera picture can freeze (a USB hiccup,
@@ -143,6 +144,7 @@ class SkeletonArms {
     this.watchCamera(nowMs);
     if (!depth || !depth.latest || !this.video.videoWidth) return result;
     this.bodies = this.finder.detect(this.video, nowMs);
+    this.filter.next(this.bodies, nowMs);
     const { info } = depth.latest;
     const people = new Map(info.people.map((p) => [p.label, p]));
     const aspect = this.video.videoHeight / this.video.videoWidth;
@@ -164,7 +166,11 @@ class SkeletonArms {
       this.labels.push(label);
       if (!label) continue;
       this.matched++;
-      const arms = {};
+      const arms = {}, id = people.get(label).id;
+      const apart = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * aspect);
+      const hips = { x: (points[23].x + points[24].x) / 2, y: (points[23].y + points[24].y) / 2 };
+      // (the size of this body in the picture; someone bowing has a short back, so their shoulders count too)
+      const bodySize = Math.max(apart(midShoulder(points), hips), 1.1 * apart(points[11], points[12]));
       for (const joints of Object.values(ARM_JOINTS)) {
         const [shoulder, elbow, wrist] = joints.map((i) => points[i]);
         if (shoulder.v < 0.5 || elbow.v < 0.5) continue;
@@ -176,8 +182,17 @@ class SkeletonArms {
           const dyUp = -(b.y - a.y) * aspect;
           return Math.atan2(dx, -dyUp);
         };
-        const upper = angle(shoulder, elbow);
-        const fore = wrist.v > 0.5 ? angle(elbow, wrist) : upper;
+        let upper = angle(shoulder, elbow);
+        let fore = wrist.v > 0.5 ? angle(elbow, wrist) : upper;
+        if (this.settings.armFilter) {
+          const biggest = this.settings.armJumpDegrees * Math.PI / 180, keepGoing = this.settings.armKeepGoing;
+          const longest = this.settings.armLongest * bodySize;
+          const elbowWrong = apart(shoulder, elbow) > longest, wristWrong = elbowWrong || (wrist.v > 0.5 && apart(elbow, wrist) > longest);
+          upper = this.filter.believe(`${id} ${side} upper`, upper, biggest, keepGoing, elbowWrong);
+          fore = this.filter.believe(`${id} ${side} fore`, fore, biggest, keepGoing, wristWrong);
+          if (upper === null) continue;                    // (wrong for a while: as if this arm isn't seen)
+          if (fore === null) fore = upper;
+        }
         arms[side] = { upper, fore };
         this.armsSeen++;
       }
@@ -198,9 +213,51 @@ class SkeletonArms {
         const thigh = direction(hip, knee);
         arms.legs[side] = { thigh, shin: ankle.v > 0.5 ? direction(knee, ankle) : thigh };
       }
-      result.set(people.get(label).id, arms);
+      result.set(id, arms);
     }
     return result;
+  }
+}
+
+// Leaves out arm movements a person couldn't make. Now and then the tracker puts an elbow or wrist somewhere wrong for an
+// answer or two, and then it's back. Two checks: an arm can't stretch (no waiting needed), and it can't jump away and
+// straight back. A big jump is therefore held for one answer (~0.1 s), and only believed if the next answer
+// is near it or further the same way. (Speed alone can't tell: at 10-12 answers a second, a really quick arm moves as far
+// between two answers as a mistake does.) Small movements pass straight through, so they're never late.
+class ArmFilter {
+  static FORGET_MS = 500;                             // an arm not seen for this long starts afresh
+  constructor() {
+    this.arms = new Map();                            // which arm part → { angle: believed, turn: its last turn, doubt: a jump being held, or null, seenAt }
+  }
+
+  // Each frame, before believe(): is this a new answer from the tracker? (It answers less often than the game draws.)
+  next(bodies, nowMs) {
+    this.fresh = bodies !== this.lastBodies;
+    this.lastBodies = bodies;
+    this.now = nowMs;
+    for (const [key, arm] of this.arms) if (nowMs - arm.seenAt > ArmFilter.FORGET_MS) this.arms.delete(key);
+  }
+
+  // The angle to use for this arm part (radians). biggest: the largest turn that's believed straight away. keepGoing: an arm
+  // already on its way may go further, by this many times its last turn (a real quick movement builds up; a mistake doesn't).
+  // impossible: this arm is longer than an arm can be, so stay with what was believed (null if that's too long ago).
+  believe(key, angle, biggest, keepGoing, impossible) {
+    const arm = this.arms.get(key);
+    if (impossible) return arm ? arm.angle : null;
+    if (!arm) { this.arms.set(key, { angle, turn: 0, doubt: null, seenAt: this.now }); return angle; }
+    arm.seenAt = this.now;
+    if (!this.fresh) return arm.angle;
+    const turn = turnTo(arm.angle, angle);
+    const allowed = biggest + (Math.sign(turn) === Math.sign(arm.turn) ? keepGoing * Math.abs(arm.turn) : 0);
+    if (Math.abs(turn) > allowed) {
+      const more = arm.doubt === null ? null : turnTo(arm.doubt, angle);     // (how far past the held jump)
+      const agrees = more !== null && (Math.abs(more) < biggest || Math.sign(more) === Math.sign(turnTo(arm.angle, arm.doubt)));
+      if (!agrees) { arm.doubt = angle; return arm.angle; }
+    }
+    arm.turn = turn;
+    arm.angle = angle;
+    arm.doubt = null;
+    return angle;
   }
 }
 

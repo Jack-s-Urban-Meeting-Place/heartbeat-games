@@ -27,6 +27,12 @@ window.FRUIT_SETTINGS = {
 
   // ---- Fruit arms copy people's arms (skeleton tracking on the Astra's colour camera: skeleton-arms.js) ----
   armsFromSkeletons: true,   // false: the fruit swing their arms (and legs) by themselves
+  armFilter: true,           // leave out sudden arm jumps that go straight back (the tracker's mistakes, not the person's)
+  armLongest: 0.95,          // an upper arm or forearm longer than this in the picture can't be right (1 = as long as the body from
+                             // shoulders to hips; real ones are about 0.5 to 0.65), so the fruit's arm stays where it was
+  armJumpDegrees: 90,        // a turn bigger than this between two of the tracker's answers waits for the next answer to
+                             // agree (~0.1 s) before the fruit copies it. Smaller = steadier, but quick arms arrive late
+  armKeepGoing: 1.5,         // an arm already turning that way may turn further at once: this many times its last turn is added
   legsFromSkeletons: false,  // true: the fruit's legs copy people's legs too (tried 2026-12-16: looked odd, so off)
   legDepthTrust: 0.6,        // how much to believe the tracker's guess of how far forward a knee or foot is (0-1)
   requireSkeleton: true,     // a new fruit only appears for someone the skeleton tracker sees (stops tables and chairs
