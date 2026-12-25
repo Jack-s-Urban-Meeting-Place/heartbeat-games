@@ -91,6 +91,28 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 5, 2026-12-25, `claude/holiday-2026`
+**Question (task B1):** what is the smallest Living City that one person can already enjoy: hold still to start a spot, run to start another, and
+see them grow? And does coming back to a spot make a difference you can *see*?
+
+**Possible answers** (written before building):
+1. A truck, tracks and one house are enough, and all of it can be drawn with Wild Fruit's meadow and people tracking.
+2. The house isn't enough. It only gets interesting when the spots are joined, so the roads matter more than the buildings.
+3. It works by the numbers but not on the screen: seen from the camera's height, tracks and little trucks vanish in the grass.
+4. (Unlikely) Stopping is the dull part. Being a truck is more fun than being a house, so nobody holds still.
+
+**Trying:** Wild Fruit's meadow with short grass; the rules in a file of their own with no drawing in it, so hours can be tested in seconds; plain
+boxes, roofs and balls. Truck, tracks, house, trees, garden, road, hotel or factory (storyboards 1 to 3). Not storyboard 4: that's B2.
+**It fails if** (limits chosen now):
+- one person alone waits over 2 seconds of holding still before something appears, or can't have three spots growing within 30 seconds;
+- standing still for 5 minutes goes past storyboard 3;
+- after the same time, a spot someone runs back through isn't clearly ahead (one whole stage) of one that's left alone;
+- a building sinks faster than it grew, or its trees go with it;
+- a chair that never moves becomes a truck or a house, or the page has an error;
+- in the pictures at 640x360, I can't tell the truck, its tracks, the house and the road apart.
+
+**The test itself fails if** it passes with coming back switched off, or with sinking made faster than growing.
+
 ### Run 4, 2026-12-24, `claude/holiday-2026`
 **Question (task A2, last part):** can a filter remove arm movements a person couldn't make, without making real ones feel late? How
 many milliseconds does it add?
