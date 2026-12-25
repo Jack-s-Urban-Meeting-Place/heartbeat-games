@@ -7,15 +7,17 @@
 // The same seed gives the same people. (tools/try-wild-fruit.mjs is the quick look, in real time, with pictures.)
 //
 //   node tools/test-wild-fruit.mjs                 every test
-//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing
+//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms
 //
 // Options:
 //   --only NAME    just that test
 //   --minutes N    how long "hours" and "things" last, in pretend minutes (default 60)
 //   --seed N       different people (default 1)
 //   --tilt N       how far down the camera points, in degrees (default 15, as the depth camera measured)
+//   --set NAME=N   try another number for one of the game's settings (fruit-settings.js), e.g. --set armJumpDegrees=60
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
-//   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes
+//   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
+//                  no-arm-filter, slow-arms
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
@@ -23,6 +25,7 @@
 //   hours      long quiet spells broken by sudden crowds who run, sing and hold their arms out
 //   things     chairs pushed about, flickering tables and a rolling ball, with nobody there
 //   crossing   pairs walk past each other while the camera loses one or both for a moment
+//   arms       known arm movements, with jitter and glitches added: how wrong and how late are the fruit's arms?
 //
 // Rules it checks are marked FAIL when broken, and end the run with an error. Lines marked "note" are measurements.
 //
@@ -44,14 +47,14 @@ catch { playwright = require(path.join(execSync("npm root -g").toString().trim()
 const args = process.argv.slice(2);
 const opt = (name, fallback) => { const i = args.indexOf("--" + name); return i >= 0 ? args[i + 1] : fallback; };
 const only = opt("only", null), minutes = Number(opt("minutes", "60")), seed = Number(opt("seed", "1"));
-const tilt = Number(opt("tilt", "15")), fault = opt("break", null), pictures = args.includes("--pictures");
+const tilt = Number(opt("tilt", "15")), fault = opt("break", null), change = opt("set", null), pictures = args.includes("--pictures");
 const outDir = opt("out", "test-output");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // ---- every test: each in its own process, side by side (so all of them take as long as the slowest) ----
 if (!only) {
   const began = Date.now();
-  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing"].map((name) => new Promise((done) => {
+  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms"].map((name) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, "--only", name]);
     let text = "";
     child.stdout.on("data", (d) => { text += d; });
@@ -68,7 +71,12 @@ const LIMITS = {
   fruitWithin: 3,        // seconds from being found by the depth camera to being a fruit, when there's room in the tracker
   fruitDistance: 0.5,    // metres a fruit may be from its person
   emptyAfter: 30,        // seconds after everyone has left until nothing of them may be left
-  memoryGrowth: 5        // MB the page may grow from the first busy spell to the last
+  memoryGrowth: 5,       // MB the page may grow from the first busy spell to the last
+  armExtraDelay: 40,     // ms later a real arm movement may reach the fruit because of the arm filter
+  gestureExtraDelay: 0.1,// seconds later a gesture may start because of it
+  glitchesRemoved: 0.5,  // the share of the time an arm is clearly wrong (over 45 degrees) that the filter must remove
+                         // (it removes about 0.65; the first goal, 0.8, couldn't be had without making quick arms late)
+  realWrong: 0.01        // the share of the time an arm may be clearly wrong when the tracker makes no mistakes
 };
 
 // ============================================================================
@@ -167,13 +175,16 @@ function pretendRoom({ seed, tilt, limits }) {
     const put = (i, x, y) => { const p = inPicture(x, y, s.z); if (p) points[i] = { x: p[0], y: p[1], z: 0, v: p[0] > 0 && p[0] < 1 && p[1] > 0 && p[1] < 1 ? 0.95 : 0.1 }; };
     const unit = s.top * 0.17, swing = 0.3 * Math.sin(s.stride) * Math.min(1, s.moving);
     [[1, 11, 13, 15, 23], [-1, 12, 14, 16, 24]].forEach(([side, shoulder, elbow, wrist, hip], i) => {
-      const angle = ARMS[s.arms][i] + (s.arms === "down" ? swing * side : 0);
+      const known = s.angles && s.angles[i];           // (the arms test: [upper arm, forearm], from hanging down)
+      const angle = known ? known[0] : ARMS[s.arms][i] + (s.arms === "down" ? swing * side : 0);
+      const fore = known ? known[1] : angle;
       const sx = s.x + side * s.top * 0.12, sy = s.top * 0.82;
       const ex = sx + side * Math.sin(angle) * unit, ey = sy - Math.cos(angle) * unit;
       put(shoulder, sx, sy); put(elbow, ex, ey);
-      put(wrist, ex + side * Math.sin(angle) * unit, ey - Math.cos(angle) * unit);
+      put(wrist, ex + side * Math.sin(fore) * unit, ey - Math.cos(fore) * unit);
       put(hip, s.x + side * s.top * 0.07, s.top * 0.52);
     });
+    if (s.spoil) s.spoil(points);                      // (the arms test: the tracker's mistakes)
     return points;
   }
   function track() {
@@ -184,8 +195,13 @@ function pretendRoom({ seed, tilt, limits }) {
   }
   const video = { videoWidth: 1280, videoHeight: 720, currentTime: 0, cameraName: "pretend camera", srcObject: { getVideoTracks: () => [{ readyState: "live" }], getTracks: () => [] } };
   // called by the page once the game's classes exist, and before the game starts
-  room.plugIn = (fault) => {
+  room.plugIn = (fault, change) => {
     const settings = window.FRUIT_SETTINGS;
+    for (const one of change ? change.split(",") : []) {
+      const [name, value] = one.split("=");
+      if (typeof settings[name] !== "number" || !Number.isFinite(Number(value))) throw new Error("--set: no such number in the settings: " + one);
+      settings[name] = Number(value);
+    }
     settings.grassBlades = 3000; settings.flowerCount = 60; settings.rainDrops = 200;       // (looks only; quicker)
     settings.autoQuality = false; settings.startQuality = settings.qualityLevels.length - 1;
     SkeletonArms.start = async (s) => new SkeletonArms(video, { worker: true, delegate: "CPU", trackerMs: 80, quietFor: 0, detect: () => bodies }, s);
@@ -196,6 +212,8 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "fruit-from-things") settings.requireSkeleton = false;
     if (fault === "never-leave") { const u = FruitWorld.prototype.update; FruitWorld.prototype.update = function (...a) { u.apply(this, a); for (const p of this.players.values()) p.missingFor = Math.min(p.missingFor, 1); }; }
     if (fault === "lag") { const u = DepthPeople.prototype.update; DepthPeople.prototype.update = function (...a) { const people = u.apply(this, a); (this.old = this.old || []).push(people); return this.old.length > 45 ? this.old.shift() : []; }; }
+    if (fault === "no-arm-filter") Object.defineProperty(settings, "armFilter", { get: () => false, set() {} });
+    if (fault === "slow-arms") { const u = SkeletonArms.prototype.update; SkeletonArms.prototype.update = function (...a) { const now = u.apply(this, a); if (!settings.armFilter) return now; (this.old = this.old || []).push(now); return this.old.length > 3 ? this.old.shift() : now; }; }
     if (fault === "keep-notes") { const u = MusicNotes.prototype.update; MusicNotes.prototype.update = function (s) { u.call(this, s * 0.01); }; }
   };
 
@@ -294,7 +312,7 @@ const server = http.createServer((request, response) => {
   if (path.basename(file) === "wild-fruit.html") {       // (plug the pretend room in just before the game starts)
     const start = '<script src="fruit/fruit-main.js"></script>', page = fs.readFileSync(file, "utf8");
     if (!page.includes(start)) throw new Error("wild-fruit.html no longer loads fruit/fruit-main.js the way this test expects");
-    response.end(page.replace(start, `<script>room.plugIn(${JSON.stringify(fault)})</script>` + start));
+    response.end(page.replace(start, `<script>room.plugIn(${JSON.stringify(fault)}, ${JSON.stringify(change)})</script>` + start));
   } else fs.createReadStream(file).pipe(response);
 });
 await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
@@ -487,6 +505,90 @@ const tests = {
     });
     for (const [name, t] of Object.entries(r)) note(`${name}: ${Object.entries(t).map(([k, n]) => `${n} ${k}`).join(", ")}`);
     await checkEmpty(page, "after the last pair");
+    await finish(page);
+  },
+
+  async arms() {
+    console.log("\nARMS: one person makes known movements; how wrong and how late are the fruit's arms, without and with the arm filter?");
+    const page = await openRoom();
+    const results = await page.evaluate((seed) => {
+      const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * t * (10 - 15 * t + 6 * t * t); };       // (how an arm really speeds up and slows down)
+      // raise and lower both arms, taking this long each way, with a rest after (an odd length, so each raise starts
+      // at a different moment between the tracker's answers)
+      const raise = (seconds, rest = 1.037) => (t) => { const p = t % (2 * (seconds + rest)); const a = 0.15 + 2.75 * (p < seconds + rest ? ease(p / seconds) : 1 - ease((p - seconds - rest) / seconds)); return [[a, a], [a, a]]; };
+      const moves = {                                  // each gives [[upper, fore] of the person's right side, then left] at a time, from hanging down
+        "standing still, arms down": () => [[0.15, 0.15], [0.15, 0.15]],
+        "raising both arms, 1 s": raise(1),
+        "raising both arms, 0.4 s": raise(0.4),
+        "raising both arms, 0.25 s": raise(0.25),
+        "waving, twice a second": (t) => { const f = 2.6 + 0.6 * Math.sin(t * 4 * Math.PI); return [[2.4, f], [0.15, 0.15]]; },
+        "arms out, flapping": (t) => { const a = 1.55 + 0.35 * Math.sin(t * 2 * Math.PI); return [[a, a], [a, a]]; },
+        "hands swaying overhead": (t) => { const a = Math.PI + 0.25 * Math.sin(t * 3); return [[a, a], [2 * Math.PI - a, 2 * Math.PI - a]]; },
+        "full circles, one a second": (t) => { const a = t * 2 * Math.PI; return [[a, a], [a, a]]; }
+      };
+      const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+      const run = (move, glitches, filter) => {
+        FRUIT_SETTINGS.armFilter = filter;
+        let state = 4241 + seed;                              // (the same mistakes with and without the filter)
+        const random = () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
+        const jiggle = () => (random() + random() + random() - 1.5) * 2;
+        const began = room.now, seen = [];
+        let bad = 0, badJoint = 0, badX = 0, badY = 0;
+        const s = room.add("person", { x: 0, z: 3, top: 1.6, think: (p) => { p.angles = move(room.now - began); } });
+        s.angles = move(0);
+        s.spoil = (points) => {
+          for (const i of [13, 14, 15, 16]) { points[i].x += 0.0018 * jiggle(); points[i].y += 0.0032 * jiggle(); }          // (about 2 dots of a 1280 x 720 picture)
+          if (glitches && !bad && random() < 0.08) { bad = glitches; badJoint = 13 + Math.floor(random() * 4); badX = (random() - 0.5) * 0.3; badY = (random() - 0.5) * 0.5;
+            // (half the mistakes land anywhere nearby; the other half keep a believable arm length and only point the wrong way)
+            if (random() < 0.5) { const way = random() * 2 * Math.PI, far = 0.02 + random() * 0.05; badX = far * Math.cos(way); badY = far * 16 / 9 * Math.sin(way); } }
+          if (bad) { bad--; points[badJoint].x = points[badJoint - 2].x + badX; points[badJoint].y = points[badJoint - 2].y + badY; }
+        };
+        room.step(2);
+        const start = room.now, stone = { at: null };
+        let changes = 0, last = null; const first = {};
+        for (let i = 0; i < 24 * 30; i++) {
+          room.step(1 / 30);
+          const player = fruitField.world.players.get(s.id);
+          if (!player) continue;
+          const by = Object.fromEntries(player.character.arms.map((a) => [a.userData.side, a.userData]));
+          seen.push({ t: room.now - began, arms: [by[-1].upperAngle, by[-1].foreAngle, by[1].upperAngle, by[1].foreAngle] });
+          if (stone.at === null && player.rock >= 1) stone.at = room.now - start;
+          if (player.gesture !== last) { changes++; last = player.gesture; if (last && !(last in first)) first[last] = room.now - began; }
+        }
+        // the lag that fits best, then how wrong the arms are once it's allowed for (the game is a mirror: the person's right-hand side is the screen's left)
+        const wrongAt = (lag) => { let sum = 0, clearly = 0, n = 0;
+          for (const f of seen) { const [r, l] = move(f.t - lag);
+            [-r[0], -r[1], l[0], l[1]].forEach((a, k) => { const d = Math.abs(wrap(f.arms[k] - a)); sum += d; n++; if (d > Math.PI / 4) clearly++; }); }
+          return { mean: sum / n * 180 / Math.PI, clearly: clearly / n }; };
+        let best = { lag: 0, ...wrongAt(0) };
+        for (let lag = 0.01; lag < 0.4; lag += 0.01) { const w = wrongAt(lag); if (w.mean < best.mean) best = { lag, ...w }; }
+        s.leaving = true; s.think = room.wander(); s.angles = null; s.spoil = null; room.step(20);
+        return { ...best, frames: seen.length, stone: stone.at, changes, first: first.bothUp ?? first.armsOut ?? null };
+      };
+      const table = [];
+      for (const [name, move] of Object.entries(moves)) for (const glitches of [0, 1, 2]) table.push({ name, glitches, off: run(move, glitches, false), on: run(move, glitches, true) });
+      return table;
+    }, seed);
+    const show = (r) => `${Math.round(r.lag * 1000)} ms late, ${r.mean.toFixed(1).padStart(5)} deg off, clearly wrong ${(r.clearly * 100).toFixed(1).padStart(5)}%, ${String(r.changes).padStart(2)} gesture changes${r.stone ? `, stone after ${r.stone.toFixed(0)} s` : ""}`;
+    const totals = { 1: [0, 0], 2: [0, 0] };
+    for (const r of results) {
+      const kind = ["no mistakes", "one-answer mistakes", "two-answer mistakes"][r.glitches];
+      console.log(`  ${r.name}, ${kind}`);
+      console.log(`      without  ${show(r.off)}`);
+      console.log(`      with     ${show(r.on)}`);
+      if (r.off.frames < 600 || r.on.frames < 600) fail(`${r.name}: there was no fruit to measure`);
+      if (r.glitches) { totals[r.glitches][0] += r.off.clearly; totals[r.glitches][1] += r.on.clearly; continue; }
+      const later = (r.on.lag - r.off.lag) * 1000;
+      if (r.name !== "standing still, arms down" && later > LIMITS.armExtraDelay) fail(`${r.name}: the filter makes it ${Math.round(later)} ms later`);
+      if (r.off.first && r.on.first - r.off.first > LIMITS.gestureExtraDelay) fail(`${r.name}: the gesture starts ${(r.on.first - r.off.first).toFixed(2)} s later`);
+      if (r.on.clearly > LIMITS.realWrong) fail(`${r.name}: with a tracker that makes no mistakes, an arm is clearly wrong ${(r.on.clearly * 100).toFixed(1)}% of the time`);
+    }
+    for (const n of [1, 2]) note(`mistakes lasting ${n} answer${n > 1 ? "s" : ""}: the filter removes ${Math.round((1 - totals[n][1] / totals[n][0]) * 100)}% of the time an arm is clearly wrong`);
+    if (totals[1][1] > totals[1][0] * (1 - LIMITS.glitchesRemoved)) fail("the filter removes too few of the one-answer mistakes");
+    if (pictures) {
+      await page.evaluate(() => { [[-1.1, "up"], [0, "out"], [1.1, "one"]].forEach(([x, arms]) => room.add("person", { x, z: 3.2, top: 1.5, arms })); room.step(4); });
+      await picture(page, "arms");
+    }
     await finish(page);
   }
 };
