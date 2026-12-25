@@ -1,0 +1,40 @@
+// pretend-builders.js: made-up people for trying Living City without the depth camera. Each follows a plan:
+// walk to a spot, hold still for so many seconds, walk to the next, and round again from "loop".
+//   living-city.html?demo          one person: three spots, then running round them all
+//   ?demo=still | leave | pair | four      one standing still | two spots, one of them left alone | two sharing three spots | four, each staying put
+
+const BUILDER_PLANS = {
+  one: [{ speed: 1.6, from: [-4.5, -5], loop: 3, stops: [[-1.5, -5, 6], [1.7, -5.8, 6], [0.3, -3.9, 6], [-1.5, -5, 0], [1.7, -5.8, 0], [0.3, -3.9, 0]] }],
+  // starts two, then only ever goes back to the second (what does the first look like, left alone?)
+  leave: [{ speed: 1.6, from: [-4.5, -5], loop: 2, stops: [[-1.5, -5, 26], [1.5, -5, 26], [2.6, -6.6, 0], [1.5, -5, 0]] }],
+  still: [{ speed: 1.2, from: [-4.5, -5], loop: 0, stops: [[-0.6, -5, 1e9]] }],
+  pair: [
+    { speed: 1.4, from: [-4.5, -5], loop: 0, stops: [[-1.5, -5, 6], [0.3, -3.9, 4]] },
+    { speed: 1.4, from: [4.8, -6], loop: 0, stops: [[1.7, -5.8, 6], [0.3, -3.9, 0], [-1.5, -5, 2]] }
+  ],
+  four: [[-2.2, -5.4], [-0.6, -4.2], [1.1, -5.6], [2.5, -4.4]].map(([x, z], i) => (
+    { speed: 1.2, from: [i < 2 ? -5 : 5, z - 0.5], loop: 0, stops: [[x, z, 1e9]] }))
+};
+
+class PretendBuilders {
+  constructor(plan = "one") {
+    this.walkers = (BUILDER_PLANS[plan] || BUILDER_PLANS.one).map((w, i) => ({
+      ...w, id: 101 + i, x: w.from[0], z: w.from[1], next: 0, waited: 0, sway: i * 2 }));
+  }
+  update(seconds) {
+    for (const w of this.walkers) {
+      const [gx, gz, wait] = w.stops[w.next], dx = gx - w.x, dz = gz - w.z, far = Math.hypot(dx, dz), step = w.speed * seconds;
+      if (far > step) {                                  // (a little curve in the way they walk: nobody goes dead straight)
+        const bend = Math.min(0.5, far * 0.35);
+        const ax = dx / far - (dz / far) * bend, az = dz / far + (dx / far) * bend, long = Math.hypot(ax, az);
+        w.x += (ax / long) * step; w.z += (az / long) * step;
+      } else {
+        w.waited += seconds;
+        if (w.waited >= wait) { w.waited = 0; w.next = w.next + 1 < w.stops.length ? w.next + 1 : w.loop; }
+      }
+      w.sway += seconds;
+    }
+    // (nobody stands perfectly still, and the camera's readings jiggle)
+    return this.walkers.map((w) => ({ id: w.id, x: w.x + Math.sin(w.sway * 1.7) * 0.04, z: w.z + Math.sin(w.sway * 1.1) * 0.05 }));
+  }
+}

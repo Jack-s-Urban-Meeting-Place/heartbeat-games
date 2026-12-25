@@ -1,6 +1,7 @@
 # Living City: notes for AI assistants (and people)
 
-Game 4 of the Heartbeat Games. **Not built yet:** this is the design. People drive into an empty field as little
+Game 4 of the Heartbeat Games. **A rough first version** plays (2026-12-25; storyboards 1 to 3, plain shapes; not on the menu, not
+tried with real people). People drive into an empty field as little
 trucks, and a city grows where they stop and return. Drawings: [`storyboards/living-city/`](../storyboards/living-city/README.md).
 
 ## How it plays (the designer's description)
@@ -21,6 +22,28 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 - **Later ages:** smoky industrial, futuristic space age, eco solarpunk, stone-temple magical technology, then almost
   transparent "ghost" buildings, half in our dimension and half in another. Open to more ideas.
 
+## The first version
+
+Open `living-city.html` from a web address, not as a file: at the studio, start `../wild-fruit/depth-bridge/start-depth-helper.bat`, then
+`http://localhost:8793/living-city/living-city.html`. Without the helper, a pretend person plays and the mouse is a person too.
+`?demo=one`, `still`, `leave`, `pair` or `four` picks a plan; `?mouse` is the mouse alone.
+
+| File | What it does |
+|---|---|
+| `city/city-settings.js` | Every number: stopping, growing, sinking, roads, the field |
+| `city/city-rules.js` | What happens, with no drawing in it: people, spots, coming back ("juice"), roads |
+| `city/city-view.js` | Trucks, houses, hotels, factories, trees: a few shapes, each drawn many times in one go |
+| `city/ground-map.js` | Tracks, roads and gardens, painted as one picture on the ground; the grass doesn't grow there |
+| `city/truck-crows.js` | Crows circling whoever is moving |
+| `city/pretend-builders.js` | Pretend people |
+
+The meadow, view, people tracking, mouse person and quality levels are Wild Fruit's own files, loaded from `../wild-fruit/`: **a change there
+changes this game too.** Someone counts as a person once they've walked 0.4 m, so no skeletons are needed yet.
+
+Test: `node tools/test-living-city.mjs` (the rules, about a second), `--pictures` (what it looks like).
+
+Not built yet: storyboard 4, anything that needs two people, sounds, a menu tile and BACK.
+
 ## Testing growth and decay
 
 Run the same length of game with pretend people:
@@ -31,6 +54,8 @@ Run the same length of game with pretend people:
 | One, starting a few spots, then running round them all | Storyboard 4: the whole city |
 | Four, each staying put | Storyboard 3 in four places, not a full city |
 | Four, sharing and revisiting spots | Storyboard 4 |
+
+Where it stands (2026-12-25): the first and third rows are right. The second and fourth stop at storyboard 3, as nothing beyond it is built.
 
 It fails if working together looks no different, or if somebody alone gets nothing.
 

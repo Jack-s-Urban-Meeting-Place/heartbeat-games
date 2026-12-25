@@ -1,0 +1,103 @@
+// ground-map.js: the field seen from above, painted as one picture and laid on the ground: tracks, roads and gardens.
+// The grass reads the same picture, and doesn't grow where something is painted.
+
+class GroundMap {
+  constructor(THREE, scene, landscape) {
+    this.size = 16;                                      // metres across; it covers x -8 to 8, z 0 to -16
+    this.pixels = 1024;
+    this.canvas = document.createElement("canvas");
+    this.canvas.width = this.canvas.height = this.pixels;
+    this.ctx = this.canvas.getContext("2d");
+    this.texture = new THREE.CanvasTexture(this.canvas);
+    this.texture.colorSpace = THREE.SRGBColorSpace;
+    this.texture.anisotropy = 8;                         // (sharp although it's seen at a slant)
+    const material = new THREE.MeshStandardMaterial({ map: this.texture, transparent: true, roughness: 1, depthWrite: false });
+    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(this.size, this.size).rotateX(-Math.PI / 2).translate(0, 0.006, -this.size / 2), material);
+    sheet.receiveShadow = true;
+    sheet.layers.set(LAYER_MEADOW);
+    scene.add(sheet);
+    // shorter grass wherever the picture is painted
+    const grass = landscape.grass.material;
+    grass.uniforms.uPainted = { value: this.texture };
+    grass.vertexShader = "uniform sampler2D uPainted;\n" + grass.vertexShader.replace("float h = aBlade.z;",
+      `float h = aBlade.z * (1.0 - 0.96 * smoothstep(0.1, 0.5, texture2D(uPainted, vec2(aBlade.x / ${this.size}.0 + 0.5, -aBlade.y / ${this.size}.0)).a));`);
+    grass.needsUpdate = true;
+    this.wait = 0;
+  }
+
+  x(x) { return (x / this.size + 0.5) * this.pixels; }
+  y(z) { return (1 + z / this.size) * this.pixels; }     // (the top of the picture is far away)
+
+  update(rules, seconds) {
+    this.wait -= seconds;
+    if (this.wait > 0) return;
+    this.wait = 0.12;                                    // (8 times a second is plenty)
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, this.pixels, this.pixels);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const spot of rules.spots) this.garden(spot);
+    const fade = (q) => 1 - q.age / rules.s.trackSeconds;
+    for (const trail of rules.trails) this.tracks(trail.points, fade);       // (under the roads: on top they looked like railways)
+    for (const p of rules.people.values()) this.tracks(p.trail, fade);
+    for (const road of rules.roads) if (road.worn < 1) this.tracks(road.points, () => Math.min(1, 1 + road.worn * 3));
+    // (all the edges first, then all the middles, so crossings join up)
+    for (const part of ["edge", "middle", "line"]) for (const road of rules.roads) if (road.worn > 0) this.road(road, part);
+    this.texture.needsUpdate = true;
+  }
+
+  // Two dotted lines, one for each side's wheels.
+  tracks(points, strength) {
+    const ctx = this.ctx, half = 0.085 * this.pixels / this.size;
+    ctx.lineWidth = 3.4;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i], ax = this.x(a.x), ay = this.y(a.z), bx = this.x(b.x), by = this.y(b.z);
+      const long = Math.hypot(bx - ax, by - ay) || 1, sx = -(by - ay) / long * half, sy = (bx - ax) / long * half;
+      ctx.strokeStyle = `rgba(74, 50, 28, ${Math.max(0, 0.95 * strength(b)).toFixed(2)})`;
+      ctx.beginPath();
+      for (const side of [-1, 1]) {
+        ctx.moveTo(ax + sx * side, ay + sy * side);
+        ctx.lineTo(ax + (bx - ax) * 0.6 + sx * side, ay + (by - ay) * 0.6 + sy * side);
+      }
+      ctx.stroke();
+    }
+  }
+
+  // worn 0-1: tracks widen into a dirt road; 1-2: it turns grey, with a dashed line down the middle.
+  road(road, part) {
+    const ctx = this.ctx, worn = road.worn, dirt = Math.min(1, worn), paved = Math.max(0, worn - 1), metre = this.pixels / this.size;
+    if (part === "line" && paved < 0.3) return;
+    const wide = (0.12 + 0.18 * dirt + 0.16 * paved) * metre, mix = (a, b) => Math.round(a + (b - a) * paved);
+    ctx.beginPath();
+    this.curve(road.points);
+    if (part === "line") {
+      ctx.setLineDash([9, 11]); ctx.lineCap = "butt"; ctx.lineWidth = 2.6; ctx.strokeStyle = `rgba(255, 244, 205, ${Math.min(1, paved * 1.5)})`;
+    } else if (part === "edge") { ctx.lineWidth = wide + 6; ctx.strokeStyle = `rgba(${mix(120, 95)}, ${mix(88, 92)}, ${mix(52, 88)}, ${dirt})`; }
+    else { ctx.lineWidth = wide; ctx.strokeStyle = `rgba(${mix(188, 122)}, ${mix(148, 122)}, ${mix(98, 126)}, ${dirt})`; }
+    ctx.stroke();
+    ctx.setLineDash([]); ctx.lineCap = "round";
+  }
+
+  curve(points) {                                        // (smooth through the middles between points)
+    const ctx = this.ctx, n = points.length;
+    ctx.moveTo(this.x(points[0].x), this.y(points[0].z));
+    for (let i = 1; i < n - 1; i++) {
+      const a = points[i], b = points[i + 1];
+      ctx.quadraticCurveTo(this.x(a.x), this.y(a.z), this.x((a.x + b.x) / 2), this.y((a.z + b.z) / 2));
+    }
+    ctx.lineTo(this.x(points[n - 1].x), this.y(points[n - 1].z));
+  }
+
+  // Brown earth with rows of green; left alone, the rows disappear under weeds.
+  garden(spot) {
+    const ctx = this.ctx, metre = this.pixels / this.size;
+    CityView.gardens(spot).forEach((plot) => {
+      if (plot.grown <= 0) return;
+      const w = plot.w * plot.grown * metre, d = plot.d * plot.grown * metre, x = this.x(plot.x) - w / 2, y = this.y(plot.z) - d / 2;
+      ctx.globalAlpha = 1 - 0.75 * spot.wild;
+      ctx.fillStyle = "#6b4426"; ctx.fillRect(x, y, w, d);
+      ctx.fillStyle = plot.colour;
+      for (let row = 0; row < 4; row++) ctx.fillRect(x + w * 0.05, y + d * (0.07 + row * 0.24), w * 0.9, d * 0.13);
+      ctx.globalAlpha = 1;
+    });
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- living-city.html: "Living City", game 4 of the Heartbeat Games. A ROUGH FIRST VERSION, not on the menu yet.
+     Move and you're a little truck leaving tracks; hold still and a house grows; come back and it grows on (AGENTS.md).
+     It uses Wild Fruit's meadow and people tracking (../wild-fruit/). To try it at the studio: start
+     ../wild-fruit/depth-bridge/start-depth-helper.bat, then open http://localhost:8793/living-city/living-city.html
+     Without the helper, a pretend person plays and the mouse is a person too. ?demo=one, still, pair or four picks
+     who's pretending; ?mouse is the mouse alone. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Living City</title>
+  <link rel="stylesheet" href="../wild-fruit/style.css">
+  <link rel="stylesheet" href="../wild-fruit/fruit/fruit.css">
+</head>
+<body>
+  <div id="meadow"></div>
+  <div id="message"></div>
+  <div id="help">
+    <strong>Living City</strong>
+    <div>Move: you're a truck. Hold still: a house grows. Run on, start another, and come back!</div>
+    <div><kbd>F</kbd> full screen &nbsp; <kbd>H</kbd> show this help</div>
+  </div>
+
+  <script src="../wild-fruit/draw-helpers.js"></script>
+  <script src="../wild-fruit/fruit/fruit-settings.js"></script>
+  <script src="../wild-fruit/city3d/floor-mapper.js"></script>
+  <script src="../wild-fruit/city3d/depth-people.js"></script>
+  <script src="../wild-fruit/fruit/fruit-shapes.js"></script>   <!-- (only for smooth(), which the landscape uses) -->
+  <script src="../wild-fruit/fruit/landscape.js"></script>
+  <script src="../wild-fruit/fruit/finish-pass.js"></script>
+  <script src="../wild-fruit/fruit/quality.js"></script>
+  <script src="../wild-fruit/fruit/tv-view.js"></script>
+  <script src="../wild-fruit/fruit/mouse-person.js"></script>
+  <script src="../js/health-report.js"></script>
+  <script src="city/city-settings.js"></script>
+  <script src="city/city-rules.js"></script>
+  <script src="city/pretend-builders.js"></script>
+  <script src="city/ground-map.js"></script>
+  <script src="city/city-view.js"></script>
+  <script src="city/truck-crows.js"></script>
+  <script src="city/city-main.js"></script>
+</body>
+</html>
