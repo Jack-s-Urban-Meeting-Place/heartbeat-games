@@ -9,6 +9,7 @@
 //       W       both arms slowly up (hold them up: singing)
 //       A + D   both arms out to the sides (crows come and land on you)
 //       A or D  one arm up, the left (A) or the right (D) (a toothy grin)
+//   - The nearest pretend person copies your arms: keep moving them up and down and a garland grows between you.
 //   - Take the mouse off the page and you leave; come back and you're someone new (a lump again).
 // While the mouse person is on, D is an arm: the setup view is Shift + D.
 
@@ -20,6 +21,8 @@ const MOUSE_PERSON = {
   armDown: 0.15,          // arm angles in radians from hanging straight down: resting,
   armOut: 1.57,           //   straight out to the side,
   armUp: 2.85,            //   straight up
+  friendWithin: 3.5,      // metres: the nearest pretend person this close copies your arms, so you can grow a garland (garlands.js)
+  friendLate: 0.15,       // seconds behind you, as a real person copying you would be (well, a very good one)
   area: { left: -6, right: 6, near: -1.5, far: -12 }    // where on the meadow it can stand (metres; z away from camera)
 };
 
@@ -105,5 +108,19 @@ class MousePerson {
   armAngles() {
     const l = this.arms["-1"], r = this.arms["1"];
     return { "-1": { upper: -l, fore: -Math.min(3.0, l * 1.03) }, "1": { upper: r, fore: Math.min(3.0, r * 1.03) } };
+  }
+
+  // The nearest pretend person copies the arms, a moment late (into armsById). Trying out garlands takes two.
+  friendCopies(people, armsById, seconds) {
+    this.lately = this.lately || [];
+    this.lately.push({ age: 0, arms: this.armAngles() });
+    for (const l of this.lately) l.age += seconds;
+    while (this.lately.length > 1 && this.lately[1].age >= MOUSE_PERSON.friendLate) this.lately.shift();
+    let friend = null, nearest = MOUSE_PERSON.friendWithin;
+    for (const p of people) {
+      const far = Math.hypot(p.x - this.x, p.z - this.z);
+      if (p.id !== this.id && p.hasSkeleton && far < nearest) { nearest = far; friend = p; }
+    }
+    if (friend) armsById.set(friend.id, this.lately[0].arms);
   }
 }

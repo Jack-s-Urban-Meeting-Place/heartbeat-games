@@ -183,6 +183,7 @@ class FruitCharacter {
     this.sing = 0;
     this.gesture = null;                                // "armsOut", "oneUp", "bothUp" or null (see update)
     this.gestureFor = 0;
+    this.joy = 0;                                       // 1 = happy whatever its arms do (joined by a garland: garlands.js)
     this.faceParts = [...this.eyes, this.mouth];
 
     // ---- stem, leaf, carrot top ----
@@ -471,7 +472,7 @@ class FruitCharacter {
       raised += smooth(0.9, 2.3, Math.abs(arm.userData.upperAngle)) / 2;   // 0 = hanging down … 1 = straight up
       following += arm.userData.follow / 2;
     }
-    const moodWanted = following * raised + (1 - following) * 0.55;
+    const moodWanted = Math.max(this.joy, following * raised + (1 - following) * 0.55);
     this.mood = (this.mood ?? 0.55) + (moodWanted - (this.mood ?? 0.55)) * Math.min(1, seconds * 4);
 
     // face, stem and leaves shrink away (turning to stone); blinking now and then

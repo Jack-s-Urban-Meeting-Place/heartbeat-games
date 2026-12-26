@@ -63,6 +63,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
   const crows = new Crows(THREE, scene, settings);
   world.crows = crows;                                 // (so fruit can watch the crows)
   const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps not yet a fruit or a rock)
+  const garlands = new Garlands(THREE, scene, settings);         // (between two people moving in time)
   // with pretend people (no depth camera), the mouse is a person too, and W, A, D move its arms
   const mouse = pretend && settings.mousePerson !== false ? new MousePerson(THREE, renderer.domElement, () => tv.near) : null;
   if (mouse) { document.getElementById("help-mouse").hidden = false; document.getElementById("help-setup").hidden = true; }
@@ -155,7 +156,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     const you = mouse ? mouse.update(seconds) : null;
     if (you) {
       people.push(you);
-      if (you.hasSkeleton) { armsById = armsById || new Map(); armsById.set(you.id, mouse.armAngles()); }
+      if (you.hasSkeleton) { armsById = armsById || new Map(); armsById.set(you.id, mouse.armAngles()); mouse.friendCopies(people, armsById, seconds); }
     }
     // people with a skeleton are real people: the helper must never learn them as furniture (tables have no skeleton)
     if (armsById && depth && now - lastConfirm > 400) { lastConfirm = now; depth.confirm([...armsById.keys()]); }
@@ -164,6 +165,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     // happened once in the studio after a few hours)
     if (skeletons && settings.requireSkeleton && skeletons.healthy) for (const p of people) p.hasSkeleton = armsById.has(p.id);
     world.update(people, things, seconds, armsById);
+    garlands.update(world, armsById, seconds);
     crows.update(seconds, world);
     butterflies.update(world.lumps(), world.takePoofs(), seconds);
     landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
@@ -285,7 +287,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     describe: () => `quality ${quality.name}, fruit ${world.players.size}, rocks ${world.thingRocks.length}, crows ${crows.crows.length}`,
     remember: () => ({ quality: quality.level })
   });
-  window.fruitField = { world, crows, butterflies, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
+  window.fruitField = { world, crows, butterflies, garlands, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
 
   // ---- keys ----
   showHelp(settings.helpSeconds || 10);

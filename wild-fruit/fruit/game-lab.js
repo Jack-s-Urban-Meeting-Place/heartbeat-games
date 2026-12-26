@@ -21,6 +21,7 @@ const world = new FruitWorld(THREE, scene, settings);
 const crows = new Crows(THREE, scene, settings);
 world.crows = crows;                                   // (so fruit can watch the crows)
 const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps: the pretend people at first)
+const garlands = new Garlands(THREE, scene, settings);         // (between people moving in time)
 
 // the TV's camera (where the real one is), and a free camera for flying around
 const tilt = (settings.cameraTiltDegrees * Math.PI) / 180;
@@ -189,6 +190,7 @@ function frame(now) {
   if (document.getElementById("wave").checked) waving = { "-1": { upper: -2.8, fore: -2.9 + 0.15 * Math.sin(t * 6) }, "1": { upper: 2.8, fore: 2.9 } };
   else if (document.getElementById("one-up").checked) waving = { "-1": { upper: -2.8, fore: -2.9 }, "1": { upper: 0.2, fore: 0.15 } };
   else if (document.getElementById("arms-out").checked) waving = { "-1": { upper: -1.55, fore: -1.6 }, "1": { upper: 1.55, fore: 1.6 } };
+  else if (document.getElementById("in-time").checked) { const a = 1.7 + 0.9 * Math.sin(t * 4); waving = { "-1": { upper: -a, fore: -a }, "1": { upper: a, fore: a } }; }
   else if (document.getElementById("arms-down").checked) waving = { "-1": { upper: -0.15, fore: -0.1 }, "1": { upper: 0.15, fore: 0.1 } };
   if (document.getElementById("knee-up").checked) {
     // pretend skeleton legs: the screen-left knee lifts up towards the camera and back, the other leg stands straight
@@ -197,7 +199,9 @@ function frame(now) {
     waving = { ...(waving || {}), legs: { "-1": { thigh, shin: [0, -1, 0] }, "1": { thigh: [0.08, -1, 0], shin: [0.04, -1, 0] } } };
   }
   const peopleHere = peopleNow(seconds);
-  world.update(peopleHere, things, seconds, waving ? new Map(peopleHere.map((p) => [p.id, waving])) : null);
+  const armsNow = waving ? new Map(peopleHere.map((p) => [p.id, waving])) : null;
+  world.update(peopleHere, things, seconds, armsNow);
+  garlands.update(world, armsNow, seconds);
 
   // the line-up's fruit
   if (changeClock >= 0) {                          // hold still → stone → move again → fruit

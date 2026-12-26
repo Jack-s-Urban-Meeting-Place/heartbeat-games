@@ -72,6 +72,22 @@ window.FRUIT_SETTINGS = {
   maxCrowsOnArms: 12,        // ...up to this many (hands, arms, shoulders and head)
   crowScareSpeed: 0.35,      // walk faster than this (metres per second) and the crows on you scatter
 
+  // ---- Garlands: two people who move their arms in time grow a garland of flowers between them (garlands.js) ----
+  garlands: true,            // false = no garlands
+  garlandReach: 4,           // metres: people further apart than this can't join up
+  garlandWindow: 2.5,        // seconds of movement compared (longer = harder to fool, slower to start)
+  garlandMoved: 0.12,        // how much hands must move about to count as moving (more = only big movements count)
+  garlandMatch: 0.7,         // how alike two people's movements must be (1 = exactly) for the garland to grow...
+  garlandKeepMatch: 0.55,    // ...and, once it has joined up, to keep it
+  garlandLag: 0.2,           // seconds one may be behind the other and still be "in time"
+  garlandGrowSeconds: 9.5,   // moving in time from nothing to every flower open takes this long (joined up at half of it)
+  garlandFadeSeconds: 6,     // out of time, a whole garland takes this long to draw back (longer = more garlands by accident)
+  garlandShoot: 0.08,        // two people both moving, but not in time, get a shoot this long (share of a whole garland)
+  garlandSag: 0.14,          // how far it hangs down in the middle (share of the distance between the hands)
+  garlandThick: 0.02,        // metres: half the vine's thickness
+  garlandFlowerSize: 0.26,   // metres across
+  garlandColours: { apple: "#ff5a4f", pear: "#f6ffb0", banana: "#ffe03d", grapes: "#c07bff", carrot: "#ff9a2e" },   // (each fruit's flowers)
+
   // ---- Hold still = turn into a rock ----
   stillSeconds: 3,           // hold still this long and you start turning into a rock
   rockSeconds: 5,            // how long the change takes (fruit → lumpy fruit-rock → rock)

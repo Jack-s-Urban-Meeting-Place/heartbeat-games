@@ -7,7 +7,7 @@
 // The same seed gives the same people. (tools/try-wild-fruit.mjs is the quick look, in real time, with pictures.)
 //
 //   node tools/test-wild-fruit.mjs                 every test
-//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms
+//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together
 //
 // Options:
 //   --only NAME    just that test
@@ -17,12 +17,13 @@
 //   --set NAME=N   try another number for one of the game's settings (fruit-settings.js), e.g. --set armJumpDegrees=60
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
-//                  no-arm-filter, slow-arms
+//                  no-arm-filter, slow-arms, any-movement, never-in-time
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
 //   distance   one person at a time, 1 to 9 m away, a small child and a grown-up
 //   hours      long quiet spells broken by sudden crowds who run, sing and hold their arms out
+//   together   two or more people moving their arms in time, or not, and whether a garland joins them (garlands.js)
 //   things     chairs pushed about, flickering tables and a rolling ball, with nobody there
 //   crossing   pairs walk past each other while the camera loses one or both for a moment
 //   arms       known arm movements, with jitter and glitches added: how wrong and how late are the fruit's arms?
@@ -54,7 +55,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // ---- every test: each in its own process, side by side (so all of them take as long as the slowest) ----
 if (!only) {
   const began = Date.now();
-  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms"].map((name) => new Promise((done) => {
+  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together"].map((name) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, "--only", name]);
     let text = "";
     child.stdout.on("data", (d) => { text += d; });
@@ -76,6 +77,10 @@ const LIMITS = {
   gestureExtraDelay: 0.1,// seconds later a gesture may start because of it
   glitchesRemoved: 0.5,  // the share of the time an arm is clearly wrong (over 45 degrees) that the filter must remove
                          // (it removes about 0.65; the first goal, 0.8, couldn't be had without making quick arms late)
+  joinedWithin: 6,       // seconds two people moving in time may wait until their garland joins them...
+  bloomWithin: 15,       // ...and until every flower is open
+  keepsJoined: 0.9,      // the share of the next 20 s it must stay joined while they keep going
+  joinedByChance: 0.05,  // the share of the time two people who aren't together may be joined anyway
   realWrong: 0.01        // the share of the time an arm may be clearly wrong when the tracker makes no mistakes
 };
 
@@ -214,6 +219,8 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "lag") { const u = DepthPeople.prototype.update; DepthPeople.prototype.update = function (...a) { const people = u.apply(this, a); (this.old = this.old || []).push(people); return this.old.length > 45 ? this.old.shift() : []; }; }
     if (fault === "no-arm-filter") Object.defineProperty(settings, "armFilter", { get: () => false, set() {} });
     if (fault === "slow-arms") { const u = SkeletonArms.prototype.update; SkeletonArms.prototype.update = function (...a) { const now = u.apply(this, a); if (!settings.armFilter) return now; (this.old = this.old || []).push(now); return this.old.length > 3 ? this.old.shift() : now; }; }
+    if (fault === "any-movement") { const c = InTime.compare; InTime.compare = (...a) => { const r = c(...a); return { ...r, match: r.both ? 1 : 0 }; }; }
+    if (fault === "never-in-time") { const c = InTime.compare; InTime.compare = (...a) => ({ ...c(...a), match: 0 }); }
     if (fault === "keep-notes") { const u = MusicNotes.prototype.update; MusicNotes.prototype.update = function (s) { u.call(this, s * 0.01); }; }
   };
 
@@ -280,9 +287,9 @@ function pretendRoom({ seed, tilt, limits }) {
 
   // What's left in the meadow of people (for after they've gone).
   room.left = () => {
-    const { world, butterflies, crows, depth, skeletons, scene } = window.fruitField;
+    const { world, butterflies, crows, depth, skeletons, scene, garlands } = window.fruitField;
     return { fruit: world.players.size, lumps: world.stillShapes.length, butterflies: butterflies.flock.length, smoke: butterflies.puffs.length,
-      notes: world.notes.notes.length, "remembered by the depth reader": depth.people.size,
+      notes: world.notes.notes.length, garlands: garlands.rules.pairs.length, "people whose movements are remembered": garlands.rules.moves.size, "remembered by the depth reader": depth.people.size,
       "crows on people": crows.crows.filter((c) => c.perch && c.perch.player && c.state !== "off").length, skeletons: skeletons ? skeletons.bodies.length : 0,
       rocks: world.thingRocks.length, sceneParts: scene.children.length };
   };
@@ -504,6 +511,110 @@ const tests = {
       return tally;
     });
     for (const [name, t] of Object.entries(r)) note(`${name}: ${Object.entries(t).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+    await checkEmpty(page, "after the last pair");
+    await finish(page);
+  },
+
+  async together() {
+    console.log("\nTOGETHER: people moving their arms in time, or not: does a garland join them? (each person's timing wobbles)");
+    const page = await openRoom();
+    const results = await page.evaluate((seed) => {
+      let state = 977 + seed * 31;
+      const random = () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
+      const between = (a, b) => a + random() * (b - a);
+      const jiggle = () => (random() + random() + random() - 1.5) * 2;
+      const beat = (t) => 0.5 - 0.5 * Math.cos(2 * Math.PI * t);                 // (0 to 1 and back, once a beat)
+      // What arms can do, at beat t: [[upper, fore] of the person's right side, then left], from hanging down
+      const both = (low, high) => (t) => { const a = low + (high - low) * beat(t); return [[a, a], [a, a]]; };
+      const raise = both(0.15, 2.9), flap = both(1.2, 1.9), wave = (t) => [[2.4, 2 + 1.1 * beat(t)], [0.15, 0.15]];
+      const mirrored = (move) => (t) => [...move(t)].reverse();
+      const still = () => [[0.15, 0.15], [0.15, 0.15]], heldUp = () => [[2.9, 2.9], [2.9, 2.9]];
+      // A person's own clock: beats at a tempo (a second), late by so many seconds, and never quite steady (about 0.08 s)
+      const clock = (tempo, late = 0, wobble = 0.08) => { let off = 0; return { tempo, at: (t) => (t - late + (off = off * 0.97 + wobble / 4 * jiggle())) * tempo }; };
+      // Someone raising and lowering their arms at moments of their own
+      const ownMoments = () => { const moments = []; for (let t = 0; t < 80;) { t += between(0.3, 2.5); const long = between(0.6, 2); moments.push([t, long, between(0.8, 2.9)]); t += long; }
+        return (t) => { const m = moments.find(([at, long]) => t >= at && t < at + long); const a = m ? 0.15 + (m[2] - 0.15) * beat((t - m[0]) / m[1]) : 0.15; return [[a, a], [a, a]]; }; };
+
+      // Put people in, side by side, and watch their garlands. who: [{ move(beat), clock }] or { free(t) }
+      const run = (who, seconds = 40, gap = 1.3, walk = false) => {
+        const began = room.now + 3;
+        const people = who.map((w, i) => {
+          const angles = () => { const t = room.now - began; return t < 0 && !w.always ? still() : w.free ? w.free(t) : w.move(w.clock.at(t)); };
+          const s = room.add("person", { x: (i - (who.length - 1) / 2) * gap, z: 3.4, top: 1.5, angles: still(), think: (p, sec) => { if (walk) room.wander({ area: [1.2, 2.8, 4] })(p, sec); else p.angles = angles(); } });
+          if (walk) s.angles = null;
+          s.spoil = (points) => { for (const k of [13, 14, 15, 16]) { points[k].x += 0.0018 * jiggle(); points[k].y += 0.0032 * jiggle(); } };
+          return s;
+        });
+        room.step(3);
+        let joinedAt = null, bloomAt = null, joined = 0, after = 0, kept = 0, most = 0, frames = 0, matches = 0, compared = 0, least = 1, pairs = 0;
+        for (let i = 0; i < seconds * 30; i++) {
+          room.step(1 / 30);
+          const t = room.now - began, list = fruitField.garlands.rules.pairs, grown = Math.max(0, ...list.map((p) => p.grown));
+          frames++; most = Math.max(most, grown);
+          pairs = Math.max(pairs, list.filter((p) => p.grown >= 0.5).length);
+          if (grown >= 0.5) { joined++; if (joinedAt === null) joinedAt = t; }
+          if (grown >= 0.999 && bloomAt === null) bloomAt = t;
+          if (joinedAt !== null && t < joinedAt + 20) { after++; if (grown >= 0.5) kept++; }
+          for (const p of list) if (p.both) { matches += p.match; compared++; least = Math.min(least, p.match); }
+        }
+        const fruit = fruitField.world.players.size;
+        for (const s of people) { s.think = room.wander(); s.leaving = true; s.angles = null; s.spoil = null; }
+        room.step(14);
+        return { joinedAt, bloomAt, joined: joined / frames, kept: after ? kept / after : 0, most, fruit, people: who.length, match: compared ? matches / compared : null, pairs };
+      };
+      const table = [], add = (name, want, r) => table.push({ name, want, ...r });
+      const moves = { "raising both arms": raise, "flapping, arms out": flap, "waving one hand": wave };
+      for (const [name, move] of Object.entries(moves)) {
+        for (const tempo of [0.4, 0.8]) add(`${name}, ${tempo} a second, in time`, "yes", run([{ move, clock: clock(tempo) }, { move, clock: clock(tempo, 0.1) }]));
+        // (quick: judged with people who keep time to about 0.04 s. At 0.08 s, only told: it works about half the time)
+        add(`${name}, 1.5 a second, in time`, "yes", run([{ move, clock: clock(1.5, 0, 0.04) }, { move, clock: clock(1.5, 0.1, 0.04) }]));
+        add(`${name}, 1.5 a second, wobbling more`, "tell", run([{ move, clock: clock(1.5) }, { move, clock: clock(1.5, 0.1) }]));
+      }
+      add("waving hands as in a mirror, 0.8 a second", "yes", run([{ move: wave, clock: clock(0.8) }, { move: mirrored(wave), clock: clock(0.8) }]));
+      add("three people raising arms in time", "yes", run([0, 1, 2].map(() => ({ move: raise, clock: clock(0.7) }))));
+      add("four people raising arms in time", "yes", run([0, 1, 2, 3].map(() => ({ move: raise, clock: clock(0.7) })), 40, 1));
+      add("one copying the other, 0.3 s late, 0.5 a second", "tell", run([{ move: raise, clock: clock(0.5) }, { move: raise, clock: clock(0.5, 0.3) }]));
+      add("one copying the other, 0.5 s late, 0.5 a second", "tell", run([{ move: raise, clock: clock(0.5) }, { move: raise, clock: clock(0.5, 0.5) }]));
+      add("a big raise with a small flap, in time", "tell", run([{ move: raise, clock: clock(0.7) }, { move: flap, clock: clock(0.7) }]));
+      // not together
+      for (const [p, q] of [[0.4, 0.7], [0.6, 0.85], [0.8, 1.1], [1, 1.5]]) add(`raising arms at ${p} and ${q} a second`, "no", run([{ move: raise, clock: clock(p) }, { move: raise, clock: clock(q) }], 60));
+      for (const tempo of [0.4, 0.8]) add(`taking turns, ${tempo} a second`, "no", run([{ move: raise, clock: clock(tempo) }, { move: raise, clock: clock(tempo, 0.5 / tempo) }], 60));
+      for (let i = 1; i <= 8; i++) add(`each at their own moments, pair ${i}`, "random", run([{ free: ownMoments() }, { free: ownMoments() }], 60));
+      add("in time, but 4.5 m apart", "nothing", run([{ move: raise, clock: clock(0.8) }, { move: raise, clock: clock(0.8) }], 20, 4.5 ));
+      add("one person alone", "nothing", run([{ move: raise, clock: clock(0.8) }], 30));
+      add("one moving, one still", "nothing", run([{ move: raise, clock: clock(0.8) }, { free: still }], 30));
+      add("one moving, one holding arms up", "nothing", run([{ move: raise, clock: clock(0.8) }, { free: heldUp, always: true }], 30));
+      add("two people walking about", "nothing", run([{ free: still }, { free: still }], 60, 1.3, true));
+      return table;
+    }, seed);
+    const chance = { no: [], random: [] };
+    for (const r of results) {
+      const at = (t) => (t === null ? "never" : t.toFixed(1) + " s");
+      console.log(`  ${r.name.padEnd(48)} joined ${at(r.joinedAt).padStart(6)}, all flowers ${at(r.bloomAt).padStart(6)}, joined ${(r.joined * 100).toFixed(0).padStart(3)}% of the time, most ${r.most.toFixed(2)}${r.match === null ? "" : `, alike ${r.match.toFixed(2)}`}${r.pairs > 1 ? `, ${r.pairs} garlands` : ""}`);
+      if (r.fruit !== r.people) fail(`${r.name}: ${r.fruit} fruit for ${r.people} people, so nothing was measured`);
+      if (r.want === "yes") {
+        if (r.joinedAt === null || r.joinedAt > LIMITS.joinedWithin) fail(`${r.name}: joined after ${at(r.joinedAt)}`);
+        if (r.bloomAt === null || r.bloomAt > LIMITS.bloomWithin) fail(`${r.name}: every flower after ${at(r.bloomAt)}`);
+        if (r.kept < LIMITS.keepsJoined) fail(`${r.name}: stayed joined only ${(r.kept * 100).toFixed(0)}% of the next 20 s`);
+      }
+      if (chance[r.want]) chance[r.want].push(r.joined);
+      if (r.want === "nothing" && r.most > 0) fail(`${r.name}: a shoot grew (${r.most.toFixed(2)})`);
+    }
+    // (judged apart: random moments are much harder to tell from "together" than other tempos or taking turns)
+    for (const [what, list] of [["other tempos or taking turns", chance.no], ["random moments", chance.random]]) {
+      const share = list.reduce((t, v) => t + v, 0) / list.length;
+      note(`${what}: joined by chance ${(share * 100).toFixed(1)}% of the time`);
+      if (share > LIMITS.joinedByChance) fail(`${what}: joined too often by chance`);
+    }
+    if (pictures) for (const [name, wait, n] of [["shoots", 2.4, 2], ["reaching", 4.4, 2], ["joined", 7.5, 2], ["flowers", 13, 2], ["three", 13, 3], ["four", 13, 4]]) {
+      await page.evaluate(({ wait, n }) => {
+        const began = room.now + 3;
+        for (let i = 0; i < n; i++) room.add("person", { x: (i - (n - 1) / 2) * (n > 3 ? 1.05 : 1.5), z: 3.3 + (i % 2) * 0.5, top: 1.2 + (i % 3) * 0.2, think: (p) => { const t = room.now - began, a = t < 0 ? 0.15 : 1.6 - 0.9 * Math.cos(t * 4.4); p.angles = [[a, a], [a, a]]; } });
+        room.step(3 + wait);
+      }, { wait, n });
+      await picture(page, "together-" + name);
+      await page.evaluate(() => { for (const s of room.shapes) { s.think = room.wander(); s.leaving = true; s.angles = null; } room.step(16); });
+    }
     await checkEmpty(page, "after the last pair");
     await finish(page);
   },
