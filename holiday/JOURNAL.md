@@ -103,6 +103,31 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 6, 2026-12-25, `claude/holiday-2026`
+**Question (task B2, and the designer's note of 23 December):** can *trips between spots* turn a town into a whole city (storyboard 4), so that one
+person running round can build all of it, people standing still never do, and four people sharing look different from one?
+
+**Possible answers** (written before building):
+1. Yes. Each trip builds a fixed amount on the land nearest to it, and land sinks back unless its spots are kept awake. One runner gets there
+   slowly and four get there quickly.
+2. One runner can never do it: the city sinks behind them as fast as they build in front.
+3. It works by the numbers, but a full city hides the trucks, so nobody can see themselves and they stop running.
+4. (Unlikely) Four people sharing are no better than one, because they mostly wake up spots that are awake already.
+
+**Trying:** the field is divided into about 100 small lots. A trip between two spots gives the nearest unfinished lots some building: garden, then
+house, then a block. Hotels and factories grow on into towers, with a crane, only by visits, and only while three or more spots are awake. For answer 3:
+buildings in front of a truck duck, just enough to show it.
+**It fails if** (limits chosen now):
+- one person who starts 5 spots and runs round them hasn't filled 80% of the field within 5 minutes;
+- four people sharing those spots take more than half as long as one;
+- anyone standing still, one or four, gets any city between the spots, or a tower, in 5 minutes;
+- running between just two spots fills more than 60% of the field ("only when many spots are kept active");
+- the whole city sinks back faster than it grew;
+- in the pictures, it doesn't read as storyboard 4, or a truck in the middle of the city can't be seen;
+- any of run 5's checks stops passing.
+
+**The test itself fails if** it passes with trips switched off, or with trips counted for people who stand still.
+
 ### Run 5, 2026-12-25, `claude/holiday-2026`
 **Question (task B1):** what is the smallest Living City that one person can already enjoy: hold still to start a spot, run to start another, and
 see them grow? And does coming back to a spot make a difference you can *see*?
