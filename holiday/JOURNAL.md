@@ -111,6 +111,30 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 7, 2026-12-26, `claude/holiday-2026`
+**Question (task A3):** in Wild Fruit, can two people make something grow between them by moving their arms *in time*, that neither can make alone
+and that hardly ever appears by accident?
+
+**Possible answers** (written before building):
+1. Yes. The arms arrive about 10 times a second, and that's enough to tell "together" from "at the same time".
+2. It works for slow, big movements only. Quick waving looks the same as jitter, or matches anything.
+3. It's either too strict (real people are never exactly in time) or too kind (any two people waving set it off), with no good middle.
+4. The sums work, but on the screen nobody would know what made it happen, or that it was *them*.
+5. (Unlikely) Being in time doesn't matter: two people just moving at once is as good a rule, and simpler.
+
+**Trying:** a garland. When two people both move their arms, a small shoot curls out of the hand each has nearest the other. While they move in time
+(the same movement or its mirror image) the shoots reach for each other, meet, and flowers open along them in both fruits' colours. Out of time, it
+slowly draws back; nothing is lost at once. The rules are kept apart from the drawing, so they can be tested alone.
+**It fails if** (limits chosen now, with each person's timing wobbling by about 0.08 s, as nobody is a machine):
+- two people in time, at slow, medium and quick tempos, haven't joined up within 6 s, or don't have every flower within 15 s;
+- once joined, it comes apart in more than 10% of the next 20 s while they keep going;
+- two people moving but *not* together (other tempos, random moments, taking turns) are joined more than 5% of the time;
+- one person alone, a still partner, or two people just walking about ever get even a shoot;
+- anything is left 30 s after they go, or any of runs 3 and 4's checks stops passing;
+- in the pictures at 640x360, I can't see that the garland joins those two fruits.
+
+**The test itself fails if** it still passes when "in time" is switched off, so any two moving people count.
+
 ### Run 6, 2026-12-25, `claude/holiday-2026`
 **Question (task B2, and the designer's note of 23 December):** can *trips between spots* turn a town into a whole city (storyboard 4), so that one
 person running round can build all of it, people standing still never do, and four people sharing look different from one?
