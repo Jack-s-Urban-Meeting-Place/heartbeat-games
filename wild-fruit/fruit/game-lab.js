@@ -250,4 +250,4 @@ function showPeople() {
 }
 
 // for checking from the browser's console
-window.gameLab = { world, crows, landscape, scene, tv, flyCamera, controls, lineupFruit };
+window.gameLab = { world, garlands, crows, landscape, scene, tv, flyCamera, controls, lineupFruit };

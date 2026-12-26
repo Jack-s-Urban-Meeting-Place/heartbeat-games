@@ -92,7 +92,8 @@ Order: A1, A2, then B1, then alternate between A and B. C happens along the way.
   - the most people that can be tracked. Today the depth helper sends at most 10 shapes (`MAX_PEOPLE`) and the
     skeleton tracker looks for 4 people (`maxSkeletons`). Test the game with 1-10; the real limit needs the studio;
   - realistic arm movements, and a filter for jittery ones a person couldn't do. Measure how much delay it adds.
-- [ ] **A3. Feedback for interacting with another participant.** The most important new feature: see the goal.
+- [ ] **A3. Feedback for interacting with another participant.** The most important new feature: see the goal. (Run 7 made a first one, garlands
+  between people who move in time. It works with pretend people; left open until real people have tried it.)
 - [ ] **A4. Five more arm gestures** with different effects: plant, animal, food or farming, or funny faces, hats or
   gloves. Prefer some that take two people. Today: arms out, one arm up, both arms up.
 - [ ] **A5. Ten more fruits or vegetables.** Each must be recognisable at a glance and still turn to stone well.

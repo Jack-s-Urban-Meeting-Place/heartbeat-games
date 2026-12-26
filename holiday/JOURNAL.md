@@ -27,11 +27,17 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-24 | 4 | 2 | Wild Fruit's arms: the overhead spin fixed, the arm filter and its test, and this journal |
 | 2026-12-25 | 5 | 1 | Living City's rough first version, its test, and this journal |
 | 2026-12-25 | 6 | 2 | Living City's whole city (storyboard 4), ducking buildings, their tests, and this journal |
+| 2026-12-26 | 7 | 1 | Wild Fruit's garlands between people who move in time, their test, and this journal |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **Garlands in Wild Fruit can be tried (the new one).** Two people who move their arms *together* (waving, flapping, up and down) grow a garland of flowers between
+  their fruit. On a laptop: open Wild Fruit with `?demo`, stand near a pretend person with the mouse, then press and let go of W over and over; they copy you.
+  **Watch for:** does anyone work out that it's moving *together* that does it? Do they start showing each other what to do? Is 5 seconds to join too
+  slow for small children? If garlands turn up for people who aren't playing together, raise `garlandMatch` in `fruit-settings.js`; `garlands: false` turns them off.
+- **Garlands, what next?** They're made for moving at the *same time*. Taking turns (one up, one down, like a seesaw) gets nothing. Should it?
 - **Living City can be tried.** On the studio computer, with this branch: start `wild-fruit/depth-bridge/start-depth-helper.bat`, then open
   `http://localhost:8793/living-city/living-city.html`. Without the camera, the mouse is a truck. **Watch for:** do people find out by themselves that
   holding still does something? Does anyone start a house by accident, or fail to when they mean to (`stopSeconds`, `stopTolerance` in
@@ -62,10 +68,10 @@ Decisions, and things to watch for with real people or the studio hardware.
 
 Best first. A run with no task left takes the top one.
 
-1. (A3, next) In Wild Fruit, what could happen *between* two people that neither could make happen alone? Could it need them to move in time with each other?
-2. In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
+1. (B, after B3) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
    *different* people have used becomes something one person's road never does: a tram, lights, a market?
+2. (A3) How would two strangers find out that moving *together* makes the garland? Would a pretend pair in the meadow showing how, while it's empty, be enough?
 3. (B4) When everything is city, what happens next? Does running on start the smoky age, and should an age only turn when several people are moving?
 4. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
    This matters for any game where people do something *together*, Living City too.
@@ -79,6 +85,9 @@ New ideas from the daily look online, newest first.
 
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
+| 2026-12-26 | [Iterative design for enhancing synchrony](https://researchportal.plymouth.ac.uk/en/publications/iterative-design-for-enhancing-synchrony-in-full-body-interactive/), 2025: in a whole-body game for autistic children, clearer pictures of how well they moved together (and something to hold) made them move more in time. Search summary only | A paper: ideas only | A3: show *how close* to together people are, not just yes or no | Yes, run 7: the shoots reach further the longer two people keep in time |
+| 2026-12-26 | [Dancing in the Streets](https://interactions.acm.org/archive/view/may-june-2008/featuredancing-in-the-streets1), 2008: light on a city square, with lines of light joining strangers. It worked best with more than one person, and led to eye contact and laughter. Search summary only | An article: ideas only | A3: joining people you can *see* are joined is enough to start something between strangers | In part, run 7 |
+| 2026-12-26 | [rtmlib-ts](https://dev.to/gohdev_1/rtmlib-ts-real-time-pose-estimation-object-detection-in-browser-with-typescript-yolo12-48ep): a body tracker for several people in the browser. Date unknown; page not opened | Said to be Apache 2.0, not checked | A lead if the 4-person limit matters at the studio | No |
 | 2026-12-25 | [Together in Sync](https://pearl.plymouth.ac.uk/psy-research/1257), 2026: how moving in time in a whole-body game shapes how children aged 9-10 help each other. Search summary only; the page wouldn't open | A paper: ideas only | A3: more reason to try rewarding two people who move *in time* | No |
 | 2026-12-25 | ["Your coding agent shouldn't grade its own homework"](https://stackoverflow.blog/2026/11/13/your-coding-agent-shouldn-t-grade-its-own-homework/), 13 November 2026: a separate checker gets the original request and the running app, not the builder's opinion. Search summary only | An article: ideas only | How runs work: one run could play an earlier run's game with only the brief and the storyboards in hand | No |
 | 2026-12-24 | [Finding Our Tempo](https://researchportal.plymouth.ac.uk/en/publications/finding-our-tempo-exploring-embodied-synchrony-through-full-body-/), March 2026: a study of children aged 9-10 playing a whole-body game together. Its summary says the design can help or hinder moving in time. Only the summary was seen, not the results | A paper: ideas only | A3: a reward for two people moving *in time*, not just being close | No |
@@ -91,6 +100,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Two people in Wild Fruit | Run 7: a garland between people who move their arms in time | Works with pretend people. Weak when they move fast |
 | Living City, the whole city | Run 6: trips build the land between spots, towers with cranes, buildings that duck | Works alone and together. Four are only quicker, not different |
 | Living City, first version | Run 5: truck, tracks, house, trees, garden, roads, hotel or factory, coming back | Plays, and looks like storyboards 1 to 3. More people make no difference yet |
 | Arms in Wild Fruit | Run 4: known movements with jitter and mistakes; the overhead spin; a filter | Spin fixed. Filter removes about 65% of short mistakes with no delay measured; the goal was 80% |
@@ -134,6 +144,40 @@ slowly draws back; nothing is lost at once. The rules are kept apart from the dr
 - in the pictures at 640x360, I can't see that the garland joins those two fruits.
 
 **The test itself fails if** it still passes when "in time" is switched off, so any two moving people count.
+
+**What happened:** answer 1, with some of answer 2 when people move fast. Two people in time get a garland in about 5 seconds and all its flowers in about 10.
+**Two of the limits were not fully met:** quick movement, and one slow start.
+
+| Check | Result | Limit |
+|---|---|---|
+| In time, slow and medium (0.4 and 0.8 a second) | joined after about 5 s, all flowers after about 10 s | 6 s, 15 s |
+| The same, with four different sets of pretend people | one pair in one set took 6.1 s; everything else held | 6 s: **missed by 0.1 s** |
+| In time, quick (1.5 a second), timing wobbling 0.08 s | works only about half the time | **missed** |
+| In time, quick, timing wobbling 0.04 s | works in 30 of 32 tries | (added while testing) |
+| Other tempos, or taking turns | never joined | 5% of the time |
+| Both raising their arms at random moments | joined 1 to 5% of the time | 5%: **close** |
+| Alone, a still partner, 4.5 m apart, just walking | not even a shoot | nothing |
+| Three and four people together | everyone joined: 3 and 6 garlands | (added) |
+| Copying someone 0.3 s late / 0.5 s late | joins / never joins | (added) |
+
+**What changed on the way:**
+- **Waving one hand did nothing at first.** Only the hands' height was compared, and waving goes sideways. Now both count.
+- **My first average hid a fault.** It mixed easy pairs with hard ones and passed. Judged alone, people moving at random moments were joined about 10% of the
+  time. I tried 48 settings on 100 random pairs each. Being stricter threw out real pairs too; growing a little slower and fading twice as fast
+  brought it down to 2.3% there, and 1 to 5% in the game. The test now judges the two kinds apart.
+- **The fruit frowned while making it,** because low arms make a grumpy face. Joined fruit now smile and look at each other.
+
+**Pictures looked at:** shoots, reaching, joined, all flowers, and three and four people. The garland clearly joins those two fruit, in their own two colours.
+Four people make a heap of flowers in the middle rather than a neat ring.
+
+**Tests:** new, `node tools/test-wild-fruit.mjs --only together`. Counting any two moving people makes it fail, and so does never counting anyone. All of Wild Fruit's
+earlier tests and Living City's still pass, and memory stays level. The game, its demo with the mouse, and the Lab ran without errors.
+
+**Not checked:** real people, above all whether anyone *finds out* that moving together is what does it. The wobble numbers are my guesses. Real speed: three more
+things to draw, not timed. Crows on an arm that holds a garland. No summary video was made, and the bundle still wasn't rebuilt.
+
+**Next question, and why:** task B3, storyboard 1 of Living City: does the first picture (a truck, its tracks, the first house) look like the drawing? It's B's
+turn. If there's time left, open question 1 is close by: "in time" worked here, so what is the same idea for people who travel?
 
 ### Run 6, 2026-12-25, `claude/holiday-2026`
 **Question (task B2, and the designer's note of 23 December):** can *trips between spots* turn a town into a whole city (storyboard 4), so that one
