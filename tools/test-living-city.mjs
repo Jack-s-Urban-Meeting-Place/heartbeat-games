@@ -5,8 +5,9 @@
 //   node tools/test-living-city.mjs --pictures     then the page in a hidden browser: pictures at chosen moments
 //
 // Options:
-//   --break NAME    put a fault in on purpose, to see the test catch it: no-return, fast-sinking, chairs, slow-start
-//   --plan NAME     pictures of one plan only: one, still, leave, pair, four (city/pretend-builders.js)
+//   --break NAME    put a fault in on purpose, to see the test catch it: no-return, fast-sinking, chairs, slow-start, no-trips, no-duck (with --pictures),
+//                   still-trips (standing still counts as a trip), one-spot (one spot makes city everywhere)
+//   --plan NAME     pictures of one plan only: one, still, leave, pair, four, city, share (city/pretend-builders.js)
 //   --out DIR       where pictures go (default test-output/); --size WxH (default 640x360)
 //
 // NOT tested by this: the real camera and helper, real speed, and whether it's fun.
@@ -34,6 +35,15 @@ if (fault === "no-return") settings.spotReach = -1;
 if (fault === "fast-sinking") settings.sinkSlower = 0.5;
 if (fault === "chairs") settings.walkedDistance = -1;
 if (fault === "slow-start") settings.stopSeconds = 4;
+if (fault === "no-trips") settings.buildPerMetre = 0;
+if (fault === "one-spot") settings.cityReach = 99;
+if (fault === "still-trips") {
+  const grow = CityRules.prototype.growSpot;
+  CityRules.prototype.growSpot = function (spot, seconds) {
+    grow.call(this, spot, seconds);
+    if (spot.people.size && Math.floor(this.time / 3) !== Math.floor((this.time - seconds) / 3)) this.build(spot, spot, [{ x: spot.x - 1, z: spot.z }, { x: spot.x + 1, z: spot.z }]);
+  };
+}
 
 const STEP = 1 / 30;
 let failed = 0;
@@ -106,8 +116,33 @@ const walk = (path) => (t) => {
   const bad = [...r.spots].some((spot) => !Number.isFinite(spot.level + spot.x + spot.z + spot.trees + spot.wild));
   check(!bad, "every number is a number");
 }
-{ // measurements for B2 (no rule yet)
+{ // the whole city (storyboard 4): only trips between spots make it
+  const percent = (n) => `${Math.round(n * 100)}%`, FULL = 0.8, tall = (r) => r.spots.filter((spot) => spot.level > 3.05).length;
+  const full = (name) => { let when = null; const r = play(300, plan(name), (r, t) => { if (when === null && r.cityShare() >= FULL) when = t; }); return { r, when, share: r.cityShare() }; };
+  const one = full("city"), four = full("share"), say = (w) => (w === null ? "never" : `${w.toFixed(0)} s`);
+  check(one.when !== null, `one person running round five spots: ${percent(FULL)} city after ${say(one.when)} (limit 300 s); at 5 minutes ${percent(one.share)}, ${tall(one.r)} towers`);
+  check(one.when !== null && four.when !== null && four.when <= one.when / 2, `four people sharing the same five: after ${say(four.when)} (limit: half of one person's time)`);
+  for (const [name, who] of [["still", "one person standing still"], ["four", "four people, each staying put"]]) {
+    const r = play(300, plan(name)), between = r.lots.reduce((n, lot) => n + lot.fill, 0);
+    check(between < 0.01 && !tall(r), `${who} 5 minutes: ${between.toFixed(1)} lots of city between the spots, ${tall(r)} towers (must be none)`);
+  }
+  let two = 0;                                           // (the best of several distances apart)
+  for (const apart of [1, 1.6, 2.2, 2.8]) {
+    const path = [[-5, -5.4, 0], [-apart, -5.4, 4], [-apart, -5.4, 20], [apart, -5.4, 24], [apart, -5.4, 40]];
+    for (let t = 44; t < 340; t += 8) path.push([-apart, -5.4, t], [apart, -5.4, t + 4]);
+    two = Math.max(two, play(330, walk(path)).cityShare());
+  }
+  check(two <= 0.6, `running between only two spots for 5 minutes: at most ${percent(two)} city (limit 60%)`);
+  const s = one.r, top = s.cityShare(); let sank = 0;
+  for (; s.cityShare() > top / 2 && sank < 3000; sank += STEP) s.update([], STEP);
+  check(one.when !== null && sank > one.when / 2, `everyone leaves the whole city: half of it is gone after ${sank.toFixed(0)} s (it took ${say(one.when)} to grow)`);
+}
+{ // measurements (no rule)
+  const kept = play(1800, plan("city"));
+  console.log(`note one person running for half an hour: ${Math.round(kept.cityShare() * 100)}% city, levels ${levels(kept)}`);
   for (const name of ["one", "still", "pair", "four"]) console.log(`note after 3 minutes, plan "${name}": levels ${levels(play(180, plan(name)))}`);
+  const pace = (name) => [30, 60, 90, 120, 180, 240].map((t) => `${Math.round(play(t, plan(name)).cityShare() * 100)}%`).join(", ");
+  for (const name of ["one", "city", "pair", "share"]) console.log(`note city after 30, 60, 90, 120, 180, 240 s, plan "${name}": ${pace(name)}`);
 }
 
 // ---- pictures ----
@@ -127,7 +162,7 @@ if (args.includes("--pictures")) {
   const outDir = opt("out", "test-output"), [width, height] = opt("size", "640x360").split("x").map(Number);
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await playwright.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  const moments = { one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [120] };
+  const moments = { one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [120], city: [40, 80, 140, 240, 242], share: [60, 120] };
   // (the plans side by side, so all of them take about as long as the longest)
   await Promise.all((opt("plan", null) ? [opt("plan")] : Object.keys(moments)).map(async (name) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors = [];
@@ -145,6 +180,38 @@ if (args.includes("--pictures")) {
       const picture = path.join(outDir, `living-city-${name}-${moment}.png`);
       await page.screenshot({ path: picture });
       console.log(`${name} at ${moment} s`, JSON.stringify(now), picture);
+    }
+    if (name === "city" || name === "share") {           // in the full city, how much of the time can each truck be seen?
+      const seen = await page.evaluate(async (ducking) => {
+        const THREE = await import(new URL("../wild-fruit/vendor/three/three.module.js", document.baseURI).href);
+        const { view, rules, skip, camera } = window.livingCity, eye = camera.getWorldPosition(new THREE.Vector3()), ray = new THREE.Raycaster();
+        ray.layers.enableAll();
+        if (!ducking) view.mostTall = () => Infinity;
+        const meshes = Object.values(view.kinds).map((kind) => kind.mesh);
+        let trucks = 0, seen = 0, hiddenFor = new Map(), longest = 0;
+        skip(3);
+        for (let i = 0; i < 160; i++) {
+          skip(0.25, false);
+          for (const mesh of meshes) mesh.boundingSphere = mesh.boundingBox = null;
+          for (const [id, t] of view.trucks) {
+            if (t.size < 0.9) continue;
+            // five points on the truck's load and cab: seen if at least two have nothing in front
+            let clear = 0;
+            for (const [x, y] of [[0, 0.38], [-0.11, 0.3], [0.11, 0.3], [-0.11, 0.18], [0.11, 0.18]]) {
+              const spot = new THREE.Vector3(t.x + x, y, t.z), far = spot.distanceTo(eye);
+              ray.set(eye, spot.sub(eye).normalize());
+              const hit = ray.intersectObjects(meshes, false)[0];
+              if (!hit || hit.distance > far - 0.45) clear++;
+            }
+            trucks++;
+            const hidden = clear < 2 ? (hiddenFor.get(id) || 0) + 0.25 : 0;
+            hiddenFor.set(id, hidden); longest = Math.max(longest, hidden);
+            if (clear >= 2) seen++;
+          }
+        }
+        return { percent: Math.round((seen / trucks) * 100), longest, trucks };
+      }, fault !== "no-duck");
+      check(seen.percent >= 90 && seen.longest <= 1, `trucks in the full city, plan "${name}": seen ${seen.percent}% of the time, hidden for at most ${seen.longest} s at once (limits 90%, 1 s; ${seen.trucks} looks)`);
     }
     check(!errors.length, `page errors, plan "${name}": ${errors.length ? errors.join(" | ") : "none"}`);
     await page.close();
