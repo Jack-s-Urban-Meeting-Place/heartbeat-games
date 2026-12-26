@@ -8,8 +8,8 @@ These outrank everything except the brief's rules. Mark each one done, with the 
 
 - **2026-12-23, Living City: one person alone can build the whole city.** Hold still for a second or more to start a spot, run to
   a new place and start another, and so on. When there are a few spots, run all around activating each one, and they grow into a
-  whole city. `living-city/AGENTS.md` now says this. Half done in run 5 (starting spots, running round, growing to a hotel or factory). The whole
-  city is B2.
+  whole city. `living-city/AGENTS.md` now says this. Done in runs 5 and 6: one runner with five or more spots
+  builds nearly all of it in 2 to 3 minutes. With only three spots it's a big town (see "For the designer").
 - **2026-12-23, old wrist sensor test files: remove them.** Done the same day, outside the runs: nine files in `tools/`. Leave
   `js/sensor.js`, `heartbeat-launcher.ahk` and the sensor mode in Fly Together and Climb Together alone.
 
@@ -26,6 +26,7 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-24 | 3 | 1 | Wild Fruit's long test, the fix for fruit that were never forgotten, and this journal |
 | 2026-12-24 | 4 | 2 | Wild Fruit's arms: the overhead spin fixed, the arm filter and its test, and this journal |
 | 2026-12-25 | 5 | 1 | Living City's rough first version, its test, and this journal |
+| 2026-12-25 | 6 | 2 | Living City's whole city (storyboard 4), ducking buildings, their tests, and this journal |
 
 ## For the designer
 
@@ -35,7 +36,13 @@ Decisions, and things to watch for with real people or the studio hardware.
   `http://localhost:8793/living-city/living-city.html`. Without the camera, the mouse is a truck. **Watch for:** do people find out by themselves that
   holding still does something? Does anyone start a house by accident, or fail to when they mean to (`stopSeconds`, `stopTolerance` in
   `living-city/city/city-settings.js`)? Is about 45 seconds of standing to a hotel too long?
-- **Living City, houses and people:** a player walking behind a hotel disappears, and only their crows show where they are. Lower buildings, or see-through ones? 
+- **Living City, how many spots is "a few"?** One person running round *three* spots fills 54 to 74% of the field, and stops there. Five fill about 85%, and seven
+  over 90%. That's on purpose ("only when many spots are kept active"), but you also said "a few". To let three do it, raise `cityReach`; then two
+  will do most of it too.
+- **Living City, ducking buildings:** a building or tree in front of a truck now sinks just enough to show it, then comes back up. (Before, a truck behind a
+  hotel vanished.) **Watch for:** does it look like the city making way for you, or is it restless? With four people running, the towers are down
+  much of the time, so four people's city looks *flatter* than one person's.
+- **Living City, is it too quick?** The whole city takes about 2 minutes alone and 45 seconds with four, and then nothing more happens. `buildPerMetre` slows it.
 - **Websites:** the cloud computer can search the web and open GitHub, but not dev.to or arxiv.org (its network settings
   don't allow them; run 5 found the same for discourse.threejs.org, stackoverflow.blog and pearl.plymouth.ac.uk), and its page reader refuses Reddit. If forum posts matter for the daily look, dev.to and arxiv.org can be
   allowed in the cloud environment's network settings. Reddit may stay closed: the reader itself refused it.
@@ -55,16 +62,16 @@ Decisions, and things to watch for with real people or the studio hardware.
 
 Best first. A run with no task left takes the top one.
 
-1. (B2, next) What takes a town to a whole city (storyboard 4)? Idea: *trips between spots* fill the land between them with buildings. Standing still
-   makes no trips, one person running makes some, and four people sharing make the most. Would four people then look different from one?
-2. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
+1. (A3, next) In Wild Fruit, what could happen *between* two people that neither could make happen alone? Could it need them to move in time with each other?
+2. In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
+   them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
+   *different* people have used becomes something one person's road never does: a tram, lights, a market?
+3. (B4) When everything is city, what happens next? Does running on start the smoky age, and should an age only turn when several people are moving?
+4. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
    This matters for any game where people do something *together*, Living City too.
-3. In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
-   them want to build it together? (Run 5: today four people make exactly what one makes, only sooner.)
-4. (A3) In Wild Fruit, what could happen *between* two people that neither could make happen alone? Could it need them to move in time with each other?
 5. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
    raised arms lean outwards, or start higher, without looking wrong?
-6. (B3) A truck behind a hotel can't be seen. Should buildings go see-through, stay low, or grow only at the back of the field?
+6. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
 
 ## Finds
 
@@ -84,6 +91,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Living City, the whole city | Run 6: trips build the land between spots, towers with cranes, buildings that duck | Works alone and together. Four are only quicker, not different |
 | Living City, first version | Run 5: truck, tracks, house, trees, garden, roads, hotel or factory, coming back | Plays, and looks like storyboards 1 to 3. More people make no difference yet |
 | Arms in Wild Fruit | Run 4: known movements with jitter and mistakes; the overhead spin; a filter | Spin fixed. Filter removes about 65% of short mistakes with no delay measured; the goal was 80% |
 | Clean-up of `wild-fruit/` | Run 1: `pose/pose-drawing.js`, `draw-helpers.js` | About 150 unused lines gone, nothing looks different |
@@ -127,6 +135,49 @@ buildings in front of a truck duck, just enough to show it.
 - any of run 5's checks stops passing.
 
 **The test itself fails if** it passes with trips switched off, or with trips counted for people who stand still.
+
+**What happened:** answer 1, and answer 3 was true until buildings learned to duck.
+
+| Check | Result | Limit |
+|---|---|---|
+| One person, five spots | 80% city after 123 s, 86% in the end | 80% within 300 s |
+| Four people sharing the same five | 80% after 46 s | half of one person's time |
+| Standing still 5 minutes, one or four people | no city between the spots, no towers | none |
+| Only two spots, for 5 minutes | 59% at most | 60%: **only just met** |
+| Everyone leaves | half of it gone after 229 s | slower than it grew |
+| Trucks seen in the full city, one runner / four | 91% / 96% of the time, never hidden over 0.75 s | 90%, 1 s (chosen while building) |
+
+**I had picked those five spots myself, and that flattered it.** With spots in ten random layouts:
+
+| Who | Reached 80% | At 5 minutes |
+|---|---|---|
+| One, 3 spots | 0 of 10 | 54 to 74% |
+| One, 5 spots | 7 of 10 | 74 to 90% |
+| One, 7 spots | 10 of 10, after 126 to 169 s | 88 to 98% |
+| Four, 5 spots | 8 of 10, after 39 to 51 s | 75 to 90% |
+| Four wandering, stopping now and then | 10 of 10, after 67 to 149 s | 86 to 99% |
+
+So the limits were met, but "one person can build the whole city" is only sure with about seven spots.
+
+**Two of the measurements were too kind at first.** "City" counted dirt roads, up to a sixth of the field; now only paved roads count. Four people
+then never reached 80%, because nobody drives a second time along the road they came in by. Now a road into a tower gets paved by itself, as in storyboard 3.
+"City" still includes the paved roads and the ground at the hotels and towers: with one runner, about 40% of the field is new buildings.
+
+**Ducking, measured:** without it a truck was seen 71% of the time with one runner and 67% with four. With only buildings ducking it was 81% and 88%, so trees and
+little houses duck now as well.
+
+**Pictures looked at,** next to storyboard 4: towers with cranes, smoking chimneys, a zigzag-roofed workshop, blocks and houses all round, grey roads. It reads as
+"eventually everything is city". Odd: four people's city looks flatter than one person's, as the towers keep ducking.
+
+**Tests:** seven faults put in on purpose, each caught, plus ducking switched off. All of run 5's checks still pass, and Wild Fruit still plays.
+New: `--layouts`, and the plans `city` and `share`.
+
+**Not checked:** real people, the real camera, real speed. A full city is about 700 boxes in the same number of draws as before (47 with one person),
+counted, not timed. The live page ran without errors, but so slowly here that only 2.5 seconds of game time passed. No summary video was made, and the
+bundle still wasn't rebuilt.
+
+**Next question, and why:** open question 1, A3. It's the brief's most important feature, it's A's turn, and this run ended on the same gap: four people are quicker
+than one, but nothing yet happens *because* they're together. What works there can come back to Living City's roads.
 
 ### Run 5, 2026-12-25, `claude/holiday-2026`
 **Question (task B1):** what is the smallest Living City that one person can already enjoy: hold still to start a spot, run to start another, and

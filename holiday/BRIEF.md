@@ -106,7 +106,7 @@ Read [`living-city/AGENTS.md`](../living-city/AGENTS.md) and the
 
 - [x] **B1. A rough playable version** (run 5: `living-city/living-city.html`), with plain shapes and pretend people: field, trucks and tracks, stopping, a house, leaving
   and coming back. Built from Wild Fruit's people tracking, with its lessons and checks.
-- [ ] **B2. Tune growth and decay** (the test is in `living-city/AGENTS.md`).
+- [x] **B2. Tune growth and decay** (run 6; the test is in `living-city/AGENTS.md`). Still to be judged with real people.
 - [ ] **B3. Make the four storyboards look right,** one at a time.
 - [ ] **B4. The later ages,** once 1-4 work.
 

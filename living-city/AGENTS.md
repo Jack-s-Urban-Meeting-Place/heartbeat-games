@@ -1,6 +1,6 @@
 # Living City: notes for AI assistants (and people)
 
-Game 4 of the Heartbeat Games. **A rough first version** plays (2026-12-25; storyboards 1 to 3, plain shapes; not on the menu, not
+Game 4 of the Heartbeat Games. **A rough first version** plays (2026-12-25; storyboards 1 to 4, plain shapes; not on the menu, not
 tried with real people). People drive into an empty field as little
 trucks, and a city grows where they stop and return. Drawings: [`storyboards/living-city/`](../storyboards/living-city/README.md).
 
@@ -26,12 +26,12 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 
 Open `living-city.html` from a web address, not as a file: at the studio, start `../wild-fruit/depth-bridge/start-depth-helper.bat`, then
 `http://localhost:8793/living-city/living-city.html`. Without the helper, a pretend person plays and the mouse is a person too.
-`?demo=one`, `still`, `leave`, `pair` or `four` picks a plan; `?mouse` is the mouse alone.
+`?demo=one`, `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
 
 | File | What it does |
 |---|---|
 | `city/city-settings.js` | Every number: stopping, growing, sinking, roads, the field |
-| `city/city-rules.js` | What happens, with no drawing in it: people, spots, coming back ("juice"), roads |
+| `city/city-rules.js` | What happens, with no drawing in it: people, spots, coming back ("juice"), roads, the lots between the spots |
 | `city/city-view.js` | Trucks, houses, hotels, factories, trees: a few shapes, each drawn many times in one go |
 | `city/ground-map.js` | Tracks, roads and gardens, painted as one picture on the ground; the grass doesn't grow there |
 | `city/truck-crows.js` | Crows circling whoever is moving |
@@ -40,9 +40,17 @@ Open `living-city.html` from a web address, not as a file: at the studio, start 
 The meadow, view, people tracking, mouse person and quality levels are Wild Fruit's own files, loaded from `../wild-fruit/`: **a change there
 changes this game too.** Someone counts as a person once they've walked 0.4 m, so no skeletons are needed yet.
 
-Test: `node tools/test-living-city.mjs` (the rules, about a second), `--pictures` (what it looks like).
+**How everything becomes city** (run 6). The field is divided into about 90 lots. Each *trip* from one spot to another builds on the unfinished
+lots nearest to the way: a garden, then a house, then a block, a workshop or a little park. Standing still makes no trips. A spot only makes city
+about 2 m around itself, so a whole city needs many spots. While at least three hotels or factories are awake, each visit also grows them into towers,
+with a crane until they're done. When a spot goes to sleep, the lots nearest to it slowly sink back.
 
-Not built yet: storyboard 4, anything that needs two people, sounds, a menu tile and BACK.
+**Buildings and trees duck** when they'd hide a truck from the big screen's view, just enough to show it, and come back up after it has passed.
+
+Test: `node tools/test-living-city.mjs` (the rules, about 10 seconds), `--pictures` (what it looks like, and whether the trucks can be seen),
+`--layouts` (spots in random places).
+
+Not built yet: the later ages, anything that needs two people, sounds, a menu tile and BACK.
 
 ## Testing growth and decay
 
@@ -55,7 +63,8 @@ Run the same length of game with pretend people:
 | Four, each staying put | Storyboard 3 in four places, not a full city |
 | Four, sharing and revisiting spots | Storyboard 4 |
 
-Where it stands (2026-12-25): the first and third rows are right. The second and fourth stop at storyboard 3, as nothing beyond it is built.
+Where it stands (2026-12-25, run 6): all four rows are right for five well-spread spots. One person takes about 2 minutes, four sharing about 45 seconds.
+With three spots, 54 to 74% of the field becomes city. Together is *sooner*, but the city itself is the same.
 
 It fails if working together looks no different, or if somebody alone gets nothing.
 
