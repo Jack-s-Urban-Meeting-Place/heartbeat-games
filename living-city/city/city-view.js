@@ -12,8 +12,8 @@ class CityView {
     roof.setAttribute("position", new THREE.Float32BufferAttribute([A, B, C, E, D, F, B, E, F, B, F, C, D, A, C, D, C, F].flat(), 3));
     roof.computeVertexNormals();
     this.kinds = {
-      box: this.many(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), 1600),
-      roof: this.many(roof, 220),
+      box: this.many(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), 3600),
+      roof: this.many(roof, 400),
       tube: this.many(new THREE.CylinderGeometry(0.5, 0.5, 1, 10).translate(0, 0.5, 0), 400),
       ball: this.many(new THREE.IcosahedronGeometry(0.5, 2).translate(0, 0.5, 0), 500)
     };
@@ -44,9 +44,10 @@ class CityView {
   update(rules, seconds) {
     this.time += seconds;
     for (const kind of Object.values(this.kinds)) kind.used = 0;
-    for (const spot of rules.spots) this.spot(spot);
-    for (const road of rules.roads) this.car(road);
     for (const [id, p] of rules.people) this.truck(id, p, seconds);
+    for (const spot of rules.spots) this.spot(spot, seconds);
+    for (const lot of rules.lots) this.lot(lot, seconds);
+    for (const road of rules.roads) this.car(road);
     for (const id of this.trucks.keys()) if (!rules.people.has(id)) this.trucks.delete(id);
     for (const { mesh, used } of Object.values(this.kinds)) {
       mesh.count = used;
@@ -86,21 +87,25 @@ class CityView {
   }
 
   // ---- what grows at a spot ----
-  spot(spot) {
+  spot(spot, seconds) {
     const plan = CityView.planFor(spot), level = spot.level, here = { x: spot.x, z: spot.z, turn: plan.turn };
     // the first house, until the hotel or factory takes its place
     const up = pop(level, 0, 0.7), big = pop(level, 2, 2.7);
     if (big < 0.5) this.house(here, 0, 0, 0.5, up * (1 - big * 2), plan.wall, plan.roof);
-    if (big > 0) (plan.factory ? this.factory(here, big, plan) : this.hotel(here, big, plan));
+    const tower = Math.max(0, Math.min(1, level - 3));   // (visits make the hotel or factory grow into a tower)
+    if (tower > 0) this.tower(here, tower, plan, spot, seconds);
+    else if (big > 0) (plan.factory ? this.factory(here, big, plan) : this.hotel(here, big, plan));
     // small houses round about, one by one
     plan.houses.forEach((h, i) => {
       const grown = pop(level, 2.1 + i * 0.16, 2.4 + i * 0.16);
-      this.house({ x: spot.x + h.x, z: spot.z + h.z, turn: h.turn }, 0, 0, 0.3, grown, h.wall, h.roof);
+      if (grown <= 0) return;
+      const x = spot.x + h.x, z = spot.z + h.z, y = -this.duck(h, 0.36, x, z, 0.18, seconds);
+      this.house({ x, z, turn: h.turn, y }, 0, 0, 0.3, grown, h.wall, h.roof);
     });
     // trees: they never sink (all beside or behind: in front they hid the houses, the roads and the trucks)
     plan.trees.forEach((t, i) => {
       const grown = Math.max(0, Math.min(1, spot.trees * 2.2 - i * 0.2));
-      this.tree(spot.x + t.x, spot.z + t.z, t.tall * grown, t.round, t.green);
+      this.tree(spot.x + t.x, spot.z + t.z, t.tall * grown, t.round, t.green, t, seconds);
     });
     // vegetables in rows, and weeds when the garden goes wild
     const garden = CityView.gardens(spot)[0];
@@ -152,9 +157,89 @@ class CityView {
     }
   }
 
-  tree(x, z, tall, round, green) {
+  // ---- the whole city (storyboard 4) ----
+  // The tallest a building here can be without hiding a truck from the big screen's view (which is where the camera is: x 0, z 0).
+  mostTall(x, z, half) {
+    let most = Infinity;
+    const eye = this.settings.cameraHeight, show = this.settings.truckLength;
+    for (const t of this.trucks.values()) {
+      if (t.size < 0.3) continue;
+      const near = Math.max(0.5, -z - half), far = Math.max(0.5, -t.z);
+      let room = Infinity;
+      if (Math.hypot(t.x - x, t.z - z) < half + show * 0.5) room = 0.05;                     // (driving right through it)
+      else if (near < far) {
+        const k = near / far, aside = Math.abs(t.x * k - x) - half - show * 0.5;              // how far it is from being in the way
+        if (aside < 0.4) room = eye * (1 - k) + Math.max(0, aside) * 5;
+      }
+      most = Math.min(most, room);
+    }
+    return most;
+  }
+
+  // Buildings and trees duck out of the way of trucks behind them, and come back up. Returns how far down to push it.
+  duck(thing, tall, x, z, half, seconds) {
+    const wanted = Math.max(0, tall - this.mostTall(x, z, half));
+    thing.duck = (thing.duck || 0) + (wanted - (thing.duck || 0)) * Math.min(1, seconds * (wanted > (thing.duck || 0) ? 12 : 2.5));
+    return thing.duck < 0.005 ? 0 : thing.duck;
+  }
+
+  // One lot: a vegetable plot (painted on the ground), then a house, then a block, a workshop or a little park.
+  lot(lot, seconds) {
+    if (lot.fill < 0.3) return;
+    const plan = CityView.lotPlan(lot), house = pop(lot.fill, 0.36, 0.62), block = pop(lot.fill, 0.72, 0.98);
+    if (plan.kind === "park") {
+      plan.trees.forEach((t) => this.tree(lot.x + t.x, lot.z + t.z, t.tall * Math.min(1, house), 1, t.green, t, seconds));
+      return;
+    }
+    const tall = block > 0 ? plan.tall : 0.42, w = plan.w, d = plan.d, down = this.duck(lot, tall, lot.x, lot.z, w / 2, seconds);
+    const at = { x: lot.x, z: lot.z, turn: plan.turn, y: -down };
+    if (block < 0.5) this.house(at, 0, 0, 0.42, house * (1 - Math.max(0, block) * 2), plan.wall, plan.roof);
+    if (block <= 0) return;
+    const y = (Math.min(1, block) - 1) * tall * 1.1;
+    this.put("box", at, 0, y, 0, w, tall, d, plan.wall);
+    if (plan.kind === "workshop") {                                                             // a zigzag roof, as on the storyboard
+      for (let i = 0; i < 4; i++) this.put("roof", at, (i - 1.5) * w / 4, y + tall, 0, w / 4, 0.1, d, plan.roof);
+      this.put("box", at, -w * 0.28, y, d / 2, 0.11, 0.17, 0.02, "#5b4636");
+      this.put("box", at, w * 0.14, y + 0.12, d / 2, w * 0.5, 0.08, 0.02, "#40607a");
+      return;
+    }
+    this.put("box", at, 0, y + tall, 0, w * 1.05, 0.035, d * 1.05, plan.roof);
+    this.put("box", at, w * 0.2, y + tall, -d * 0.15, 0.1, 0.09, 0.1, "#8c8f92");
+    for (let floor = 0; floor < plan.floors; floor++) for (let i = 0; i < 3; i++) this.put("box", at, (i - 1) * w * 0.29, y + 0.12 + floor * 0.17, d / 2, 0.085, 0.09, 0.02, "#35506a");
+  }
+
+  // up 0-1: it rises floor by floor, with a crane beside it until it's done.
+  tower(at, up, plan, spot, seconds) {
+    const floors = plan.factory ? 7 : 10, step = 0.18, first = plan.factory ? 0.42 : 1.05, w = plan.factory ? 0.78 : 0.66, d = 0.56;
+    const tall = first + (floors * step + 0.2 - first) * up, down = this.duck(spot, tall, spot.x, spot.z, w / 2, seconds);
+    const base = { ...at, y: -down }, wall = plan.factory ? "#b0654c" : plan.wall;
+    this.put("box", base, 0, 0, 0, w, tall, d, wall);
+    this.put("box", base, 0, tall, 0, w * 1.05, 0.05, d * 1.05, plan.factory ? "#5b636b" : plan.roof);
+    for (let floor = 0; 0.2 + floor * step + 0.11 < tall; floor++) {
+      for (let i = 0; i < 4; i++) this.put("box", base, (i - 1.5) * w * 0.22, 0.2 + floor * step, d / 2, w * 0.14, 0.11, 0.02, "#35506a");
+      for (const side of [-1, 1]) this.put("box", base, side * w / 2, 0.2 + floor * step, 0, 0.02, 0.11, d * 0.75, "#35506a");
+    }
+    if (plan.factory) for (const x of [-0.2, 0.15]) {
+      this.put("tube", base, x * w, tall, -d * 0.2, 0.08, 0.3, 0.08, "#8a4634");
+      for (let i = 0; i < 4; i++) {
+        const age = (this.time * 0.16 + i / 4 + x) % 1, k = age < 0 ? age + 1 : age, puff = (0.07 + k * 0.28) * Math.min(1, (1 - k) * 4);
+        this.put("ball", base, x * w + k * 0.35, tall + 0.3 + k * 0.7, -d * 0.2, puff, puff, puff, "#e9e9ea");
+      }
+    }
+    if (up < 1) {                                                                              // the crane
+      const swing = Math.sin(this.time * 0.5 + spot.id) * 0.5, mast = tall + 0.45, yellow = "#e2a72a", side = w / 2 + 0.12;
+      this.put("box", base, side, 0, -0.1, 0.05, mast, 0.05, yellow);
+      const c = Math.cos(at.turn), s = Math.sin(at.turn), top = { x: at.x + side * c - 0.1 * s, z: at.z - side * s - 0.1 * c, turn: at.turn + swing, y: base.y };
+      this.put("box", top, -0.28, mast, 0, 0.95, 0.045, 0.045, yellow);
+      this.put("box", top, 0.24, mast - 0.05, 0, 0.13, 0.12, 0.1, "#5b636b");
+      this.put("box", top, -0.68, mast - 0.28, 0, 0.012, 0.28, 0.012, "#333333");
+      this.put("box", top, -0.68, mast - 0.36, 0, 0.12, 0.09, 0.09, "#c9553a");
+    }
+  }
+
+  tree(x, z, tall, round, green, plan, seconds) {
     if (tall < 0.03) return;
-    const base = { x, z, turn: x * 7 };
+    const base = { x, z, turn: x * 7, y: -this.duck(plan, tall, x, z, tall * 0.35, seconds) };
     this.put("tube", base, 0, 0, 0, tall * 0.1, tall * 0.5, tall * 0.1, "#7a5535");
     this.put("ball", base, 0, tall * 0.36, 0, tall * 0.62 * round, tall * 0.64, tall * 0.62 * round, green);
     this.put("ball", base, tall * 0.2, tall * 0.3, tall * 0.06, tall * 0.4, tall * 0.4, tall * 0.4, green);
@@ -172,6 +257,18 @@ class CityView {
       turn, factory: spot.id % 2 === 0, wall: pick(walls), roof: pick(roofs), side: r() < 0.5 ? -1 : 1, crop: pick(["#7fbf3f", "#e08a2c", "#d8c23a"]),
       houses: [1.45, -1.5, 2.3, -2.4].map((a) => ({ ...around(a + (r() - 0.5) * 0.3, 0.88), turn: (r() - 0.5) * 1.2, wall: pick(walls), roof: pick(roofs) })),
       trees: [2.75, -2.0, 1.9, -2.6, 3.4].map((a) => ({ ...around(a + (r() - 0.5) * 0.3, 0.62 + r() * 0.35), tall: 0.45 + r() * 0.3, round: 0.85 + r() * 0.35, green: pick(greens) }))
+    });
+  }
+
+  // What a lot turns into: the same each time. Lower at the front, taller at the back, so the city shows.
+  static lotPlan(lot) {
+    if (lot.plan) return lot.plan;
+    const r = makeRandom(lot.id * 613 + 11), pick = (list) => list[Math.floor(r() * list.length)], kind = pick(["block", "block", "block", "workshop", "park"]);
+    const back = Math.max(0, Math.min(1, (-lot.z - 3) / 4.5)), floors = kind === "workshop" ? 0 : 1 + Math.round(back * 2 + r() * 1.4);
+    return (lot.plan = {
+      kind, floors, tall: kind === "workshop" ? 0.3 : 0.14 + floors * 0.17, w: 0.46 + r() * 0.1, d: 0.4 + r() * 0.08, turn: (r() - 0.5) * 0.16,
+      wall: pick(["#f3e3c3", "#e9c6a0", "#dfe6e6", "#f0d0c4", "#c98f6b", "#b9c7cf"]), roof: pick(["#b8452f", "#8a4b3a", "#4f6d86", "#77706a", "#5d7a4c"]),
+      trees: [[-0.17, -0.1], [0.16, 0.05]].map(([x, z]) => ({ x, z, tall: 0.36 + r() * 0.14, green: pick(["#4f8f35", "#6aa53b", "#3f7d3a"]) }))
     });
   }
 

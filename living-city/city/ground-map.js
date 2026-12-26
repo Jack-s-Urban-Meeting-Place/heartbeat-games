@@ -35,6 +35,7 @@ class GroundMap {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.pixels, this.pixels);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
+    this.lots(rules);
     for (const spot of rules.spots) this.garden(spot);
     const fade = (q) => 1 - q.age / rules.s.trackSeconds;
     for (const trail of rules.trails) this.tracks(trail.points, fade);       // (under the roads: on top they looked like railways)
@@ -85,6 +86,31 @@ class GroundMap {
       ctx.quadraticCurveTo(this.x(a.x), this.y(a.z), this.x((a.x + b.x) / 2), this.y((a.z + b.z) / 2));
     }
     ctx.lineTo(this.x(points[n - 1].x), this.y(points[n - 1].z));
+  }
+
+  // The land between the spots: vegetable plots, then pavement, joined up into one city.
+  lots(rules) {
+    const ctx = this.ctx, metre = this.pixels / this.size, side = rules.s.lotSize * metre;
+    for (const lot of rules.lots) {
+      if (lot.fill < 0.03) continue;
+      const x = this.x(lot.x), y = this.y(lot.z), paved = Math.max(0, Math.min(1, (lot.fill - 0.4) / 0.3)), plot = side * 0.86 * Math.min(1, lot.fill * 4);
+      if (paved < 1) {
+        ctx.fillStyle = "#6b4426"; ctx.fillRect(x - plot / 2, y - plot / 2, plot, plot);
+        ctx.fillStyle = ["#7fbf3f", "#d8c23a", "#5f9a35"][lot.id % 3];
+        for (let row = 0; row < 4; row++) ctx.fillRect(x - plot * 0.45, y + plot * (row * 0.24 - 0.43), plot * 0.9, plot * 0.13);
+      }
+      if (paved > 0) {
+        ctx.globalAlpha = paved; ctx.fillStyle = "#a9a49a";
+        ctx.fillRect(x - side * 0.53, y - side * 0.53, side * 1.06, side * 1.06);
+        ctx.globalAlpha = 1;
+      }
+    }
+    for (const spot of rules.spots) {                    // (and round each tower)
+      const paved = Math.max(0, Math.min(1, (spot.level - 3) * 3));
+      if (!paved) continue;
+      ctx.fillStyle = `rgba(169, 164, 154, ${paved})`;
+      ctx.beginPath(); ctx.arc(this.x(spot.x), this.y(spot.z), rules.s.spotClear * 1.12 * metre, 0, 7); ctx.fill();
+    }
   }
 
   // Brown earth with rows of green; left alone, the rows disappear under weeds.

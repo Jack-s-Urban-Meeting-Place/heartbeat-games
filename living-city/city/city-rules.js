@@ -3,8 +3,10 @@
 //   const rules = new CityRules(CITY_RULES);
 //   rules.update([{ id, x, z }, ...], seconds);      people on the floor, metres (x right, z towards the camera: away is -z)
 //   rules.people   Map: each person: truck (moving) or at a spot (standing still)
-//   rules.spots    what grows: { x, z, level 0-3, best (its highest level), trees 0-1, wild 0-1, juice, people }
+//   rules.spots    what grows: { x, z, level 0-4, best (its highest level), trees 0-1, wild 0-1, juice, people }
 //   rules.roads    { from (a spot, or null = the edge of the field), to, points, worn: 0 tracks, 1 dirt road, 2 highway }
+//   rules.lots     the land between: { x, z, fill 0-1 (garden, house, block), goal, taken (a road or a spot is there) }
+//   rules.cityShare()   how much of the field is city, 0-1
 //   rules.trails   tracks that lead nowhere (yet): { points: [{ x, z, age }] }
 
 class CityRules {
@@ -17,6 +19,8 @@ class CityRules {
     this.trails = [];                                    // (left behind by people who have gone, or who joined an old road)
     this.lost = [];                                      // people the camera lost at their houses
     this.nextSpot = 1;
+    this.lots = this.makeLots();
+    this.lookAgain = 0;                                  // (seconds until the lots check what's around them)
   }
 
   update(found, seconds) {
@@ -33,6 +37,7 @@ class CityRules {
     for (const spot of this.spots) this.growSpot(spot, seconds);
     this.spots = this.spots.filter((spot) => spot.level > 0 || spot.trees > 0.05 || spot.people.size);
     this.wearRoads(seconds);
+    this.growLots(seconds);
   }
 
   // ---- people ----
@@ -121,10 +126,12 @@ class CityRules {
   // ---- spots ----
   growSpot(spot, seconds) {
     const s = this.s, here = spot.people.size > 0;
-    const stage = Math.min(2, Math.floor(spot.level));
+    const stage = Math.min(3, Math.floor(spot.level));
     if (here || spot.juice > 0) {
       const speed = Math.max(here ? 1 : 0, spot.juice > 0 ? s.juiceSpeed : 0);
-      spot.level = Math.min(s.mostStanding, spot.level + (speed * seconds) / s.growSeconds[stage]);
+      const tower = spot.juice > 0 && this.awakeHotels() >= s.towerSpots;
+      const most = tower ? 4 : Math.max(s.mostStanding, spot.level);
+      spot.level = Math.min(most, spot.level + (speed * seconds) / s.growSeconds[stage]);
       spot.best = Math.max(spot.best, spot.level);       // (its gardens stay this big, going wild, when the houses sink)
       spot.juice = Math.max(0, spot.juice - seconds);
       spot.emptyFor = 0;
@@ -133,12 +140,77 @@ class CityRules {
     } else {
       spot.emptyFor += seconds;
       if (spot.emptyFor > s.restSeconds) {
-        const sinking = Math.max(0, Math.min(2, Math.ceil(spot.level) - 1));
+        const sinking = Math.max(0, Math.min(3, Math.ceil(spot.level) - 1));
         spot.level = Math.max(0, spot.level - seconds / (s.growSeconds[sinking] * s.sinkSlower));
       }
       spot.wild = Math.min(1, spot.wild + seconds / s.wildSeconds);
       if (spot.trees > 0) spot.trees = Math.min(1, spot.trees + seconds / (s.treeSeconds * s.treeAloneSlower));
     }
+  }
+
+  isAwake(spot) { return spot.people.size > 0 || spot.emptyFor <= this.s.restSeconds; }
+  awakeHotels() { let n = 0; for (const spot of this.spots) if (spot.level >= 2.5 && this.isAwake(spot)) n++; return n; }
+
+  // ---- the city between the spots ----
+  makeLots() {
+    const s = this.s, lots = [];
+    for (let z = s.lotsNear, row = 0; z <= s.lotsFar; z += s.lotSize, row++) {
+      const side = Math.floor((z * s.lotsWide) / s.lotSize);
+      for (let i = -side; i <= side; i++) lots.push({ id: lots.length, x: (i + (row % 2 ? 0.25 : -0.25)) * s.lotSize, z: -z, fill: 0, goal: 0, taken: false, awake: false });
+    }
+    return lots;
+  }
+
+  farFrom(lot, points) {
+    let best = Infinity;
+    for (const q of points) best = Math.min(best, Math.hypot(q.x - lot.x, q.z - lot.z));
+    return best;
+  }
+
+  // Someone made a trip between two spots: build on the nearest unfinished lots along the way.
+  build(from, to, points) {
+    const s = this.s;
+    if (from.level < 1 || to.level < 1) return;          // (first a house at both ends)
+    let long = 0;
+    for (let i = 1; i < points.length; i++) long += Math.hypot(points[i].x - points[i - 1].x, points[i].z - points[i - 1].z);
+    let left = Math.min(long, s.longestTrip) * s.buildPerMetre;
+    const inReach = (lot) => [from, to].some((spot) => Math.hypot(spot.x - lot.x, spot.z - lot.z) < s.cityReach);
+    const open = this.lots.filter((lot) => !lot.taken && lot.goal < 1 && inReach(lot)).map((lot) => ({ lot, far: this.farFrom(lot, points) }));
+    for (const { lot } of open.sort((a, b) => a.far - b.far)) {
+      const add = Math.min(left, s.lotStage, 1 - lot.goal);
+      lot.goal += add; left -= add;
+      if (left <= 0) break;
+    }
+  }
+
+  growLots(seconds) {
+    const s = this.s;
+    if ((this.lookAgain -= seconds) <= 0) {              // (twice a second is plenty)
+      this.lookAgain = 0.5;
+      const underRoad = new Map();
+      for (const road of this.roads) if (road.worn > 0.3) for (const lot of road.lots) underRoad.set(lot, Math.max(road.worn, underRoad.get(lot) || 0));
+      for (const lot of this.lots) {
+        let near = null, best = Infinity;
+        for (const spot of this.spots) { const far = Math.hypot(spot.x - lot.x, spot.z - lot.z); if (far < best) { best = far; near = spot; } }
+        lot.atSpot = best < s.spotClear && near.level > 0.5 ? near : null;
+        lot.underRoad = underRoad.get(lot) || 0;             // (how worn the road is)
+        lot.taken = !!lot.atSpot || lot.underRoad > 0;
+        lot.awake = !!near && best < s.cityReach && this.isAwake(near);
+      }
+    }
+    for (const lot of this.lots) {
+      if (lot.taken) lot.goal = 0;                       // (it makes way for the road or the spot)
+      else if (!lot.awake && lot.goal > 0) lot.goal = Math.max(0, lot.goal - seconds / s.lotSinkSeconds);
+      const step = (s.lotStage * seconds) / s.lotGrowSeconds;
+      lot.fill += Math.max(-step, Math.min(step, lot.goal - lot.fill));
+    }
+  }
+
+  // The share of the field that's city: finished lots, paved (not dirt) roads, and the ground of hotels and factories.
+  cityShare() {
+    let sum = 0;
+    for (const lot of this.lots) sum += lot.atSpot ? (lot.atSpot.level >= 2.5 ? 1 : 0) : lot.underRoad ? (lot.underRoad >= 1.5 ? 1 : 0) : lot.fill;
+    return sum / this.lots.length;
   }
 
   // ---- roads ----
@@ -148,6 +220,7 @@ class CityRules {
     const points = p.trail.map(({ x, z }) => ({ x, z }));
     p.trail = [];
     if (from === spot || points.length < 3) return;
+    if (from) this.build(from, spot, points);
     const old = this.roads.find((r) => (r.from === from && r.to === spot) || (from && r.from === spot && r.to === from));
     if (old) {
       old.worn = Math.min(2, old.worn + this.s.roadPerTrip);
@@ -160,7 +233,7 @@ class CityRules {
       const least = this.roads.reduce((a, b) => (b.worn < a.worn ? b : a));
       this.roads.splice(this.roads.indexOf(least), 1);
     }
-    this.roads.push({ from, to: spot, points, worn: 0 });
+    this.roads.push({ from, to: spot, points, worn: 0, lots: this.lots.filter((lot) => this.farFrom(lot, points) < this.s.roadClear) });
   }
 
   wearRoads(seconds) {
@@ -169,6 +242,7 @@ class CityRules {
       const alive = this.spots.includes(road.to) && road.to.level > 0;
       if (!alive) road.worn -= seconds / s.roadFadeSeconds;
       else if (road.worn < 1) road.worn = Math.min(1, road.worn + seconds / s.roadSeconds);
+      else if (road.worn < 2 && road.to.level > 3) road.worn = Math.min(2, road.worn + seconds / s.roadSeconds);     // (a road into a tower gets paved)
     }
     this.roads = this.roads.filter((road) => road.worn > -0.3);          // (below 0: just fading tracks again)
     for (const p of this.people.values()) for (const q of p.trail) q.age += seconds;

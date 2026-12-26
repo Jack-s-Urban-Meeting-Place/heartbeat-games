@@ -2,9 +2,16 @@
 // walk to a spot, hold still for so many seconds, walk to the next, and round again from "loop".
 //   living-city.html?demo          one person: three spots, then running round them all
 //   ?demo=still | leave | pair | four      one standing still | two spots, one of them left alone | two sharing three spots | four, each staying put
+//   ?demo=city | share      one person: five spots, then running round them | four people sharing the same five
 
+const CITY_FIVE = [[-2.6, -5.4], [-0.9, -4.0], [1.1, -4.5], [2.8, -5.8], [0.1, -6.7]];
 const BUILDER_PLANS = {
   one: [{ speed: 1.6, from: [-4.5, -5], loop: 3, stops: [[-1.5, -5, 6], [1.7, -5.8, 6], [0.3, -3.9, 6], [-1.5, -5, 0], [1.7, -5.8, 0], [0.3, -3.9, 0]] }],
+  // storyboard 4, alone: five spots, then round and round them (criss-cross, not always the same way)
+  city: [{ speed: 1.6, from: [-5, -5.4], loop: 5, stops: [...CITY_FIVE.map(([x, z]) => [x, z, 5]), ...[0, 1, 2, 3, 4, 2, 0, 3, 1, 4].map((i) => [...CITY_FIVE[i], 0])] }],
+  // the same five, shared: two start two each, the others one each, and everyone runs to the others' spots
+  share: [[0, 4, 2, 1, 3], [1, 3, 0, 2, 4], [2, 0, 3, 4, 1], [3, 1, 4, 0, 2]].map((way, i) => (
+    { speed: 1.6, from: [i % 2 ? 5 : -5, -4 - i * 0.8], loop: 2, stops: way.map((k, n) => [...CITY_FIVE[k], n < 2 ? 5 : 0]) })),
   // starts two, then only ever goes back to the second (what does the first look like, left alone?)
   leave: [{ speed: 1.6, from: [-4.5, -5], loop: 2, stops: [[-1.5, -5, 26], [1.5, -5, 26], [2.6, -6.6, 0], [1.5, -5, 0]] }],
   still: [{ speed: 1.2, from: [-4.5, -5], loop: 0, stops: [[-0.6, -5, 1e9]] }],

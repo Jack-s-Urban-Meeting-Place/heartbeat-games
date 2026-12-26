@@ -17,9 +17,26 @@ window.CITY_RULES = {
   spotGap: 1.25,             // spots are at least this far apart (stop nearer than this and you join the nearest)
   mostSpots: 12,             // more than this, and the least grown empty one makes way
 
-  // ---- Growing. A spot's level: 0-1 a house springs up, 1-2 trees and a garden, 2-3 a hotel or a factory among houses ----
-  growSeconds: [4, 12, 24],  // standing there: seconds for each of those three levels
-  mostStanding: 3,           // as far as a spot can grow (storyboard 3)
+  // ---- Growing. A spot's level: 0-1 a house springs up, 1-2 trees and a garden, 2-3 a hotel or a factory among houses,
+  // 3-4 a tower with a crane ----
+  growSeconds: [4, 12, 24, 60],  // standing there: seconds for each of the first three levels (the tower only grows by "juice", below)
+  mostStanding: 3,           // as far as a spot can grow (storyboard 3)...
+  towerSpots: 3,             // ...but visits make it grow on into a tower, while at least this many hotels or factories are awake
+
+  // ---- The city between the spots (storyboard 4). The field is divided into lots. Each trip from one spot to another
+  // builds on the unfinished lots nearest to the way: first a garden, then a house, then a block ----
+  lotSize: 0.68,             // metres across one lot
+  lotsNear: 3.0,             // the nearest row of lots, metres from the camera...
+  lotsFar: 7.8,              // ...and the furthest
+  lotsWide: 0.72,            // how far they go to each side, for each metre away (about the picture's edges)
+  buildPerMetre: 0.3,        // each metre of a trip builds this much of a lot (1 = a finished lot)...
+  longestTrip: 4,            // ...counting no more than this many metres
+  lotStage: 0.34,            // one trip adds at most this much to any one lot (about one step)
+  cityReach: 2.1,            // a spot only makes city this far around itself, so a whole city needs many spots
+  lotGrowSeconds: 4,         // a step springs up in about this long
+  lotSinkSeconds: 300,       // when its nearest spot has gone to sleep (restSeconds), a finished lot takes this long to go
+  roadClear: 0.32,           // nothing is built this close to the middle of a road...
+  spotClear: 0.95,           // ...or to a spot (its own houses and trees are there)
 
   // ---- Coming back: "juice" ----
   awayDistance: 1.3,         // you must have been this far away for a return to count
@@ -40,7 +57,7 @@ window.CITY_RULES = {
   trackStep: 0.12,           // a new piece of track every so many metres
   trackSeconds: 45,          // tracks that lead nowhere fade away in this long
   mostTrack: 160,            // the longest trail kept for one person (pieces)
-  roadSeconds: 25,           // tracks to a spot take about this long to become a dirt road
+  roadSeconds: 25,           // tracks to a spot take about this long to become a dirt road (and, once there's a tower, a paved one)
   roadPerTrip: 0.35,         // each later trip between the same two spots adds this much (1 = dirt road, 2 = highway)
   mostRoads: 24,             // more than this, and the least worn one goes
   roadFadeSeconds: 150       // a road to a spot that has gone fades away in this long

@@ -106,9 +106,10 @@
   }
   await crows.ready;
   window.livingCity = {
-    rules, view, renderer, scene, depth, mapper, ready: true,
-    skip(seconds) {
+    rules, view, renderer, scene, depth, mapper, camera: tv.near, ready: true,
+    skip(seconds, picture = true) {
       for (let left = seconds; left > 0.001; left -= 1 / 30) live(Math.min(left, 1 / 30), left > 3);      // (drawn things catch up in the last 3 s)
+      if (!picture) return null;
       renderer.info.autoReset = false; renderer.info.reset();
       draw(1 / 30);
       const counts = { draws: renderer.info.render.calls, triangles: renderer.info.render.triangles };
