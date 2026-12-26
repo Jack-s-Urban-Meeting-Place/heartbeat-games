@@ -3,6 +3,7 @@
 // ----------------------------------------------------------------------------
 //   node tools/test-living-city.mjs                the rules only (about a second; needs nothing but Node.js)
 //   node tools/test-living-city.mjs --pictures     then the page in a hidden browser: pictures at chosen moments
+//   node tools/test-living-city.mjs --layouts      also: ten random choices of where the spots are (measurements, a few seconds more)
 //
 // Options:
 //   --break NAME    put a fault in on purpose, to see the test catch it: no-return, fast-sinking, chairs, slow-start, no-trips, no-duck (with --pictures),
@@ -143,6 +144,35 @@ const walk = (path) => (t) => {
   for (const name of ["one", "still", "pair", "four"]) console.log(`note after 3 minutes, plan "${name}": levels ${levels(play(180, plan(name)))}`);
   const pace = (name) => [30, 60, 90, 120, 180, 240].map((t) => `${Math.round(play(t, plan(name)).cityShare() * 100)}%`).join(", ");
   for (const name of ["one", "city", "pair", "share"]) console.log(`note city after 30, 60, 90, 120, 180, 240 s, plan "${name}": ${pace(name)}`);
+}
+
+if (args.includes("--layouts")) {                        // (the plans' spots were picked by hand, which flatters the result)
+  const random = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  const place = (r) => { const z = -3.4 - r() * 4; return [(r() * 2 - 1) * 0.62 * -z, z]; };
+  // so many people start so many spots (5 s each), then run between them; no spots: they wander, stopping now and then
+  const go = (seed, people, howMany, speed) => {
+    const r = random(seed * 7919 + 3), spots = []; let when = null;
+    for (let i = 0; i < 5; i++) r();
+    for (let tries = 0; spots.length < howMany && tries < 9999; tries++) { const q = place(r); if (spots.every((o) => Math.hypot(q[0] - o[0], q[1] - o[1]) > 1.5)) spots.push(q); }
+    const walkers = Array.from({ length: people }, (_, i) => ({ id: i + 1, x: i % 2 ? 5 : -5, z: -5, goal: null, wait: 0, trips: 0, at: 0 }));
+    const rules = play(300, () => walkers.map((w) => {
+      if (!w.goal && !howMany) { w.goal = place(r); w.wait = r() < 0.3 ? r() * 4 : 0; }
+      else if (!w.goal) {
+        const first = w.trips++ * people + w.id - 1;
+        w.at = first < howMany ? first : (w.at + 1 + Math.floor(r() * (howMany - 1))) % howMany;
+        w.wait = first < howMany ? 5 : 0; w.goal = spots[w.at];
+      }
+      const dx = w.goal[0] - w.x, dz = w.goal[1] - w.z, far = Math.hypot(dx, dz), step = speed * STEP;
+      if (far > step) { w.x += (dx / far) * step; w.z += (dz / far) * step; } else if ((w.wait -= STEP) <= 0) w.goal = null;
+      return { id: w.id, x: w.x, z: w.z };
+    }), (rules, t) => { if (when === null && rules.cityShare() >= 0.8) when = Math.round(t); });
+    return { when: when === null ? "-" : when, share: Math.round(rules.cityShare() * 100) };
+  };
+  for (const [who, people, howMany, speed] of [["one, 3 spots", 1, 3, 1.6], ["one, 4 spots", 1, 4, 1.6], ["one, 5 spots", 1, 5, 1.6], ["one, 7 spots", 1, 7, 1.6],
+    ["one, 5 spots, slow (0.8 m/s)", 1, 5, 0.8], ["four, 5 spots", 4, 5, 1.6], ["one wandering", 1, 0, 1.6], ["four wandering", 4, 0, 1.6]]) {
+    const all = Array.from({ length: 10 }, (_, i) => go(i + 1, people, howMany, speed));
+    console.log(`note ten layouts, ${who}: 80% city after ${all.map((a) => a.when).join(", ")} s; at 5 minutes ${all.map((a) => a.share).join(", ")}%`);
+  }
 }
 
 // ---- pictures ----
