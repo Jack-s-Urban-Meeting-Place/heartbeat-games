@@ -28,12 +28,16 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-25 | 5 | 1 | Living City's rough first version, its test, and this journal |
 | 2026-12-25 | 6 | 2 | Living City's whole city (storyboard 4), ducking buildings, their tests, and this journal |
 | 2026-12-26 | 7 | 1 | Wild Fruit's garlands between people who move in time, their test, and this journal |
+| 2026-12-26 | 8 | 2 | Living City's field, tracks and crows as on storyboard 1, and this journal |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
-- **Garlands in Wild Fruit can be tried (the new one).** Two people who move their arms *together* (waving, flapping, up and down) grow a garland of flowers between
+- **Living City now opens like storyboard 1:** two people driving is `living-city.html?demo=drive`. **Is this your field?** The hills and mountains are numbers in
+  `city-settings.js` (`hillRows`, `peaks`), so they're easy to move. **Watch for:** do people notice that the tracks are theirs? With four running the same way, the tracks
+  become a scribble. Should each truck's tracks have a little of its own colour? The drawing has them all alike, so I left them brown.
+- **Garlands in Wild Fruit can be tried.** Two people who move their arms *together* (waving, flapping, up and down) grow a garland of flowers between
   their fruit. On a laptop: open Wild Fruit with `?demo`, stand near a pretend person with the mouse, then press and let go of W over and over; they copy you.
   **Watch for:** does anyone work out that it's moving *together* that does it? Do they start showing each other what to do? Is 5 seconds to join too
   slow for small children? If garlands turn up for people who aren't playing together, raise `garlandMatch` in `fruit-settings.js`; `garlands: false` turns them off.
@@ -77,7 +81,8 @@ Best first. A run with no task left takes the top one.
    This matters for any game where people do something *together*, Living City too.
 5. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
    raised arms lean outwards, or start higher, without looking wrong?
-6. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
+6. (B3) Four trucks' tracks can't be told apart. Does a little of the truck's colour in the fresh ones fix it, or does it stop looking like the drawing?
+7. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
 
 ## Finds
 
@@ -100,6 +105,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Living City, storyboard 1 | Run 8: hills in rows, mountains with a gap, dashed tracks, trailing crows | Recognised by a helper who hadn't seen the drawing. A soft seam is left, and four trucks scribble |
 | Two people in Wild Fruit | Run 7: a garland between people who move their arms in time | Works with pretend people. Weak when they move fast |
 | Living City, the whole city | Run 6: trips build the land between spots, towers with cranes, buildings that duck | Works alone and together. Four are only quicker, not different |
 | Living City, first version | Run 5: truck, tracks, house, trees, garden, roads, hotel or factory, coming back | Plays, and looks like storyboards 1 to 3. More people make no difference yet |
@@ -143,6 +149,34 @@ dashes. Three crows that trail behind a truck instead of ringing it. A new prete
 - with four people running, I can't follow each truck's tracks back 2 metres;
 - one person's picture costs more than 10 extra draws or 5% more triangles;
 - Wild Fruit's files need changing, or any of runs 5 and 6's checks stops passing.
+
+**What happened:** answer 1 for one or two people, and answer 3 for four. **Two limits were not fully met:** the line across the field, and four people's tracks.
+
+| Check | Result | Limit |
+|---|---|---|
+| Blind helper: trucks, dashed pairs of tracks, birds, layered hills, mountains | all five named | all five |
+| The same helper, old picture | tracks "mostly solid", one flat green band "like a wall" | must not find all five |
+| Skyline | snowy peaks left and right, only low hills in the middle | lower in the middle |
+| Line across the field | was "a straight horizontal seam"; now "a soft horizontal seam" at the foot of the hills | gone: **missed** |
+| Four people running, each truck's tracks followed back 2 m | not when they drive the same way | **missed** |
+| Cost, one person | 8 more draws (41 to 49), 0.3% more triangles | 10, 5% |
+| Runs 5 and 6's checks | all pass; trucks seen 91% and 96% of the time, as before | all |
+
+**Why the dashes looked solid:** each one had round ends, and the ends filled the gaps. Now they're real dashes, about 19 cm long.
+
+**What changed after the first blind look.** It said the grass stopped at the hills, and that the far truck's tracks vanished at the bend. (I had made old tracks too faint, trying to help
+four people.) So the nearest hill now has grass painted on it, and old tracks stay clearer. A second helper saw the whole winding way, but thought the dashes looked
+a bit like "planks or footprints". Neither helper said the birds were *following* the trucks: they saw them flying above.
+
+**Pictures looked at:** two and four trucks, the first houses, the full city, and the camera pointing 34 degrees down (the hills and mountains still show, but far trucks then stand
+in front of the hills). The first houses and the city look better against the new hills too.
+
+**Not checked:** real people, real speed, the real camera. The live page ran without errors with pretend people and with the mouse, but only for about 3 seconds of game time each.
+Wild Fruit's tests weren't run, as none of its files changed. A blind helper is an AI looking at a still picture, not a person looking at a big screen. No summary video was made, and the
+bundle still wasn't rebuilt.
+
+**Next question, and why:** open question 2, for task A3. It's A's turn, and garlands are the brief's most important feature: would a pretend pair, showing how while the meadow is
+empty, be enough for two strangers to find them? A blind helper can judge a row of pictures, so there's a way for it to fail. After that, storyboard 2.
 
 ### Run 7, 2026-12-26, `claude/holiday-2026`
 **Question (task A3):** in Wild Fruit, can two people make something grow between them by moving their arms *in time*, that neither can make alone
