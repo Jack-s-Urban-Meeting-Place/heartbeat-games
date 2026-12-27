@@ -127,6 +127,25 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 9, 2026-12-27, `claude/holiday-2026`
+**Question (task A3, open question 2):** if two pretend fruit make a garland while the meadow is empty, can someone who has never seen the game tell from watching that
+it takes *two* people moving their arms *at the same time*? And do the two get out of the way when real people come?
+
+**Possible answers** (written before building):
+1. Yes, if the show includes the mistake: first each waves alone and only a shoot grows, then they move together and it flowers.
+2. They see "two people" and "wave your arms", but not "at the same time". A garland growing looks like a reward for waving.
+3. They see it, but as a film: nothing says "you can do this too". (Today's find: in a shop-window study, passers-by seeing *themselves* worked much better than a demonstration.)
+4. (Unlikely) The show does harm: people take one of the pretend fruit for themselves, or think the meadow is full and wait.
+
+**Trying:** a pair that walks in after the meadow has been empty a while. They use the real rules and the real garland, so the show can't promise something the game
+won't do. As soon as anyone real is seen, even as a lump with butterflies, they stop and walk off to the sides.
+**It fails if** (limits chosen now):
+- a fresh helper, given only a row of pictures and asked what makes the flowers grow, doesn't say both "two" and "at the same time" without being prompted;
+- the check itself: a second helper gets a *false* show, where the flowers grow while the two take turns. If that one says "at the same time" too, they're guessing and the check proves nothing;
+- a pretend fruit is still there 6 s after a real person arrives, or comes within 0.8 m of them, or ever joins a garland with them;
+- the show stops the page's quiet refresh (it waits for an empty meadow), or crows, counts and the health log treat the pair as people;
+- anything is left behind after 20 shows, or any of Wild Fruit's or Living City's tests stops passing.
+
 ### Run 8, 2026-12-26, `claude/holiday-2026`
 **Question (task B3, storyboard 1):** can someone who has never seen the storyboard look at Living City's first moments and describe what the designer drew: trucks driving
 through an open field, leaving winding dotted tracks, with crows following, low hills in layers behind, and jagged mountains on both sides?
