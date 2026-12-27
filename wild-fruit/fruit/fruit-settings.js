@@ -88,6 +88,12 @@ window.FRUIT_SETTINGS = {
   garlandFlowerSize: 0.26,   // metres across
   garlandColours: { apple: "#ff5a4f", pear: "#f6ffb0", banana: "#ffe03d", grapes: "#c07bff", carrot: "#ff9a2e" },   // (each fruit's flowers)
 
+  // ---- Garland show: while the meadow is empty, two pretend fruit show how a garland is made (garland-show.js) ----
+  garlandShow: true,         // false = the empty meadow stays empty
+  garlandShowAfter: 12,      // seconds the meadow must be empty before the two walk in
+  garlandShowEvery: 25,      // seconds of peace between one show and the next
+  garlandShowFruits: ["apple", "banana", "pear"],   // which fruit play in it (raised arms are hard to see on the carrot and grapes)
+
   // ---- Hold still = turn into a rock ----
   stillSeconds: 3,           // hold still this long and you start turning into a rock
   rockSeconds: 5,            // how long the change takes (fruit → lumpy fruit-rock → rock)

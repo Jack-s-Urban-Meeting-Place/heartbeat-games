@@ -163,12 +163,13 @@ class Garlands {
   }
 
   // Each frame, after the fruit have moved (their hands are where the garlands hold on).
-  update(world, armsById, seconds) {
+  // more: garlands with rules of their own, to be drawn too (the pretend pair's, garland-show.js).
+  update(world, armsById, seconds, more = []) {
     this.time += seconds;
     if (this.settings.garlands === false) return;
     this.rules.update([...world.players.values()], armsById, seconds);
     this.vine.count = this.leaves.count = this.flowers.count = 0;
-    const shown = [...this.rules.pairs].sort((p, q) => q.grown - p.grown).slice(0, Garlands.MOST);
+    const shown = [...this.rules.pairs, ...more].sort((p, q) => q.grown - p.grown).slice(0, Garlands.MOST);
     for (const player of world.players.values()) player.character.joy = 0;
     for (const pair of shown) {
       if (pair.grown > 0.3) {                            // (joining up: they smile and look at each other)

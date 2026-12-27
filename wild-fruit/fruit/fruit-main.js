@@ -31,9 +31,10 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
   catch (error) { showMessage("Couldn't load the 3D library (vendor/three/three.module.js).", 30); return; }
 
   // ---- people: the depth camera, or pretend people ----
-  const wantsDemo = new URLSearchParams(location.search).has("demo");
+  // (?demo=empty: an empty meadow, to see the garland show; the mouse can walk in)
+  const demo = new URLSearchParams(location.search).get("demo"), wantsDemo = demo !== null;
   const depth = wantsDemo ? null : await DepthPeople.connect(settings.depthHelper, 1500, THREE, { ...settings, levelHorizon: true });
-  const pretend = depth ? null : new PretendPlayers();
+  const pretend = depth ? null : demo === "empty" ? { things: [], update: () => [] } : new PretendPlayers();
   // fruit arms copy people's arms: the colour camera and the skeleton tracker (only with the depth camera, which
   // says whose skeleton is whose). Started without waiting, so the meadow shows straight away.
   let skeletons = null;
@@ -64,6 +65,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
   world.crows = crows;                                 // (so fruit can watch the crows)
   const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps not yet a fruit or a rock)
   const garlands = new Garlands(THREE, scene, settings);         // (between two people moving in time)
+  const show = new GarlandShow(THREE, scene, settings);          // (a pretend pair showing how, while the meadow is empty)
   // with pretend people (no depth camera), the mouse is a person too, and W, A, D move its arms
   const mouse = pretend && settings.mousePerson !== false ? new MousePerson(THREE, renderer.domElement, () => tv.near) : null;
   if (mouse) { document.getElementById("help-mouse").hidden = false; document.getElementById("help-setup").hidden = true; }
@@ -165,10 +167,11 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     // happened once in the studio after a few hours)
     if (skeletons && settings.requireSkeleton && skeletons.healthy) for (const p of people) p.hasSkeleton = armsById.has(p.id);
     world.update(people, things, seconds, armsById);
-    garlands.update(world, armsById, seconds);
+    if (!quality.testing) show.update(world, seconds);
+    garlands.update(world, armsById, seconds, show.rules.pairs);
     crows.update(seconds, world);
     butterflies.update(world.lumps(), world.takePoofs(), seconds);
-    landscape.update(seconds, [...world.pushers(), ...crows.pushers()]);
+    landscape.update(seconds, [...world.pushers(), ...show.pushers(), ...crows.pushers()]);
     finish.renderTv(scene, tv);
     finish.drawOnTop(world.notes.scene, tv.near);       // (music notes, on top of everything)
     if (butterflies.puffs.length) finish.drawOnTop(butterflies.smokeScene, tv.near);   // (puffs of smoke, likewise)
@@ -287,7 +290,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     describe: () => `quality ${quality.name}, fruit ${world.players.size}, rocks ${world.thingRocks.length}, crows ${crows.crows.length}`,
     remember: () => ({ quality: quality.level })
   });
-  window.fruitField = { world, crows, butterflies, garlands, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
+  window.fruitField = { world, crows, butterflies, garlands, show, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
 
   // ---- keys ----
   showHelp(settings.helpSeconds || 10);

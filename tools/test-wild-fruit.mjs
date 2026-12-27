@@ -7,7 +7,7 @@
 // The same seed gives the same people. (tools/try-wild-fruit.mjs is the quick look, in real time, with pictures.)
 //
 //   node tools/test-wild-fruit.mjs                 every test
-//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together
+//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, show
 //
 // Options:
 //   --only NAME    just that test
@@ -17,13 +17,14 @@
 //   --set NAME=N   try another number for one of the game's settings (fruit-settings.js), e.g. --set armJumpDegrees=60
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
-//                  no-arm-filter, slow-arms, any-movement, never-in-time
+//                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
 //   distance   one person at a time, 1 to 9 m away, a small child and a grown-up
 //   hours      long quiet spells broken by sudden crowds who run, sing and hold their arms out
 //   together   two or more people moving their arms in time, or not, and whether a garland joins them (garlands.js)
+//   show       the pretend pair in an empty meadow (garland-show.js): does it show the right thing, and make room for real people?
 //   things     chairs pushed about, flickering tables and a rolling ball, with nobody there
 //   crossing   pairs walk past each other while the camera loses one or both for a moment
 //   arms       known arm movements, with jitter and glitches added: how wrong and how late are the fruit's arms?
@@ -55,7 +56,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // ---- every test: each in its own process, side by side (so all of them take as long as the slowest) ----
 if (!only) {
   const began = Date.now();
-  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together"].map((name) => new Promise((done) => {
+  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "show"].map((name) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, "--only", name]);
     let text = "";
     child.stdout.on("data", (d) => { text += d; });
@@ -81,6 +82,8 @@ const LIMITS = {
   bloomWithin: 15,       // ...and until every flower is open
   keepsJoined: 0.9,      // the share of the next 20 s it must stay joined while they keep going
   joinedByChance: 0.05,  // the share of the time two people who aren't together may be joined anyway
+  showGoneWithin: 6,     // seconds after a real person is found until the pretend pair must be gone
+  showApart: 0.8,        // metres a pretend fruit must keep from real people
   realWrong: 0.01        // the share of the time an arm may be clearly wrong when the tracker makes no mistakes
 };
 
@@ -221,6 +224,8 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "slow-arms") { const u = SkeletonArms.prototype.update; SkeletonArms.prototype.update = function (...a) { const now = u.apply(this, a); if (!settings.armFilter) return now; (this.old = this.old || []).push(now); return this.old.length > 3 ? this.old.shift() : now; }; }
     if (fault === "any-movement") { const c = InTime.compare; InTime.compare = (...a) => { const r = c(...a); return { ...r, match: r.both ? 1 : 0 }; }; }
     if (fault === "never-in-time") { const c = InTime.compare; InTime.compare = (...a) => ({ ...c(...a), match: 0 }); }
+    if (fault === "show-stays") GarlandShow.people = () => [];
+    if (fault === "show-counts") { const b = GarlandShow.prototype.begin; GarlandShow.prototype.begin = function (world) { b.call(this, world); for (const p of this.pair) world.players.set(p.id, p); }; }
     if (fault === "keep-notes") { const u = MusicNotes.prototype.update; MusicNotes.prototype.update = function (s) { u.call(this, s * 0.01); }; }
   };
 
@@ -616,6 +621,120 @@ const tests = {
       await page.evaluate(() => { for (const s of room.shapes) { s.think = room.wander(); s.leaving = true; s.angles = null; } room.step(16); });
     }
     await checkEmpty(page, "after the last pair");
+    await finish(page);
+  },
+
+  async show() {
+    console.log("\nSHOW: the pretend pair in the empty meadow: what does it show, and does it make room for real people?");
+    const page = await openRoom();
+    // (each show from its start to its end, or until a real person has chased it off)
+    const whole = await page.evaluate(() => {
+      const { show, world, scene } = fruitField, parts = {}, began = room.now;
+      while (show.part === "off" && room.now - began < 60) room.step(1 / 30);
+      const startedAfter = room.now - began + 2, order = [];
+      let shootMost = 0, joinedAt = null, bloomAt = null, players = 0;
+      for (let from = room.now; show.part !== "off" && room.now - from < 90;) {
+        if (order.at(-1) !== show.part) { order.push(show.part); parts[show.part] = room.now; }
+        const grown = Math.max(0, ...show.rules.pairs.map((p) => p.grown));
+        if (["coming", "apart", "look"].includes(show.part)) shootMost = Math.max(shootMost, grown);
+        if (grown >= 0.5 && joinedAt === null) joinedAt = room.now - parts.together;
+        if (grown >= 0.999 && bloomAt === null) bloomAt = room.now - parts.together;
+        players = Math.max(players, world.players.size);
+        room.step(1 / 30);
+      }
+      const partsAfterOne = scene.children.length;
+      let shows = 1;
+      for (let last = show.shows, i = 0; shows < 20 && i < 3000; i++) { room.step(1); if (show.shows !== last) { last = show.shows; shows++; } }
+      while (show.part !== "off") room.step(1);
+      return { startedAfter, order, shootMost, joinedAt, bloomAt, players, partsAfterOne, shows, partsAfterAll: scene.children.length };
+    });
+    note(`starts after ${whole.startedAfter.toFixed(0)} s; ${whole.order.join(", ")}; most while apart ${whole.shootMost.toFixed(2)}; joined ${whole.joinedAt?.toFixed(1)} s and all flowers ${whole.bloomAt?.toFixed(1)} s after they start together`);
+    if (whole.order.join() !== "coming,apart,look,together,bow,going") fail("the show's parts are wrong: " + whole.order.join());
+    if (!(whole.shootMost > 0 && whole.shootMost < 0.2)) fail(`while each waves alone there should be shoots and no more (${whole.shootMost.toFixed(2)})`);
+    if (whole.bloomAt === null) fail("the flowers never all opened");
+    if (whole.players) fail("the pretend pair counts as people (the quiet refresh would wait for them)");
+    note(`after ${whole.shows} shows the scene has ${whole.partsAfterAll} parts (${whole.partsAfterOne} after the first)`);
+    if (whole.shows < 20 || whole.partsAfterAll > whole.partsAfterOne) fail("shows left something behind, or stopped coming");
+
+    // Real people coming in at every part of it, from both sides and from the back, walking and running
+    const visits = await page.evaluate(() => {
+      const { show } = fruitField, out = [];
+      for (const part of ["coming", "apart", "look", "together", "bow", "going"]) for (const from of ["left", "right", "back"]) for (const speed of [0.8, 2.6]) {
+        for (let i = 0; !(show.part === part && show.partFor > 0.8) && i < 9000; i++) room.step(1 / 30);
+        if (show.part !== part) { out.push({ part, from, speed, missed: true }); continue; }
+        const start = from === "back" ? [0.3, 9.5] : [from === "left" ? 4.9 : -4.9, 4];
+        const s = room.add("person", { x: start[0], z: start[1], top: 1.4, think: (p, sec) => {      // (straight to the middle of the pair)
+          const dx = 0 - p.x, dz = 4 - p.z, far = Math.hypot(dx, dz); if (far > 0.05) { p.x += dx / far * Math.min(far, speed * sec); p.z += dz / far * Math.min(far, speed * sec); } } });
+        let foundAt = null, goneAt = null, nearest = 99, unseen = 99, mixed = false;
+        for (let i = 0; i < 12 * 30; i++) {
+          room.step(1 / 30);
+          if (foundAt === null && s.foundFor) foundAt = room.now;
+          // (judged from 0.3 s after the camera first sees them: nobody can make room for someone it can't see yet. "unseen" tells
+          // how near it came before that, at the picture's edge)
+          for (const p of show.pair) if (p.size > 0.3) {
+            const far = Math.hypot(p.x + s.x, p.z + s.z);
+            if (foundAt !== null && room.now > foundAt + 0.3) nearest = Math.min(nearest, far);
+            else if (Math.abs(p.x) < 3.2) unseen = Math.min(unseen, far);
+          }
+          if (goneAt === null && !show.pair.length) goneAt = room.now;
+          if (goneAt !== null && show.pair.length) mixed = true;
+          if (fruitField.garlands.rules.pairs.some((q) => [q.a, q.b].some((p) => String(p.id).startsWith("show")))) mixed = true;
+        }
+        out.push({ part, from, speed, gone: goneAt === null ? 99 : Math.max(0, goneAt - foundAt), nearest, unseen, mixed });
+        room.shapes.splice(room.shapes.indexOf(s), 1);
+        room.step(3);
+      }
+      // a table where they'd stand, and a small chair that isn't: the show goes on, beside them
+      room.shapes.length = 0; room.step(20);
+      room.furniture.length = 0;
+      const table = room.add("thing", { name: "table", x: 0.8, z: 4, top: 0.9, width: 1.2, deep: 0.7 });
+      let started = null;
+      for (let i = 0; i < 90 && started === null; i++) { room.step(1); if (show.part === "apart") started = show.pair.map((p) => [p.x, p.z]); }
+      const rocks = fruitField.world.thingRocks.length;
+      room.shapes.splice(room.shapes.indexOf(table), 1); room.step(5);
+      return { out, started, rocks };
+    });
+    const seen = visits.out.filter((v) => !v.missed);
+    if (seen.length < visits.out.length) fail(`${visits.out.length - seen.length} visits never got their show`);
+    const slow = Math.max(...seen.map((v) => v.gone)), near = Math.min(...seen.map((v) => v.nearest));
+    note(`${seen.length} real people walked or ran in: the pair was gone after ${slow.toFixed(1)} s at most, and never nearer than ${near.toFixed(2)} m (${Math.min(...seen.map((v) => v.unseen)).toFixed(2)} m in the first 0.3 s, at the picture's edge)`);
+    for (const v of seen) {
+      if (v.gone > LIMITS.showGoneWithin) fail(`${v.part}, from the ${v.from} at ${v.speed} m/s: still there after ${v.gone.toFixed(1)} s`);
+      if (v.nearest < LIMITS.showApart) fail(`${v.part}, from the ${v.from} at ${v.speed} m/s: only ${v.nearest.toFixed(2)} m from a real person`);
+      if (v.mixed) fail(`${v.part}, from the ${v.from}: the pair came back or joined in while someone was there`);
+    }
+    note(`with a table in the middle (${visits.rocks} rock): the pair stood at ${visits.started ? visits.started.map((p) => `${p[0].toFixed(1)} across, ${(-p[1]).toFixed(1)} away`).join(" and ") : "nowhere"}`);
+    if (!visits.started) fail("a table stopped the show for good");
+    else if (visits.started.some(([x, z]) => Math.abs(x + 0.8) < 0.6 && Math.abs(z + 4) < 0.35)) fail("the pair stood in the table's rock");
+
+    if (pictures) {
+      // two rows of pictures for someone who hasn't seen the game: the true show, and a false one where they take turns
+      for (const [name, behind] of [["true", 0], ["false", 0.5]]) {
+        await page.evaluate((behind) => {
+          const { show } = fruitField;
+          SHOW.behind = behind;
+          const c = InTime.compare; InTime.compare = behind ? (...a) => ({ ...c(...a), match: show.part === "together" ? 1 : 0 }) : c;
+          room.shapes.length = 0;
+          for (let i = 0; !(show.part === "coming" && show.partFor > 2) && i < 6000; i++) room.step(1 / 30);
+        }, behind);
+        const shots = [];
+        for (let n = 0; n < 24; n++) {
+          shots.push(await page.evaluate(() => { room.step(0.9); room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/jpeg", 0.9); }));
+        }
+        const sheet = await page.evaluate(async (shots) => {
+          const w = 480, h = 270, canvas = Object.assign(document.createElement("canvas"), { width: w * 4, height: h * 6 }), ctx = canvas.getContext("2d");
+          for (const [i, src] of shots.entries()) {
+            const img = new Image(); img.src = src; await img.decode();
+            const x = i % 4 * w, y = Math.floor(i / 4) * h;
+            ctx.drawImage(img, x, y, w, h); ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.strokeRect(x, y, w, h);
+            ctx.fillStyle = "#000"; ctx.fillRect(x + 4, y + 4, 34, 26); ctx.fillStyle = "#fff"; ctx.font = "bold 18px sans-serif"; ctx.fillText(i + 1, x + 10, y + 23);
+          }
+          return canvas.toDataURL("image/png");
+        }, shots);
+        fs.mkdirSync(outDir, { recursive: true });
+        fs.writeFileSync(path.join(outDir, `show-${name}.png`), Buffer.from(sheet.split(",")[1], "base64"));
+      }
+    }
     await finish(page);
   },
 
