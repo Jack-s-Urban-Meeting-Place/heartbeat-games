@@ -26,19 +26,23 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 
 Open `living-city.html` from a web address, not as a file: at the studio, start `../wild-fruit/depth-bridge/start-depth-helper.bat`, then
 `http://localhost:8793/living-city/living-city.html`. Without the helper, a pretend person plays and the mouse is a person too.
-`?demo=one`, `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
+`?demo=one`, `drive` (storyboard 1: two people who never stop), `race` (four of them), `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
 
 | File | What it does |
 |---|---|
 | `city/city-settings.js` | Every number: stopping, growing, sinking, roads, the field |
 | `city/city-rules.js` | What happens, with no drawing in it: people, spots, coming back ("juice"), roads, the lots between the spots |
 | `city/city-view.js` | Trucks, houses, hotels, factories, trees: a few shapes, each drawn many times in one go |
+| `city/city-field.js` | The land behind (storyboard 1): three rows of low hills, and mountains on both sides with a gap |
 | `city/ground-map.js` | Tracks, roads and gardens, painted as one picture on the ground; the grass doesn't grow there |
-| `city/truck-crows.js` | Crows circling whoever is moving |
+| `city/truck-crows.js` | Crows trailing behind whoever is driving (circling when they slow down) |
 | `city/pretend-builders.js` | Pretend people |
 
 The meadow, view, people tracking, mouse person and quality levels are Wild Fruit's own files, loaded from `../wild-fruit/`: **a change there
 changes this game too.** Someone counts as a person once they've walked 0.4 m, so no skeletons are needed yet.
+
+**Tracks** (run 8) are darkest just behind the truck and then go fainter (`freshMetres`, `oldTracks`). With four people running the same way, you still
+can't tell whose are whose.
 
 **How everything becomes city** (run 6). The field is divided into about 90 lots. Each *trip* from one spot to another builds on the unfinished
 lots nearest to the way: a garden, then a house, then a block, a workshop or a little park. Standing still makes no trips. A spot only makes city

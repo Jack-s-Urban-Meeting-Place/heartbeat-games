@@ -56,6 +56,8 @@ window.CITY_RULES = {
   // ---- Tracks and roads ----
   trackStep: 0.12,           // a new piece of track every so many metres
   trackSeconds: 45,          // tracks that lead nowhere fade away in this long
+  freshMetres: 2.6,          // tracks are at their darkest this far behind a truck, then go fainter over as far again...
+  oldTracks: 0.62,           // ...down to this much (1 = no fainter)
   mostTrack: 160,            // the longest trail kept for one person (pieces)
   roadSeconds: 25,           // tracks to a spot take about this long to become a dirt road (and, once there's a tower, a paved one)
   roadPerTrip: 0.35,         // each later trip between the same two spots adds this much (1 = dirt road, 2 = highway)
@@ -72,8 +74,23 @@ window.CITY_FIELD = {
   flowerCount: 250,
   farm: false,               // an empty field
   weather: false,            // (no storms yet)
-  crowsEach: 2,              // crows circling each truck...
-  mostCrows: 8,              // ...and no more than this many in all
+  // rows of low hills behind the field, nearest first: where the bank starts and its top is (metres away), how low and
+  // high its top gets, how many waves along it, and its colour
+  hillRows: [
+    { from: 14, to: 27, low: 0.15, high: 1.55, waves: 5, colour: "#5f9038", foot: "#4c812e" },
+    { from: 34, to: 62, low: 0.6, high: 3.4, waves: 5, colour: "#5f9247" },
+    { from: 80, to: 140, low: 2, high: 8.5, waves: 6, colour: "#6d9a63" }
+  ],
+  mountainHeight: 92,        // metres, for a peak of 1 below (they're about 700 m away)
+  snowLine: 0.5,             // snow above this share of it
+  peaks: [[-37, 0.6], [-29.5, 1], [-22, 0.62], [-15, 0.5], [-8.5, 0.3], [0, 0.24], [6, 0.2], [13, 0.52], [20, 1], [28, 0.66], [35, 0.92]],
+                             // the mountains: degrees left (-) or right (+), and how tall (1 = mountainHeight)
+  crowsEach: 3,              // crows following each truck...
+  mostCrows: 8,              // ...and no more than this many in all, shared out
   crowWingspan: 0.42,        // metres
-  truckLength: 0.5           // metres
+  truckLength: 0.5,          // metres
+  trackDash: 0.19,           // tracks: how long each dash is (metres)...
+  trackGap: 0.15,            // ...the gap after it (much shorter, and the dashes run together far away)...
+  trackWide: 0.06,           // ...how wide the line is...
+  trackApart: 0.21           // ...and how far apart the two lines are
 };

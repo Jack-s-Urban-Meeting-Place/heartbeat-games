@@ -1,11 +1,18 @@
 // pretend-builders.js: made-up people for trying Living City without the depth camera. Each follows a plan:
 // walk to a spot, hold still for so many seconds, walk to the next, and round again from "loop".
 //   living-city.html?demo          one person: three spots, then running round them all
+//   ?demo=drive | race      storyboard 1: two people on winding ways, never stopping | four people running about
 //   ?demo=still | leave | pair | four      one standing still | two spots, one of them left alone | two sharing three spots | four, each staying put
 //   ?demo=city | share      one person: five spots, then running round them | four people sharing the same five
 
 const CITY_FIVE = [[-2.6, -5.4], [-0.9, -4.0], [1.1, -4.5], [2.8, -5.8], [0.1, -6.7]];
 const BUILDER_PLANS = {
+  drive: [
+    { speed: 0.85, from: [-1.75, -2.4], loop: 1, stops: [[-1.95, -3.3], [-1.6, -4.1], [-0.9, -4.8], [-0.2, -5.6], [-1.2, -6.6], [-2.8, -5.8], [-3, -4.4]] },
+    { speed: 1.6, from: [1.7, -2.4], loop: 1, stops: [[1.0, -3.1], [0.85, -3.8], [1.5, -4.5], [2.5, -4.9], [2.7, -5.6], [2.0, -6.3], [1.0, -6.6], [0.6, -5.4], [1.6, -3.6]] }
+  ].map((w) => ({ ...w, stops: w.stops.map((stop) => [...stop, 0]) })),
+  race: [0, 1, 2, 3].map((i) => ({ speed: 1.5 + i * 0.15, from: [i % 2 ? 4 : -4, -3.5 - i], loop: 0,
+    stops: Array.from({ length: 9 }, (_, n) => [Math.sin(n * 2.4 + i * 1.6) * 2.6, -5 - Math.cos(n * 1.9 + i * 2.1) * 1.7, 0]) })),
   one: [{ speed: 1.6, from: [-4.5, -5], loop: 3, stops: [[-1.5, -5, 6], [1.7, -5.8, 6], [0.3, -3.9, 6], [-1.5, -5, 0], [1.7, -5.8, 0], [0.3, -3.9, 0]] }],
   // storyboard 4, alone: five spots, then round and round them (criss-cross, not always the same way)
   city: [{ speed: 1.6, from: [-5, -5.4], loop: 5, stops: [...CITY_FIVE.map(([x, z]) => [x, z, 5]), ...[0, 1, 2, 3, 4, 2, 0, 3, 1, 4].map((i) => [...CITY_FIVE[i], 0])] }],

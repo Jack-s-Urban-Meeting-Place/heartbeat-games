@@ -3,6 +3,7 @@
 
 class GroundMap {
   constructor(THREE, scene, landscape) {
+    this.settings = landscape.settings;
     this.size = 16;                                      // metres across; it covers x -8 to 8, z 0 to -16
     this.pixels = 1024;
     this.canvas = document.createElement("canvas");
@@ -37,30 +38,43 @@ class GroundMap {
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     this.lots(rules);
     for (const spot of rules.spots) this.garden(spot);
-    const fade = (q) => 1 - q.age / rules.s.trackSeconds;
+    // (fresh tracks are dark and soon go faint, so everyone can tell their own among everybody else's)
+    const { trackSeconds, freshMetres, oldTracks } = rules.s, fade = (q) => (1 - q.age / trackSeconds) * oldTracks;
     for (const trail of rules.trails) this.tracks(trail.points, fade);       // (under the roads: on top they looked like railways)
-    for (const p of rules.people.values()) this.tracks(p.trail, fade);
+    for (const p of rules.people.values()) {
+      const end = p.trail.length ? p.trail[p.trail.length - 1].along : 0, fresh = (q) => Math.max(0, Math.min(1, 2 - (end - q.along) / freshMetres));
+      this.tracks(p.trail, (q) => (1 - q.age / trackSeconds) * (oldTracks + (1 - oldTracks) * fresh(q)));
+    }
     for (const road of rules.roads) if (road.worn < 1) this.tracks(road.points, () => Math.min(1, 1 + road.worn * 3));
     // (all the edges first, then all the middles, so crossings join up)
     for (const part of ["edge", "middle", "line"]) for (const road of rules.roads) if (road.worn > 0) this.road(road, part);
     this.texture.needsUpdate = true;
   }
 
-  // Two dotted lines, one for each side's wheels.
+  // Two dashed lines, one for each side's wheels.
   tracks(points, strength) {
-    const ctx = this.ctx, half = 0.085 * this.pixels / this.size;
-    ctx.lineWidth = 3.4;
-    for (let i = 1; i < points.length; i++) {
-      const a = points[i - 1], b = points[i], ax = this.x(a.x), ay = this.y(a.z), bx = this.x(b.x), by = this.y(b.z);
-      const long = Math.hypot(bx - ax, by - ay) || 1, sx = -(by - ay) / long * half, sy = (bx - ax) / long * half;
-      ctx.strokeStyle = `rgba(74, 50, 28, ${Math.max(0, 0.95 * strength(b)).toFixed(2)})`;
-      ctx.beginPath();
+    const n = points.length, ctx = this.ctx, s = this.settings, metre = this.pixels / this.size, half = (s.trackApart / 2) * metre;
+    if (n < 2) return;
+    // where each side's wheels were, square to the way it was going
+    const wheels = points.map((q, i) => {
+      const a = points[Math.max(0, i - 1)], b = points[Math.min(n - 1, i + 1)], dx = b.x - a.x, dz = b.z - a.z, long = Math.hypot(dx, dz) || 1;
+      return { x: this.x(q.x), y: this.y(q.z), sx: (-dz / long) * half, sy: (dx / long) * half };
+    });
+    ctx.lineWidth = s.trackWide * metre; ctx.lineCap = "butt";
+    ctx.setLineDash([s.trackDash * metre, s.trackGap * metre]);
+    let along = points[0].along || 0;
+    for (let i = 1; i < n; i++) {
+      const a = wheels[i - 1], b = wheels[i];
+      ctx.strokeStyle = `rgba(66, 42, 22, ${Math.max(0, Math.min(1, strength(points[i]) * 1.2)).toFixed(2)})`;
+      ctx.lineDashOffset = along * metre;
       for (const side of [-1, 1]) {
-        ctx.moveTo(ax + sx * side, ay + sy * side);
-        ctx.lineTo(ax + (bx - ax) * 0.6 + sx * side, ay + (by - ay) * 0.6 + sy * side);
+        ctx.beginPath();
+        ctx.moveTo(a.x + a.sx * side, a.y + a.sy * side); ctx.lineTo(b.x + b.sx * side, b.y + b.sy * side);
+        ctx.stroke();
       }
-      ctx.stroke();
+      along += Math.hypot(points[i].x - points[i - 1].x, points[i].z - points[i - 1].z);
     }
+    ctx.setLineDash([]); ctx.lineDashOffset = 0; ctx.lineCap = "round";
   }
 
   // worn 0-1: tracks widen into a dirt road; 1-2: it turns grey, with a dashed line down the middle.

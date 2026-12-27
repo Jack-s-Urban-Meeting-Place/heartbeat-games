@@ -1,7 +1,7 @@
 // city-main.js: runs Living City: people on the floor → the rules (city-rules.js) → draw it.
 // The view is Wild Fruit's: a mirror, seen from where the real camera is (../wild-fruit/fruit/tv-view.js).
 //
-// In the address: ?demo=one, still, pair or four (pretend people, no depth camera); ?mouse (just the mouse);
+// In the address: ?demo=one, drive, race, still, pair or four (pretend people, no depth camera); ?mouse (just the mouse);
 // &hold (time only passes when livingCity.skip(seconds) is called: for tests and pictures).
 
 (async function cityMain() {
@@ -33,7 +33,7 @@
   const scene = new THREE.Scene();
   const tv = new TvView(THREE, mapper, settings);
   const finish = new FinishPass(THREE, renderer, settings);
-  const landscape = new Landscape(THREE, scene, settings);
+  const landscape = new CityLandscape(THREE, scene, settings);
   const rules = new CityRules(window.CITY_RULES);
   const ground = new GroundMap(THREE, scene, landscape);
   const view = new CityView(THREE, scene, settings);

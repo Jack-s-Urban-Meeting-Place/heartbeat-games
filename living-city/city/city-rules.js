@@ -80,7 +80,7 @@ class CityRules {
     const last = p.trail[p.trail.length - 1];
     if (!last || Math.hypot(p.x - last.x, p.z - last.z) > s.trackStep) {
       if (last) p.heading = Math.atan2(p.x - last.x, -(p.z - last.z));      // (0 = driving away from us, + = to the right)
-      p.trail.push({ x: p.x, z: p.z, age: 0 });
+      p.trail.push({ x: p.x, z: p.z, age: 0, along: last ? last.along + Math.hypot(p.x - last.x, p.z - last.z) : 0 });     // (along: metres driven, so the dashes stay put)
       if (p.trail.length > s.mostTrack) p.trail.shift();
     }
     // running through old spots wakes them up
