@@ -121,6 +121,29 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 8, 2026-12-26, `claude/holiday-2026`
+**Question (task B3, storyboard 1):** can someone who has never seen the storyboard look at Living City's first moments and describe what the designer drew: trucks driving
+through an open field, leaving winding dotted tracks, with crows following, low hills in layers behind, and jagged mountains on both sides?
+
+**What's different now,** drawing beside picture: the tracks are drawn as dashes but look like two thin solid lines; two crows, where the drawing has three round each
+truck; one long green slope instead of layers of hills, with a line across the field where the grass stops; mountains like a pale curtain that nearly fills the sky.
+
+**Possible answers** (written before building):
+1. Yes, with small changes to the field, the tracks and the crows. The truck is already good enough.
+2. The far view can be fixed, but dotted tracks can't be seen from the camera's height: far away the dashes run together whatever their size.
+3. It can look like the drawing for one or two people, but the bigger tracks turn into a scribble with four people running.
+4. (Unlikely) Making it look like the drawing makes it worse to play: busier behind, so the little trucks are harder to find.
+
+**Trying:** Living City's own field, built on Wild Fruit's without changing it: three rows of low hills, sharper mountains with a dip in the middle and more sky. Longer, wider
+dashes. Three crows that trail behind a truck instead of ringing it. A new pretend plan, `drive`: two people on winding ways, as drawn.
+**It fails if** (limits chosen now):
+- a fresh helper, shown only the pictures and not told what they should be, doesn't name all five: truck, two lines of *dashed* tracks, birds with it, hills in layers,
+  mountains. It gets the old picture too, not told which is which; if it finds all five there as well, the check proves nothing;
+- the line across the field can still be seen, or the skyline isn't lower in the middle than on both sides;
+- with four people running, I can't follow each truck's tracks back 2 metres;
+- one person's picture costs more than 10 extra draws or 5% more triangles;
+- Wild Fruit's files need changing, or any of runs 5 and 6's checks stops passing.
+
 ### Run 7, 2026-12-26, `claude/holiday-2026`
 **Question (task A3):** in Wild Fruit, can two people make something grow between them by moving their arms *in time*, that neither can make alone
 and that hardly ever appears by accident?
