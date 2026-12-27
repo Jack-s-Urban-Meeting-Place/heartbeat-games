@@ -630,8 +630,9 @@ const tests = {
     // (each show from its start to its end, or until a real person has chased it off)
     const whole = await page.evaluate(() => {
       const { show, world, scene } = fruitField, parts = {}, began = room.now;
-      while (show.part === "off" && room.now - began < 60) room.step(1 / 30);
+      while (show.part === "off" && room.now - began < 150) room.step(1 / 30);
       const startedAfter = room.now - began + 2, order = [];
+      let slipped = 1, crowsNear = 0, wet = 0, bloomedAgain = false;
       let shootMost = 0, joinedAt = null, bloomAt = null, players = 0;
       for (let from = room.now; show.part !== "off" && room.now - from < 90;) {
         if (order.at(-1) !== show.part) { order.push(show.part); parts[show.part] = room.now; }
@@ -639,18 +640,26 @@ const tests = {
         if (["coming", "apart", "look"].includes(show.part)) shootMost = Math.max(shootMost, grown);
         if (grown >= 0.5 && joinedAt === null) joinedAt = room.now - parts.together;
         if (grown >= 0.999 && bloomAt === null) bloomAt = room.now - parts.together;
+        if (show.part === "slip") slipped = Math.min(slipped, grown);
+        if (show.part === "again" && grown >= 0.999) bloomedAgain = true;
+        if (show.part === "together" && fruitField.crows.crows.length) crowsNear++;
+        if (fruitField.landscape.weather.step !== "sunny") wet++;
         players = Math.max(players, world.players.size);
         room.step(1 / 30);
       }
+      FRUIT_SETTINGS.weather = false;                    // (from here on no storms: the shows come sooner)
       const partsAfterOne = scene.children.length;
       let shows = 1;
       for (let last = show.shows, i = 0; shows < 20 && i < 3000; i++) { room.step(1); if (show.shows !== last) { last = show.shows; shows++; } }
       while (show.part !== "off") room.step(1);
-      return { startedAfter, order, shootMost, joinedAt, bloomAt, players, partsAfterOne, shows, partsAfterAll: scene.children.length };
+      return { startedAfter, order, shootMost, joinedAt, bloomAt, players, slipped, bloomedAgain, crowsNear, wet, partsAfterOne, shows, partsAfterAll: scene.children.length };
     });
     note(`starts after ${whole.startedAfter.toFixed(0)} s; ${whole.order.join(", ")}; most while apart ${whole.shootMost.toFixed(2)}; joined ${whole.joinedAt?.toFixed(1)} s and all flowers ${whole.bloomAt?.toFixed(1)} s after they start together`);
-    if (whole.order.join() !== "coming,apart,look,together,bow,going") fail("the show's parts are wrong: " + whole.order.join());
+    if (whole.order.join() !== "coming,apart,look,together,slip,again,bow,going") fail("the show's parts are wrong: " + whole.order.join());
     if (!(whole.shootMost > 0 && whole.shootMost < 0.2)) fail(`while each waves alone there should be shoots and no more (${whole.shootMost.toFixed(2)})`);
+    note(`out of step again it shrinks to ${whole.slipped.toFixed(2)}, then ${whole.bloomedAgain ? "every flower opens" : "NOT every flower opens"} again`);
+    if (whole.slipped > 0.5 || !whole.bloomedAgain) fail("the flowers should close when they slip out of step, and open again");
+    if (whole.crowsNear || whole.wet) fail(`crows (${whole.crowsNear} frames) or a storm (${whole.wet} frames) got into the show`);
     if (whole.bloomAt === null) fail("the flowers never all opened");
     if (whole.players) fail("the pretend pair counts as people (the quiet refresh would wait for them)");
     note(`after ${whole.shows} shows the scene has ${whole.partsAfterAll} parts (${whole.partsAfterOne} after the first)`);
@@ -659,7 +668,7 @@ const tests = {
     // Real people coming in at every part of it, from both sides and from the back, walking and running
     const visits = await page.evaluate(() => {
       const { show } = fruitField, out = [];
-      for (const part of ["coming", "apart", "look", "together", "bow", "going"]) for (const from of ["left", "right", "back"]) for (const speed of [0.8, 2.6]) {
+      for (const part of ["coming", "apart", "look", "together", "slip", "again", "bow", "going"]) for (const from of ["left", "right", "back"]) for (const speed of [0.8, 2.6]) {
         for (let i = 0; !(show.part === part && show.partFor > 0.8) && i < 9000; i++) room.step(1 / 30);
         if (show.part !== part) { out.push({ part, from, speed, missed: true }); continue; }
         const start = from === "back" ? [0.3, 9.5] : [from === "left" ? 4.9 : -4.9, 4];
@@ -712,20 +721,20 @@ const tests = {
       for (const [name, behind] of [["true", 0], ["false", 0.5]]) {
         await page.evaluate((behind) => {
           const { show } = fruitField;
-          SHOW.behind = behind;
-          const c = InTime.compare; InTime.compare = behind ? (...a) => ({ ...c(...a), match: show.part === "together" ? 1 : 0 }) : c;
+          SHOW.behind = behind; SHOW.apartBehind = 0.5 - behind;
+          const c = InTime.compare; InTime.compare = behind ? (...a) => ({ ...c(...a), match: ["together", "again"].includes(show.part) ? 1 : 0 }) : c;
           room.shapes.length = 0;
           for (let i = 0; !(show.part === "coming" && show.partFor > 2) && i < 6000; i++) room.step(1 / 30);
         }, behind);
         const shots = [];
-        for (let n = 0; n < 24; n++) {
+        for (let n = 0; n < 42; n++) {
           shots.push(await page.evaluate(() => { room.step(0.9); room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/jpeg", 0.9); }));
         }
         const sheet = await page.evaluate(async (shots) => {
-          const w = 480, h = 270, canvas = Object.assign(document.createElement("canvas"), { width: w * 4, height: h * 6 }), ctx = canvas.getContext("2d");
+          const w = 384, h = 216, canvas = Object.assign(document.createElement("canvas"), { width: w * 6, height: h * 7 }), ctx = canvas.getContext("2d");
           for (const [i, src] of shots.entries()) {
             const img = new Image(); img.src = src; await img.decode();
-            const x = i % 4 * w, y = Math.floor(i / 4) * h;
+            const x = i % 6 * w, y = Math.floor(i / 6) * h;
             ctx.drawImage(img, x, y, w, h); ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.strokeRect(x, y, w, h);
             ctx.fillStyle = "#000"; ctx.fillRect(x + 4, y + 4, 34, 26); ctx.fillStyle = "#fff"; ctx.font = "bold 18px sans-serif"; ctx.fillText(i + 1, x + 10, y + 23);
           }

@@ -1,6 +1,9 @@
 // garland-show.js — while the meadow is empty, two pretend fruit show how a garland is made (garlands.js):
-//   they walk in from both sides, each waves in its own time (only little shoots grow), they stop and look at each other,
-//   then they wave TOGETHER: the shoots meet and the flowers open. Then they wander off, and come back a while later.
+//   they walk in from both sides and wave in turns, one up, one down (only little shoots grow). They stop and look at each
+//   other, then wave TOGETHER: the shoots meet and the flowers open. Then they slip out of step, and the flowers close;
+//   together again, and they open again. Then they wander off, and come back a while later.
+// It waits for dry weather, a storm waits for it, and crows keep away: when flowers opened just as the rain stopped, with a crow
+// on the vine, someone who didn't know the game thought the sun or the bird had done it.
 // They follow the same rules as everyone (their own InTime), so the show never promises something the game won't do.
 // As soon as a real person is seen, even as a lump with butterflies, the pair stops and makes room.
 //
@@ -15,18 +18,21 @@ const SHOW = {
   walk: 1.1,               // metres a second, coming and going...
   hurry: 2.4,              // ...and when a real person has come
   makeRoom: 2.2,           // metres: closer than this to a real person (or with one in their way out), they vanish on the spot
-  apart: 6,                // seconds each waves in its own time
+  apart: 6,                // seconds they wave in turns
   look: 1.6,               // seconds they stop and look at each other
-  together: 14,            // seconds they wave together
-  bow: 2.5,                // seconds they stand and enjoy it
-  tempos: [0.42, 0.75],    // waves a second, each in its own time...
-  tempo: 0.6,              // ...and together
-  behind: 0,               // waves the second one is behind the first while together (0 = exactly together; only the tests change it)
+  together: 10,            // seconds they wave together
+  slip: 5.5,               // seconds out of step again
+  again: 12.5,             // seconds together again
+  bow: 2,                  // seconds they stand and enjoy it
+  tempo: 0.6,              // waves a second
+  apartBehind: 0.5,        // how far the second one is behind the first (in waves) while they take turns...
+  behind: 0,               // ...and while together (0 = exactly together; only the tests change these two)
   low: 0.35, high: 2.6     // how far the arms swing (radians from hanging down)
 };
 
 class GarlandShow {
-  constructor(THREE, scene, settings) {
+  constructor(THREE, scene, settings, weather = null) {
+    this.weather = weather;
     this.THREE = THREE;
     this.scene = scene;
     this.settings = settings;
@@ -37,7 +43,7 @@ class GarlandShow {
     this.someoneFor = 0;           // seconds a real person has been seen (one blink of the camera isn't a person)
     this.nextIn = settings.garlandShowAfter;
     this.shows = 0;
-    this.part = "off";             // off, coming, apart, look, together, bow, going
+    this.part = "off";             // off, coming, apart, look, together, slip, again, bow, going
     this.partFor = 0;
   }
 
@@ -54,12 +60,14 @@ class GarlandShow {
     const people = GarlandShow.people(world);
     this.someoneFor = people.length ? this.someoneFor + seconds : 0;
     this.emptyFor = people.length || world.players.size ? 0 : this.emptyFor + seconds;
+    world.showOn = this.part !== "off";                  // (the crows keep away)
     if (this.part === "off") {
-      if (this.emptyFor >= this.nextIn) this.begin(world);
+      if (this.emptyFor >= this.nextIn && (!this.weather || this.weather.step === "sunny")) this.begin(world);
       return;
     }
     const close = people.some((o) => this.pair.some((p) => Math.hypot(o.x - p.x, o.z - p.z) < SHOW.makeRoom));
     if ((this.someoneFor > 0.2 || close) && !this.interrupted) { this.interrupted = true; this.go("going"); }
+    if (this.weather) this.weather.nextStormIn = Math.max(this.weather.nextStormIn, 3);
     this.partFor += seconds;
     this.act(people, seconds);
     this.rules.update(this.pair, this.arms, seconds);
@@ -93,11 +101,14 @@ class GarlandShow {
     if (this.part === "coming" && this.pair.every((p) => p.x === p.spot)) this.go("apart");
     else if (this.part === "apart" && t > SHOW.apart) this.go("look");
     else if (this.part === "look" && t > SHOW.look) this.go("together");
-    else if (this.part === "together" && t > SHOW.together) this.go("bow");
+    else if (this.part === "together" && t > SHOW.together) this.go("slip");
+    else if (this.part === "slip" && t > SHOW.slip) this.go("again");
+    else if (this.part === "again" && t > SHOW.again) this.go("bow");
     else if (this.part === "bow" && t > SHOW.bow) this.go("going");
-    const swing = (tempo, behind = 0) => (SHOW.low + SHOW.high) / 2 - (SHOW.high - SHOW.low) / 2 * Math.cos((this.partFor * tempo - behind) * 2 * Math.PI);
+    const behind = { apart: SHOW.apartBehind, slip: SHOW.apartBehind, together: SHOW.behind, again: SHOW.behind }[this.part];
     this.pair.forEach((p, i) => {
-      const angle = this.part === "apart" ? swing(SHOW.tempos[i]) : this.part === "together" ? swing(SHOW.tempo, i * SHOW.behind) : 0.3;
+      const angle = behind === undefined ? 0.3
+        : (SHOW.low + SHOW.high) / 2 - (SHOW.high - SHOW.low) / 2 * Math.cos((this.partFor * SHOW.tempo - i * behind) * 2 * Math.PI);
       const walking = this.part === "coming" || this.part === "going";
       p.leaving = this.part === "going";                 // (their garland draws back in under a second)
       if (walking) this.arms.delete(p.id);

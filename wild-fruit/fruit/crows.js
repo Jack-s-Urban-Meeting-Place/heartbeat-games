@@ -52,7 +52,7 @@ class Crows {
   // target (optional): where to land, { x, y, z, perch }; otherwise it picks somewhere.
   // flock: true for a crow joining someone's arms (those don't count towards maxCrows).
   callOne(world, target = null, flock = false) {
-    if (!this.ready) return;
+    if (!this.ready || world.showOn) return;              // (showOn: no crows during the garland show, garland-show.js)
     if (flock ? this.crows.length >= this.settings.maxCrows + this.settings.maxCrowsOnArms * 2
               : this.crows.filter((c) => !this.onBody(c)).length >= this.settings.maxCrows) return;
     target = target || this.pickLandingSpot(world);
@@ -227,7 +227,7 @@ class Crows {
       (onHand && crow.armsDownFor > 0.25 + (crow.leaveDelay ?? (crow.leaveDelay = this.random() * 0.5))) ||   // (arms came down, or they moved)
       (!onHand && crow.perch.player && crow.perch.player.rock < 0.6) ||             // (their rock woke up)
       (crow.perch.rock && crow.perch.rock.missingFor > s.rockKeepSeconds * 0.5));
-    if (near || perchGone) { this.startFlyingOff(crow, world); return; }
+    if (near || perchGone || world.showOn) { this.startFlyingOff(crow, world); return; }
     crow.timer -= seconds;
     if (crow.timer <= 0) {                              // pick something to do next
       const r = this.random();
