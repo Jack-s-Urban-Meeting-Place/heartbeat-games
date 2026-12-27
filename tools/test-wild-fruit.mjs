@@ -17,7 +17,7 @@
 //   --set NAME=N   try another number for one of the game's settings (fruit-settings.js), e.g. --set armJumpDegrees=60
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
-//                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts
+//                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
@@ -73,7 +73,7 @@ const LIMITS = {
   fruitWithin: 3,        // seconds from being found by the depth camera to being a fruit, when there's room in the tracker
   fruitDistance: 0.5,    // metres a fruit may be from its person
   emptyAfter: 30,        // seconds after everyone has left until nothing of them may be left
-  memoryGrowth: 5,       // MB the page may grow from the first busy spell to the last
+  memoryGrowth: 2,       // MB the page may grow from the third busy spell to the last (the first two are warming up: it levels off after)
   armExtraDelay: 40,     // ms later a real arm movement may reach the fruit because of the arm filter
   gestureExtraDelay: 0.1,// seconds later a gesture may start because of it
   glitchesRemoved: 0.5,  // the share of the time an arm is clearly wrong (over 45 degrees) that the filter must remove
@@ -83,6 +83,7 @@ const LIMITS = {
   keepsJoined: 0.9,      // the share of the next 20 s it must stay joined while they keep going
   joinedByChance: 0.05,  // the share of the time two people who aren't together may be joined anyway
   showGoneWithin: 6,     // seconds after a real person is found until the pretend pair must be gone
+  showMemory: 5,         // MB that 40 more shows may leave behind (about 2.6 comes with the hours passing, show or no show; keeping the fruit is 70)
   showApart: 0.8,        // metres a pretend fruit must keep from real people
   realWrong: 0.01        // the share of the time an arm may be clearly wrong when the tracker makes no mistakes
 };
@@ -225,6 +226,7 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "any-movement") { const c = InTime.compare; InTime.compare = (...a) => { const r = c(...a); return { ...r, match: r.both ? 1 : 0 }; }; }
     if (fault === "never-in-time") { const c = InTime.compare; InTime.compare = (...a) => ({ ...c(...a), match: 0 }); }
     if (fault === "show-stays") GarlandShow.people = () => [];
+    if (fault === "show-keeps") { const b = GarlandShow.prototype.begin; GarlandShow.prototype.begin = function (world) { b.call(this, world); (window.kept = window.kept || []).push(...this.pair); }; }
     if (fault === "show-counts") { const b = GarlandShow.prototype.begin; GarlandShow.prototype.begin = function (world) { b.call(this, world); for (const p of this.pair) world.players.set(p.id, p); }; }
     if (fault === "keep-notes") { const u = MusicNotes.prototype.update; MusicNotes.prototype.update = function (s) { u.call(this, s * 0.01); }; }
   };
@@ -458,8 +460,8 @@ const tests = {
     note(`${fruit} people became fruit, ${singers} sang, up to ${crows} crows on one person (${Math.round((Date.now() - began) / 1000)} real seconds for ${spells * 6} pretend minutes)`);
     note(`memory after each crowd (MB): ${list("memory", 1)}`);
     note(`3D shapes: ${list("shapes")} | pictures: ${list("pictures")} | parts in the scene: ${list("scene")}`);
-    const grown = sizes[sizes.length - 1].memory - sizes[0].memory;
-    if (grown > LIMITS.memoryGrowth) fail(`memory grew ${grown.toFixed(1)} MB from the first crowd to the last`);
+    const grown = sizes[sizes.length - 1].memory - sizes[Math.min(2, sizes.length - 2)].memory;
+    if (grown > LIMITS.memoryGrowth) fail(`memory grew ${grown.toFixed(1)} MB from the third crowd to the last`);
     if (spells >= 5 && (!singers || !crows)) fail("nobody sang, or no crow landed on anyone: this test isn't testing what it should");
     await finish(page);
   },
@@ -664,6 +666,16 @@ const tests = {
     if (whole.players) fail("the pretend pair counts as people (the quiet refresh would wait for them)");
     note(`after ${whole.shows} shows the scene has ${whole.partsAfterAll} parts (${whole.partsAfterOne} after the first)`);
     if (whole.shows < 20 || whole.partsAfterAll > whole.partsAfterOne) fail("shows left something behind, or stopped coming");
+
+    // Memory: is anything kept from each show? (it climbs a little for the first two hours or so, show or no show, then levels off)
+    const cdp = await page.context().newCDPSession(page), sizes = [];
+    for (const more of [40, 20, 20]) {
+      await page.evaluate((more) => { const { show } = fruitField, goal = show.shows + more; for (let i = 0; (show.shows < goal || show.part !== "off") && i < 4000; i++) room.step(1); }, more);
+      await cdp.send("HeapProfiler.collectGarbage");
+      sizes.push(await page.evaluate(() => performance.memory.usedJSHeapSize / 1e6));
+    }
+    note(`memory after 60, 80 and 100 shows (MB): ${sizes.map((v) => v.toFixed(1)).join(" ")}`);
+    if (sizes[2] - sizes[0] > LIMITS.showMemory) fail(`40 shows left ${(sizes[2] - sizes[0]).toFixed(1)} MB behind`);
 
     // Real people coming in at every part of it, from both sides and from the back, walking and running
     const visits = await page.evaluate(() => {

@@ -34,6 +34,7 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
 | `fruit/music-notes.js` | Music notes (♪ ♫ ♬ pictures as sprites) floating up out of singing fruit's mouths; their own small scene, drawn on top of everything (`FinishPass.drawOnTop`). |
 | `fruit/butterflies.js` | (since 2.36.6) Butterflies round the "lumps" (shapes not yet a fruit or a rock; `FruitWorld.lumps()`), 5 growing to 12 as each gets surer; a puff of smoke when one is decided or a fruit appears (`FruitWorld.takePoofs()`), and the butterflies fly off. Drawn as three instanced shapes (right wings, left wings, bodies), unlit; the smoke in its own scene drawn on top. |
 | `fruit/garlands.js` | (holiday 2026, not released yet) A garland of flowers grows between two people who move their arms in time. `InTime` is the rules, with no drawing in it; `Garlands` draws them. |
+| `fruit/garland-show.js` | (holiday 2026, not released yet) While the meadow is empty, two pretend fruit show how a garland is made, and leave when a real person comes. |
 | `fruit/mouse-person.js` | (since 2.36.7) With pretend people, the mouse is a person: where the pointer meets the grass (a ray from the TV's near camera); a lump (`hasSkeleton: false`) until slower than `catchSpeed` for `catchSeconds`; arms from held keys (W both up, A+D out, A / D one up; eased at `armSpeed`) given as `armsById` like the skeleton tracker's; off the page = gone, back = someone new. Its numbers are in `MOUSE_PERSON` at its top; `mousePerson` in fruit-settings.js turns it off. |
 | `fruit/pretend-players.js` | Made-up wandering people (and two tables) for trying the meadow without the depth camera. Each arrives as a lump for a few seconds (`hasSkeleton: false`), some walk out and come back as someone new, and a runner dashes across now and then (a lump the whole way). |
 | `fruit/fruit-main.js`, `fruit/game-lab.js` | The game's and the Game Lab's main loops. |
@@ -109,6 +110,11 @@ up, pointing down a little; people of all heights walk in front of it.
   (`character.joy`) and look at each other. **Growing slower and fading faster is what keeps out accidents,** more than being stricter does.
   Tested with pretend people only: `tools/test-wild-fruit.mjs --only together`. To see it: in `?demo` the nearest pretend person copies the mouse
   person's arms (press and let go of W, over and over); in the Lab, tick "Arms up and down in time" and let pretend people wander.
+- **The garland show** (holiday 2026, not released yet; `garlandShow` ... `garlandShowFruits`, timings in `SHOW` at the top of `garland-show.js`). After 12 s with nobody
+  there, two fruit wave in turns (shoots only), then together (flowers), slip out of step (they close), and together again (they open). They use the real `InTime` rules. They
+  are **not** in `world.players`, so the quiet refresh, counts and health log still see an empty meadow. `world.showOn` keeps crows away, and it waits for dry weather and holds the
+  next storm back until it's over (rain ending just as flowers opened was read as the cause). Any fruit, or lump not yet known to be furniture, sends them off within about 2 s.
+  To see it: `wild-fruit.html?demo=empty` (move the mouse off the page). Test: `tools/test-wild-fruit.mjs --only show` (`--pictures` makes two rows of pictures: the true show and a false one).
 - **Only people with a skeleton become fruit** (`requireSkeleton`, since 0.11.0): a new fruit is made only for a depth
   person a matched skeleton is on (tables and chairs never have one); an existing fruit keeps following its depth
   person even if the skeleton drops out. Without skeleton tracking (camera not allowed, or turned off), every depth
