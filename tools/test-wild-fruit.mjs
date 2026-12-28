@@ -7,7 +7,7 @@
 // The same seed gives the same people. (tools/try-wild-fruit.mjs is the quick look, in real time, with pictures.)
 //
 //   node tools/test-wild-fruit.mjs                 every test
-//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, show
+//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, reach, show
 //
 // Options:
 //   --only NAME    just that test
@@ -17,13 +17,14 @@
 //   --set NAME=N   try another number for one of the game's settings (fruit-settings.js), e.g. --set armJumpDegrees=60
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
-//                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps
+//                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps, ladybird-down, any-reach
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
 //   distance   one person at a time, 1 to 9 m away, a small child and a grown-up
 //   hours      long quiet spells broken by sudden crowds who run, sing and hold their arms out
 //   together   two or more people moving their arms in time, or not, and whether a garland joins them (garlands.js)
+//   reach      neighbours holding out an arm to each other: the ladybird's bridge (ladybird-bridge.js), and that it leaves crows and garlands alone
 //   show       the pretend pair in an empty meadow (garland-show.js): does it show the right thing, and make room for real people?
 //   things     chairs pushed about, flickering tables and a rolling ball, with nobody there
 //   crossing   pairs walk past each other while the camera loses one or both for a moment
@@ -56,7 +57,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // ---- every test: each in its own process, side by side (so all of them take as long as the slowest) ----
 if (!only) {
   const began = Date.now();
-  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "show"].map((name) => new Promise((done) => {
+  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "reach", "show"].map((name) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, "--only", name]);
     let text = "";
     child.stdout.on("data", (d) => { text += d; });
@@ -82,6 +83,12 @@ const LIMITS = {
   bloomWithin: 15,       // ...and until every flower is open
   keepsJoined: 0.9,      // the share of the next 20 s it must stay joined while they keep going
   joinedByChance: 0.05,  // the share of the time two people who aren't together may be joined anyway
+  bridgeWithin: 2,       // seconds from two people reaching out to a whole bridge...
+  ladybirdWithin: 5,     // ...and to a ladybird walking on it
+  crossWithin: 4,        // seconds she may take to come to a hand that's just been lifted
+  familyWithin: 40,      // seconds until all five little ones, for two people taking turns
+  bridgeByChance: 0.05,  // the share of the time there may be a bridge for people who aren't reaching for each other
+  bridgeDraws: 5,        // more draws a bridge may cost
   showGoneWithin: 6,     // seconds after a real person is found until the pretend pair must be gone
   showMemory: 5,         // MB that 40 more shows may leave behind (about 2.6 comes with the hours passing, show or no show; keeping the fruit is 70)
   showApart: 0.8,        // metres a pretend fruit must keep from real people
@@ -225,6 +232,8 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "slow-arms") { const u = SkeletonArms.prototype.update; SkeletonArms.prototype.update = function (...a) { const now = u.apply(this, a); if (!settings.armFilter) return now; (this.old = this.old || []).push(now); return this.old.length > 3 ? this.old.shift() : now; }; }
     if (fault === "any-movement") { const c = InTime.compare; InTime.compare = (...a) => { const r = c(...a); return { ...r, match: r.both ? 1 : 0 }; }; }
     if (fault === "never-in-time") { const c = InTime.compare; InTime.compare = (...a) => ({ ...c(...a), match: 0 }); }
+    if (fault === "ladybird-down") settings.ladybirdClimbs = -1;
+    if (fault === "any-reach") { settings.ladybirdReach = [0.3, 3.1]; settings.ladybirdKeep = [0.2, 3.1]; settings.ladybirdSteady = 99; }
     if (fault === "show-stays") GarlandShow.people = () => [];
     if (fault === "show-keeps") { const b = GarlandShow.prototype.begin; GarlandShow.prototype.begin = function (world) { b.call(this, world); (window.kept = window.kept || []).push(...this.pair); }; }
     if (fault === "show-counts") { const b = GarlandShow.prototype.begin; GarlandShow.prototype.begin = function (world) { b.call(this, world); for (const p of this.pair) world.players.set(p.id, p); }; }
@@ -296,7 +305,7 @@ function pretendRoom({ seed, tilt, limits }) {
   room.left = () => {
     const { world, butterflies, crows, depth, skeletons, scene, garlands } = window.fruitField;
     return { fruit: world.players.size, lumps: world.stillShapes.length, butterflies: butterflies.flock.length, smoke: butterflies.puffs.length,
-      notes: world.notes.notes.length, garlands: garlands.rules.pairs.length, "people whose movements are remembered": garlands.rules.moves.size, "remembered by the depth reader": depth.people.size,
+      notes: world.notes.notes.length, garlands: garlands.rules.pairs.length, bridges: window.fruitField.bridges.rules.pairs.length, "ladybirds flying off": window.fruitField.bridges.leaving.length, "arms remembered": window.fruitField.bridges.rules.arms.size, "people whose movements are remembered": garlands.rules.moves.size, "remembered by the depth reader": depth.people.size,
       "crows on people": crows.crows.filter((c) => c.perch && c.perch.player && c.state !== "off").length, skeletons: skeletons ? skeletons.bodies.length : 0,
       rocks: world.thingRocks.length, sceneParts: scene.children.length };
   };
@@ -363,6 +372,21 @@ async function picture(page, name) {
   // (read straight after drawing: the page has no frames of its own while the clock stands still)
   const data = await page.evaluate(() => { room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/png"); });
   fs.writeFileSync(path.join(outDir, `test-${name}.png`), Buffer.from(data.split(",")[1], "base64"));
+}
+// Many small pictures on one numbered sheet (shots: data addresses).
+async function sheetOf(page, shots, across, name) {
+  const sheet = await page.evaluate(async ({ shots, across }) => {
+    const w = 384, h = 216, canvas = Object.assign(document.createElement("canvas"), { width: w * across, height: h * Math.ceil(shots.length / across) }), ctx = canvas.getContext("2d");
+    for (const [i, src] of shots.entries()) {
+      const img = new Image(); img.src = src; await img.decode();
+      const x = i % across * w, y = Math.floor(i / across) * h;
+      ctx.drawImage(img, x, y, w, h); ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.strokeRect(x, y, w, h);
+      ctx.fillStyle = "#000"; ctx.fillRect(x + 4, y + 4, 34, 26); ctx.fillStyle = "#fff"; ctx.font = "bold 18px sans-serif"; ctx.fillText(i + 1, x + 10, y + 23);
+    }
+    return canvas.toDataURL("image/png");
+  }, { shots, across });
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, name + ".png"), Buffer.from(sheet.split(",")[1], "base64"));
 }
 // Nothing of the people may be left (rocks and the scene's parts are reported, not judged here).
 async function checkEmpty(page, when) {
@@ -626,6 +650,170 @@ const tests = {
     await finish(page);
   },
 
+  async reach() {
+    console.log("\nREACH: neighbours holding out the arm nearest the other: is there a bridge, and does the ladybird go to the higher hand?");
+    const page = await openRoom();
+    await page.waitForFunction(() => fruitField.crows.ready, null, { polling: 100 });      // (the crow loads in real time)
+    const results = await page.evaluate((seed) => {
+      let state = 1709 + seed * 37;
+      const random = () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
+      const between = (a, b) => a + random() * (b - a), jiggle = () => (random() + random() + random() - 1.5) * 2;
+      const down = 0.15, out = 1.57, step = (a, goal, most) => a + Math.sign(goal - a) * Math.min(Math.abs(goal - a), most);
+      // arms(t, i): the angles wanted at t, [the arm on the person's +x side, the other]. People stand along x; arms move at 2.5 radians a second
+      const run = (n, arms, { seconds = 30, gap = 1.4, tops = [1.5, 1.5, 1.5, 1.5], walk = false, exact = false, deep = 0 } = {}) => {
+        const began = room.now + 3, { bridges, crows, garlands, world } = fruitField;
+        const people = Array.from({ length: n }, (_, i) => {
+          const now = [down, down];
+          const s = room.add("person", { x: (i - (n - 1) / 2) * gap, z: 3.3 + i * deep, top: tops[i], angles: null, think: (p, sec) => {
+            if (walk) return room.wander({ area: [1.2, 2.8, 4], poses: ["down"] })(p, sec);
+            const want = room.now < began ? [down, down] : arms(room.now - began, i);
+            for (const k of [0, 1]) now[k] = exact ? want[k] : step(now[k], want[k], 2.5 * sec);
+            p.angles = now.map((a) => [a, a]);
+          } });
+          s.spoil = (points) => { for (const k of [13, 14, 15, 16]) { points[k].x += 0.0018 * jiggle(); points[k].y += 0.0032 * jiggle(); } };
+          return s;
+        });
+        room.step(3);
+        const r = { joinedAt: null, walkAt: null, familyAt: null, share: 0, crossings: 0, bridges: 0, garland: 0, rock: 0, crowOnBridge: 0, crows: 0, ends: [], draws: 0 };
+        let frames = 0, end = 0;
+        for (let i = 0; i < seconds * 30; i++) {
+          room.step(1 / 30); frames++;
+          const t = room.now - began, on = bridges.rules.pairs.filter((q) => q.on), whole = on.filter((q) => q.whole >= 1);
+          if (on.length) r.share++;
+          r.bridges = Math.max(r.bridges, whole.length);
+          if (whole.length && r.joinedAt === null) r.joinedAt = t;
+          for (const q of whole) {
+            if (q.bird !== null && r.walkAt === null) r.walkAt = t;
+            r.crossings = Math.max(r.crossings, q.crossings);
+            if (q.crossings >= 5 && r.familyAt === null) r.familyAt = t;
+            if (q.end !== end) { end = q.end; if (end) r.ends.push([t, end]); }
+          }
+          r.garland = Math.max(r.garland, 0, ...garlands.rules.pairs.map((p) => p.grown));
+          if (t > 2) for (const p of world.players.values()) r.rock = Math.max(r.rock, p.rock);
+          for (const c of crows.crows) if (crows.onBody(c) && c.state === "landed") {
+            r.crows++;
+            const side = c.perch.spot.side, held = on.some((q) => (q.a === c.perch.player && side === 1) || (q.b === c.perch.player && side === -1));
+            if (held && c.perch.spot.part !== "head") { c.heldFor = (c.heldFor || 0) + 1 / 30; r.crowOnBridge = Math.max(r.crowOnBridge, c.heldFor); }
+          }
+        }
+        r.fruit = world.players.size; r.people = n; r.share /= frames;
+        for (const s of people) { s.think = room.wander(); s.leaving = true; s.angles = null; s.spoil = null; }
+        room.step(14);
+        return r;
+      };
+      const table = [], add = (name, want, r) => table.push({ name, want, ...r });
+      // person 0 (person's x lower) reaches with the +x arm, person 1 with the other
+      const pair = (a, b) => (t, i) => (i === 0 ? [a(t), down] : [down, b(t)]);
+      const hold = (angle) => () => angle;
+      const turns = (every, first) => (t) => (Math.floor(t / every) % 2 === first ? 2.15 : 1);
+      add("both reach, level", "bridge", run(2, pair(hold(out), hold(out))));
+      add("both reach, one higher", "bridge", run(2, pair(hold(2.1), hold(1.2))));
+      add("taking turns to lift, every 4 s", "turns", run(2, pair(turns(4, 0), turns(4, 1)), { seconds: 40 }));
+      add("the same, a small child and a grown-up", "turns", run(2, pair(turns(4, 0), turns(4, 1)), { seconds: 40, tops: [1.05, 1.8] }));
+      add("the same, 2.4 m apart", "turns", run(2, pair(turns(4, 0), turns(4, 1)), { seconds: 40, gap: 2.4 }));
+      add("the same, one 1 m further away", "turns", run(2, pair(turns(4, 0), turns(4, 1)), { seconds: 40, deep: 1 }));
+      add("three in a row, arms out", "two bridges", run(3, () => [out, out], { gap: 1.2 }));
+      add("four in a row, arms out", "three bridges", run(4, () => [out, out], { gap: 1.05 }));
+      // not for each other
+      const beat = (t) => 0.5 - 0.5 * Math.cos(2 * Math.PI * t);
+      const moments = () => { const list = []; for (let t = 0; t < 80;) { t += between(0.3, 2.5); const long = between(0.6, 2); list.push([t, long, between(0.8, 2.9)]); t += long; }
+        return (t) => { const m = list.find(([at, long]) => t >= at && t < at + long); return m ? down + (m[2] - down) * beat((t - m[0]) / m[1]) : down; }; };
+      for (let i = 1; i <= 8; i++) { const own = [moments(), moments()]; add(`random arm movements, pair ${i}`, "chance", run(2, (t, k) => [own[k](t), own[k](t)], { seconds: 60, exact: true })); }
+      add("two people walking about", "chance", run(2, null, { seconds: 60, walk: true }));
+      for (const tempo of [0.4, 0.8]) {
+        add(`raising arms in time, ${tempo} a second`, "garland", run(2, (t) => { const a = down + 2.75 * beat(t * tempo); return [a, a]; }, { exact: true }));
+        add(`flapping in time, arms out, ${tempo} a second`, "garland", run(2, (t) => { const a = 1.2 + 0.7 * beat(t * tempo); return [a, a]; }, { exact: true }));
+      }
+      add("one person alone, arms out", "alone", run(1, () => [out, out]));
+      add("one reaching, the other not", "none", run(2, pair(hold(out), hold(down))));
+      add("both reaching away from each other", "none", run(2, (t, i) => (i === 0 ? [down, out] : [out, down])));
+      add("both reaching, but 3.6 m apart", "none", run(2, pair(hold(out), hold(out)), { gap: 3.6 }));
+      return table;
+    }, seed);
+    const chance = [];
+    for (const r of results) {
+      const at = (t) => (t === null ? "never" : t.toFixed(1) + " s");
+      const gaps = r.ends.slice(1).map(([t], i) => t - r.ends[i][0]);
+      console.log(`  ${r.name.padEnd(44)} joined ${at(r.joinedAt).padStart(6)}, she walks from ${at(r.walkAt).padStart(6)}, crossings ${String(r.crossings).padStart(2)}, all five ${at(r.familyAt).padStart(6)}, bridge ${(r.share * 100).toFixed(0).padStart(3)}% of the time${r.bridges > 1 ? `, ${r.bridges} bridges` : ""}${r.garland > 0.08 ? `, garland ${r.garland.toFixed(2)}` : ""}${r.crows ? ", crows came" : ""}`);
+      if (r.fruit !== r.people) fail(`${r.name}: ${r.fruit} fruit for ${r.people} people, so nothing was measured`);
+      if (r.crowOnBridge > 1) fail(`${r.name}: a crow stood on an arm that holds a bridge for ${r.crowOnBridge.toFixed(1)} s`);
+      const wants = { bridge: 1, turns: 1, "two bridges": 2, "three bridges": 3 }[r.want];
+      if (wants) {
+        if (r.joinedAt === null || r.joinedAt > LIMITS.bridgeWithin) fail(`${r.name}: joined after ${at(r.joinedAt)}`);
+        if (r.walkAt === null || r.walkAt > LIMITS.ladybirdWithin) fail(`${r.name}: the ladybird was there after ${at(r.walkAt)}`);
+        if (r.bridges !== wants) fail(`${r.name}: ${r.bridges} bridges, not ${wants}`);
+        if (r.rock > 0) fail(`${r.name}: someone began turning to stone (${r.rock.toFixed(2)})`);
+      }
+      if (r.want === "turns") {
+        if (r.familyAt === null || r.familyAt > LIMITS.familyWithin) fail(`${r.name}: all five little ones after ${at(r.familyAt)}`);
+        // every arrival: at the hand that's higher then (person 0 lifts first; the game is a mirror, so they're on the right: 1), and soon after it was lifted.
+        // (half a second is allowed for the tracker and the arms to swap over: she may already be arriving at the other hand)
+        for (const [t, end] of r.ends) {
+          const turn = Math.floor((t - 0.5) / 4), higher = turn % 2 ? -1 : 1, took = t - turn * 4;
+          if (end !== higher) { fail(`${r.name}: at ${t.toFixed(1)} s she reached the LOWER hand`); break; }
+          if (turn > 1 && took > LIMITS.crossWithin) fail(`${r.name}: she took ${took.toFixed(1)} s to come`);
+        }
+        if (gaps.length) note(`${r.name}: she arrives ${(r.ends.slice(1).reduce((s, [t]) => s + t % 4, 0) / gaps.length).toFixed(1)} s after an arm is lifted`);
+      }
+      if (r.want === "chance") chance.push(r.share);
+      if (["none", "alone"].includes(r.want) && r.share > 0) fail(`${r.name}: there was a bridge ${(r.share * 100).toFixed(0)}% of the time`);
+      if (r.want === "alone" && !r.crows) fail(`${r.name}: no crows came`);
+      if (r.want === "garland") { if (r.garland < 0.999) fail(`${r.name}: lost their garland (${r.garland.toFixed(2)})`); if (r.share > LIMITS.bridgeByChance) fail(`${r.name}: a bridge ${(r.share * 100).toFixed(0)}% of the time`); }
+    }
+    const share = chance.reduce((t, v) => t + v, 0) / chance.length;
+    note(`not reaching for each other: a bridge ${(share * 100).toFixed(1)}% of the time, at most ${(Math.max(...chance) * 100).toFixed(1)}%`);
+    if (Math.max(...chance) > LIMITS.bridgeByChance) fail("too many bridges by accident");
+    await checkEmpty(page, "after the last pair");
+    if (pictures) {
+      // rows of pictures for someone who hasn't seen the game: the true rule, and a false one where she goes to the LOWER hand
+      const act = () => page.evaluate(() => {
+        // (fair weather and no crows, so nothing else could seem to be the cause)
+        fruitField.landscape.weather.nextStormIn = 999; fruitField.crows.ready = false;
+        room.shapes.length = 0; room.step(18);
+        const began = room.now + 3, now = {};
+        [0, 1].forEach((i) => room.add("person", { x: (i - 0.5) * 1.5, z: 3.2, top: [1.55, 1.3][i], think: (p, sec) => {
+          const t = room.now - began, down = 0.15;
+          const mine = t < [0, 2.5][i] ? down : t > 21 && i ? down : t < 5 ? 1.57 : Math.floor((t - 5) / 4) % 2 === i ? 2.15 : 1;
+          now[i] = (now[i] ?? down) + Math.max(-2.5 * sec, Math.min(2.5 * sec, mine - (now[i] ?? down)));
+          p.angles = i === 0 ? [[now[i], now[i]], [down, down]] : [[down, down], [now[i], now[i]]];
+        } }));
+        room.step(3.5);
+      });
+      for (const [name, climbs] of [["true", 1], ["false", -1]]) {
+        await page.evaluate((c) => { FRUIT_SETTINGS.ladybirdClimbs = c; }, climbs);
+        await act();
+        const shots = [];
+        for (let n = 0; n < 24; n++) shots.push(await page.evaluate(() => { room.step(0.93); room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/jpeg", 0.92); }));
+        await sheetOf(page, shots, 4, `reach-${name}`);
+      }
+      await page.evaluate(() => { FRUIT_SETTINGS.ladybirdClimbs = 1; fruitField.crows.ready = true; room.shapes.length = 0; room.step(18); });
+      for (const n of [2, 3]) {
+        await page.evaluate((n) => { for (let i = 0; i < n; i++) room.add("person", { x: (i - (n - 1) / 2) * 1.4, z: 3, top: 1.2 + (i % 2) * 0.4, angles: [[1.3 + i * 0.3, 1.3 + i * 0.3], [1.57, 1.57]] }); room.step(9); }, n);
+        await picture(page, `reach-${n}`);
+        await page.evaluate(() => { room.shapes.length = 0; room.step(18); });
+      }
+      // can the reaching arm be seen on every fruit?
+      const kinds = await page.evaluate(() => FRUIT_SETTINGS.fruits);
+      for (const kind of kinds) {
+        await page.evaluate((kind) => { fruitField.world.pickFruit = () => kind; [0, 1].forEach((i) => room.add("person", { x: (i - 0.5) * 1.5, z: 3.2, top: 1.5, angles: i ? [[0.15, 0.15], [2, 2]] : [[1.2, 1.2], [0.15, 0.15]] })); room.step(6); }, kind);
+        await picture(page, `reach-${kind}`);
+        await page.evaluate(() => { room.shapes.length = 0; room.step(18); });
+      }
+      const draws = await page.evaluate(() => {
+        const { renderer, bridges } = fruitField, count = () => { renderer.info.autoReset = false; renderer.info.reset(); room.draw = true; room.step(0.034); room.draw = false; return [renderer.info.render.calls, renderer.info.render.triangles]; };
+        for (const i of [0, 1]) room.add("person", { x: (i - 0.5) * 1.4, z: 3, top: 1.4, angles: [[1.57, 1.57], [1.57, 1.57]] });
+        room.step(8); const on = count();
+        for (const m of [bridges.grass, bridges.birds, bridges.wings]) m.visible = false;
+        const off = count();
+        for (const m of [bridges.grass, bridges.birds, bridges.wings]) m.visible = true;
+        return { on, off };
+      });
+      note(`a bridge costs ${draws.on[0] - draws.off[0]} draws and ${((draws.on[1] / draws.off[1] - 1) * 100).toFixed(1)}% more triangles`);
+      if (draws.on[0] - draws.off[0] > LIMITS.bridgeDraws) fail("a bridge costs too many draws");
+    }
+    await finish(page);
+  },
+
   async show() {
     console.log("\nSHOW: the pretend pair in the empty meadow: what does it show, and does it make room for real people?");
     const page = await openRoom();
@@ -742,18 +930,7 @@ const tests = {
         for (let n = 0; n < 42; n++) {
           shots.push(await page.evaluate(() => { room.step(0.9); room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/jpeg", 0.9); }));
         }
-        const sheet = await page.evaluate(async (shots) => {
-          const w = 384, h = 216, canvas = Object.assign(document.createElement("canvas"), { width: w * 6, height: h * 7 }), ctx = canvas.getContext("2d");
-          for (const [i, src] of shots.entries()) {
-            const img = new Image(); img.src = src; await img.decode();
-            const x = i % 6 * w, y = Math.floor(i / 6) * h;
-            ctx.drawImage(img, x, y, w, h); ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.strokeRect(x, y, w, h);
-            ctx.fillStyle = "#000"; ctx.fillRect(x + 4, y + 4, 34, 26); ctx.fillStyle = "#fff"; ctx.font = "bold 18px sans-serif"; ctx.fillText(i + 1, x + 10, y + 23);
-          }
-          return canvas.toDataURL("image/png");
-        }, shots);
-        fs.mkdirSync(outDir, { recursive: true });
-        fs.writeFileSync(path.join(outDir, `show-${name}.png`), Buffer.from(sheet.split(",")[1], "base64"));
+        await sheetOf(page, shots, 6, `show-${name}`);
       }
     }
     await finish(page);

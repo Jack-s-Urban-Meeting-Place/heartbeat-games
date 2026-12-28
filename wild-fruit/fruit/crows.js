@@ -133,8 +133,10 @@ class Crows {
       if (taken.length && player.flockIn > 0) continue;
       player.flockIn = s.crowFlockEverySeconds * (0.7 + this.random() * 0.6);
       // the next free spot (the first crow picks either hand)
-      let free = CROW_PERCHES.filter((spot) => !taken.includes(spot));
-      if (!taken.length && this.random() < 0.5) free = [free[1], ...free];
+      // (not on an arm that holds a ladybird bridge: ladybird-bridge.js)
+      let free = CROW_PERCHES.filter((spot) => !taken.includes(spot) && !this.onBridge(player, spot));
+      if (!free.length) continue;
+      if (!taken.length && free[1] && this.random() < 0.5) free = [free[1], ...free];
       const spot = free[0];
       const at = player.character.perchPosition(spot);
       const target = { x: at.x, y: at.y, z: at.z, perch: { player, spot } };
@@ -145,6 +147,9 @@ class Crows {
       if (crow) crow.group.scale.setScalar(spot.big ? s.crowArmWingspan : s.crowFlockWingspan);
     }
   }
+
+  // Is this spot on an arm that holds a ladybird bridge?
+  onBridge(player, spot) { return !!player.bridge && spot.part !== "head" && player.bridge.has(spot.side); }
 
   visitStillPeople(world) {
     for (const player of world.players.values()) {
@@ -216,7 +221,7 @@ class Crows {
     // a beat apart, scattering every which way)
     if (onHand) {
       const who = crow.perch.player;
-      const disturbed = who.gesture !== "armsOut" || who.speed > s.crowScareSpeed;
+      const disturbed = this.onBridge(who, crow.perch.spot) || who.gesture !== "armsOut" || who.speed > s.crowScareSpeed;
       crow.armsDownFor = disturbed ? (crow.armsDownFor || 0) + seconds : 0;
     }
     // (the person whose hand or rock it's on doesn't scare it; anyone else coming near does)

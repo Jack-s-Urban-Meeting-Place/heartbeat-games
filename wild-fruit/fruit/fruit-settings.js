@@ -94,6 +94,24 @@ window.FRUIT_SETTINGS = {
   garlandShowEvery: 25,      // seconds of peace between one show and the next
   garlandShowFruits: ["apple", "banana", "pear"],   // which fruit play in it (raised arms are hard to see on the carrot and grapes)
 
+  // ---- Ladybird bridge: two neighbours who each hold out the arm nearest the other (ladybird-bridge.js) ----
+  ladybirds: true,           // false = no bridges
+  ladybirdReach: [0.9, 2.3], // how far an arm is lifted to count as reaching out (radians: 0 = hanging down, 1.57 = straight out, 3.14 = up)
+  ladybirdKeep: [0.6, 2.65], // ...and, once there's a bridge, how far it can go down or up before it lets go
+  ladybirdSteady: 0.6,       // to start, arms mustn't move faster than this (radians a second), so waving doesn't make bridges
+  ladybirdHoldSeconds: 0.25,  // both must reach out this long
+  ladybirdLetGoSeconds: 0.6, // an arm away this long lets go
+  ladybirdGrowSeconds: 0.45, // how long the grass takes to join up
+  ladybirdFlySeconds: 1.2,   // how long she takes to fly in
+  ladybirdFar: 2.8,          // metres between two people, side to side, at most...
+  ladybirdDeep: 1.5,         // ...and nearer or further from the screen
+  ladybirdLevel: 0.2,        // the two arms must differ by this much (radians) before she walks
+  ladybirdSpeed: 0.8,        // metres a second, when they differ a lot
+  ladybirdClimbs: 1,         // 1 = she walks to the higher hand (-1 = to the lower one: only for a test)
+  ladybirdFamily: 5,         // little ladybirds that can join her, one for each crossing
+  ladybirdSize: 0.32,        // metres long (she's the hero: it must read from across the room)
+  ladybirdGrass: 0.03,       // metres: half the grass's thickness
+
   // ---- Hold still = turn into a rock ----
   stillSeconds: 3,           // hold still this long and you start turning into a rock
   rockSeconds: 5,            // how long the change takes (fruit → lumpy fruit-rock → rock)

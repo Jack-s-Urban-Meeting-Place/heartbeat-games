@@ -177,7 +177,8 @@ class Garlands {
         pair.a.watching = { player: pair.b }; pair.b.watching = { player: pair.a };
         pair.a.watchFor = pair.b.watchFor = 1;
       }
-      if (pair.grown > 0.005) this.draw(pair);
+      const bridged = pair.a.bridge && pair.b.bridge && pair.grown < GARLAND_JOINED;   // (the ladybird has that hand)
+      if (pair.grown > 0.005 && !bridged) this.draw(pair);
     }
     for (const mesh of [this.vine, this.leaves, this.flowers]) {
       mesh.instanceMatrix.needsUpdate = true;

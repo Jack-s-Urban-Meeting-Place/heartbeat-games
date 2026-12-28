@@ -65,6 +65,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
   world.crows = crows;                                 // (so fruit can watch the crows)
   const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps not yet a fruit or a rock)
   const garlands = new Garlands(THREE, scene, settings);         // (between two people moving in time)
+  const bridges = new LadybirdBridges(THREE, scene, settings);   // (between two neighbours reaching for each other)
   const show = new GarlandShow(THREE, scene, settings, landscape.weather);         // (a pretend pair showing how, while the meadow is empty)
   // with pretend people (no depth camera), the mouse is a person too, and W, A, D move its arms
   const mouse = pretend && settings.mousePerson !== false ? new MousePerson(THREE, renderer.domElement, () => tv.near) : null;
@@ -169,6 +170,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     world.update(people, things, seconds, armsById);
     if (!quality.testing) show.update(world, seconds);
     garlands.update(world, armsById, seconds, show.rules.pairs);
+    bridges.update(world, seconds, garlands);
     crows.update(seconds, world);
     butterflies.update(world.lumps(), world.takePoofs(), seconds);
     landscape.update(seconds, [...world.pushers(), ...show.pushers(), ...crows.pushers()]);
@@ -290,7 +292,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     describe: () => `quality ${quality.name}, fruit ${world.players.size}, rocks ${world.thingRocks.length}, crows ${crows.crows.length}`,
     remember: () => ({ quality: quality.level })
   });
-  window.fruitField = { world, crows, butterflies, garlands, show, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
+  window.fruitField = { world, crows, butterflies, garlands, bridges, show, mouse, landscape, mapper, tv, quality, renderer, scene, pretend, get depth() { return depth; }, get skeletons() { return skeletons; } };
 
   // ---- keys ----
   showHelp(settings.helpSeconds || 10);

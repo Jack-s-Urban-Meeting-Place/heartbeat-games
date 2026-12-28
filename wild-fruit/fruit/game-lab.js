@@ -22,6 +22,7 @@ const crows = new Crows(THREE, scene, settings);
 world.crows = crows;                                   // (so fruit can watch the crows)
 const butterflies = new Butterflies(THREE, scene, settings);   // (round the lumps: the pretend people at first)
 const garlands = new Garlands(THREE, scene, settings);         // (between people moving in time)
+const bridges = new LadybirdBridges(THREE, scene, settings);   // (between neighbours reaching for each other)
 
 // the TV's camera (where the real one is), and a free camera for flying around
 const tilt = (settings.cameraTiltDegrees * Math.PI) / 180;
@@ -202,6 +203,7 @@ function frame(now) {
   const armsNow = waving ? new Map(peopleHere.map((p) => [p.id, waving])) : null;
   world.update(peopleHere, things, seconds, armsNow);
   garlands.update(world, armsNow, seconds);
+  bridges.update(world, seconds, garlands);
 
   // the line-up's fruit
   if (changeClock >= 0) {                          // hold still → stone → move again → fruit
@@ -250,4 +252,4 @@ function showPeople() {
 }
 
 // for checking from the browser's console
-window.gameLab = { world, garlands, crows, landscape, scene, tv, flyCamera, controls, lineupFruit };
+window.gameLab = { world, garlands, bridges, crows, landscape, scene, tv, flyCamera, controls, lineupFruit };

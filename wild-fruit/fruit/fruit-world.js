@@ -120,7 +120,7 @@ class FruitWorld {
       const armsMoved = this.armsMoved(player, armsById ? armsById.get(person.id) : null);
       // (holding a gesture isn't "holding still": a pose with your arms up or out never turns you to stone...
       // except singing: sing and hold still, and you become a singing rock, with tiny eyes and tiny notes)
-      const gestureKeepsAwake = player.gesture && !(player.gesture === "bothUp" && s.singingRock);
+      const gestureKeepsAwake = player.bridge || player.gesture && !(player.gesture === "bothUp" && s.singingRock);
       if (armsMoved || gestureKeepsAwake || Math.hypot(person.x - player.anchorX, person.z - player.anchorZ) > allowed) {
         player.anchorX = person.x; player.anchorZ = person.z; player.stillFor = 0;
       } else {
