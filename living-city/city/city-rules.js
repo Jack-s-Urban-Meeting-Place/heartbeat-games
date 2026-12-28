@@ -3,7 +3,7 @@
 //   const rules = new CityRules(CITY_RULES);
 //   rules.update([{ id, x, z }, ...], seconds);      people on the floor, metres (x right, z towards the camera: away is -z)
 //   rules.people   Map: each person: truck (moving) or at a spot (standing still)
-//   rules.spots    what grows: { x, z, level 0-4, best (its highest level), trees 0-1, wild 0-1, juice, people }
+//   rules.spots    what grows: { x, z, level 0-4, best (its highest level), trees 0-1, wild 0-1, juice, people, roadSide (-1 left, 1 right) }
 //   rules.roads    { from (a spot, or null = the edge of the field), to, points, worn: 0 tracks, 1 dirt road, 2 highway }
 //   rules.lots     the land between: { x, z, fill 0-1 (garden, house, block), goal, taken (a road or a spot is there) }
 //   rules.cityShare()   how much of the field is city, 0-1
@@ -19,6 +19,7 @@ class CityRules {
     this.trails = [];                                    // (left behind by people who have gone, or who joined an old road)
     this.lost = [];                                      // people the camera lost at their houses
     this.nextSpot = 1;
+    this.roadsChanged = 0;                               // (counts up whenever a road comes or goes)
     this.lots = this.makeLots();
     this.lookAgain = 0;                                  // (seconds until the lots check what's around them)
   }
@@ -233,6 +234,11 @@ class CityRules {
       const least = this.roads.reduce((a, b) => (b.worn < a.worn ? b : a));
       this.roads.splice(this.roads.indexOf(least), 1);
     }
+    if (!spot.roadSide) {                                // (which side did the first road come in on? The garden goes on the other)
+      const near = points.find((q) => Math.hypot(q.x - spot.x, q.z - spot.z) < 0.9) || points[0];
+      spot.roadSide = near.x < spot.x ? -1 : 1;
+    }
+    this.roadsChanged++;
     this.roads.push({ from, to: spot, points, worn: 0, lots: this.lots.filter((lot) => this.farFrom(lot, points) < this.s.roadClear) });
   }
 
@@ -241,10 +247,12 @@ class CityRules {
     for (const road of this.roads) {
       const alive = this.spots.includes(road.to) && road.to.level > 0;
       if (!alive) road.worn -= seconds / s.roadFadeSeconds;
-      else if (road.worn < 1) road.worn = Math.min(1, road.worn + seconds / s.roadSeconds);
+      else if (road.worn < 1) road.worn = Math.min(1, road.worn + seconds / s.dirtSeconds);
       else if (road.worn < 2 && road.to.level > 3) road.worn = Math.min(2, road.worn + seconds / s.roadSeconds);     // (a road into a tower gets paved)
     }
-    this.roads = this.roads.filter((road) => road.worn > -0.3);          // (below 0: just fading tracks again)
+    const kept = this.roads.filter((road) => road.worn > -0.3);          // (below 0: just fading tracks again)
+    if (kept.length < this.roads.length) this.roadsChanged++;
+    this.roads = kept;
     for (const p of this.people.values()) for (const q of p.trail) q.age += seconds;
     for (const p of this.people.values()) while (p.trail.length > 1 && p.trail[0].age > s.trackSeconds) p.trail.shift();
     for (const trail of this.trails) {

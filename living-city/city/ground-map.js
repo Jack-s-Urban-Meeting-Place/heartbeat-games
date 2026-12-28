@@ -36,8 +36,8 @@ class GroundMap {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.pixels, this.pixels);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
-    this.lots(rules);
     for (const spot of rules.spots) this.garden(spot);
+    this.lots(rules);                                    // (the city's pavement covers old gardens)
     // (fresh tracks are dark and soon go faint, so everyone can tell their own among everybody else's)
     const { trackSeconds, freshMetres, oldTracks } = rules.s, fade = (q) => (1 - q.age / trackSeconds) * oldTracks;
     for (const trail of rules.trails) this.tracks(trail.points, fade);       // (under the roads: on top they looked like railways)
@@ -130,14 +130,16 @@ class GroundMap {
   // Brown earth with rows of green; left alone, the rows disappear under weeds.
   garden(spot) {
     const ctx = this.ctx, metre = this.pixels / this.size;
-    CityView.gardens(spot).forEach((plot) => {
-      if (plot.grown <= 0) return;
-      const w = plot.w * plot.grown * metre, d = plot.d * plot.grown * metre, x = this.x(plot.x) - w / 2, y = this.y(plot.z) - d / 2;
+    for (const bed of CityView.gardens(spot)) {
+      if (bed.grown <= 0) continue;
+      const w = bed.w * bed.grown * metre, d = bed.d * bed.grown * metre;
+      ctx.save();
+      ctx.translate(this.x(bed.x), this.y(bed.z)); ctx.rotate(-bed.turn);
       ctx.globalAlpha = 1 - 0.75 * spot.wild;
-      ctx.fillStyle = "#6b4426"; ctx.fillRect(x, y, w, d);
-      ctx.fillStyle = plot.colour;
-      for (let row = 0; row < 4; row++) ctx.fillRect(x + w * 0.05, y + d * (0.07 + row * 0.24), w * 0.9, d * 0.13);
-      ctx.globalAlpha = 1;
-    });
+      ctx.fillStyle = "#6b4426"; ctx.fillRect(-w / 2, -d / 2, w, d);
+      ctx.fillStyle = bed.colour;
+      for (let row = 0; row < 4; row++) ctx.fillRect(-w * 0.45, d * ((row - 1.5) * 0.24 - 0.05), w * 0.9, d * 0.1);
+      ctx.restore();
+    }
   }
 }

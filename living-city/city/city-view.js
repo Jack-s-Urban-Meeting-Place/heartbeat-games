@@ -1,5 +1,5 @@
 // city-view.js: draws the trucks, houses, trees, hotels and factories, from plain shapes for now.
-// Everything is made of a few shapes (box, roof, tube, ball), each drawn many times in one go, so a whole city costs only a few draws.
+// Everything is made of a few shapes (box, roof, tube, ball, bit), each drawn many times in one go, so a whole city costs only a few draws.
 
 class CityView {
   constructor(THREE, scene, settings) {
@@ -15,7 +15,8 @@ class CityView {
       box: this.many(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), 3600),
       roof: this.many(roof, 400),
       tube: this.many(new THREE.CylinderGeometry(0.5, 0.5, 1, 10).translate(0, 0.5, 0), 400),
-      ball: this.many(new THREE.IcosahedronGeometry(0.5, 2).translate(0, 0.5, 0), 500)
+      ball: this.many(new THREE.IcosahedronGeometry(0.5, 2).translate(0, 0.5, 0), 500),
+      bit: this.many(new THREE.IcosahedronGeometry(0.5, 1).translate(0, 0.5, 0), 900)       // (small round things: a quarter of the ball's triangles)
     };
     for (const kind of Object.values(this.kinds)) scene.add(kind.mesh);
     this.matrix = new THREE.Matrix4(); this.place = new THREE.Vector3(); this.size = new THREE.Vector3();
@@ -45,7 +46,7 @@ class CityView {
     this.time += seconds;
     for (const kind of Object.values(this.kinds)) kind.used = 0;
     for (const [id, p] of rules.people) this.truck(id, p, seconds);
-    for (const spot of rules.spots) this.spot(spot, seconds);
+    for (const spot of rules.spots) this.spot(spot, seconds, rules);
     for (const lot of rules.lots) this.lot(lot, seconds);
     for (const road of rules.roads) this.car(road);
     for (const id of this.trucks.keys()) if (!rules.people.has(id)) this.trucks.delete(id);
@@ -71,27 +72,30 @@ class CityView {
     this.put("box", base, 0, long * 0.42, long * 0.14, long * 0.51, long * 0.09, long * 0.71, colour);
     this.put("box", base, 0, long * 0.16, -long * 0.36, long * 0.46, long * 0.36, long * 0.26, colour);         // the cab
     this.put("box", base, 0, long * 0.32, -long * 0.37, long * 0.47, long * 0.13, long * 0.25, "#2f4350");
-    for (const side of [-1, 1]) for (const along of [-0.32, 0.3]) this.put("ball", base, side * long * 0.24, 0, along * long, long * 0.1, long * 0.24, long * 0.24, "#22201e");
+    for (const side of [-1, 1]) for (const along of [-0.32, 0.3]) this.put("bit", base, side * long * 0.24, 0, along * long, long * 0.1, long * 0.24, long * 0.24, "#22201e");
   }
 
   // A little car on each road, there and back.
   car(road) {
-    if (road.worn < 0.9 || road.points.length < 4) return;
+    if (road.worn < CityView.CAR_FROM || road.points.length < 4) return;
     if (!road.long) { road.long = 0; for (let i = 1; i < road.points.length; i++) road.long += Math.hypot(road.points[i].x - road.points[i - 1].x, road.points[i].z - road.points[i - 1].z); }
     const trip = (this.time * 0.35 / road.long) % 2, back = trip > 1, along = (back ? 2 - trip : trip) * (road.points.length - 1.001);
     const i = Math.floor(along), a = road.points[i], b = road.points[i + 1], k = along - i, way = back ? -1 : 1;
     const base = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, turn: Math.atan2((a.x - b.x) * way, (a.z - b.z) * way), y: 0.01 };
     const colour = CityView.TRUCKS[(road.to.id + 2) % CityView.TRUCKS.length];
-    this.put("box", base, 0.06, 0.025, 0, 0.1, 0.05, 0.2, colour);
-    this.put("box", base, 0.06, 0.07, 0.01, 0.085, 0.045, 0.1, "#2f4350");
+    const long = this.settings.carLength, lane = 0.05;
+    this.put("box", base, lane, long * 0.12, 0, long * 0.52, long * 0.26, long, colour);
+    this.put("ball", base, lane, long * 0.2, long * 0.06, long * 0.48, long * 0.5, long * 0.64, "#2f4350");                  // the windows, and a round roof
+    this.put("ball", base, lane, long * 0.46, long * 0.06, long * 0.42, long * 0.26, long * 0.52, colour);
+    for (const side of [-1, 1]) for (const end of [-0.3, 0.3]) this.put("bit", base, lane + side * long * 0.25, 0, end * long, long * 0.1, long * 0.26, long * 0.26, "#22201e");
   }
 
   // ---- what grows at a spot ----
-  spot(spot, seconds) {
+  spot(spot, seconds, rules) {
     const plan = CityView.planFor(spot), level = spot.level, here = { x: spot.x, z: spot.z, turn: plan.turn };
     // the first house, until the hotel or factory takes its place
-    const up = pop(level, 0, 0.7), big = pop(level, 2, 2.7);
-    if (big < 0.5) this.house(here, 0, 0, 0.5, up * (1 - big * 2), plan.wall, plan.roof);
+    const up = pop(level, 0, 0.7), big = CityView.bigGrown(spot);
+    if (big < 0.5) this.house(here, 0, 0, 0.5, up * (1 - big * 2), plan.wall, plan.roof, plan.wing);
     const tower = Math.max(0, Math.min(1, level - 3));   // (visits make the hotel or factory grow into a tower)
     if (tower > 0) this.tower(here, tower, plan, spot, seconds);
     else if (big > 0) (plan.factory ? this.factory(here, big, plan) : this.hotel(here, big, plan));
@@ -104,22 +108,21 @@ class CityView {
     });
     // trees: they never sink (all beside or behind: in front they hid the houses, the roads and the trucks)
     plan.trees.forEach((t, i) => {
-      const grown = Math.max(0, Math.min(1, spot.trees * 2.2 - i * 0.2));
-      this.tree(spot.x + t.x, spot.z + t.z, t.tall * grown, t.round, t.green, t, seconds);
+      this.tree(spot.x + t.x, spot.z + t.z, t.tall * CityView.treeGrown(spot, i), t.round, t.green, t, seconds);
     });
     // vegetables in rows, and weeds when the garden goes wild
-    const garden = CityView.gardens(spot)[0];
-    if (garden.grown > 0) {
-      const weeds = spot.wild, base = { x: garden.x, z: garden.z, turn: 0 };
-      for (let row = 0; row < 4; row++) for (let i = 0; i < 5; i++) {
-        const n = row * 5 + i, wobble = Math.sin(n * 7.3 + spot.id) * weeds * 0.06, tall = garden.grown * (0.05 + weeds * (0.09 + 0.07 * Math.sin(n * 3.1)));
-        this.put("ball", base, (i - 2) * garden.w * 0.19 + wobble, 0, (row - 1.45) * garden.d * 0.24 + wobble, 0.06 + weeds * 0.05, tall, 0.06 + weeds * 0.05, weeds > 0.5 ? "#5d8f2f" : garden.colour);
-      }
+    const beds = CityView.gardens(spot), weeds = spot.wild;
+    for (const plant of CityView.plants(spot, rules)) {
+      const bed = beds[plant.bed], n = plant.n;
+      if (bed.grown <= 0 || plant.lots.some((lot) => lot.fill > 0.1)) continue;      // (the city has built here)
+      const wobble = Math.sin(n * 7.3 + spot.id) * weeds * 0.05, tall = bed.grown * (bed.tall + weeds * (0.09 + 0.07 * Math.sin(n * 3.1))), wide = 0.075 + weeds * 0.05;
+      this.put("bit", { x: plant.x, z: plant.z, turn: 0 }, wobble, 0, wobble, wide, tall, wide, weeds > 0.5 ? "#5d8f2f" : bed.colour);
     }
   }
 
   // size: how wide; grown 0-1: it springs up out of the ground, and sinks back into it.
-  house(at, x, z, size, grown, wall, roof) {
+  // wing: a lower part beside it with its own roof, on this side (-1 or 1; 0: none).
+  house(at, x, z, size, grown, wall, roof, wing = 0) {
     if (grown <= 0) return;
     const y = (Math.min(1, grown) - 1) * size * 1.2, s = size * Math.max(1, grown);
     this.put("box", at, x, y, z, s, s * 0.6, s * 0.85, wall);
@@ -127,6 +130,12 @@ class CityView {
     this.put("box", at, x + s * 0.14, y, z + s * 0.43, s * 0.2, s * 0.38, 0.02, "#7a4a2c");                       // door
     this.put("box", at, x - s * 0.2, y + s * 0.2, z + s * 0.43, s * 0.22, s * 0.2, 0.02, "#40607a");              // window
     this.put("box", at, x + s * 0.28, y + s * 0.72, z - s * 0.2, s * 0.12, s * 0.4, s * 0.12, "#9a5a48");         // chimney
+    if (!wing) return;
+    const side = x + wing * s * 0.72;
+    this.put("box", at, side, y, z + s * 0.08, s * 0.6, s * 0.42, s * 0.8, wall);
+    this.put("roof", at, side, y + s * 0.42, z + s * 0.08, s * 0.76, s * 0.36, s * 0.94, roof);
+    this.put("box", at, side, y, z + s * 0.49, s * 0.32, s * 0.32, 0.02, "#7a4a2c");
+    this.put("ball", at, side + wing * s * 0.5, y, z + s * 0.34, s * 0.34, s * 0.3, s * 0.34, "#5b9a3a");                     // a round bush
   }
 
   hotel(at, grown, plan) {
@@ -241,6 +250,13 @@ class CityView {
     if (tall < 0.03) return;
     const base = { x, z, turn: x * 7, y: -this.duck(plan, tall, x, z, tall * 0.35, seconds) };
     this.put("tube", base, 0, 0, 0, tall * 0.1, tall * 0.5, tall * 0.1, "#7a5535");
+    if (plan.trunk) {                                    // (the first trees: a long trunk with a round head, as drawn)
+      const wide = tall * 0.5 * round;
+      this.put("ball", base, 0, tall * 0.44, 0, wide, tall * 0.56, wide, green);
+      this.put("ball", base, wide * 0.38, tall * 0.42, wide * 0.1, wide * 0.68, tall * 0.34, wide * 0.68, green);
+      this.put("ball", base, -wide * 0.36, tall * 0.5, wide * 0.12, wide * 0.6, tall * 0.32, wide * 0.6, green);
+      return;
+    }
     this.put("ball", base, 0, tall * 0.36, 0, tall * 0.62 * round, tall * 0.64, tall * 0.62 * round, green);
     this.put("ball", base, tall * 0.2, tall * 0.3, tall * 0.06, tall * 0.4, tall * 0.4, tall * 0.4, green);
   }
@@ -252,11 +268,12 @@ class CityView {
     const r = makeRandom(spot.id * 977 + 5), pick = (list) => list[Math.floor(r() * list.length)];
     const walls = ["#f3e3c3", "#e9c6a0", "#dfe6e6", "#f0d0c4", "#e6dcae"], roofs = ["#b8452f", "#8a4b3a", "#4f6d86", "#c0692f", "#5d7a4c"];
     const greens = ["#4f8f35", "#6aa53b", "#3f7d3a"], around = (angle, far) => ({ x: Math.sin(angle) * far, z: Math.cos(angle) * far * 0.8 });
-    const turn = (r() - 0.5) * 0.7;
+    const turn = (r() - 0.5) * 0.7, any = r() < 0.5 ? -1 : 1, side = -spot.roadSide || any, farm = spot.id % 2 === 0;     // (side: the garden's, away from the road)
     return (spot.plan = {
-      turn, factory: spot.id % 2 === 0, wall: pick(walls), roof: pick(roofs), side: r() < 0.5 ? -1 : 1, crop: pick(["#7fbf3f", "#e08a2c", "#d8c23a"]),
+      turn: farm ? turn * 0.5 : turn, factory: farm, wing: farm ? -side : 0, wall: pick(walls), roof: pick(roofs), side,
       houses: [1.45, -1.5, 2.3, -2.4].map((a) => ({ ...around(a + (r() - 0.5) * 0.3, 0.88), turn: (r() - 0.5) * 1.2, wall: pick(walls), roof: pick(roofs) })),
-      trees: [2.75, -2.0, 1.9, -2.6, 3.4].map((a) => ({ ...around(a + (r() - 0.5) * 0.3, 0.62 + r() * 0.35), tall: 0.45 + r() * 0.3, round: 0.85 + r() * 0.35, green: pick(greens) }))
+      // two that come early and grow taller than the house, one on each side; then the rest
+      trees: [[side * 2.0, 0.78, 0.98], [-side * 2.2, 0.92, 0.84]].map(([a, far, tall]) => ({ ...around(a, far), tall, round: 1, trunk: true, green: pick(greens) })).concat([2.75, -2.0, 1.9, -2.6, 3.4].map((a) => ({ ...around(a + (r() - 0.5) * 0.3, 0.62 + r() * 0.35), tall: 0.45 + r() * 0.3, round: 0.85 + r() * 0.35, green: pick(greens) })))
     });
   }
 
@@ -272,19 +289,53 @@ class CityView {
     });
   }
 
-  // The garden beside the house, and a field in front that comes later: { x, z, w, d, grown 0-1, colour }
+  // The garden: three beds in a row, from beside the house outwards and a little towards us, each coming after the one before.
+  // Each: { x, z, turn, w (along the row), d, grown 0-1, colour, tall }
   static gardens(spot) {
-    const plan = CityView.planFor(spot);
-    return [
-      { x: spot.x + plan.side * 0.62, z: spot.z + 0.34, w: 0.6, d: 0.42, grown: Math.min(1, pop(spot.best, 1, 1.5)), colour: plan.crop },
-      { x: spot.x - plan.side * 0.68, z: spot.z + 0.42, w: 0.55, d: 0.36, grown: Math.min(1, pop(spot.best, 1.6, 2)), colour: "#5f9a35" }
-    ];
+    const side = CityView.planFor(spot).side, turn = -side * 0.42, c = Math.cos(turn), s = Math.sin(turn);
+    return CityView.BEDS.map((bed, i) => {
+      const along = side * (0.2 + i * 0.36);
+      return { x: spot.x + side * 0.3 + along * c, z: spot.z + 0.27 - along * s, turn, w: 0.33, d: 0.5, grown: Math.min(1, pop(spot.best, 1 + i * 0.16, 1.2 + i * 0.16)), ...bed };
+    });
   }
+
+  // Where each vegetable stands (worked out again when a road comes or goes: none grow on a road): { x, z, bed, n, lots (that could build over it) }
+  static plants(spot, rules) {
+    if (spot.plants && spot.plantsFor === rules.roadsChanged) return spot.plants;
+    spot.plantsFor = rules.roadsChanged;
+    const near = rules.roads.filter((road) => road.points.some((q) => Math.hypot(q.x - spot.x, q.z - spot.z) < 2)), plants = [];
+    CityView.gardens(spot).forEach((bed, b) => {
+      const c = Math.cos(bed.turn), s = Math.sin(bed.turn);
+      for (let row = 0; row < 4; row++) for (let i = 0; i < 3; i++) {
+        const u = (i - 1) * bed.w * 0.31, v = (row - 1.5) * bed.d * 0.24, x = bed.x + u * c + v * s, z = bed.z - u * s + v * c;
+        if (near.some((road) => farFromLine(x, z, road.points) < CityView.ROAD_CLEAR)) continue;
+        plants.push({ x, z, bed: b, n: b * 12 + row * 3 + i, lots: rules.lots.filter((lot) => Math.max(Math.abs(lot.x - x), Math.abs(lot.z - z)) < rules.s.lotSize * 0.53) });
+      }
+    });
+    return (spot.plants = plants);
+  }
+
+  // How far the trees (the first two early) and the hotel or factory have come, 0-1.
+  static treeGrown(spot, i) { return Math.max(0, Math.min(1, i < 2 ? spot.trees * 6 - i * 0.4 : spot.trees * 2.2 - (i - 2) * 0.2)); }
+  static bigGrown(spot) { return pop(spot.level, 2.1, 2.7); }
 }
+CityView.BEDS = [{ colour: "#7fbf3f", tall: 0.07 }, { colour: "#e08a2c", tall: 0.06 }, { colour: "#e6cf45", tall: 0.11 }];    // lettuce, pumpkins, corn
+CityView.ROAD_CLEAR = 0.26;                              // metres from the middle of a road to the nearest vegetable
+CityView.CAR_FROM = 0.75;                                // a car comes when a road is this worn
 CityView.TRUCKS = ["#d8432f", "#2f78c4", "#e6a11f", "#3c9a58", "#8a55b8", "#e0699a"];
 
 // 0 before "from", 1 after "to", with a little spring just past 1 on the way
 function pop(level, from, to) {
   const k = Math.max(0, Math.min(1, (level - from) / (to - from))), q = k - 1;
   return k <= 0 ? 0 : 1 + 2.4 * q * q * q + 1.4 * q * q;
+}
+
+// how far a place is from a line of points
+function farFromLine(x, z, points) {
+  let best = Infinity;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], dx = points[i].x - a.x, dz = points[i].z - a.z, k = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz || 1)));
+    best = Math.min(best, Math.hypot(a.x + dx * k - x, a.z + dz * k - z));
+  }
+  return best;
 }

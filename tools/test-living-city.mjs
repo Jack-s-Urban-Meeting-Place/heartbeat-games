@@ -3,10 +3,12 @@
 // ----------------------------------------------------------------------------
 //   node tools/test-living-city.mjs                the rules only (about a second; needs nothing but Node.js)
 //   node tools/test-living-city.mjs --pictures     then the page in a hidden browser: pictures at chosen moments
+//   node tools/test-living-city.mjs --pictures --no-rules     the pictures alone (so both halves can run side by side)
 //   node tools/test-living-city.mjs --layouts      also: ten random choices of where the spots are (measurements, a few seconds more)
 //
 // Options:
 //   --break NAME    put a fault in on purpose, to see the test catch it: no-return, fast-sinking, chairs, slow-start, no-trips, no-duck (with --pictures),
+//                   garden-on-road (gardens don't make way for roads), slow-farm (trees and road as slow as before run 10),
 //                   still-trips (standing still counts as a trip), one-spot (one spot makes city everywhere)
 //   --plan NAME     pictures of one plan only: drive, settle, race, one, still, leave, pair, four, city, share (city/pretend-builders.js)
 //   --out DIR       where pictures go (default test-output/); --size WxH (default 640x360)
@@ -27,15 +29,19 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fault = opt("break", null);
 
 // ---- the rules ----
-const box = { window: {}, Math, Map, Set, console };
+const box = { window: {}, Math, Map, Set, console, LAYER_ACTORS: 0 };
 vm.createContext(box);
-for (const file of ["city-settings.js", "city-rules.js", "pretend-builders.js"]) vm.runInContext(fs.readFileSync(path.join(root, "living-city/city", file), "utf8"), box);
-const { CityRules, PretendBuilders } = vm.runInContext("({ CityRules, PretendBuilders })", box);
+for (const file of ["living-city/city/city-settings.js", "living-city/city/city-rules.js", "living-city/city/pretend-builders.js", "wild-fruit/draw-helpers.js", "living-city/city/city-view.js"]) {
+  vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), box);
+}
+const { CityRules, PretendBuilders, CityView } = vm.runInContext("({ CityRules, PretendBuilders, CityView })", box);
 const settings = { ...box.window.CITY_RULES };
 if (fault === "no-return") settings.spotReach = -1;
 if (fault === "fast-sinking") settings.sinkSlower = 0.5;
 if (fault === "chairs") settings.walkedDistance = -1;
 if (fault === "slow-start") settings.stopSeconds = 4;
+if (fault === "garden-on-road") CityView.ROAD_CLEAR = -1;
+if (fault === "slow-farm") { settings.dirtSeconds = 25; settings.growSeconds = [4, 12, 24, 60]; }
 if (fault === "no-trips") settings.buildPerMetre = 0;
 if (fault === "one-spot") settings.cityReach = 99;
 if (fault === "still-trips") {
@@ -65,6 +71,7 @@ const walk = (path) => (t) => {
   return [{ id: 1, x: a[0] + (b[0] - a[0]) * k, z: a[1] + (b[1] - a[1]) * k }];
 };
 
+if (!args.includes("--no-rules")) {
 { // starting
   let first = null, three = null;
   play(40, walk([[-4, -5, 0], [-1, -5, 2], [-1, -5, 99]]), (r, t) => { if (first === null && r.spots.length && r.spots[0].level > 0.02) first = t - 2; });
@@ -138,12 +145,52 @@ const walk = (path) => (t) => {
   for (; s.cityShare() > top / 2 && sank < 3000; sank += STEP) s.update([], STEP);
   check(one.when !== null && sank > one.when / 2, `everyone leaves the whole city: half of it is gone after ${sank.toFixed(0)} s (it took ${say(one.when)} to grow)`);
 }
+{ // storyboard 2: a house (not yet a hotel), two trees taller than it, a whole garden, a dirt road and its car, all at once
+  const HOUSE = 0.56, isFarm = (r, spot) => {
+    const trees = CityView.planFor(spot).trees.slice(0, 2);
+    return spot.level >= 0.7 && CityView.bigGrown(spot) === 0 && trees.every((tree, i) => tree.tall * CityView.treeGrown(spot, i) > HOUSE + 0.04) &&
+      CityView.gardens(spot).every((bed) => bed.grown > 0.9) && r.roads.some((road) => road.to === spot && road.worn >= CityView.CAR_FROM);
+  };
+  const farmTimes = (name, seconds) => {
+    const lasted = new Map();
+    play(seconds, plan(name), (r) => { for (const spot of r.spots) lasted.set(spot.id, (lasted.get(spot.id) || 0) + (isFarm(r, spot) ? STEP : 0)); });
+    return [...lasted.values()];
+  };
+  const stay = farmTimes("settle", 60);
+  check(stay.length === 2 && Math.min(...stay) >= 8, `storyboard 2: standing still, house, trees, garden, road and car are there together for ${stay.map((n) => n.toFixed(1)).join(" and ")} s (at least 8 s)`);
+  for (const name of ["one", "city", "share"]) console.log(`note storyboard 2 in the first 2 minutes, plan "${name}" (running about): ${farmTimes(name, 120).map((n) => n.toFixed(1)).join(", ")} s at each spot`);
+  // four people wandering from place to place, ten times: no vegetable stands on a road
+  let looked = 0, onRoad = 0, left = [];
+  for (let seed = 1; seed <= 10; seed++) {
+    let n = seed * 7919;
+    const random = () => { n = (n * 1664525 + 1013904223) % 4294967296; return n / 4294967296; };
+    const walkers = [1, 2, 3, 4].map((id) => ({ id, x: id % 2 ? 5 : -5, z: -5, gx: 0, gz: -5, wait: 0 }));
+    const r = play(60, () => walkers.map((w) => {
+      const far = Math.hypot(w.gx - w.x, w.gz - w.z), step = 1.5 * STEP;
+      if (far > step) { w.x += (w.gx - w.x) / far * step; w.z += (w.gz - w.z) / far * step; }
+      else if ((w.wait -= STEP) < 0) { w.gx = random() * 6 - 3; w.gz = -3.4 - random() * 4; w.wait = random() * 6; }
+      return { id: w.id, x: w.x, z: w.z };
+    }));
+    for (const spot of r.spots) {
+      const plants = CityView.plants(spot, r);
+      left.push(plants.length);
+      for (const plant of plants) {
+        looked++;
+        // (the road's points are about 0.12 m apart, so the nearest of them is near enough)
+        if (r.roads.some((road) => road.worn > 0 && r.farFrom(plant, road.points) < 0.24)) onRoad++;
+      }
+    }
+  }
+  check(looked > 500 && !onRoad, `gardens: ${onRoad} of ${looked} vegetables on a road, in ten random games (must be none)`);
+  console.log(`note gardens: roads leave ${Math.round((left.reduce((a, b) => a + b, 0) / left.length / 36) * 100)}% of the vegetables; ${left.filter((k) => k < 9).length} of ${left.length} gardens have nearly none left`);
+}
 { // measurements (no rule)
   const kept = play(1800, plan("city"));
   console.log(`note one person running for half an hour: ${Math.round(kept.cityShare() * 100)}% city, levels ${levels(kept)}`);
   for (const name of ["one", "still", "pair", "four"]) console.log(`note after 3 minutes, plan "${name}": levels ${levels(play(180, plan(name)))}`);
   const pace = (name) => [30, 60, 90, 120, 180, 240].map((t) => `${Math.round(play(t, plan(name)).cityShare() * 100)}%`).join(", ");
   for (const name of ["one", "city", "pair", "share"]) console.log(`note city after 30, 60, 90, 120, 180, 240 s, plan "${name}": ${pace(name)}`);
+}
 }
 
 if (args.includes("--layouts")) {                        // (the plans' spots were picked by hand, which flatters the result)
@@ -192,7 +239,7 @@ if (args.includes("--pictures")) {
   const outDir = opt("out", "test-output"), [width, height] = opt("size", "640x360").split("x").map(Number);
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await playwright.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  const moments = { drive: [4.4, 9], settle: [8, 12, 18, 24, 30, 40], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [120], city: [40, 80, 140, 240, 242], share: [60, 120] };
+  const moments = { drive: [4.4, 9], settle: [8, 12, 16, 20, 24, 40], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [120], city: [40, 80, 140, 240, 242], share: [60, 120] };
   // (the plans side by side, so all of them take about as long as the longest)
   await Promise.all((opt("plan", null) ? [opt("plan")] : Object.keys(moments)).map(async (name) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors = [];

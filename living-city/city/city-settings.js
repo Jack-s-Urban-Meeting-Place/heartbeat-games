@@ -19,7 +19,7 @@ window.CITY_RULES = {
 
   // ---- Growing. A spot's level: 0-1 a house springs up, 1-2 trees and a garden, 2-3 a hotel or a factory among houses,
   // 3-4 a tower with a crane ----
-  growSeconds: [4, 12, 24, 60],  // standing there: seconds for each of the first three levels (the tower only grows by "juice", below)
+  growSeconds: [4, 16, 20, 60],  // standing there: seconds for each of the first three levels (the tower only grows by "juice", below)
   mostStanding: 3,           // as far as a spot can grow (storyboard 3)...
   towerSpots: 3,             // ...but visits make it grow on into a tower, while at least this many hotels or factories are awake
 
@@ -59,7 +59,8 @@ window.CITY_RULES = {
   freshMetres: 2.6,          // tracks are at their darkest this far behind a truck, then go fainter over as far again...
   oldTracks: 0.62,           // ...down to this much (1 = no fainter)
   mostTrack: 160,            // the longest trail kept for one person (pieces)
-  roadSeconds: 25,           // tracks to a spot take about this long to become a dirt road (and, once there's a tower, a paved one)
+  dirtSeconds: 13,           // tracks to a spot take about this long to become a dirt road...
+  roadSeconds: 25,           // ...and, once there's a tower, this long to be paved
   roadPerTrip: 0.35,         // each later trip between the same two spots adds this much (1 = dirt road, 2 = highway)
   mostRoads: 24,             // more than this, and the least worn one goes
   roadFadeSeconds: 150       // a road to a spot that has gone fades away in this long
@@ -89,6 +90,7 @@ window.CITY_FIELD = {
   mostCrows: 8,              // ...and no more than this many in all, shared out
   crowWingspan: 0.42,        // metres
   truckLength: 0.5,          // metres
+  carLength: 0.28,           // the little cars on the roads (metres)
   trackDash: 0.19,           // tracks: how long each dash is (metres)...
   trackGap: 0.15,            // ...the gap after it (much shorter, and the dashes run together far away)...
   trackWide: 0.06,           // ...how wide the line is...
