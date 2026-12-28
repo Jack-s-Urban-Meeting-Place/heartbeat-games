@@ -145,6 +145,30 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 11, 2026-12-28, `claude/holiday-2026`
+**Question (task A4):** can one new arm gesture need *two* people, and can both see that it was them? Two neighbours each hold out the arm nearest the other. Can they then *do* something with
+it together, not just make it appear?
+
+**Possible answers** (written before building):
+1. Yes: a grass stem joins the two hands, and a ladybird walks along it. She always climbs, as real ladybirds do, so whoever lifts their hand gets her, and the other can call her back.
+2. It appears, but nobody sees why she walks: a small red dot that wanders, as far as anyone can tell.
+3. It gets in the way of what's already there: arms out calls crows, arms in time make garlands, and holding still makes a rock.
+4. (Unlikely) A bridge alone is enough. Holding hands across a gap is the good part, and the ladybird only distracts.
+
+It's also the seesaw the garlands leave out (see "For the designer"): *taking turns*, where a garland wants the *same* movement.
+
+**Trying:** answer 1. Each time she has crossed from one hand to the other, a little ladybird joins the line behind her, up to five. When someone lets go, they all fly off. "Higher" means the arm's
+angle, not the hand's height, so a small child can call her from a tall grown-up.
+**It fails if** (limits chosen now):
+- the stem takes more than 2 s to join after both reach, or she isn't walking within 5 s;
+- two people taking turns to lift don't get her across within 4 s each time, or don't have all five little ones within 40 s;
+- it's there more than 5% of the time for people who aren't reaching for each other: random arm movements, walking about, arms in time. Or ever for one person alone;
+- someone holding the pose turns to stone, a crow lands on a hand that holds the stem, or two people in time lose their garland to it;
+- a fresh helper, given only a row of pictures, doesn't say that it takes both of them *and* that she goes to the one with the higher hand. Another gets a *false* row where she goes to the lower hand: if that
+  one says "higher" too, they're guessing and the check proves nothing;
+- the reaching arm can't be seen on one of the five fruit (open question 5);
+- it costs more than 5 draws, leaves anything behind 30 s after they go, or breaks one of Wild Fruit's tests.
+
 ### Run 10, 2026-12-27, `claude/holiday-2026`
 **Question (task B3, storyboard 2):** when two people stop, is there a moment that looks like the designer's second drawing: a house with trees and a garden beside it, and
 a winding dirt road with a little car on it? And does it last long enough for someone to enjoy it?
