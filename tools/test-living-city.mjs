@@ -8,7 +8,7 @@
 // Options:
 //   --break NAME    put a fault in on purpose, to see the test catch it: no-return, fast-sinking, chairs, slow-start, no-trips, no-duck (with --pictures),
 //                   still-trips (standing still counts as a trip), one-spot (one spot makes city everywhere)
-//   --plan NAME     pictures of one plan only: drive, race, one, still, leave, pair, four, city, share (city/pretend-builders.js)
+//   --plan NAME     pictures of one plan only: drive, settle, race, one, still, leave, pair, four, city, share (city/pretend-builders.js)
 //   --out DIR       where pictures go (default test-output/); --size WxH (default 640x360)
 //
 // NOT tested by this: the real camera and helper, real speed, and whether it's fun.
@@ -192,7 +192,7 @@ if (args.includes("--pictures")) {
   const outDir = opt("out", "test-output"), [width, height] = opt("size", "640x360").split("x").map(Number);
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await playwright.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  const moments = { drive: [4.4, 9], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [120], city: [40, 80, 140, 240, 242], share: [60, 120] };
+  const moments = { drive: [4.4, 9], settle: [8, 12, 18, 24, 30, 40], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [120], city: [40, 80, 140, 240, 242], share: [60, 120] };
   // (the plans side by side, so all of them take about as long as the longest)
   await Promise.all((opt("plan", null) ? [opt("plan")] : Object.keys(moments)).map(async (name) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors = [];

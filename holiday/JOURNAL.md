@@ -138,6 +138,30 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 10, 2026-12-27, `claude/holiday-2026`
+**Question (task B3, storyboard 2):** when two people stop, is there a moment that looks like the designer's second drawing: a house with trees and a garden beside it, and
+a winding dirt road with a little car on it? And does it last long enough for someone to enjoy it?
+
+**What's different now,** drawing beside pictures (new pretend plan `settle`: two people drive in as drawn, and stop): **the moment never happens.** At 18 seconds there's a house and a garden,
+but the trees are specks and the road has no car. At 24 seconds the trees have come, but the house is already a hotel. Also: the garden lies *on* the road, where the drawing has it
+on the other side of the house; both houses are the same shape, where the drawing has two; and the drawn trees are taller than the houses.
+
+**Possible answers** (written before building):
+1. Yes, by changing *when* things come, not how fast a spot grows: trees, road and car sooner, the hotel a little later.
+2. Yes, but only for people who stand still. Someone running about, as the designer wants, never stays long enough to see it.
+3. The moment fits, but it slows the way to the whole city, so run 6's limits break.
+4. (Unlikely) Nobody misses it: house to hotel is the exciting jump, and a longer farm stage is just waiting.
+
+**Trying:** the first two trees shoot up early and grow taller than the house. The garden goes on the side away from the road and grows outwards bed by bed (the drawing's green
+arrow). Every second house gets a wing. The dirt road is ready sooner, with a car you can recognise.
+**It fails if** (limits chosen now):
+- for someone standing still, all of these together last less than 8 s: house (not yet a hotel), two grown trees taller than it, garden, dirt road, car;
+- a fresh helper, shown only the pictures, doesn't name all five without being prompted, or doesn't put the garden *beside* the road. It gets an old picture too, not told which is
+  which; if it finds all five there as well, the check proves nothing;
+- any vegetable stands on a road, with spots in ten random layouts;
+- a spot takes longer than before to reach a hotel's full size (44 s), or any of the checks of runs 5, 6 and 8 stops passing;
+- the picture costs more than 5 extra draws or 3% more triangles.
+
 ### Run 9, 2026-12-27, `claude/holiday-2026`
 **Question (task A3, open question 2):** if two pretend fruit make a garland while the meadow is empty, can someone who has never seen the game tell from watching that
 it takes *two* people moving their arms *at the same time*? And do the two get out of the way when real people come?
