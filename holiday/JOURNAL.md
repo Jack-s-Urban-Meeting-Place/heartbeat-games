@@ -31,11 +31,17 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-26 | 8 | 2 | Living City's field, tracks and crows as on storyboard 1, and this journal |
 | 2026-12-27 | 9 | 1 | Wild Fruit's garland show in the empty meadow, its test, and this journal |
 | 2026-12-27 | 10 | 2 | Living City's farms as on storyboard 2, their test, and this journal |
+| 2026-12-28 | 11 | 1 | Wild Fruit's ladybird bridge between two people reaching for each other, its test, and this journal |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **A ladybird for two** (new, on this branch only). In Wild Fruit, two neighbours who each hold out the arm nearest the other get a bridge of grass between their hands, and a ladybird lands on it. She
+  walks to whoever holds their arm *higher*, and brings a little one along for each crossing, up to five. On a laptop: open `wild-fruit.html?demo`, stand near a pretend person with the mouse, and hold
+  A + D; they reach out too. **Watch for:** do two people find it by accident, by holding their arms out for the crows? Do they start sending her back and forth? With a tall and a small person she may
+  look as if she walks *down*, because "higher" means for their own size: does that confuse anyone? `ladybirds: false` in `fruit-settings.js` turns it off.
+- **Then what?** After five little ones nothing new happens. Should the family fly off together, or grow into something? Or is the walking enough?
 - **Wild Fruit now has a little show in the empty meadow** (on this branch only). After 12 seconds with nobody there, two pretend fruit show how a garland is made, then
   leave when someone comes. On a laptop: open `wild-fruit.html?demo=empty`, keep the mouse off the page and wait; move it in and they make room. **Do you want it?** It means an
   empty meadow is no longer quiet. `garlandShow: false` in `fruit-settings.js` turns it off, and `garlandShowEvery` spaces the shows out. **Watch for:** do
@@ -51,7 +57,7 @@ Decisions, and things to watch for with real people or the studio hardware.
   their fruit. On a laptop: open Wild Fruit with `?demo`, stand near a pretend person with the mouse, then press and let go of W over and over; they copy you.
   **Watch for:** does anyone work out that it's moving *together* that does it? Do they start showing each other what to do? Is 5 seconds to join too
   slow for small children? If garlands turn up for people who aren't playing together, raise `garlandMatch` in `fruit-settings.js`; `garlands: false` turns them off.
-- **Garlands, what next?** They're made for moving at the *same time*. Taking turns (one up, one down, like a seesaw) gets nothing. Should it?
+- **Garlands, what next?** They're made for moving at the *same time*. Taking turns now has the ladybird (run 11), but only while both reach for each other. Should bigger seesaw waving get something too?
 - **Living City can be tried.** On the studio computer, with this branch: start `wild-fruit/depth-bridge/start-depth-helper.bat`, then open
   `http://localhost:8793/living-city/living-city.html`. Without the camera, the mouse is a truck. **Watch for:** do people find out by themselves that
   holding still does something? Does anyone start a house by accident, or fail to when they mean to (`stopSeconds`, `stopTolerance` in
@@ -91,12 +97,14 @@ Best first. A run with no task left takes the top one.
 4. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
    This matters for any game where people do something *together*, Living City too.
 5. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
-   raised arms lean outwards, or start higher, without looking wrong?
+   raised arms lean outwards, or start higher, without looking wrong? (Run 11: arms held out *sideways* show well on all five, so new gestures should go sideways.)
 6. (B3) Four trucks' tracks can't be told apart. Does a little of the truck's colour in the fresh ones fix it, or does it stop looking like the drawing?
 7. (A3) The first shoots are tiny and green on green: every helper said they'd miss them from across a room. Should they be brighter, or bigger, before two people are in time?
 8. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
 9. (B3) Busy players' roads run over many gardens: with four people wandering, a third of the gardens had almost nothing left. Should a garden move to where there's room,
    or should roads bend round it? A garden nobody drives through could be something people look after together.
+10. (A4) Three or four people in a row make two or three bridges, each with its own ladybird. Could one ladybird walk the whole line, from hand to hand, so a row of people has to pass her along?
+11. (A3, A4) Would the show in the empty meadow teach the ladybird better than the garland? Its rule was read from pictures the first time; the garland's took two tries.
 
 ## Finds
 
@@ -104,6 +112,8 @@ New ideas from the daily look online, newest first.
 
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
+| 2026-12-28 | [three.js r188](https://github.com/mrdoob/three.js/releases), 21 December: makes ordinary (WebGL) drawing a little cheaper, and can blend between near and far versions of a thing instead of popping. Wild Fruit uses the older 0.170; the soft shadows it asks for have since been taken out. Part of the notes read | MIT | The optimization pass (D): perhaps smoother on the studio's built-in graphics. Not a free swap: the shadows and the look would need checking | No |
+| 2026-12-28 | [An interactive canvas for strangers](https://link.springer.com/doi/10.1007/s00779-009-0240-9), about 2009 (an older study): a festival piece where strangers met with their whole bodies. Having to *touch* a stranger was often the barrier. Search summary only | A paper: ideas only | A4: a gesture that joins two people across a gap, without touching | Fits run 11: the hands never need to meet |
 | 2026-12-27 | [Looking Glass](https://www.medien.ifi.lmu.de/pubdb/publications/pub/mueller2012chi/mueller2012chi.pdf), 2012 (an older study): a shop window that showed passers-by *their own* mirror picture straight away got 90% more people to join in than a demonstration first; their silhouette, 47% more. Cartoon figures worked less well. Search summary only | A paper: ideas only | A3: a show may teach the rule, but seeing yourself is what draws people in. Any answer to "is that me?" matters more than a better show | In part, run 9: a reason to keep the show short and make room at once |
 | 2026-12-27 | [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps): a planner, a builder, and a separate checker that is given examples to keep its judging steady. Date not seen; search summary only | An article: ideas only | How runs work: give blind helpers a *false* version as well as the true one, so a lucky guess shows | Yes, run 9 |
 | 2026-12-26 | [Iterative design for enhancing synchrony](https://researchportal.plymouth.ac.uk/en/publications/iterative-design-for-enhancing-synchrony-in-full-body-interactive/), 2025: in a whole-body game for autistic children, clearer pictures of how well they moved together (and something to hold) made them move more in time. Search summary only | A paper: ideas only | A3: show *how close* to together people are, not just yes or no | Yes, run 7: the shoots reach further the longer two people keep in time |
@@ -121,6 +131,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Arm gestures for two, in Wild Fruit | Run 11: reaching for each other makes a bridge, and a ladybird walks to the higher hand | Works with pretend people. A helper read the rule from pictures the first time |
 | Living City, storyboard 2 | Run 10: trees, road and car sooner, hotel later, garden away from the road | The drawn moment lasts about 10 s; before, it never came. The car is still hard to name from some sides |
 | Living City, storyboard 1 | Run 8: hills in rows, mountains with a gap, dashed tracks, trailing crows | Recognised by a helper who hadn't seen the drawing. A soft seam is left, and four trucks scribble |
 | Showing people how, in Wild Fruit | Run 9: a pretend pair in the empty meadow | Helpers can tell the rule from pictures, after a second try. They can't tell that they could join in |
@@ -168,6 +179,42 @@ angle, not the hand's height, so a small child can call her from a tall grown-up
   one says "higher" too, they're guessing and the check proves nothing;
 - the reaching arm can't be seen on one of the five fruit (open question 5);
 - it costs more than 5 draws, leaves anything behind 30 s after they go, or breaks one of Wild Fruit's tests.
+
+**What happened:** answer 1. Two pretend people can hold a bridge, call her back and forth, and end up with a family of six. The limits held, after one of the test's own rules was loosened (below).
+
+| Check | Result | Limit |
+|---|---|---|
+| Whole bridge after both are told to reach | 1.6 to 2.0 s | 2 s |
+| Ladybird on it | about 3 s | 5 s |
+| Taking turns: she arrives at the lifted hand | after 2.2 s; 3.4 s when they stand 2.4 m apart | 4 s |
+| All five little ones | after 22 to 27 s | 40 s |
+| Not reaching: random arms, or walking about | no bridge at all | 5% |
+| Moving in time, slow flapping with arms out | a bridge 2% of the time, then the garland takes over | 5% |
+| One person alone | never; the crows still come | never |
+| Turning to stone, or a crow on a bridge arm | no | no |
+| Blind helper, true pictures | "It walks uphill, to whichever hand is higher"; two people each hold an arm out | both |
+| Another blind helper, false pictures (she goes to the lower hand) | "It walks downhill, to whichever hand is lower" | must not say "higher": met |
+| The reaching arm | seen on all five fruit | all five |
+| Cost | 5 more draws, 0.7% more triangles | 5 |
+| All of Wild Fruit's tests, and Living City's rules | pass | all |
+
+**What changed on the way:**
+- Two people who raise their arms at the same moment are, for a moment, "in time", so the garland held the bridge back for two seconds. Now a garland only wins if both arms have gone up *and* down.
+- Speed was a poor way to tell reaching from waving: a shaky tracker looks quick, and slow flapping looks steady. Direction is better: reaching goes one way.
+- The first row of pictures had a storm and a crow in it. I took both out before showing anyone, because in run 9 they misled a helper.
+- She had a shadow at first. That made 6 draws, so it went.
+
+**A rule of the test I loosened after seeing results,** so judge it yourself: she sometimes reached the "lower" hand up to 0.3 s after the arms began to swap, because she was already arriving. The test now allows half
+a second there. With her walking the wrong way on purpose, it still fails. So does letting any lifted arm count as reaching.
+
+**Still weak:** with a small child and a grown-up, the grass can slope the other way from the arms, so she may seem to walk downhill. I haven't looked at pictures of that. The stem is thin, and the little ones
+are small from across a room. Nothing happens after the fifth. And, as with the garland, nothing tells people that they can do this.
+
+**Not checked:** real people, the real camera, real speed. How well the tracker sees an arm that points partly towards the camera is a guess, and that matters here, since people may turn to face each
+other. Each row of pictures was judged by one AI helper, looking at stills. The live page (mouse holding A + D) and the Lab ran without errors. No summary video, and the bundle wasn't rebuilt.
+
+**Next question, and why:** task B3, storyboard 3, since it's B's turn: when people stay, does the place grow into the drawing's hotel and factory among houses and gardens, with the road now a
+highway? When A comes round again: open question 10, because passing her down a row makes a *group* game out of a gesture for two.
 
 ### Run 10, 2026-12-27, `claude/holiday-2026`
 **Question (task B3, storyboard 2):** when two people stop, is there a moment that looks like the designer's second drawing: a house with trees and a garden beside it, and
