@@ -82,10 +82,10 @@ class CityView {
     const trip = (this.time * 0.35 / road.long) % 2, back = trip > 1, along = (back ? 2 - trip : trip) * (road.points.length - 1.001);
     const i = Math.floor(along), a = road.points[i], b = road.points[i + 1], k = along - i, way = back ? -1 : 1;
     const base = { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k, turn: Math.atan2((a.x - b.x) * way, (a.z - b.z) * way), y: 0.01 };
-    const colour = CityView.TRUCKS[(road.to.id + 2) % CityView.TRUCKS.length];
+    const colour = CityView.CARS[road.to.id % CityView.CARS.length];
     const long = this.settings.carLength, lane = 0.05;
     this.put("box", base, lane, long * 0.12, 0, long * 0.52, long * 0.26, long, colour);
-    this.put("ball", base, lane, long * 0.2, long * 0.06, long * 0.48, long * 0.5, long * 0.64, "#2f4350");                  // the windows, and a round roof
+    this.put("ball", base, lane, long * 0.2, long * 0.06, long * 0.48, long * 0.5, long * 0.64, "#cfe6ee");                  // the windows, and a round roof
     this.put("ball", base, lane, long * 0.46, long * 0.06, long * 0.42, long * 0.26, long * 0.52, colour);
     for (const side of [-1, 1]) for (const end of [-0.3, 0.3]) this.put("bit", base, lane + side * long * 0.25, 0, end * long, long * 0.1, long * 0.26, long * 0.26, "#22201e");
   }
@@ -323,6 +323,7 @@ CityView.BEDS = [{ colour: "#7fbf3f", tall: 0.07 }, { colour: "#e08a2c", tall: 0
 CityView.ROAD_CLEAR = 0.26;                              // metres from the middle of a road to the nearest vegetable
 CityView.CAR_FROM = 0.75;                                // a car comes when a road is this worn
 CityView.TRUCKS = ["#d8432f", "#2f78c4", "#e6a11f", "#3c9a58", "#8a55b8", "#e0699a"];
+CityView.CARS = ["#d8332a", "#f2b21c", "#2f78c4", "#f4f1ea"];     // (no green or brown: they vanish on grass and dirt)
 
 // 0 before "from", 1 after "to", with a little spring just past 1 on the way
 function pop(level, from, to) {

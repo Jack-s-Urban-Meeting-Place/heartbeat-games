@@ -1,7 +1,7 @@
 // city-main.js: runs Living City: people on the floor → the rules (city-rules.js) → draw it.
 // The view is Wild Fruit's: a mirror, seen from where the real camera is (../wild-fruit/fruit/tv-view.js).
 //
-// In the address: ?demo=one, drive, race, still, pair or four (pretend people, no depth camera); ?mouse (just the mouse);
+// In the address: ?demo=one, drive, settle, race, still, pair or four (pretend people, no depth camera); ?mouse (just the mouse);
 // &hold (time only passes when livingCity.skip(seconds) is called: for tests and pictures).
 
 (async function cityMain() {

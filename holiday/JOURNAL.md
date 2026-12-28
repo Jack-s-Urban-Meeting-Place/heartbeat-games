@@ -30,6 +30,7 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-26 | 7 | 1 | Wild Fruit's garlands between people who move in time, their test, and this journal |
 | 2026-12-26 | 8 | 2 | Living City's field, tracks and crows as on storyboard 1, and this journal |
 | 2026-12-27 | 9 | 1 | Wild Fruit's garland show in the empty meadow, its test, and this journal |
+| 2026-12-27 | 10 | 2 | Living City's farms as on storyboard 2, their test, and this journal |
 
 ## For the designer
 
@@ -40,6 +41,9 @@ Decisions, and things to watch for with real people or the studio hardware.
   empty meadow is no longer quiet. `garlandShow: false` in `fruit-settings.js` turns it off, and `garlandShowEvery` spaces the shows out. **Watch for:** do
   people take one of the two for themselves? Do they wait for them to finish instead of walking in? Does anyone try it with a friend afterwards?
 - **Nothing on the screen says "this can be you".** All four helpers who saw pictures of the show said it could be a cartoon. Would you allow a few words, or a sign on the floor?
+- **Living City has your second storyboard now** (on this branch only): house, trees, garden, dirt road and car, for about 10 seconds before the hotel comes. On a laptop:
+  `living-city.html?demo=settle`. I made that time by letting the hotel start 4 seconds later; it's finished just as soon as before. **Is 10 seconds enough of a farm?** To keep farms longer, raise the
+  second number of `growSeconds` in `city-settings.js`. **Watch for:** do people notice the garden growing outwards? And do they like the farm enough to want it to stay?
 - **Living City now opens like storyboard 1:** two people driving is `living-city.html?demo=drive`. **Is this your field?** The hills and mountains are numbers in
   `city-settings.js` (`hillRows`, `peaks`), so they're easy to move. **Watch for:** do people notice that the tracks are theirs? With four running the same way, the tracks
   become a scribble. Should each truck's tracks have a little of its own colour? The drawing has them all alike, so I left them brown.
@@ -91,6 +95,8 @@ Best first. A run with no task left takes the top one.
 6. (B3) Four trucks' tracks can't be told apart. Does a little of the truck's colour in the fresh ones fix it, or does it stop looking like the drawing?
 7. (A3) The first shoots are tiny and green on green: every helper said they'd miss them from across a room. Should they be brighter, or bigger, before two people are in time?
 8. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
+9. (B3) Busy players' roads run over many gardens: with four people wandering, a third of the gardens had almost nothing left. Should a garden move to where there's room,
+   or should roads bend round it? A garden nobody drives through could be something people look after together.
 
 ## Finds
 
@@ -115,6 +121,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Living City, storyboard 2 | Run 10: trees, road and car sooner, hotel later, garden away from the road | The drawn moment lasts about 10 s; before, it never came. The car is still hard to name from some sides |
 | Living City, storyboard 1 | Run 8: hills in rows, mountains with a gap, dashed tracks, trailing crows | Recognised by a helper who hadn't seen the drawing. A soft seam is left, and four trucks scribble |
 | Showing people how, in Wild Fruit | Run 9: a pretend pair in the empty meadow | Helpers can tell the rule from pictures, after a second try. They can't tell that they could join in |
 | Two people in Wild Fruit | Run 7: a garland between people who move their arms in time | Works with pretend people. Weak when they move fast |
@@ -161,6 +168,39 @@ arrow). Every second house gets a wing. The dirt road is ready sooner, with a ca
 - any vegetable stands on a road, with spots in ten random layouts;
 - a spot takes longer than before to reach a hotel's full size (44 s), or any of the checks of runs 5, 6 and 8 stops passing;
 - the picture costs more than 5 extra draws or 3% more triangles.
+
+**What happened:** answer 1. The moment is there, and it lasts about 10 seconds. One limit was only partly met: the car.
+
+| Check | Result | Limit |
+|---|---|---|
+| Standing still: everything there together | 10.3 s at both houses (before: never) | 8 s |
+| Blind helper, new picture | house, trees, garden, dirt road: "sure". A "vehicle", but tractor or car? | all five: **car only in part** |
+| Another blind helper, old picture | no car, bushes for trees, and "both paths end at the yellow patch, not the door" | must not find all five: met |
+| Vegetables on a road, ten random games with four people | 0 of 1,871 | none |
+| Hotel full size | after 44 s, as before | 44 s |
+| Cost | 3 more draws, about 1% more triangles | 5, 3% |
+| The checks of runs 5, 6 and 8 | all pass; whole city after 123 s alone and 46 s for four, as before | all |
+
+**Answer 2 looks wrong:** people running about get it too, for 5 to 18 seconds at each spot in the first two minutes. (That's added up, and counts time when they're somewhere else on the field.)
+There's now a stage nobody planned: five farms joined by dirt roads with cars going round, before the city comes. I think it's the prettiest picture so far (`?demo=city`, at about 40 seconds).
+
+**What changed on the way:**
+- The first garden cost too many triangles (about 4% more), so small round things now use a coarser shape.
+- The first helper called the car "tiny and blob-like": it was dark green on a road in the grass. Cars are bigger now, in bright colours with pale windows. A third helper, shown the same
+  moment, still only guessed "tractor, car or digger". There it's seen from the end, beside the house. From the side I find it clear, but no helper was shown that.
+
+**Tests:** two faults put in on purpose, each caught: gardens that ignore roads, and the old slow farm. `--no-rules` makes the pictures alone, so both halves can run side by side.
+
+**Still weak:** the garden's side is chosen from the *first* road, so later roads can run over it (open question 9). In the helpers' words: the two farms look nearly copied, the crops are
+coloured blobs, and the right-hand garden crowds its house.
+
+**Not checked:** real people, the real camera, real speed. The live page ran without errors with pretend people and with the mouse, but only for 2.5 seconds of game time each, and before the
+last change to the cars. Each picture was judged by one AI helper, looking at a still. Wild Fruit's tests weren't run, as none of its files changed. No daily look (run 9 did today's), no summary
+video, and the bundle still wasn't rebuilt.
+
+**Next question, and why:** task A4, since it's A's turn and A3 has had its two runs. Can one new arm gesture need *two* people, and can both see that it was them? For example: two neighbours each
+reach an arm towards the other, and something passes from one to the other. Before building, look at open question 5: a gesture is no use if you can't see your own fruit make it. After that,
+storyboard 3.
 
 ### Run 9, 2026-12-27, `claude/holiday-2026`
 **Question (task A3, open question 2):** if two pretend fruit make a garland while the meadow is empty, can someone who has never seen the game tell from watching that

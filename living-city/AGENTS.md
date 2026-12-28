@@ -26,7 +26,7 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 
 Open `living-city.html` from a web address, not as a file: at the studio, start `../wild-fruit/depth-bridge/start-depth-helper.bat`, then
 `http://localhost:8793/living-city/living-city.html`. Without the helper, a pretend person plays and the mouse is a person too.
-`?demo=one`, `drive` (storyboard 1: two people who never stop), `race` (four of them), `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
+`?demo=one`, `drive` (storyboard 1: two people who never stop), `settle` (storyboard 2: two people stop and stay), `race` (four of them), `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
 
 | File | What it does |
 |---|---|
@@ -44,6 +44,10 @@ changes this game too.** Someone counts as a person once they've walked 0.4 m, s
 **Tracks** (run 8) are darkest just behind the truck and then go fainter (`freshMetres`, `oldTracks`). With four people running the same way, you still
 can't tell whose are whose.
 
+**The farm** (storyboard 2, run 10). For about 10 seconds a spot is a house with two tall trees, a garden, a dirt road and a car, all together, before the hotel comes. That
+depends on several times fitting together (`growSeconds`, `dirtSeconds`, and `treeGrown`, `bigGrown` and `gardens` in `city-view.js`), so run the test after changing any of them. The garden goes on
+the side away from the first road, and nothing in it grows on a road.
+
 **How everything becomes city** (run 6). The field is divided into about 90 lots. Each *trip* from one spot to another builds on the unfinished
 lots nearest to the way: a garden, then a house, then a block, a workshop or a little park. Standing still makes no trips. A spot only makes city
 about 2 m around itself, so a whole city needs many spots. While at least three hotels or factories are awake, each visit also grows them into towers,
@@ -51,7 +55,8 @@ with a crane until they're done. When a spot goes to sleep, the lots nearest to 
 
 **Buildings and trees duck** when they'd hide a truck from the big screen's view, just enough to show it, and come back up after it has passed.
 
-Test: `node tools/test-living-city.mjs` (the rules, about 10 seconds), `--pictures` (what it looks like, and whether the trucks can be seen),
+Test: `node tools/test-living-city.mjs` (the rules, about 15 seconds), `--pictures` (what it looks like, and whether the trucks can be seen;
+with `--no-rules`, only that),
 `--layouts` (spots in random places).
 
 Not built yet: the later ages, anything that needs two people, sounds, a menu tile and BACK.
