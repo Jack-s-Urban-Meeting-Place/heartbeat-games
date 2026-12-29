@@ -5,6 +5,8 @@
 //   rules.people   Map: each person: truck (moving) or at a spot (standing still)
 //   rules.spots    what grows: { x, z, level 0-4, best (its highest level), trees 0-1, wild 0-1, juice, people, roadSide (-1 left, 1 right) }
 //   rules.roads    { from (a spot, or null = the edge of the field), to, points, worn: 0 tracks, 1 dirt road, 2 highway }
+//                  (a road between neighbours also has laid: 0-1, how much of it is there; at 1 the two ends have met)
+//   rules.keepClear = (spot) => [{ x, z, r, cost }]     what a road between neighbours should go round (the drawing knows; none without it)
 //   rules.lots     the land between: { x, z, fill 0-1 (garden, house, block), goal, taken (a road or a spot is there) }
 //   rules.cityShare()   how much of the field is city, 0-1
 //   rules.trails   tracks that lead nowhere (yet): { points: [{ x, z, age }] }
@@ -22,6 +24,8 @@ class CityRules {
     this.roadsChanged = 0;                               // (counts up whenever a road comes or goes)
     this.lots = this.makeLots();
     this.lookAgain = 0;                                  // (seconds until the lots check what's around them)
+    this.lookForNeighbours = 0;
+    this.keepClear = () => [];
   }
 
   update(found, seconds) {
@@ -37,6 +41,7 @@ class CityRules {
     this.lost = this.lost.filter((l) => this.time - l.when < this.s.lostSeconds);
     for (const spot of this.spots) this.growSpot(spot, seconds);
     this.spots = this.spots.filter((spot) => spot.level > 0 || spot.trees > 0.05 || spot.people.size);
+    this.joinNeighbours(seconds);
     this.wearRoads(seconds);
     this.growLots(seconds);
   }
@@ -242,13 +247,81 @@ class CityRules {
     this.roads.push({ from, to: spot, points, worn: 0, lots: this.lots.filter((lot) => this.farFrom(lot, points) < this.s.roadClear) });
   }
 
+  // Two people who both stay: a road grows from each place towards the other, and joins in the middle. Nobody drives it.
+  joinNeighbours(seconds) {
+    const s = this.s;
+    for (const road of this.roads) {
+      if (road.laid === undefined || road.laid >= 1) continue;
+      const both = this.spots.includes(road.from) && this.spots.includes(road.to) && road.from.people.size && road.to.people.size;
+      road.laid = Math.min(1, road.laid + ((both ? 1 : -1) * 2 * s.neighbourSpeed * seconds) / road.long);
+    }
+    const kept = this.roads.filter((road) => !(road.laid <= 0));
+    if (kept.length < this.roads.length) { this.roads = kept; this.roadsChanged++; }
+    if ((this.lookForNeighbours -= seconds) > 0) return;
+    this.lookForNeighbours = 0.5;
+    const here = this.spots.filter((spot) => spot.people.size && spot.level >= s.neighbourLevel);
+    if (here.length < 2 || this.roads.length >= s.mostRoads) return;
+    // (places that can be reached from each other already don't need one more)
+    const group = new Map(this.spots.map((spot) => [spot, spot])), top = (spot) => { while (group.get(spot) !== spot) spot = group.get(spot); return spot; };
+    for (const road of this.roads) if (group.has(road.from) && group.has(road.to)) group.set(top(road.from), top(road.to));
+    const pairs = [];
+    here.forEach((a, i) => here.slice(i + 1).forEach((b) => pairs.push({ a, b, far: Math.hypot(a.x - b.x, a.z - b.z) })));
+    for (const { a, b, far } of pairs.sort((p, q) => p.far - q.far)) {
+      if (far > s.neighbourReach || top(a) === top(b) || this.roads.length >= s.mostRoads) continue;
+      group.set(top(a), top(b));
+      const { points, long } = this.wayBetween(a, b);
+      this.roadsChanged++;
+      this.roads.push({ from: a, to: b, points, long, worn: 1, laid: 0.001, lots: this.lots.filter((lot) => this.farFrom(lot, points) < s.roadClear) });
+    }
+  }
+
+  // The best of several bends from one place's road to the other's, round whatever stands there.
+  wayBetween(a, b) {
+    const s = this.s, things = this.spots.flatMap((spot) => this.keepClear(spot).concat({ x: spot.x, z: spot.z, r: 0.6, cost: 40 })).filter((thing) => Math.hypot(thing.x - (a.x + b.x) / 2, thing.z - (a.z + b.z) / 2) < s.neighbourReach);
+    // (it leaves from the road that's there already, a little way from the door)
+    const ends = (spot) => {
+      const near = this.roads.filter((road) => (road.to === spot || road.from === spot) && !(road.laid < 1)).flatMap((road) => road.points.filter((q) => {
+        const far = Math.hypot(q.x - spot.x, q.z - spot.z);
+        return far > 0.6 && far < 1.1;
+      }));
+      return near.length ? near.filter((q, i) => i % Math.ceil(near.length / 3) === 0) :      // (three to choose from is plenty)
+        [{ x: spot.x, z: spot.z + 0.6, door: spot }];
+    };
+    // (roughly at first: a point every 30 cm is enough to choose by, and this mustn't hold up the picture)
+    const line = (p, q, one, two, step) => {
+      const dx = q.x - p.x, dz = q.z - p.z, far = Math.hypot(dx, dz) || 1, n = Math.max(6, Math.ceil(far / step)), points = [];
+      for (let i = 0; i <= n; i++) {
+        const k = i / n, m = 1 - k, c = (one * m + two * k) * 3 * k * m;      // (how far aside: bent one way near the first end, another near the second)
+        points.push({ x: p.x + dx * k - (dz / far) * c, z: p.z + dz * k + (dx / far) * c });
+      }
+      return points;
+    };
+    const length = (points) => { let long = 0; for (let i = 1; i < points.length; i++) long += Math.hypot(points[i].x - points[i - 1].x, points[i].z - points[i - 1].z); return long; };
+    let best = null;
+    for (const p of ends(a)) for (const q of ends(b)) for (let bend = 0; bend < 49; bend++) {
+      const one = ((bend % 7) - 3) * 0.5, two = (Math.floor(bend / 7) - 3) * 0.5, points = line(p, q, one, two, 0.3);
+      let price = length(points);
+      for (const thing of things) {
+        if (best && price >= best.price) break;
+        const near = this.farFrom(thing, points);
+        if (near < thing.r) price += thing.cost * (1 - (near / thing.r) * 0.5);
+      }
+      for (const point of points) if (point.z > -s.lotsNear + 0.3) price += 2;      // (not out of the picture)
+      if (!best || price < best.price) best = { p, q, one, two, price };
+    }
+    const { p, q, one, two } = best, points = line(p, q, one, two, s.trackStep);
+    if (p.door) points.unshift({ x: a.x, z: a.z });
+    if (q.door) points.push({ x: b.x, z: b.z });
+    return { points, long: length(points) };
+  }
+
   wearRoads(seconds) {
     const s = this.s;
     for (const road of this.roads) {
       const alive = this.spots.includes(road.to) && road.to.level > 0;
       if (!alive) road.worn -= seconds / s.roadFadeSeconds;
       else if (road.worn < 1) road.worn = Math.min(1, road.worn + seconds / s.dirtSeconds);
-      else if (road.worn < 2 && road.to.level > 3) road.worn = Math.min(2, road.worn + seconds / s.roadSeconds);     // (a road into a tower gets paved)
+      else if (road.worn < 2 && road.to.level >= s.highwayLevel && !(road.laid < 1)) road.worn = Math.min(2, road.worn + seconds / s.roadSeconds);
     }
     const kept = this.roads.filter((road) => road.worn > -0.3);          // (below 0: just fading tracks again)
     if (kept.length < this.roads.length) this.roadsChanged++;

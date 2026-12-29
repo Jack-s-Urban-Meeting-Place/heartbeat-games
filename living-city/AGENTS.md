@@ -26,7 +26,7 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 
 Open `living-city.html` from a web address, not as a file: at the studio, start `../wild-fruit/depth-bridge/start-depth-helper.bat`, then
 `http://localhost:8793/living-city/living-city.html`. Without the helper, a pretend person plays and the mouse is a person too.
-`?demo=one`, `drive` (storyboard 1: two people who never stop), `settle` (storyboard 2: two people stop and stay), `race` (four of them), `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
+`?demo=one`, `drive` (storyboard 1: two people who never stop), `settle` (storyboards 2 and 3: two people stop and stay), `race` (four of them), `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
 
 | File | What it does |
 |---|---|
@@ -48,6 +48,13 @@ can't tell whose are whose.
 depends on several times fitting together (`growSeconds`, `dirtSeconds`, and `treeGrown`, `bigGrown` and `gardens` in `city-view.js`), so run the test after changing any of them. The garden goes on
 the side away from the first road, and nothing in it grows on a road.
 
+**The town** (storyboard 3, run 12). When a spot becomes a hotel or factory, the two garden beds by the house turn into a parking lot, up to three ploughed fields come further out, and
+its roads turn into highways. Nothing stands on a road: when a new one comes, little houses go down and come up again where there's room (or stay away), and trees in its way go.
+
+**The road between neighbours** (run 12). While two people *both* stay at spots less than 3.9 m apart, a road grows from each place towards the other and joins in the middle, after about
+10 seconds. If one leaves too soon it shrinks back; once joined it stays. It only comes between places that aren't connected yet, so people who drive about seldom see it. One person can't make it.
+`joinNeighbours` and `wayBetween` in `city-rules.js`; `neighbour...` in `city-settings.js`.
+
 **How everything becomes city** (run 6). The field is divided into about 90 lots. Each *trip* from one spot to another builds on the unfinished
 lots nearest to the way: a garden, then a house, then a block, a workshop or a little park. Standing still makes no trips. A spot only makes city
 about 2 m around itself, so a whole city needs many spots. While at least three hotels or factories are awake, each visit also grows them into towers,
@@ -59,7 +66,7 @@ Test: `node tools/test-living-city.mjs` (the rules, about 15 seconds), `--pictur
 with `--no-rules`, only that),
 `--layouts` (spots in random places).
 
-Not built yet: the later ages, anything that needs two people, sounds, a menu tile and BACK.
+Not built yet: the later ages, sounds, a menu tile and BACK.
 
 ## Testing growth and decay
 

@@ -36,7 +36,7 @@ class GroundMap {
     const ctx = this.ctx;
     ctx.clearRect(0, 0, this.pixels, this.pixels);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
-    for (const spot of rules.spots) this.garden(spot);
+    for (const spot of rules.spots) { this.fields(spot); this.garden(spot); }
     this.lots(rules);                                    // (the city's pavement covers old gardens)
     // (fresh tracks are dark and soon go faint, so everyone can tell their own among everybody else's)
     const { trackSeconds, freshMetres, oldTracks } = rules.s, fade = (q) => (1 - q.age / trackSeconds) * oldTracks;
@@ -81,11 +81,14 @@ class GroundMap {
   road(road, part) {
     const ctx = this.ctx, worn = road.worn, dirt = Math.min(1, worn), paved = Math.max(0, worn - 1), metre = this.pixels / this.size;
     if (part === "line" && paved < 0.3) return;
-    const wide = (0.12 + 0.18 * dirt + 0.16 * paved) * metre, mix = (a, b) => Math.round(a + (b - a) * paved);
+    const s = this.settings, wide = (0.12 + (s.dirtWide - 0.12) * dirt + (s.highwayWide - s.dirtWide) * paved) * metre, mix = (a, b) => Math.round(a + (b - a) * paved);
     ctx.beginPath();
-    this.curve(road.points);
+    if (road.laid < 1) {                                 // (a road between neighbours, still growing from both ends)
+      const some = Math.max(2, Math.round((road.points.length * road.laid) / 2));
+      this.curve(road.points.slice(0, some)); this.curve(road.points.slice(-some));
+    } else this.curve(road.points);
     if (part === "line") {
-      ctx.setLineDash([9, 11]); ctx.lineCap = "butt"; ctx.lineWidth = 2.6; ctx.strokeStyle = `rgba(255, 244, 205, ${Math.min(1, paved * 1.5)})`;
+      ctx.setLineDash([0.2 * metre, 0.17 * metre]); ctx.lineCap = "butt"; ctx.lineWidth = 0.055 * metre; ctx.strokeStyle = `rgba(255, 244, 205, ${Math.min(1, paved * 1.5)})`;
     } else if (part === "edge") { ctx.lineWidth = wide + 6; ctx.strokeStyle = `rgba(${mix(120, 95)}, ${mix(88, 92)}, ${mix(52, 88)}, ${dirt})`; }
     else { ctx.lineWidth = wide; ctx.strokeStyle = `rgba(${mix(188, 122)}, ${mix(148, 122)}, ${mix(98, 126)}, ${dirt})`; }
     ctx.stroke();
@@ -127,6 +130,23 @@ class GroundMap {
     }
   }
 
+  // Ploughed fields further out (storyboard 3 draws them as crossing lines).
+  fields(spot) {
+    const ctx = this.ctx, metre = this.pixels / this.size;
+    for (const field of spot.fields || []) {
+      const grown = CityView.fieldGrown(spot, field), w = field.w * metre * grown, d = field.d * metre * grown;
+      if (grown <= 0) continue;
+      ctx.save();
+      ctx.translate(this.x(field.x), this.y(field.z)); ctx.rotate(-field.turn);
+      ctx.globalAlpha = 1 - 0.75 * spot.wild;
+      ctx.fillStyle = "#7a5230"; ctx.fillRect(-w / 2, -d / 2, w, d);
+      ctx.fillStyle = "#573619";
+      for (let i = 0; i < 5; i++) ctx.fillRect(-w / 2, d * (i * 0.2 - 0.42) , w, d * 0.05);
+      for (let i = 0; i < 4; i++) ctx.fillRect(w * (i * 0.25 - 0.39), -d / 2, w * 0.03, d);
+      ctx.restore();
+    }
+  }
+
   // Brown earth with rows of green; left alone, the rows disappear under weeds.
   garden(spot) {
     const ctx = this.ctx, metre = this.pixels / this.size;
@@ -141,5 +161,15 @@ class GroundMap {
       for (let row = 0; row < 4; row++) ctx.fillRect(-w * 0.45, d * ((row - 1.5) * 0.24 - 0.05), w * 0.9, d * 0.1);
       ctx.restore();
     }
+    const park = CityView.parking(spot);                 // (the beds by the house turn into a parking lot)
+    if (park.grown <= 0) return;
+    const w = park.w * metre, d = park.d * metre;
+    ctx.save();
+    ctx.translate(this.x(park.x), this.y(park.z)); ctx.rotate(-park.turn);
+    ctx.globalAlpha = park.grown;
+    ctx.fillStyle = "#5f6468"; ctx.fillRect(-w / 2, -d / 2, w, d);
+    ctx.fillStyle = "#f4f1e4";
+    for (let i = 0; i <= park.places; i++) ctx.fillRect(-w * 0.48 + (w * 0.96 * i) / park.places - 0.012 * metre, -d * 0.46, 0.024 * metre, d * 0.7);
+    ctx.restore();
   }
 }

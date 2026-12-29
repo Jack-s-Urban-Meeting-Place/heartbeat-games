@@ -60,10 +60,16 @@ window.CITY_RULES = {
   oldTracks: 0.62,           // ...down to this much (1 = no fainter)
   mostTrack: 160,            // the longest trail kept for one person (pieces)
   dirtSeconds: 13,           // tracks to a spot take about this long to become a dirt road...
-  roadSeconds: 25,           // ...and, once there's a tower, this long to be paved
+  highwayLevel: 2.5,         // ...and once it leads to a hotel or factory (a spot this grown)...
+  roadSeconds: 14,           // ...it takes this long to become a highway
   roadPerTrip: 0.35,         // each later trip between the same two spots adds this much (1 = dirt road, 2 = highway)
   mostRoads: 24,             // more than this, and the least worn one goes
-  roadFadeSeconds: 150       // a road to a spot that has gone fades away in this long
+  roadFadeSeconds: 150,      // a road to a spot that has gone fades away in this long
+
+  // ---- The road between neighbours: while two people both stay, their places reach out to each other ----
+  neighbourLevel: 2,         // both spots must have grown this far (house, trees and garden)...
+  neighbourReach: 3.9,       // ...and be no further apart than this (metres)
+  neighbourSpeed: 0.16       // the road grows this many metres a second from each end, and shrinks back if one of them leaves too soon
 };
 
 // The field: Wild Fruit's meadow (../wild-fruit/fruit/fruit-settings.js), with these changes.
@@ -94,5 +100,7 @@ window.CITY_FIELD = {
   trackDash: 0.19,           // tracks: how long each dash is (metres)...
   trackGap: 0.15,            // ...the gap after it (much shorter, and the dashes run together far away)...
   trackWide: 0.06,           // ...how wide the line is...
-  trackApart: 0.21           // ...and how far apart the two lines are
+  trackApart: 0.21,          // ...and how far apart the two lines are
+  dirtWide: 0.3,             // how wide a dirt road is (metres)...
+  highwayWide: 0.52          // ...and a highway
 };

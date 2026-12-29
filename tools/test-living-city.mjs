@@ -9,6 +9,7 @@
 // Options:
 //   --break NAME    put a fault in on purpose, to see the test catch it: no-return, fast-sinking, chairs, slow-start, no-trips, no-duck (with --pictures),
 //                   garden-on-road (gardens don't make way for roads), slow-farm (trees and road as slow as before run 10),
+//                   no-neighbours (no road grows between two people who stay), alone-neighbours (it grows with only one there), no-way (nothing makes way for roads),
 //                   still-trips (standing still counts as a trip), one-spot (one spot makes city everywhere)
 //   --plan NAME     pictures of one plan only: drive, settle, race, one, still, leave, pair, four, city, share (city/pretend-builders.js)
 //   --out DIR       where pictures go (default test-output/); --size WxH (default 640x360)
@@ -43,6 +44,17 @@ if (fault === "slow-start") settings.stopSeconds = 4;
 if (fault === "garden-on-road") CityView.ROAD_CLEAR = -1;
 if (fault === "slow-farm") { settings.dirtSeconds = 25; settings.growSeconds = [4, 12, 24, 60]; }
 if (fault === "no-trips") settings.buildPerMetre = 0;
+if (fault === "no-neighbours") settings.neighbourReach = 0;
+if (fault === "no-way") CityView.HALF_ROAD = -9;
+if (fault === "alone-neighbours") {                      // (every spot counts as having somebody there)
+  const join = CityRules.prototype.joinNeighbours;
+  CityRules.prototype.joinNeighbours = function (seconds) {
+    const really = this.spots.map((spot) => spot.people);
+    for (const spot of this.spots) spot.people = new Set([1]);
+    join.call(this, seconds);
+    this.spots.forEach((spot, i) => { spot.people = really[i]; });
+  };
+}
 if (fault === "one-spot") settings.cityReach = 99;
 if (fault === "still-trips") {
   const grow = CityRules.prototype.growSpot;
@@ -184,6 +196,82 @@ if (!args.includes("--no-rules")) {
   check(looked > 500 && !onRoad, `gardens: ${onRoad} of ${looked} vegetables on a road, in ten random games (must be none)`);
   console.log(`note gardens: roads leave ${Math.round((left.reduce((a, b) => a + b, 0) / left.length / 36) * 100)}% of the vegetables; ${left.filter((k) => k < 9).length} of ${left.length} gardens have nearly none left`);
 }
+// what the drawing does between the pictures: houses and trees make way, fields are chosen (watch(rules, t) for play)
+const drawn = () => { let next = 0; return (r, t) => { if (t < next) return; next = t + 0.25; r.keepClear = CityView.keepClear; for (const spot of r.spots) CityView.makeWay(spot, r, 0.25); }; };
+const joined = (r) => r.roads.filter((road) => road.laid >= 1).length;
+{ // storyboard 3: two people stop and stay
+  const see = drawn(), isTown = (r) => r.spots.length === 2 && joined(r) === 1 && r.roads.every((road) => road.worn > 1.9) && r.spots.every((spot) =>
+    CityView.bigGrown(spot) > 0.95 && CityView.parking(spot).grown > 0.95 && CityView.parked(spot, r).length >= 2 && [0, 1, 2, 3].filter((i) => CityView.houseGrown(spot, i) > 0.95).length >= 2 &&
+    (spot.fields || []).filter((field) => CityView.fieldGrown(spot, field) > 0.95).length >= 2);
+  let when = null, met = null;
+  play(90, plan("settle"), (r, t) => { see(r, t); if (met === null && joined(r)) met = t; if (when === null && isTown(r)) when = t; });
+  const say = (w) => (w === null ? "never" : `after ${w.toFixed(0)} s`);
+  check(when !== null && when <= 60, `storyboard 3: two people stay; their road joins ${say(met)}, and hotel, factory, highway, houses, parking lots and fields are all there ${say(when)} (limit 60 s)`);
+}
+{ // the road between neighbours takes two people, there at the same time, until it's joined
+  const stay = (id, x, from, to) => (t) => (t < from || t > to + 4 ? [] : [{ id, x: t < from + 2 ? x * (3 - (t - from)) : t < to ? x : x * (1 + (t - to)), z: -5 }]);
+  const between = (...who) => {
+    let most = 0;
+    const see = drawn(), r = play(120, (t) => who.flatMap((w) => w(t)), (r, t) => { see(r, t); most = Math.max(most, ...r.roads.map((road) => road.laid || 0)); });
+    return { most, joined: joined(r), left: r.roads.filter((road) => road.laid !== undefined).length };
+  };
+  const both = between(stay(1, -1.4, 0, 99), stay(2, 1.4, 0, 99)), one = between(stay(1, -1.4, 0, 99));
+  const after = between(stay(1, -1.4, 0, 40), stay(2, 1.4, 46, 99)), soon = between(stay(1, -1.4, 0, 99), stay(2, 1.4, 0, 27)), far = between(stay(1, -2.4, 0, 99), stay(2, 2.4, 0, 99));
+  check(both.joined === 1, `neighbours who both stay: ${both.joined} road joins them (must be 1)`);
+  check(!one.most && !after.most, `a road by itself with one person: ${one.most}; with two who were never there together: ${after.most} (must be none)`);
+  check(soon.most > 0.1 && soon.most < 1 && !soon.left, `one leaves too soon: it got ${Math.round(soon.most * 100)}% of the way, and shrank back (${soon.left} left)`);
+  check(!far.most, `neighbours 4.8 m apart (too far): ${far.most}`);
+}
+{ // sixty random pairs who walk in, stop and stay: does the road between them find a good way?
+  let made = 0, near = 0, through = 0, park = 0, out = 0, whole = 0, longest = 0, seed = 77;
+  const random = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  for (let i = 0; i < 60; i++) {
+    const at = [0, 1].map(() => { const z = -3.6 - random() * 3.6; return [(random() * 2 - 1) * 0.55 * -z, z]; }), apart = Math.hypot(at[0][0] - at[1][0], at[0][1] - at[1][1]);
+    if (apart < 1.4 || apart > settings.neighbourReach - 0.2) continue;
+    near++;
+    const from = at.map(([x]) => (random() < 0.5 ? [x + random() - 0.5, -2.2] : [x < 0 ? -5 : 5, -4 - random() * 2])), see = drawn();
+    const r = play(60, (t) => at.map(([x, z], n) => { const k = Math.min(1, t / 3), bend = Math.sin(k * Math.PI) * 0.4; return { id: n + 1, x: from[n][0] + (x - from[n][0]) * k + bend, z: from[n][1] + (z - from[n][1]) * k }; }), see);
+    const road = r.roads.find((o) => o.laid !== undefined);
+    if (!road || road.laid < 1) continue;
+    made++; longest = Math.max(longest, road.long / apart);
+    const middle = road.points.slice(1, -1);
+    if (r.spots.some((spot) => r.farFrom(spot, middle) < 0.45)) through++;
+    if (r.spots.some((spot) => CityView.parked(spot, r).length < 2)) park++;
+    if (road.points.some((q) => q.z > -2.6)) out++;
+    if (r.spots.every((spot) => [0, 1, 2, 3].filter((n) => CityView.houseGrown(spot, n) > 0.95).length >= 2 && (spot.fields || []).length >= 2)) whole++;
+  }
+  check(near > 20 && made === near && !through && !out, `${near} random pairs of neighbours who stay: ${made} joined, ${through} roads through a big building, ${out} out of the picture (must be all, none, none)`);
+  console.log(`note the same pairs: ${park} lost most of a parking lot to a road; ${whole} of ${made} have two houses and two fields at both places; longest way round ${longest.toFixed(1)} times the distance`);
+}
+{ // nothing stands on a road: people wander for 2 minutes and stop now and then (up to 25 s), twenty times
+  let houses = 0, cars = 0, crops = 0, bad = { houses: 0, cars: 0, crops: 0 }, away = 0, roads = 0, through = 0, spots = 0, fields = 0;
+  for (let seed = 1; seed <= 20; seed++) {
+    let n = seed * 104729;
+    const random = () => { n = (n * 1664525 + 1013904223) % 4294967296; return n / 4294967296; };
+    const walkers = Array.from({ length: 2 + (seed % 3) }, (_, i) => ({ id: i + 1, x: i % 2 ? 5 : -5, z: -5, gx: 0, gz: -5, wait: 0 })), see = drawn();
+    const r = play(120, () => walkers.map((w) => {
+      const far = Math.hypot(w.gx - w.x, w.gz - w.z), step = 1.5 * STEP;
+      if (far > step) { w.x += (w.gx - w.x) / far * step; w.z += (w.gz - w.z) / far * step; }
+      else if ((w.wait -= STEP) < 0) { w.gz = -3.4 - random() * 4; w.gx = (random() * 2 - 1) * 0.6 * -w.gz; w.wait = random() * 25; }
+      return { id: w.id, x: w.x, z: w.z };
+    }), see);
+    for (let i = 0; i < 4; i++) for (const spot of r.spots) CityView.makeWay(spot, r, 1);      // (time for the last ones to move)
+    const onRoad = (q, gap) => r.roads.some((road) => road.worn > 0 && r.farFrom(q, road.points) < gap);
+    for (const spot of r.spots) {
+      spots++; fields += (spot.fields || []).length;
+      CityView.planFor(spot).houses.forEach((h, i) => {
+        if (spot.level < 2.9) return;
+        if (h.away) away++;
+        if (CityView.houseGrown(spot, i) > 0) { houses++; if (onRoad({ x: spot.x + h.x, z: spot.z + h.z }, 0.42)) bad.houses++; }
+      });
+      if (CityView.parking(spot).grown > 0) for (const car of CityView.parked(spot, r)) { cars++; if (onRoad(car, 0.33)) bad.cars++; }
+      for (const crop of CityView.crops(spot, r)) { crops++; if (onRoad(crop, 0.33)) bad.crops++; }
+    }
+    for (const road of r.roads) if (road.laid !== undefined) { roads++; if (r.spots.some((spot) => spot.level > 2.1 && r.farFrom(spot, road.points) < 0.5 && r.farFrom(spot, [road.points[0], road.points[road.points.length - 1]]) > 0.1)) through++; }
+  }
+  check(houses > 60 && cars > 60 && crops > 500 && !bad.houses && !bad.cars && !bad.crops, `on a road, in twenty random games: ${bad.houses} of ${houses} houses, ${bad.cars} of ${cars} parked cars, ${bad.crops} of ${crops} pieces of field (must be none)`);
+  console.log(`note the same games: ${away} houses found no room; ${fields} fields at ${spots} spots; ${roads} roads between neighbours, ${through} of them through a big building`);
+}
 { // measurements (no rule)
   const kept = play(1800, plan("city"));
   console.log(`note one person running for half an hour: ${Math.round(kept.cityShare() * 100)}% city, levels ${levels(kept)}`);
@@ -239,7 +327,7 @@ if (args.includes("--pictures")) {
   const outDir = opt("out", "test-output"), [width, height] = opt("size", "640x360").split("x").map(Number);
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await playwright.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  const moments = { drive: [4.4, 9], settle: [8, 12, 16, 20, 24, 40], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [120], city: [40, 80, 140, 240, 242], share: [60, 120] };
+  const moments = { drive: [4.4, 9], settle: [16, 24, 30, 60], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [30, 120], city: [40, 80, 140, 240, 242], share: [60, 120] };
   // (the plans side by side, so all of them take about as long as the longest)
   await Promise.all((opt("plan", null) ? [opt("plan")] : Object.keys(moments)).map(async (name) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors = [];

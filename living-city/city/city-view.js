@@ -44,6 +44,7 @@ class CityView {
 
   update(rules, seconds) {
     this.time += seconds;
+    rules.keepClear = CityView.keepClear;
     for (const kind of Object.values(this.kinds)) kind.used = 0;
     for (const [id, p] of rules.people) this.truck(id, p, seconds);
     for (const spot of rules.spots) this.spot(spot, seconds, rules);
@@ -77,7 +78,7 @@ class CityView {
 
   // A little car on each road, there and back.
   car(road) {
-    if (road.worn < CityView.CAR_FROM || road.points.length < 4) return;
+    if (road.worn < CityView.CAR_FROM || road.laid < 1 || road.points.length < 4) return;
     if (!road.long) { road.long = 0; for (let i = 1; i < road.points.length; i++) road.long += Math.hypot(road.points[i].x - road.points[i - 1].x, road.points[i].z - road.points[i - 1].z); }
     const trip = (this.time * 0.35 / road.long) % 2, back = trip > 1, along = (back ? 2 - trip : trip) * (road.points.length - 1.001);
     const i = Math.floor(along), a = road.points[i], b = road.points[i + 1], k = along - i, way = back ? -1 : 1;
@@ -85,8 +86,8 @@ class CityView {
     const colour = CityView.CARS[road.to.id % CityView.CARS.length];
     const long = this.settings.carLength, lane = 0.05;
     this.put("box", base, lane, long * 0.12, 0, long * 0.52, long * 0.26, long, colour);
-    this.put("ball", base, lane, long * 0.2, long * 0.06, long * 0.48, long * 0.5, long * 0.64, "#cfe6ee");                  // the windows, and a round roof
-    this.put("ball", base, lane, long * 0.46, long * 0.06, long * 0.42, long * 0.26, long * 0.52, colour);
+    this.put("box", base, lane, long * 0.38, long * 0.06, long * 0.46, long * 0.2, long * 0.52, "#cfe6ee");                  // the windows, and the roof
+    this.put("box", base, lane, long * 0.57, long * 0.06, long * 0.47, long * 0.06, long * 0.54, colour);
     for (const side of [-1, 1]) for (const end of [-0.3, 0.3]) this.put("bit", base, lane + side * long * 0.25, 0, end * long, long * 0.1, long * 0.26, long * 0.26, "#22201e");
   }
 
@@ -100,15 +101,16 @@ class CityView {
     if (tower > 0) this.tower(here, tower, plan, spot, seconds);
     else if (big > 0) (plan.factory ? this.factory(here, big, plan) : this.hotel(here, big, plan));
     // small houses round about, one by one
+    CityView.makeWay(spot, rules, seconds);
     plan.houses.forEach((h, i) => {
-      const grown = pop(level, 2.1 + i * 0.16, 2.4 + i * 0.16);
+      const grown = CityView.houseGrown(spot, i);
       if (grown <= 0) return;
       const x = spot.x + h.x, z = spot.z + h.z, y = -this.duck(h, 0.36, x, z, 0.18, seconds);
       this.house({ x, z, turn: h.turn, y }, 0, 0, 0.3, grown, h.wall, h.roof);
     });
     // trees: they never sink (all beside or behind: in front they hid the houses, the roads and the trucks)
     plan.trees.forEach((t, i) => {
-      this.tree(spot.x + t.x, spot.z + t.z, t.tall * CityView.treeGrown(spot, i), t.round, t.green, t, seconds);
+      this.tree(spot.x + t.x, spot.z + t.z, t.tall * CityView.treeGrown(spot, i) * (1 - (t.away || 0)), t.round, t.green, t, seconds);
     });
     // vegetables in rows, and weeds when the garden goes wild
     const beds = CityView.gardens(spot), weeds = spot.wild;
@@ -117,6 +119,20 @@ class CityView {
       if (bed.grown <= 0 || plant.lots.some((lot) => lot.fill > 0.1)) continue;      // (the city has built here)
       const wobble = Math.sin(n * 7.3 + spot.id) * weeds * 0.05, tall = bed.grown * (bed.tall + weeds * (0.09 + 0.07 * Math.sin(n * 3.1))), wide = 0.075 + weeds * 0.05;
       this.put("bit", { x: plant.x, z: plant.z, turn: 0 }, wobble, 0, wobble, wide, tall, wide, weeds > 0.5 ? "#5d8f2f" : bed.colour);
+    }
+    const park = CityView.parking(spot);
+    if (park.grown > 0) CityView.parked(spot, rules).forEach((car) => {
+      const base = { x: car.x, z: car.z, turn: park.turn }, long = 0.3 * pop(level, 2.6 + car.n * 0.1, 2.7 + car.n * 0.1);
+      this.put("box", base, 0, long * 0.1, 0, long * 0.54, long * 0.28, long, car.colour);
+      this.put("box", base, 0, long * 0.38, -long * 0.06, long * 0.46, long * 0.2, long * 0.52, "#cfe6ee");
+      this.put("box", base, 0, long * 0.56, -long * 0.06, long * 0.46, long * 0.05, long * 0.52, car.colour);
+      for (const end of [-0.3, 0.3]) this.put("box", base, 0, 0, end * long, long * 0.58, long * 0.18, long * 0.18, "#22201e");
+    });
+    // the fields further out: rows of crops
+    for (const crop of CityView.crops(spot, rules)) {
+      const field = crop.field, grown = CityView.fieldGrown(spot, field);
+      if (grown <= 0 || crop.lots.some((lot) => lot.fill > 0.1)) continue;
+      this.put("box", { x: crop.x, z: crop.z, turn: field.turn }, 0, 0, 0, crop.w * grown, (field.tall + weeds * 0.07) * grown, 0.055, weeds > 0.5 ? "#5d8f2f" : field.colour);
     }
   }
 
@@ -295,8 +311,102 @@ class CityView {
     const side = CityView.planFor(spot).side, turn = -side * 0.42, c = Math.cos(turn), s = Math.sin(turn);
     return CityView.BEDS.map((bed, i) => {
       const along = side * (0.2 + i * 0.36);
-      return { x: spot.x + side * 0.3 + along * c, z: spot.z + 0.27 - along * s, turn, w: 0.33, d: 0.5, grown: Math.min(1, pop(spot.best, 1 + i * 0.16, 1.2 + i * 0.16)), ...bed };
+      return { x: spot.x + side * 0.3 + along * c, z: spot.z + 0.27 - along * s, turn, w: 0.33, d: 0.5, grown: Math.min(1, pop(spot.best, 1 + i * 0.16, 1.2 + i * 0.16)) * (i < 2 ? 1 - CityView.parking(spot).grown : 1), ...bed };
     });
+  }
+
+  // The parking lot, where the two beds nearest the house were (gone again when the hotel sinks): { x, z, turn, w, d, grown 0-1, places }
+  static parking(spot) {
+    const side = CityView.planFor(spot).side, turn = -side * 0.42, along = side * 0.4;
+    return { x: spot.x + side * 0.3 + along * Math.cos(turn), z: spot.z + 0.27 - along * Math.sin(turn), turn, w: 0.74, d: 0.52, places: 3, grown: Math.max(0, Math.min(1, (spot.level - 2.45) * 5)) };
+  }
+
+  // The cars standing in it: { x, z, n, colour } (none on a road)
+  static parked(spot, rules) {
+    if (spot.parked && spot.parkedFor === rules.roadsChanged) return spot.parked;
+    spot.parkedFor = rules.roadsChanged;
+    const park = CityView.parking(spot), roads = CityView.roadsNear(spot, rules), c = Math.cos(park.turn), s = Math.sin(park.turn);
+    return (spot.parked = [0, 1, 2].map((n) => {
+      const u = (n - 1) * park.w * 0.32, v = -park.d * 0.08;
+      return { n, x: park.x + u * c + v * s, z: park.z - u * s + v * c, colour: CityView.CARS[(spot.id + n) % CityView.CARS.length] };
+    }).filter((car) => CityView.farFromRoads(car.x, car.z, roads) > CityView.HALF_ROAD + 0.12));
+  }
+
+  static roadsNear(spot, rules, reach = 3) { return rules.roads.filter((road) => road.points.some((q) => Math.hypot(q.x - spot.x, q.z - spot.z) < reach)); }
+  static farFromRoads(x, z, roads) { return roads.reduce((best, road) => Math.min(best, farFromLine(x, z, road.points)), Infinity); }
+  static houseGrown(spot, i) { return pop(spot.level, 2.1 + i * 0.16, 2.4 + i * 0.16) * (1 - (CityView.planFor(spot).houses[i].away || 0)); }
+  static fieldGrown(spot, field) { return pop(spot.best, field.from, field.from + 0.25); }
+
+  // Little houses and trees never stand on a road. When one comes, a house goes down and comes up again where there's room; a tree just goes.
+  // It also chooses where the fields go, once, when the hotel or factory begins.
+  static makeWay(spot, rules, seconds) {
+    const plan = CityView.planFor(spot);
+    if (spot.wayFor !== rules.roadsChanged) {
+      spot.wayFor = rules.roadsChanged;
+      const roads = CityView.roadsNear(spot, rules), park = CityView.parking(spot), clear = CityView.HALF_ROAD + 0.2;
+      const others = rules.spots.filter((o) => o !== spot), taken = [];
+      const free = (q) => {
+        const x = spot.x + q.x, z = spot.z + q.z;
+        return CityView.farFromRoads(x, z, roads) > clear && Math.hypot(x - park.x, z - park.z) > 0.55 && taken.every((o) => Math.hypot(o.x - q.x, o.z - q.z) > 0.42) &&
+          others.every((o) => Math.hypot(o.x - x, o.z - z) > 0.75);
+      };
+      for (const h of plan.houses) {
+        let to = free(h) ? h : null, best = Infinity;
+        for (let i = 0; !to && i < 48; i++) {
+          const angle = (i % 24) * (Math.PI / 12), far = i < 24 ? 0.88 : 1.15, q = { x: Math.sin(angle) * far, z: Math.cos(angle) * far * 0.85 };
+          const price = Math.hypot(q.x - h.x, q.z - h.z) + (i < 24 ? 0 : 0.3);
+          if (price < best && free(q)) { best = price; h.to = q; }
+        }
+        if (to) h.to = null;
+        h.blocked = !to && best === Infinity;
+        if (h.blocked) h.to = null; else taken.push(h.to || h);
+      }
+      for (const t of plan.trees) t.blocked = CityView.farFromRoads(spot.x + t.x, spot.z + t.z, roads) < CityView.HALF_ROAD + 0.06;
+    }
+    for (const h of plan.houses) {
+      if (h.to && ((h.away || 0) >= 1 || spot.level < 2.1)) { h.x = h.to.x; h.z = h.to.z; h.to = null; }
+      h.away = Math.max(0, Math.min(1, (h.away || 0) + (h.to || h.blocked ? 1 : -1) * seconds));
+    }
+    for (const t of plan.trees) t.away = Math.max(0, Math.min(1, (t.away || 0) + (t.blocked ? 1 : -1) * seconds));
+    if (!spot.fields && spot.level >= 2.2) spot.fields = CityView.chooseFields(spot, rules);
+  }
+
+  static chooseFields(spot, rules) {
+    const plan = CityView.planFor(spot), r = makeRandom(spot.id * 331 + 7), roads = CityView.roadsNear(spot, rules, 4), beds = CityView.gardens(spot), fields = [];
+    const others = rules.spots.filter((o) => o !== spot), taken = others.flatMap((o) => o.fields || []);
+    const looks = [{ colour: "#a8c23a", tall: 0.07 }, { colour: "#e6cf45", tall: 0.11 }, { colour: "#6fae3c", tall: 0.09 }];
+    for (let i = 0; i < 90 && fields.length < 3; i++) {
+      const angle = r() * Math.PI * 2, far = 1.35 + (i / 90) * 0.9, x = spot.x + Math.sin(angle) * far, z = spot.z + Math.cos(angle) * far;
+      if (z > -rules.s.lotsNear || Math.abs(x) > -z * rules.s.lotsWide || CityView.farFromRoads(x, z, roads) < CityView.HALF_ROAD + 0.4) continue;
+      if (others.some((o) => Math.hypot(o.x - x, o.z - z) < 1.3) || taken.concat(fields).some((o) => Math.hypot(o.x - x, o.z - z) < 0.95)) continue;
+      if (beds.some((bed) => Math.hypot(bed.x - x, bed.z - z) < 0.6) || plan.houses.some((h) => Math.hypot(spot.x + (h.to || h).x - x, spot.z + (h.to || h).z - z) < 0.62)) continue;
+      fields.push({ x, z, turn: (r() - 0.5) * 0.7, w: 0.85, d: 0.62, from: 2.3 + fields.length * 0.2, ...looks[(spot.id + fields.length) % 3] });
+    }
+    return fields;
+  }
+
+  // The rows in the fields, in short pieces, so a road that comes later only takes the pieces it covers: { field, x, z, w, lots }
+  static crops(spot, rules) {
+    if (!spot.fields) return [];
+    if (spot.crops && spot.cropsFor === rules.roadsChanged) return spot.crops;
+    spot.cropsFor = rules.roadsChanged;
+    const roads = CityView.roadsNear(spot, rules, 4), crops = [];
+    for (const field of spot.fields) {
+      const c = Math.cos(field.turn), s = Math.sin(field.turn), w = field.w * 0.22;
+      for (let row = 0; row < 5; row++) for (let i = 0; i < 4; i++) {
+        const u = (i - 1.5) * field.w * 0.25, v = (row - 2) * field.d * 0.2, x = field.x + u * c + v * s, z = field.z - u * s + v * c;
+        if (CityView.farFromRoads(x, z, roads) < CityView.HALF_ROAD + 0.12) continue;
+        crops.push({ field, x, z, w, lots: rules.lots.filter((lot) => Math.max(Math.abs(lot.x - x), Math.abs(lot.z - z)) < rules.s.lotSize * 0.6) });
+      }
+    }
+    return (spot.crops = crops);
+  }
+
+  // What a road between neighbours should go round: the parking lot above all.
+  static keepClear(spot) {
+    const plan = CityView.planFor(spot), park = CityView.parking(spot);
+    return [{ x: park.x, z: park.z, r: 0.68, cost: 8 }].concat(plan.houses.map((h) => ({ x: spot.x + h.x, z: spot.z + h.z, r: 0.45, cost: 0.5 })),
+      plan.trees.map((t) => ({ x: spot.x + t.x, z: spot.z + t.z, r: 0.33, cost: 0.4 })), (spot.fields || []).map((field) => ({ x: field.x, z: field.z, r: 0.7, cost: 1 })));
   }
 
   // Where each vegetable stands (worked out again when a road comes or goes: none grow on a road): { x, z, bed, n, lots (that could build over it) }
@@ -320,7 +430,8 @@ class CityView {
   static bigGrown(spot) { return pop(spot.level, 2.1, 2.7); }
 }
 CityView.BEDS = [{ colour: "#7fbf3f", tall: 0.07 }, { colour: "#e08a2c", tall: 0.06 }, { colour: "#e6cf45", tall: 0.11 }];    // lettuce, pumpkins, corn
-CityView.ROAD_CLEAR = 0.26;                              // metres from the middle of a road to the nearest vegetable
+CityView.HALF_ROAD = 0.27;                               // metres from the middle of a highway to its edge (highwayWide in city-settings.js)
+CityView.ROAD_CLEAR = 0.3;                               // metres from the middle of a road to the nearest vegetable
 CityView.CAR_FROM = 0.75;                                // a car comes when a road is this worn
 CityView.TRUCKS = ["#d8432f", "#2f78c4", "#e6a11f", "#3c9a58", "#8a55b8", "#e0699a"];
 CityView.CARS = ["#d8332a", "#f2b21c", "#2f78c4", "#f4f1ea"];     // (no green or brown: they vanish on grass and dirt)
