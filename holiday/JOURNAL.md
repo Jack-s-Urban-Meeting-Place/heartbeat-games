@@ -32,12 +32,18 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-27 | 9 | 1 | Wild Fruit's garland show in the empty meadow, its test, and this journal |
 | 2026-12-27 | 10 | 2 | Living City's farms as on storyboard 2, their test, and this journal |
 | 2026-12-28 | 11 | 1 | Wild Fruit's ladybird bridge between two people reaching for each other, its test, and this journal |
+| 2026-12-28 | 12 | 2 | Living City's hotel and factory as on storyboard 3, a road only two people can make, their test, and this journal |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
-- **A ladybird for two** (new, on this branch only). In Wild Fruit, two neighbours who each hold out the arm nearest the other get a bridge of grass between their hands, and a ladybird lands on it. She
+- **Living City has your third storyboard now** (on this branch only): hotel and factory, one highway past both, parking lots, fields. On a laptop: `living-city.html?demo=settle`, and wait about 50 seconds.
+  **New: a road that takes two people.** While two people both stand still at neighbouring places, a road grows from each towards the other and joins in the middle. If one walks off too soon, it shrinks back.
+  **Watch for:** does anyone see that it's reaching for their neighbour? Does it make them wait for each other, or is standing still for 10 seconds just dull? `neighbourReach: 0` in `city-settings.js` turns it off.
+- **Fewer little houses when it's busy.** Houses no longer stand on roads. When people wander a lot, about 4 in 10 find no room at the hotels and stay away. Would you rather have narrower highways
+  (`highwayWide`) and more houses?
+- **A ladybird for two** ( on this branch only). In Wild Fruit, two neighbours who each hold out the arm nearest the other get a bridge of grass between their hands, and a ladybird lands on it. She
   walks to whoever holds their arm *higher*, and brings a little one along for each crossing, up to five. On a laptop: open `wild-fruit.html?demo`, stand near a pretend person with the mouse, and hold
   A + D; they reach out too. **Watch for:** do two people find it by accident, by holding their arms out for the crows? Do they start sending her back and forth? With a tall and a small person she may
   look as if she walks *down*, because "higher" means for their own size: does that confuse anyone? `ladybirds: false` in `fruit-settings.js` turns it off.
@@ -90,7 +96,8 @@ Best first. A run with no task left takes the top one.
 
 1. (B, after B3) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
-   *different* people have used becomes something one person's road never does: a tram, lights, a market?
+   *different* people have used becomes something one person's road never does: a tram, lights, a market? (Run 12: a road now grows by itself between two people who both stay. But it only comes where no road is yet: one in twenty games where people wander. So it's for two
+   newcomers, and people who drive about still get nothing extra for being two.)
 2. (A3) The show teaches the rule, but not that *you* can do it. If someone stands alone, could one pretend fruit stay and copy their arms, so they find out
    "that's me" and make a first garland, then give up its place when a second person comes? Or would a partner who isn't real take away the reason to ask a real one?
 3. (B4) When everything is city, what happens next? Does running on start the smoky age, and should an age only turn when several people are moving?
@@ -104,7 +111,8 @@ Best first. A run with no task left takes the top one.
 9. (B3) Busy players' roads run over many gardens: with four people wandering, a third of the gardens had almost nothing left. Should a garden move to where there's room,
    or should roads bend round it? A garden nobody drives through could be something people look after together.
 10. (A4) Three or four people in a row make two or three bridges, each with its own ladybird. Could one ladybird walk the whole line, from hand to hand, so a row of people has to pass her along?
-11. (A3, A4) Would the show in the empty meadow teach the ladybird better than the garland? Its rule was read from pictures the first time; the garland's took two tries.
+11. (B3) When the two halves of the road meet, nothing marks the moment. Would a small celebration (lights along it, or the first car hooting) tell two people "we did that"?
+12. (A3, A4) Would the show in the empty meadow teach the ladybird better than the garland? Its rule was read from pictures the first time; the garland's took two tries.
 
 ## Finds
 
@@ -131,6 +139,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Living City, storyboard 3 | Run 12: highway, parking lots, fields, and a road that grows between two people who both stay | Looks like the drawing; blind helpers see one road joining both. Rare once people drive about |
 | Arm gestures for two, in Wild Fruit | Run 11: reaching for each other makes a bridge, and a ladybird walks to the higher hand | Works with pretend people. A helper read the rule from pictures the first time |
 | Living City, storyboard 2 | Run 10: trees, road and car sooner, hotel later, garden away from the road | The drawn moment lasts about 10 s; before, it never came. The car is still hard to name from some sides |
 | Living City, storyboard 1 | Run 8: hills in rows, mountains with a gap, dashed tracks, trailing crows | Recognised by a helper who hadn't seen the drawing. A soft seam is left, and four trucks scribble |
@@ -178,6 +187,41 @@ words say "gardens turn into houses and parking lots" and "more and more empty f
   Another gets the old picture; if it says "joined" and "paved" too, the check proves nothing;
 - the moment of storyboard 2 gets shorter than 8 s, or any of the checks of runs 5 to 10 stops passing;
 - it costs more than 5 extra draws or 3% more triangles.
+
+**What happened:** answer 1 for two people who both stay, and every limit was met. But answer 2 can't be ruled out: whether anyone *notices* that it took two wasn't tested.
+
+| Check | Result | Limit |
+|---|---|---|
+| Two people stay: everything in the drawing at once | after 47 s (the road joins after 34 s) | 60 s |
+| A road by itself with one person, or with two who were never there together | none | none |
+| One leaves too soon | it got 25% of the way, then shrank back | must not join |
+| 34 random pairs of neighbours who stay | 34 joined, none through a big building | all, none (added while building) |
+| On a road, twenty random games | 0 of 156 houses, 0 of 119 parked cars, 0 of 3,204 pieces of field | none |
+| Blind helper, new picture | multi-storey building ("flats, an office or a hotel"), factory, houses, asphalt with dashes, car parks, crops; "a clear continuous road between them" | all: met |
+| Another blind helper, old picture | "packed dirt", "no visible route joins them", "two separate little settlements" | must not say joined and paved: met |
+| Storyboard 2's moment | 10.3 s, as before | 8 s |
+| Cost, two people | no more draws, slightly fewer triangles (more boxes, fewer round vegetables) | 5, 3% |
+| The checks of runs 5 to 10 | all pass; trucks in the full city seen 91% and 96% of the time, as before | all |
+
+**What changed on the way:**
+- One random pair in 34 got its road through a building. Now the road can bend differently at each end.
+- Choosing the way took up to 70 ms here, which would be a visible hitch. Now it's 4 to 24 ms, once for each new road.
+- Both helpers were puzzled by the round roofs of the moving cars ("a driver's helmet?"), but not by the boxy parked ones. The moving cars are boxy now too, which should also help with run 10's
+  "tractor or car?". No helper has seen that change.
+
+**The weak spot:** the new road is rare once people move about. In twenty games of wandering it came once, because every trip already leaves a road. It belongs to two newcomers who each stop, not to
+runners, so it doesn't answer open question 1. And answer 4 still stands: standing still for a road may be less fun than running.
+
+**Also weak:** in those busy games 100 of 256 little houses found no room, and gardens still lose about half their vegetables. Of the 34 pairs, 6 lost most of a parking lot to a road. Highways crossing in the
+full city make wide grey patches. In the helpers' words: the road stops at the factory wall with no door, and the smoke is "popcorn".
+
+**The test itself:** three new faults put in on purpose (no such road, one that comes with nobody there, nothing making way) were each caught.
+
+**Not checked:** real people, the real camera, real speed. Each picture was judged by one AI helper, looking at one still. The live page ran without errors: about 2 seconds of game time with pretend
+people in the finished town, and the same with the mouse. Wild Fruit's tests weren't run, as none of its files changed. No daily look (run 11 did today's), no summary video, and the bundle wasn't rebuilt.
+
+**Next question, and why:** task A4, open question 10, since it's A's turn: when three or four people reach for each other in a row, can *one* ladybird walk the whole line, so they pass her along? It
+turns a gesture for two into something for a group, and this run's lesson is to reward what people are already doing. When B comes round: storyboard 4, with open question 1 in mind.
 
 ### Run 11, 2026-12-28, `claude/holiday-2026`
 **Question (task A4):** can one new arm gesture need *two* people, and can both see that it was them? Two neighbours each hold out the arm nearest the other. Can they then *do* something with
