@@ -173,6 +173,7 @@ class Reaching {
       if (at === line.goal) { line.goal = null; line.rest = s.ladybirdRestSeconds / 2; }      // (there: she stays a moment)
     }
     const calls = (p, i, most) => people.includes(p) && Math.max(i > 0 ? this.arms.get(p)[-1].angle : 0, i < links.length ? this.arms.get(p)[1].angle : 0) > most;
+    if (line.rest && !(at && calls(at, people.indexOf(at), 1.57))) line.rest = 0;             // (they let her go: no need to stay)
     if (line.goal && !people.includes(line.goal)) line.goal = null;    // (once she's on her way she comes, even if they stop calling)
     if (!line.goal && line.stayed > s.ladybirdRestSeconds)
       line.goal = people.filter((p, i) => p !== line.last && calls(p, i, 1.57 + s.ladybirdLevel))
@@ -197,7 +198,7 @@ class Reaching {
       if ((goal - line.at) * line.over <= 0) { line.at = goal; line.over = 0; line.hand = goal; }
     } else {
       const i = Math.floor(from / 2), q = line.links[i], left = 2 * i, right = left + 1, own = this.slope(q);
-      let pull = going ? going * 0.6 : line.rest > 0 ? 0 : own;
+      let pull = going ? going * Math.max(0.6, own * going) : line.rest > 0 ? 0 : own;
       if (!pull && !line.rest) {
         const r = this.calling(line, i + 1, 1), l = this.calling(line, i - 1, -1);
         pull = r && l ? (line.facing > 0 ? r : -l) : r - l;                  // (both sides are calling: she carries on the way she was going)

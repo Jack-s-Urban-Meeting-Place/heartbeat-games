@@ -94,6 +94,7 @@ const LIMITS = {
   rowEndToEnd: { 3: 7, 4: 10 },  // seconds she may take from one end of a row to the other, by the number of people
   rowVisits: 2,          // times everyone in a row of four must get her in a minute of lifting at random
   rowTurn: 30,           // seconds anyone in a row who keeps calling may wait for her
+  rowDraws: 7,           // more draws a row may cost: 5, and 2 for the wings while any of them flies
   rowWithout: 3,         // seconds a row may be without her after somebody joins or leaves
   bridgeDraws: 5,        // more draws a bridge may cost
   showGoneWithin: 6,     // seconds after a real person is found until the pretend pair must be gone
@@ -829,6 +830,7 @@ const tests = {
   async row() {
     console.log("\nROW: three or four people in a row, each holding an arm out to the next: does ONE ladybird go along the whole row?");
     const page = await openRoom();
+    await page.waitForFunction(() => fruitField.crows.ready, null, { polling: 100 });      // (the crow loads in real time)
     const results = await page.evaluate((seed) => {
       let state = 2203 + seed * 41;
       const random = () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
@@ -866,7 +868,8 @@ const tests = {
       };
       const both = (a) => [a, a], table = {};
       // the two ends take turns to call; the ones in the middle just hold their arms out
-      for (const [n, every] of [[3, 8], [4, 11]]) table[`ends${n}`] = { every, ...run(n, (t, i) => { const mine = Math.floor(t / every) % 2 ? n - 1 : 0; return both(i === mine ? high : i === 0 || i === n - 1 ? low : out); }, every * 6) };
+      // (every 8 s, so she hasn't been with anyone long enough to get restless: it's the call that brings her)
+      for (const [n, every] of [[3, 8], [4, 8]]) table[`ends${n}`] = { every, ...run(n, (t, i) => { const mine = Math.floor(t / every) % 2 ? n - 1 : 0; return both(i === mine ? high : i === 0 || i === n - 1 ? low : out); }, every * 6) };
       // the middle one keeps her while nobody else calls; then (20 s) both ends call too, less high, and must get a turn
       table.keep = run(3, (t, i) => both(t < 5 ? out : i === 1 ? 2.55 : t < 20 ? out : 2.05), 50);
       // everybody holds their arms up as high as each other, and nobody gives way
@@ -950,8 +953,17 @@ const tests = {
         const shots = [];
         for (let n = 0; n < 24; n++) shots.push(await page.evaluate(() => { room.step(0.93); room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/jpeg", 0.92); }));
         await sheetOf(page, shots, 4, `row-${name}`);
-        const draws = await page.evaluate(() => { const { renderer } = fruitField; renderer.info.autoReset = false; renderer.info.reset(); room.draw = true; room.step(0.034); room.draw = false; return [renderer.info.render.calls, renderer.info.render.triangles]; });
-        note(`${name} row: ${draws[0]} draws, ${draws[1]} triangles`);
+        // (counted twice at the same moment: as it is, and with the ladybirds and grass hidden)
+        const extra = await page.evaluate(() => {
+          const { renderer, bridges } = fruitField, count = () => { renderer.info.autoReset = false; renderer.info.reset(); room.draw = true; room.step(0.034); room.draw = false; return renderer.info.render.calls; };
+          const on = count(), parts = [bridges.grass, bridges.birds, bridges.wings];
+          for (const m of parts) m.visible = false;
+          const off = count();
+          for (const m of parts) m.visible = true;
+          return on - off;
+        });
+        note(`${together ? "one ladybird for the row" : "one on each bridge"}: ${extra} draws more than none`);
+        if (extra > LIMITS.rowDraws) fail("a row costs too many draws");
       }
     }
     await finish(page);

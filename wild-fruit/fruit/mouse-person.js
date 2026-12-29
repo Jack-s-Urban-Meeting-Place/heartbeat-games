@@ -11,6 +11,7 @@
 //       A or D  one arm up, the left (A) or the right (D) (a toothy grin)
 //   - The nearest pretend person copies your arms: keep moving them up and down and a garland grows between you.
 //     Hold A + D near them: they reach out too, and a ladybird walks on a bridge of grass between you.
+//     Stand between two of them and it's a row of three: one ladybird for all of you.
 //   - Take the mouse off the page and you leave; come back and you're someone new (a lump again).
 // While the mouse person is on, D is an arm: the setup view is Shift + D.
 
@@ -126,8 +127,12 @@ class MousePerson {
     // (arms out: the friend reaches out too, lifting and lowering its arms slowly, so a ladybird walks between you: ladybird-bridge.js)
     this.outFor = this.keys.has("a") && this.keys.has("d") && !this.keys.has("w") ? (this.outFor || 0) + seconds : 0;
     if (this.outFor > 0.8) {
-      const lift = 1.57 - 0.6 * Math.sin((this.outFor - 0.8) * 1.1);
-      armsById.set(friend.id, { "-1": { upper: -lift, fore: -lift }, "1": { upper: lift, fore: lift } });
+      // (everyone near does, each at their own pace: with a pretend person on both sides you're the middle of a row)
+      for (const p of people) {
+        if (p.id === this.id || !p.hasSkeleton || Math.hypot(p.x - this.x, p.z - this.z) >= MOUSE_PERSON.friendWithin) continue;
+        const lift = 1.57 - 0.6 * Math.sin((this.outFor - 0.8) * (p === friend ? 1.1 : 0.8));
+        armsById.set(p.id, { "-1": { upper: -lift, fore: -lift }, "1": { upper: lift, fore: lift } });
+      }
     } else armsById.set(friend.id, this.lately[0].arms);
   }
 }

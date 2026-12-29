@@ -33,11 +33,17 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-27 | 10 | 2 | Living City's farms as on storyboard 2, their test, and this journal |
 | 2026-12-28 | 11 | 1 | Wild Fruit's ladybird bridge between two people reaching for each other, its test, and this journal |
 | 2026-12-28 | 12 | 2 | Living City's hotel and factory as on storyboard 3, a road only two people can make, their test, and this journal |
+| 2026-12-29 | 13 | 1 | Wild Fruit's one ladybird for a whole row of people, its test, and this journal (the run's only push) |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **One ladybird for a whole row** (on this branch only). In Wild Fruit, three or four people who hold out their arms to each other now share *one* ladybird. She walks to whoever lifts an arm, flying over the heads in between, with her little ones
+  behind her. On a laptop: open `wild-fruit.html?demo`, stand between two pretend people with the mouse and hold A + D. `ladybirdLine: false` in `fruit-settings.js` gives everyone their own again.
+  **Watch for:** do people call to each other ("lift your arm!", "let her go!")? Does a third person want to join on? Do the ones in the middle feel part of it?
+- **How long may one person keep her?** I made her restless: after 4 seconds with someone she goes to another person who's calling and has waited longest, even downhill. Without that, one person could keep her for a whole minute. But it makes "she
+  goes to the highest hand" less strictly true. Longer turns: raise `ladybirdRestSeconds`.
 - **Living City has your third storyboard now** (on this branch only): hotel and factory, one highway past both, parking lots, fields. On a laptop: `living-city.html?demo=settle`, and wait about 50 seconds.
   **New: a road that takes two people.** While two people both stand still at neighbouring places, a road grows from each towards the other and joins in the middle. If one walks off too soon, it shrinks back.
   **Watch for:** does anyone see that it's reaching for their neighbour? Does it make them wait for each other, or is standing still for 10 seconds just dull? `neighbourReach: 0` in `city-settings.js` turns it off.
@@ -110,9 +116,10 @@ Best first. A run with no task left takes the top one.
 8. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
 9. (B3) Busy players' roads run over many gardens: with four people wandering, a third of the gardens had almost nothing left. Should a garden move to where there's room,
    or should roads bend round it? A garden nobody drives through could be something people look after together.
-10. (A4) Three or four people in a row make two or three bridges, each with its own ladybird. Could one ladybird walk the whole line, from hand to hand, so a row of people has to pass her along?
+10. (A4) A row of people now shares one ladybird (run 13), but nothing happens when she has been to *everyone*. Could the whole row bloom then, so they have a goal together? One judge of the pictures said "no visible goal".
 11. (B3) When the two halves of the road meet, nothing marks the moment. Would a small celebration (lights along it, or the first car hooting) tell two people "we did that"?
 12. (A3, A4) Would the show in the empty meadow teach the ladybird better than the garland? Its rule was read from pictures the first time; the garland's took two tries.
+13. (A4) The little ones hang in the air over someone's head while she rests, "like a separate swarm". Should they land on that person's head? It would also give the middle ones something of their own.
 
 ## Finds
 
@@ -120,6 +127,9 @@ New ideas from the daily look online, newest first.
 
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
+| 2026-12-29 | [Social Stools](https://arl.human.cornell.edu/research-SocialStools.html), 2023: three rolling stools make sounds and pictures from how strangers move *in relation to each other*. Search summary only | A paper: ideas only | A3, A4: give a group one shared thing that answers to all of them, not one each | In part, run 13 |
+| 2026-12-29 | [Three.js plant instancing benchmark](https://discourse.threejs.org/t/three-js-plant-instancing-benchmark-240-desktop-samples-csv-json-and-a-standalone-harness/95719), October 2026: 240 measured runs of ways to draw many plants. Search summary only; not on built-in graphics | Not checked | The optimization pass (D): how to measure our grass fairly | No |
+| 2026-12-29 | [Verification is not review](https://thenewstack.io/automate-ai-agent-verification/), said to be December 2026: checking that a thing *does what it should* is a different job from checking that it's well made. Search summary only | An article: ideas only | How runs work: the tests do the first job; nobody has done the second for the holiday code yet | No |
 | 2026-12-28 | [three.js r188](https://github.com/mrdoob/three.js/releases), 21 December: makes ordinary (WebGL) drawing a little cheaper, and can blend between near and far versions of a thing instead of popping. Wild Fruit uses the older 0.170; the soft shadows it asks for have since been taken out. Part of the notes read | MIT | The optimization pass (D): perhaps smoother on the studio's built-in graphics. Not a free swap: the shadows and the look would need checking | No |
 | 2026-12-28 | [An interactive canvas for strangers](https://link.springer.com/doi/10.1007/s00779-009-0240-9), about 2009 (an older study): a festival piece where strangers met with their whole bodies. Having to *touch* a stranger was often the barrier. Search summary only | A paper: ideas only | A4: a gesture that joins two people across a gap, without touching | Fits run 11: the hands never need to meet |
 | 2026-12-27 | [Looking Glass](https://www.medien.ifi.lmu.de/pubdb/publications/pub/mueller2012chi/mueller2012chi.pdf), 2012 (an older study): a shop window that showed passers-by *their own* mirror picture straight away got 90% more people to join in than a demonstration first; their silhouette, 47% more. Cartoon figures worked less well. Search summary only | A paper: ideas only | A3: a show may teach the rule, but seeing yourself is what draws people in. Any answer to "is that me?" matters more than a better show | In part, run 9: a reason to keep the show short and make room at once |
@@ -139,6 +149,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| A row of people in Wild Fruit | Run 13: one ladybird for three or four people | Works with pretend people. A judge of the pictures saw "one game together". Turns still aren't quite fair for people who lift at random |
 | Living City, storyboard 3 | Run 12: highway, parking lots, fields, and a road that grows between two people who both stay | Looks like the drawing; blind helpers see one road joining both. Rare once people drive about |
 | Arm gestures for two, in Wild Fruit | Run 11: reaching for each other makes a bridge, and a ladybird walks to the higher hand | Works with pretend people. A helper read the rule from pictures the first time |
 | Living City, storyboard 2 | Run 10: trees, road and car sooner, hotel later, garden away from the road | The drawn moment lasts about 10 s; before, it never came. The car is still hard to name from some sides |
@@ -187,6 +198,42 @@ when someone joins or leaves.
 - anything about *two* people changes: all of run 11's checks must still pass, as must Wild Fruit's other tests;
 - a fresh helper shown only pictures doesn't say there's one ladybird, passed along the row to whoever holds an arm highest. Another gets the old game; if it says the same, the check proves nothing;
 - it costs even one more draw.
+
+**What happened:** answer 1, but answers 2 and 4 were both partly right on the way. One limit was missed, one was changed, and one was nearly met.
+
+| Check | Result | Limit |
+|---|---|---|
+| Ladybirds in one row | one | never two for more than 1 s |
+| End to end, the middle ones just holding their arms out | three people 5.3 s, four 6.9 to 7.3 s | 7 s, 10 s |
+| The middle one keeps her, nobody else calling | the whole time | as long as they lift |
+| The same, with both ends calling too | **changed:** she stays about 4 s, then takes turns | was: as long as they lift |
+| Everyone holds their arms equally high | the longest wait is 22 s | 30 s (new) |
+| Four people lifting at random for a minute, eight games | **missed in 3 of the 8:** one person got her only once | everyone twice |
+| Someone joins or leaves | the little ones stay; at most 1.2 s without her | 3 s |
+| Two rows become one, then two again | one ladybird, then one each | (added) |
+| Two people: all of run 11's checks | pass, with the same times | all |
+| All of Wild Fruit's tests; Living City's rules | pass | all |
+| Fresh judge, new game | one big ladybird, visits everyone, "one game together" (90% sure); "walks uphill, towards the highest or raised hand" (only 60% sure) | met, the last part weakly |
+| Another judge, old game | three ladybirds, "plays like three separate pair games" | must not say the same: met |
+| Cost | **missed:** 2 more draws while any of them flies, otherwise none | none |
+
+**What changed on the way:**
+- At first one person could keep her as long as they liked. In all six random games somebody got her once or never, and waited up to 60 s. My own limit ("the middle one can hold her") was the cause: keeping and sharing don't go together.
+  I chose sharing, after seeing the results, so judge that yourself.
+- Once she has set off for someone, she now arrives even if they've lowered their arm. Before, a slow walk was often for nothing.
+- While tightening the test I found a fault: after such a visit she stayed two seconds, even if that person let her go. Fixed.
+- Crows had got into only one of the two rows of pictures. I took them out before any judge saw them.
+
+**Still weak:** those at the ends get her about half as often as those in the middle, because she passes the middle ones on every trip. The little ones hang in the air over a head while she rests. She's hard to see against the
+apple and the carrot, and the grass stems are thin. And nothing happens when she has been to everybody.
+
+**The test itself:** four faults put in on purpose (one ladybird each, stopping at level bridges, forgetting the family, never restless) are each caught. The second wasn't at first, so that check is harder now. The everyday test plays only *one* random game,
+which passes; `--seed 4`, `6` or `7` shows the misses. I raised its limit for draws to 7 to allow for the wings.
+
+**Not checked:** real people, the real camera, real speed. Whether the tracker can hold on to four people standing hand to hand is the big unknown: they overlap, and it looks for only four. Each row of pictures was judged by one AI
+helper, from stills. The live page ran without errors with a mouse person between two pretend ones, who were put in place by the test. No summary video, and the bundle wasn't rebuilt. The daily look was four searches; nothing opened, only summaries read.
+
+**Next question, and why:** task B3, storyboard 4, since it's B's turn: does the full city look like the drawing? With open question 1 in mind: is there one thing in it that a *group* makes? When A comes round: open question 10, a goal for the whole row.
 
 ### Run 12, 2026-12-28, `claude/holiday-2026`
 **Question (task B3, storyboard 3):** when two people both stay, does the place grow into the designer's third drawing? And can the drawing's one highway, sweeping past the hotel *and* the factory,

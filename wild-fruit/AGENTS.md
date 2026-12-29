@@ -116,6 +116,9 @@ up, pointing down a little; people of all heights walk in front of it.
   little one. An arm that has gone both up and down lately is waving, not reaching: that's what keeps bridges and garlands apart. `player.bridge` (which hands are busy) stops them turning to stone
   and keeps crows off that arm. Test: `tools/test-wild-fruit.mjs --only reach` (`--pictures` makes a true and a false row). To see it: in `?demo`, stand near a pretend person and hold A + D; in the Lab,
   tick "Arms out to the sides" with two people side by side.
+- **One ladybird for a row** (`ladybirdLine`, `ladybirdHopSeconds`, `ladybirdRestSeconds`). Whole bridges hand in hand are one `line` with one ladybird; `line.at` counts along it (0-1 the first bridge, 1-2 over the next person's head, 2-3 the
+  second bridge...). Level bridges don't stop her if someone further along is calling. After `ladybirdRestSeconds` with one person she goes to the caller who has waited longest (`restless()`), uphill or not; rows of two are never restless.
+  `joinUp()` keeps the family when somebody joins or leaves. Test: `tools/test-wild-fruit.mjs --only row`. To see it: in `?demo`, stand between two pretend people and hold A + D.
 - **The garland show** (holiday 2026, not released yet; `garlandShow` ... `garlandShowFruits`, timings in `SHOW` at the top of `garland-show.js`). After 12 s with nobody
   there, two fruit wave in turns (shoots only), then together (flowers), slip out of step (they close), and together again (they open). They use the real `InTime` rules. They
   are **not** in `world.players`, so the quiet refresh, counts and health log still see an empty meadow. `world.showOn` keeps crows away, and it waits for dry weather and holds the
