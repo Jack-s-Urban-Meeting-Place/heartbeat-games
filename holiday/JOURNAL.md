@@ -165,6 +165,29 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 13, 2026-12-29, `claude/holiday-2026`
+**Question (task A4, open question 10):** when three or four people reach for each other in a row, can *one* ladybird walk the whole line, so that they pass her along, and nobody in the row is just standing there?
+
+**What's different now:** three people make two bridges with a ladybird each. The one in the middle holds two separate games, and the ones at the ends have nothing to do with each other.
+
+**Possible answers** (written before building):
+1. Yes. She goes to whoever calls highest, flying over the heads in between. The ends have to work together: one lifts, the other lets go of her.
+2. She gets stuck. "Uphill" only means something between two hands, so in the middle of a row, where two people hold level, she stops.
+3. The people in the middle become furniture: she passes over them and they can't do anything about it.
+4. (Unlikely) One ladybird each was better. Sharing her means waiting, and four small children don't wait.
+
+**Trying:** answer 1. On a level bridge she looks further along the row for someone calling. A bridge that slopes down stops her, so the middle ones can hold her back or let her by. A family stays with whoever is still holding hands
+when someone joins or leaves.
+**It fails if** (limits chosen now):
+- a row of three or four ever has two ladybirds walking for more than 1 s;
+- with the two ends taking turns to lift, she doesn't get from end to end within 7 s (three people) or 10 s (four), the middle ones just holding their arms out;
+- someone in the middle who lifts both arms can't hold her, for as long as they do;
+- four people who each lift an arm at random moments for a minute don't *all* get her at least twice;
+- someone joining or leaving at the end makes the others lose their little ones, or leaves them without a ladybird for over 3 s;
+- anything about *two* people changes: all of run 11's checks must still pass, as must Wild Fruit's other tests;
+- a fresh helper shown only pictures doesn't say there's one ladybird, passed along the row to whoever holds an arm highest. Another gets the old game; if it says the same, the check proves nothing;
+- it costs even one more draw.
+
 ### Run 12, 2026-12-28, `claude/holiday-2026`
 **Question (task B3, storyboard 3):** when two people both stay, does the place grow into the designer's third drawing? And can the drawing's one highway, sweeping past the hotel *and* the factory,
 be something that takes both of them?
