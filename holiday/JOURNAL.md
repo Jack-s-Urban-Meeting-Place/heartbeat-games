@@ -156,6 +156,29 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 12, 2026-12-28, `claude/holiday-2026`
+**Question (task B3, storyboard 3):** when two people both stay, does the place grow into the designer's third drawing? And can the drawing's one highway, sweeping past the hotel *and* the factory,
+be something that takes both of them?
+
+**What's different now,** drawing beside pictures (plan `settle`, after 75 seconds): the hotel, the smoking factory and small houses are there. But the drawing's highway is two dirt roads that never meet. Its
+words say "gardens turn into houses and parking lots" and "more and more empty field turns into gardens and fields": our garden just stops, there's no parking lot, and the field stays empty.
+
+**Possible answers** (written before building):
+1. Yes. While two people both stay at neighbouring places, a road grows from each towards the other and joins in the middle. Nobody drives it: only two people at once can make it.
+2. It looks right, but nobody can tell it took two: roads come anyway, so this is one more road.
+3. The road can't find a good way: it runs through houses, trees and gardens, and the picture gets worse.
+4. (Unlikely) It rewards the wrong thing. Two people standing still for a road is less fun together than running, so the best moment comes to those who do least.
+
+**Trying:** answer 1. Also: roads into a hotel or factory turn into a wide grey highway with dashes; the garden's beds by the house become a parking lot with cars; three ploughed fields come further out.
+**It fails if** (limits chosen now):
+- two people who stop and stay don't have everything in the drawing at once within 60 s: hotel, factory, one highway past both, at least two small houses, a parking lot and two fields each;
+- a road joins two places when only one person is there, when the two were never there at the same time, or when one leaves before it meets in the middle;
+- a house, a parked car or a field's crop stands on a road, with people wandering in ten random games;
+- a fresh helper, shown only the picture, doesn't name hotel (or tall building), factory, small houses, paved road, parking lot and fields, or doesn't say that the road joins the two big buildings.
+  Another gets the old picture; if it says "joined" and "paved" too, the check proves nothing;
+- the moment of storyboard 2 gets shorter than 8 s, or any of the checks of runs 5 to 10 stops passing;
+- it costs more than 5 extra draws or 3% more triangles.
+
 ### Run 11, 2026-12-28, `claude/holiday-2026`
 **Question (task A4):** can one new arm gesture need *two* people, and can both see that it was them? Two neighbours each hold out the arm nearest the other. Can they then *do* something with
 it together, not just make it appear?
