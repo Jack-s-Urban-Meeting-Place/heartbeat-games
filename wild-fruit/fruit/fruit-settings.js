@@ -108,6 +108,9 @@ window.FRUIT_SETTINGS = {
   ladybirdLevel: 0.2,        // the two arms must differ by this much (radians) before she walks
   ladybirdSpeed: 0.8,        // metres a second, when they differ a lot
   ladybirdClimbs: 1,         // 1 = she walks to the higher hand (-1 = to the lower one: only for a test)
+  ladybirdLine: true,        // three or more in a row share one ladybird (false = one on each bridge)
+  ladybirdHopSeconds: 0.8,   // how long she takes to fly over someone's head, from one hand to the other
+  ladybirdRestSeconds: 4,    // in a row: with the same person this long, she goes to someone else who's calling (99 = they can keep her)
   ladybirdFamily: 5,         // little ladybirds that can join her, one for each crossing
   ladybirdSize: 0.32,        // metres long (she's the hero: it must read from across the room)
   ladybirdGrass: 0.03,       // metres: half the grass's thickness

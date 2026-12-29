@@ -4,6 +4,10 @@
 //     lower it (or your friend lifts theirs) and she walks back.
 //   - Each time she has crossed from one hand to the other, a little ladybird joins the line behind her (up to ladybirdFamily).
 //   - Somebody lets go: the bridge draws back into their hands and the ladybirds fly off.
+//   - Three or more in a row: ONE ladybird for the whole row (a "line"). She goes to whoever is calling, flying over the heads in
+//     between. A level bridge doesn't stop her when somebody further along is calling; one that slopes down does.
+//     So the ones in the middle can let her by, or lift both arms and keep her for a while. Not for ever: after a few seconds
+//     she gets restless, and flies off to whoever is calling and has waited longest, uphill or not. Everybody gets a turn.
 // One person alone can't make a bridge. Garlands (garlands.js) are for moving in the SAME way; this is for taking turns.
 //
 // Two parts: Reaching is the rules (no drawing in it, so it can be tested alone) and LadybirdBridges draws them.
@@ -12,7 +16,10 @@
 class Reaching {
   constructor(settings) {
     this.settings = settings;
-    this.pairs = [];     // { a, b (a on the screen's left), charge, whole 0..1, on, lift, bird 0..1, crossings, trail, ... }
+    this.pairs = [];     // { a, b (a on the screen's left), charge, whole 0..1, on, letGo, lift }: one bridge
+    this.lines = [];     // whole bridges hand in hand, with one ladybird: { links (pairs, left to right), at, crossings, trail, ... }
+    // "at" is where she is along the line: 0 to 1 on the first bridge, 1 to 2 flying over the next person, 2 to 3 on the second bridge...
+    this.ended = [];     // lines that stopped since the last frame (their ladybirds fly off)
     this.arms = new Map();   // player → { "-1": { angle, speed }, "1": ... }: each arm's angle from hanging down, and how fast it's moving
   }
 
@@ -53,7 +60,7 @@ class Reaching {
     for (const a of here) {
       const b = this.neighbour(a, here);
       if (b && !this.pairs.some((q) => q.on && (q.a === a || q.b === b)) && !this.pairs.some((q) => q.a === a && q.b === b))
-        this.pairs.push({ a, b, charge: 0, letGo: 0, whole: 0, on: false, lift: 0, bird: null, end: 0, crossings: 0, trail: [], since: 0 });
+        this.pairs.push({ a, b, charge: 0, letGo: 0, whole: 0, on: false, lift: 0 });
     }
     for (const q of this.pairs) {
       const gone = !here.includes(q.a) || !here.includes(q.b);
@@ -70,12 +77,12 @@ class Reaching {
         if (gone || taken || q.letGo > s.ladybirdLetGoSeconds) { q.on = false; q.charge = 0; }
       }
       q.whole = Math.max(0, Math.min(1, q.whole + (q.on ? seconds / s.ladybirdGrowSeconds : -seconds / 0.5)));
-      if (!q.on) { q.bird = null; q.trail.length = 0; q.crossings = 0; q.end = 0; q.since = 0; continue; }
-      if (reaching) q.lift = right.angle - left.angle;                      // (more than 0: the one on the right holds it higher)
-      if (q.whole < 1) continue;
-      q.since += seconds;
-      if (q.since < s.ladybirdFlySeconds) continue;                         // (she's still flying in)
-      this.walk(q, seconds);
+      if (q.on && reaching) q.lift = right.angle - left.angle;              // (more than 0: the one on the right holds it higher)
+    }
+    this.joinUp();
+    for (const line of this.lines) {
+      line.since += seconds;
+      if (line.since >= s.ladybirdFlySeconds) this.walk(line, seconds);     // (before that she's still flying in)
     }
     this.pairs = this.pairs.filter((q) => q.on || q.whole > 0 || q.charge > 0);
     // (whose hands are in use: they don't turn to stone, and crows keep off that arm: fruit-world.js, crows.js)
@@ -96,23 +103,118 @@ class Reaching {
       .sort((p, q) => p.x - q.x)[0] || null;
   }
 
-  // She walks uphill: the bigger the difference between the two arms, the faster. About level: she waits.
-  walk(q, seconds) {
-    const s = this.settings;
-    if (q.bird === null) { q.bird = 0.5; q.facing = q.lift < 0 ? -1 : 1; }
-    const tip = q.lift * s.ladybirdClimbs, slope = Math.max(0, Math.min(1, (Math.abs(tip) - s.ladybirdLevel) / 0.5));
-    const length = Math.max(0.4, q.b.x - q.a.x), step = Math.sign(tip) * (slope > 0 ? 0.35 + 0.65 * slope : 0) * s.ladybirdSpeed / length * seconds;
-    const from = q.bird;
-    q.bird = Math.max(0, Math.min(1, q.bird + step));
-    q.walking = q.bird !== from;
-    if (q.walking) { q.facing = Math.sign(step); q.trail.unshift(q.bird); if (q.trail.length > 400) q.trail.pop(); }
-    const end = q.bird >= 1 ? 1 : q.bird <= 0 ? -1 : 0;
-    if (end && end !== q.end) {                                              // (the first hand she reaches doesn't count as a crossing)
-      if (q.end) q.crossings++;
-      q.end = end;
-      q.cheer = 1;
+  // Which whole bridges hang together, and which ladybird belongs to them? Somebody joining or leaving doesn't cost the others theirs.
+  joinUp() {
+    const whole = this.pairs.filter((q) => q.on && q.whole >= 1), runs = [];
+    for (const q of whole) {
+      if (this.settings.ladybirdLine && whole.some((o) => o.b === q.a)) continue;       // (not the first of its row)
+      const run = [q];
+      for (let next = q; this.settings.ladybirdLine && (next = whole.find((o) => o.a === next.b)) && !run.includes(next);) run.push(next);
+      runs.push(run);
     }
-    q.cheer = Math.max(0, (q.cheer || 0) - seconds);
+    // each line stays with the bridge she's on, or else with the longest part that's left of it
+    const homes = new Map(runs.map((run) => [run, []]));
+    for (const line of this.lines) {
+      const her = line.links[Math.floor((line.at ?? 0) / 2)];
+      const home = runs.find((run) => run.includes(her)) ||
+        runs.filter((run) => run.some((q) => line.links.includes(q))).sort((p, q) => q.length - p.length)[0];
+      if (home) homes.get(home).push(line); else this.ended.push(line);
+    }
+    this.lines = runs.map((run) => {
+      const [line, ...others] = homes.get(run).sort((p, q) => q.crossings - p.crossings || q.since - p.since);
+      if (!line) return { links: run, at: null, over: 0, hand: null, facing: 1, crossings: 0, trail: [], since: 0, cheer: 0, stayed: 0, rest: 0, goal: null, had: new Map() };
+      // two rows became one: the little ones all follow one ladybird now, and the other flies off
+      for (const o of others) { line.crossings += o.crossings; this.ended.push(o); }
+      this.moveTo(line, run);
+      return line;
+    });
+  }
+
+  // The same ladybird, on a row that has grown or shrunk: count her place from the new left end.
+  moveTo(line, run) {
+    const same = line.links.length === run.length && line.links.every((q, i) => q === run[i]);
+    if (same) return;
+    const kept = run.find((q) => line.links.includes(q)), shift = 2 * (run.indexOf(kept) - line.links.indexOf(kept)), end = run.length * 2 - 1;
+    line.links = run;
+    if (line.at === null) return;
+    const inside = (v) => Math.max(0, Math.min(end, v + shift));
+    if (line.at + shift < 0 || line.at + shift > end) {      // (her bridge has gone: she flies to one that's left)
+      line.at = null; line.over = 0; line.hand = null; line.goal = null; line.stayed = line.rest = 0; line.trail = []; line.since = 0; line.from = line.places && line.places[0] ? line.places[0].place.clone() : null;
+      return;
+    }
+    line.at += shift;
+    line.trail = line.trail.map(inside);
+    if (line.hand !== null) line.hand = inside(line.hand);
+  }
+
+  // How steep a bridge is, -1 to 1: more than 0 climbs to the right. About level: 0.
+  slope(q) {
+    const s = this.settings, tip = q.lift * s.ladybirdClimbs;
+    return Math.sign(tip) * Math.max(0, Math.min(1, (Math.abs(tip) - s.ladybirdLevel) / 0.5));
+  }
+
+  // Is somebody calling, from bridge i onwards? Level bridges are passed over; the first that isn't decides.
+  calling(line, i, way) {
+    for (; i >= 0 && i < line.links.length; i += way) {
+      const steep = this.slope(line.links[i]);
+      if (steep) return Math.max(0, steep * way);
+    }
+    return 0;
+  }
+
+  // In a row: has she been with the same person long enough, and is somebody else calling? The one who has waited longest is next.
+  restless(line, seconds) {
+    const s = this.settings, { links } = line, people = [links[0].a, ...links.map((q) => q.b)];
+    line.time = (line.time || 0) + seconds; line.stayed += seconds; line.rest = Math.max(0, line.rest - seconds);
+    const at = !line.over && line.at % 1 === 0 ? people[Math.floor((line.at + 1) / 2)] : null;
+    if (at) {
+      if (at !== line.last) { line.last = at; line.stayed = 0; }
+      line.had.set(at, line.time);
+      if (at === line.goal) { line.goal = null; line.rest = s.ladybirdRestSeconds / 2; }      // (there: she stays a moment)
+    }
+    const calls = (p, i, most) => people.includes(p) && Math.max(i > 0 ? this.arms.get(p)[-1].angle : 0, i < links.length ? this.arms.get(p)[1].angle : 0) > most;
+    if (line.goal && !people.includes(line.goal)) line.goal = null;    // (once she's on her way she comes, even if they stop calling)
+    if (!line.goal && line.stayed > s.ladybirdRestSeconds)
+      line.goal = people.filter((p, i) => p !== line.last && calls(p, i, 1.57 + s.ladybirdLevel))
+        .sort((p, q) => (line.had.get(p) ?? -1) - (line.had.get(q) ?? -1))[0] || null;
+    return line.goal ? Math.sign(2 * people.indexOf(line.goal) - 0.5 - line.at) : 0;
+  }
+
+  // She walks uphill: the bigger the difference between the two arms, the faster. Nobody calling: she waits.
+  walk(line, seconds) {
+    const s = this.settings;
+    if (line.at === null) {
+      const i = Math.floor((line.links.length - 1) / 2);
+      line.at = 2 * i + 0.5;
+      line.facing = line.links[i].lift < 0 ? -1 : 1;
+      for (let t = 0; t <= 0.5; t += 0.05) line.trail.push(line.at - line.facing * t);   // (a family that flew in with her lines up behind)
+    }
+    line.cheer = Math.max(0, line.cheer - seconds);
+    const from = line.at, going = line.links.length > 1 ? this.restless(line, seconds) : 0;
+    if (line.over) {                                                         // flying over someone, from one of their hands to the other
+      const goal = line.over > 0 ? Math.floor(from) + 1 : Math.ceil(from) - 1;
+      line.at = from + line.over * seconds / s.ladybirdHopSeconds;
+      if ((goal - line.at) * line.over <= 0) { line.at = goal; line.over = 0; line.hand = goal; }
+    } else {
+      const i = Math.floor(from / 2), q = line.links[i], left = 2 * i, right = left + 1, own = this.slope(q);
+      let pull = going ? going * 0.6 : line.rest > 0 ? 0 : own;
+      if (!pull && !line.rest) {
+        const r = this.calling(line, i + 1, 1), l = this.calling(line, i - 1, -1);
+        pull = r && l ? (line.facing > 0 ? r : -l) : r - l;                  // (both sides are calling: she carries on the way she was going)
+      }
+      const length = Math.max(0.4, q.b.x - q.a.x);
+      if (pull) line.at = Math.max(left, Math.min(right, from + Math.sign(pull) * (0.35 + 0.65 * Math.abs(pull)) * s.ladybirdSpeed / length * seconds));
+      if (line.at !== from && (line.at === left || line.at === right)) {
+        if (line.hand !== null && line.hand !== line.at && Math.floor(line.hand / 2) === i) line.crossings++;   // (the first hand she reaches doesn't count)
+        line.hand = line.at; line.cheer = 1;
+      }
+      // at someone's hand, and there's a call from beyond them: over she goes
+      const onward = (way) => (going ? going === way : !line.rest && this.calling(line, i + way, way) > 0);
+      if (line.at === right && pull >= 0 && i + 1 < line.links.length && onward(1)) line.over = 1;
+      else if (line.at === left && pull <= 0 && i > 0 && onward(-1)) line.over = -1;
+    }
+    line.walking = line.at !== from;
+    if (line.walking) { line.facing = Math.sign(line.at - from); line.trail.unshift(line.at); if (line.trail.length > 600) line.trail.pop(); }
   }
 }
 
@@ -179,12 +281,12 @@ class LadybirdBridges {
   update(world, seconds, garlands = null) {
     if (this.settings.ladybirds === false) return;
     this.time += seconds;
-    const before = this.rules.pairs.filter((q) => q.on && q.places);
     const inTime = (a, b) => !!garlands && garlands.rules.pairs.some((p) => ((p.a === a && p.b === b) || (p.a === b && p.b === a)) &&
       (p.grown >= GARLAND_JOINED || (p.together && this.rules.arms.get(a)[1].waving && this.rules.arms.get(b)[-1].waving)));
     this.rules.update([...world.players.values()], seconds, inTime);
     this.grass.count = this.birds.count = this.wings.count = 0;
-    for (const q of before) if (!q.on) this.flyOff(q);
+    for (const line of this.rules.ended) this.flyOff(line);
+    this.rules.ended.length = 0;
     const shown = this.rules.pairs.filter((q) => q.whole > 0).slice(0, LadybirdBridges.MOST);
     for (const q of shown) {
       if (q.on) for (const [p, other] of [[q.a, q.b], [q.b, q.a]]) {          // (they smile, and look at each other)
@@ -192,6 +294,7 @@ class LadybirdBridges {
       }
       this.drawBridge(q);
     }
+    for (const line of this.rules.lines) if (line.links.every((q) => shown.includes(q))) this.drawLine(line);
     for (const l of this.leaving) {
       l.for += seconds;
       l.place.addScaledVector(l.way, seconds); l.way.y += seconds * 1.2;
@@ -201,19 +304,26 @@ class LadybirdBridges {
     for (const mesh of [this.grass, this.birds, this.wings]) mesh.instanceMatrix.needsUpdate = true;
   }
 
-  flyOff(q) {
-    for (const [i, { place, size }] of q.places.entries()) {
+  flyOff(line) {
+    for (const [i, { place, size }] of (line.places || []).entries()) {
       if (this.leaving.length >= LadybirdBridges.FLYING) return;
       this.leaving.push({ place, size, for: 0, way: new this.THREE.Vector3((i % 2 ? 1 : -1) * (0.4 + this.random() * 0.8), 0.9 + this.random() * 0.5, -0.3) });
     }
-    q.places = null;
+    line.places = null;
+  }
+
+  // A spot along a bridge: 0 = the left one's hand, 1 = the right one's.
+  spot(q, t) {
+    const p = q.from.clone().lerp(q.to, t);
+    p.y += 0.012 * Math.sin(this.time * 2 + t * 6) * 4 * t * (1 - t);
+    return p;
   }
 
   drawBridge(q) {
-    const s = this.settings, THREE = this.THREE;
+    const s = this.settings;
     for (const p of [q.a, q.b]) p.character.group.updateMatrixWorld(true);
-    const from = q.a.character.handPosition(1), to = q.b.character.handPosition(-1);
-    const spot = (t) => { const p = from.clone().lerp(to, t); p.y += 0.012 * Math.sin(this.time * 2 + t * 6) * 4 * t * (1 - t); return p; };
+    q.from = q.a.character.handPosition(1); q.to = q.b.character.handPosition(-1);
+    const spot = (t) => this.spot(q, t);
     // two blades, one from each hand, thinner towards their tips; whole = they overlap in the middle
     const half = LadybirdBridges.PIECES / 2, reach = 0.56 * q.whole;
     for (const end of [0, 1]) {
@@ -229,30 +339,47 @@ class LadybirdBridges {
         last = next;
       }
     }
-    q.places = [];
-    if (!q.on || q.whole < 1) return;
-    const slope = Math.atan2(to.y - from.y, Math.hypot(to.x - from.x, to.z - from.z)), top = s.ladybirdGrass * 0.6;
-    if (q.bird === null) {                                                    // flying in, from above
-      const left = 1 - Math.min(1, q.since / s.ladybirdFlySeconds), place = spot(0.5);
-      place.y += top + left * left * 1.6; place.x += left * 1.2;
-      this.drawBird(place, -1, 0.3 * left, s.ladybirdSize, true);
-      q.places.push({ place, size: s.ladybirdSize });
+  }
+
+  // The ladybird of a line, and the little ones in her footsteps.
+  drawLine(line) {
+    const s = this.settings, { links } = line, top = s.ladybirdGrass * 0.6, family = Math.min(line.crossings, s.ladybirdFamily);
+    line.places = [];
+    const put = (place, facing, tilt, size, flying) => { this.drawBird(place, facing, tilt, size, flying); line.places.push({ place, size }); };
+    if (line.at === null) {                                                   // flying in: from above, or from a bridge that's gone
+      const goal = this.spot(links[Math.floor((links.length - 1) / 2)], 0.5);
+      goal.y += top;
+      for (let i = 0; i <= family; i++) {
+        const left = 1 - Math.max(0, Math.min(1, line.since / s.ladybirdFlySeconds - i * 0.05)), place = goal.clone();
+        if (line.from) { place.lerp(line.from, left); place.y += 1.6 * left * (1 - left); }
+        else { place.y += left * left * 1.6; place.x += left * 1.2; }
+        put(place, line.from && line.from.x < goal.x ? 1 : -1, 0.3 * left, s.ladybirdSize * (i ? 0.52 : 1), true);
+      }
       return;
     }
-    const bird = (t, facing, size, hop) => {
-      const place = spot(0.04 + 0.92 * t); place.y += top + hop;
-      this.drawBird(place, facing, slope * facing, size, false);
-      q.places.push({ place, size });
+    const draw = (at, facing, size, hop) => {
+      const i = Math.min(links.length - 1, Math.floor(at / 2)), q = links[i], t = at - 2 * i;
+      if (t > 1) {                                                            // over someone's head, from hand to hand
+        const p = q.b, place = q.to.clone().lerp(links[i + 1].from, t - 1), head = p.character.group.position.y + p.height;
+        place.y += top + Math.sin((t - 1) * Math.PI) * Math.max(0.3, head + 0.15 - place.y);
+        return put(place, facing, 0, size, true);
+      }
+      const slope = Math.atan2(q.to.y - q.from.y, Math.hypot(q.to.x - q.from.x, q.to.z - q.from.z)), place = this.spot(q, 0.04 + 0.92 * t);
+      place.y += top + hop;
+      put(place, facing, slope * facing, size, false);
     };
-    const hop = q.cheer > 0 ? 0.12 * Math.abs(Math.sin(q.cheer * Math.PI * 2)) : 0;
-    bird(q.bird, q.facing, s.ladybirdSize, hop + (q.walking ? 0.012 * Math.abs(Math.sin(this.time * 16)) : 0));
-    // the little ones follow in her footsteps: each so far behind her along the way she walked
-    const length = from.distanceTo(to), family = Math.min(q.crossings, s.ladybirdFamily);
+    const hop = line.cheer > 0 ? 0.12 * Math.abs(Math.sin(line.cheer * Math.PI * 2)) : 0;
+    draw(line.at, line.facing, s.ladybirdSize, hop + (line.walking ? 0.012 * Math.abs(Math.sin(this.time * 16)) : 0));
+    // the little ones: each so far behind her along the way she came
+    const { trail } = line, lengths = links.map((q) => q.from.distanceTo(q.to));
     let k = 0, walked = 0;
     for (let i = 1; i <= family; i++) {
       const behind = s.ladybirdSize * 0.55 + i * s.ladybirdSize * 0.62;
-      while (k < q.trail.length - 1 && walked < behind) { walked += Math.abs(q.trail[k + 1] - q.trail[k]) * length; k++; }
-      bird(q.trail[k], Math.sign(q.trail[Math.max(0, k - 1)] - q.trail[k]) || q.facing, s.ladybirdSize * 0.52, q.walking ? 0.01 * Math.abs(Math.sin(this.time * 18 + i)) : 0);
+      while (k < trail.length - 1 && walked < behind) {
+        const part = Math.floor(Math.min(trail[k], trail[k + 1]));
+        walked += Math.abs(trail[k + 1] - trail[k]) * (part % 2 ? 1.5 : lengths[Math.min(links.length - 1, part / 2)]); k++;
+      }
+      draw(trail[k], Math.sign(trail[Math.max(0, k - 1)] - trail[k]) || line.facing, s.ladybirdSize * 0.52, line.walking ? 0.01 * Math.abs(Math.sin(this.time * 18 + i)) : 0);
     }
   }
 

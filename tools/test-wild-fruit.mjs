@@ -7,7 +7,7 @@
 // The same seed gives the same people. (tools/try-wild-fruit.mjs is the quick look, in real time, with pictures.)
 //
 //   node tools/test-wild-fruit.mjs                 every test
-//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, reach, show
+//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, reach, row, show
 //
 // Options:
 //   --only NAME    just that test
@@ -17,7 +17,8 @@
 //   --set NAME=N   try another number for one of the game's settings (fruit-settings.js), e.g. --set armJumpDegrees=60
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
-//                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps, ladybird-down, any-reach
+//                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps, ladybird-down, any-reach,
+//                  one-each, stops-level, forgets-family, never-restless
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
@@ -25,6 +26,7 @@
 //   hours      long quiet spells broken by sudden crowds who run, sing and hold their arms out
 //   together   two or more people moving their arms in time, or not, and whether a garland joins them (garlands.js)
 //   reach      neighbours holding out an arm to each other: the ladybird's bridge (ladybird-bridge.js), and that it leaves crows and garlands alone
+//   row        three or four people in a row: one ladybird for all of them, from end to end, and what happens when someone joins or leaves
 //   show       the pretend pair in an empty meadow (garland-show.js): does it show the right thing, and make room for real people?
 //   things     chairs pushed about, flickering tables and a rolling ball, with nobody there
 //   crossing   pairs walk past each other while the camera loses one or both for a moment
@@ -57,7 +59,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // ---- every test: each in its own process, side by side (so all of them take as long as the slowest) ----
 if (!only) {
   const began = Date.now();
-  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "reach", "show"].map((name) => new Promise((done) => {
+  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "reach", "row", "show"].map((name) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, "--only", name]);
     let text = "";
     child.stdout.on("data", (d) => { text += d; });
@@ -88,6 +90,11 @@ const LIMITS = {
   crossWithin: 4,        // seconds she may take to come to a hand that's just been lifted
   familyWithin: 40,      // seconds until all five little ones, for two people taking turns
   bridgeByChance: 0.05,  // the share of the time there may be a bridge for people who aren't reaching for each other
+  rowTwoBirds: 1,        // seconds a row may have two ladybirds walking
+  rowEndToEnd: { 3: 7, 4: 10 },  // seconds she may take from one end of a row to the other, by the number of people
+  rowVisits: 2,          // times everyone in a row of four must get her in a minute of lifting at random
+  rowTurn: 30,           // seconds anyone in a row who keeps calling may wait for her
+  rowWithout: 3,         // seconds a row may be without her after somebody joins or leaves
   bridgeDraws: 5,        // more draws a bridge may cost
   showGoneWithin: 6,     // seconds after a real person is found until the pretend pair must be gone
   showMemory: 5,         // MB that 40 more shows may leave behind (about 2.6 comes with the hours passing, show or no show; keeping the fruit is 70)
@@ -234,6 +241,10 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "never-in-time") { const c = InTime.compare; InTime.compare = (...a) => ({ ...c(...a), match: 0 }); }
     if (fault === "ladybird-down") settings.ladybirdClimbs = -1;
     if (fault === "any-reach") { settings.ladybirdReach = [0.3, 3.1]; settings.ladybirdKeep = [0.2, 3.1]; settings.ladybirdSteady = 99; }
+    if (fault === "never-restless") settings.ladybirdRestSeconds = 999;
+    if (fault === "one-each") settings.ladybirdLine = false;
+    if (fault === "stops-level") Reaching.prototype.calling = function (line, i, way) { const q = line.links[i]; return q ? Math.max(0, this.slope(q) * way) : 0; };
+    if (fault === "forgets-family") { const m = Reaching.prototype.moveTo; Reaching.prototype.moveTo = function (line, run) { if (line.links.length !== run.length) line.crossings = 0; m.call(this, line, run); }; }
     if (fault === "show-stays") GarlandShow.people = () => [];
     if (fault === "show-keeps") { const b = GarlandShow.prototype.begin; GarlandShow.prototype.begin = function (world) { b.call(this, world); (window.kept = window.kept || []).push(...this.pair); }; }
     if (fault === "show-counts") { const b = GarlandShow.prototype.begin; GarlandShow.prototype.begin = function (world) { b.call(this, world); for (const p of this.pair) world.players.set(p.id, p); }; }
@@ -682,11 +693,12 @@ const tests = {
           if (on.length) r.share++;
           r.bridges = Math.max(r.bridges, whole.length);
           if (whole.length && r.joinedAt === null) r.joinedAt = t;
-          for (const q of whole) {
-            if (q.bird !== null && r.walkAt === null) r.walkAt = t;
-            r.crossings = Math.max(r.crossings, q.crossings);
-            if (q.crossings >= 5 && r.familyAt === null) r.familyAt = t;
-            if (q.end !== end) { end = q.end; if (end) r.ends.push([t, end]); }
+          for (const line of bridges.rules.lines) {
+            if (line.at !== null && r.walkAt === null) r.walkAt = t;
+            r.crossings = Math.max(r.crossings, line.crossings);
+            if (line.crossings >= 5 && r.familyAt === null) r.familyAt = t;
+            const at = line.hand === null ? 0 : line.hand ? 1 : -1;
+            if (at !== end) { end = at; if (end) r.ends.push([t, end]); }
           }
           r.garland = Math.max(r.garland, 0, ...garlands.rules.pairs.map((p) => p.grown));
           if (t > 2) for (const p of world.players.values()) r.rock = Math.max(r.rock, p.rock);
@@ -810,6 +822,137 @@ const tests = {
       });
       note(`a bridge costs ${draws.on[0] - draws.off[0]} draws and ${((draws.on[1] / draws.off[1] - 1) * 100).toFixed(1)}% more triangles`);
       if (draws.on[0] - draws.off[0] > LIMITS.bridgeDraws) fail("a bridge costs too many draws");
+    }
+    await finish(page);
+  },
+
+  async row() {
+    console.log("\nROW: three or four people in a row, each holding an arm out to the next: does ONE ladybird go along the whole row?");
+    const page = await openRoom();
+    const results = await page.evaluate((seed) => {
+      let state = 2203 + seed * 41;
+      const random = () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
+      const between = (a, b) => a + random() * (b - a), jiggle = () => (random() + random() + random() - 1.5) * 2;
+      const down = 0.15, out = 1.57, high = 2.15, low = 1, step = (a, goal, most) => a + Math.sign(goal - a) * Math.min(Math.abs(goal - a), most);
+      const { bridges, world } = fruitField;
+      // arms(t, i): [the arm towards the next person, the arm towards the one before]. What comes back: every moment, who has her
+      const run = (n, arms, seconds, gap = n > 3 ? 1.05 : 1.3) => {
+        const began = room.now + 3;
+        const people = Array.from({ length: n }, (_, i) => {
+          const now = [down, down];
+          const s = room.add("person", { x: (i - (n - 1) / 2) * gap, z: 3.3, top: [1.6, 1.2, 1.5, 1.3][i], angles: null, think: (p, sec) => {
+            const want = room.now < began ? [down, down] : arms(room.now - began, i);
+            for (const k of [0, 1]) now[k] = step(now[k], want[k], 2.5 * sec);
+            p.angles = now.map((a) => [a, a]);
+          } });
+          s.spoil = (points) => { for (const k of [13, 14, 15, 16]) { points[k].x += 0.0018 * jiggle(); points[k].y += 0.0032 * jiggle(); } };
+          return s;
+        });
+        room.step(3);
+        const moments = [];
+        for (let i = 0; i < seconds * 30; i++) {
+          room.step(1 / 30);
+          const lines = bridges.rules.lines, line = lines.find((l) => l.at !== null);
+          // (at a hand, or flying over someone: she's theirs. The game is a mirror, so person 0 is on the right)
+          const holder = line && (line.over || line.at % 1 === 0) ? line.links.flatMap((q, k) => (k ? [q.b] : [q.a, q.b]))[Math.floor((line.at + 1) / 2)] : null;
+          const who = holder ? people.findIndex((s) => world.players.get(s.id) === holder) : -1;
+          moments.push({ t: room.now - began, birds: lines.filter((l) => l.at !== null).length, who, family: line ? line.crossings : 0, bridges: bridges.rules.pairs.filter((q) => q.on && q.whole >= 1).length,
+                         rock: Math.max(...[...world.players.values()].map((p) => p.rock)) });
+        }
+        const fruit = world.players.size;
+        for (const s of people) { s.think = room.wander(); s.leaving = true; s.angles = null; s.spoil = null; }
+        room.step(14);
+        return { n, fruit, moments };
+      };
+      const both = (a) => [a, a], table = {};
+      // the two ends take turns to call; the ones in the middle just hold their arms out
+      for (const [n, every] of [[3, 8], [4, 11]]) table[`ends${n}`] = { every, ...run(n, (t, i) => { const mine = Math.floor(t / every) % 2 ? n - 1 : 0; return both(i === mine ? high : i === 0 || i === n - 1 ? low : out); }, every * 6) };
+      // the middle one keeps her while nobody else calls; then (20 s) both ends call too, less high, and must get a turn
+      table.keep = run(3, (t, i) => both(t < 5 ? out : i === 1 ? 2.55 : t < 20 ? out : 2.05), 50);
+      // everybody holds their arms up as high as each other, and nobody gives way
+      table.all = run(4, (t) => both(t < 3 ? out : 2.3), 60);
+      // four people who lift and lower at random moments
+      const moods = Array.from({ length: 4 }, () => { const list = []; for (let t = 4; t < 70; t += between(2, 5)) list.push([t, [high, high, out, low][Math.floor(random() * 4)]]); return list; });
+      table.random = run(4, (t, i) => both((moods[i].filter(([at]) => at <= t).at(-1) || [0, out])[1]), 64);
+      // two people have a family; a third joins (24 s), the first leaves (34 s), and comes back (42 s)
+      table.change = run(3, (t, i) => {
+        const turn = Math.floor(t / 4) % 2 === i % 2 ? high : low;
+        if (i === 2 && t < 24) return both(down);
+        if (i === 0 && t > 34 && t < 42) return both(down);
+        return both(turn);
+      }, 52);
+      // two pairs, each with a ladybird, take each other's hand (20 s), and the middle lets go again (32 s)
+      table.merge = run(4, (t, i) => {
+        const turn = Math.floor(t / 4) % 2 === i % 2 ? high : low, apart = t < 20 || t > 32;
+        return [i === 1 && apart ? down : turn, i === 2 && apart ? down : turn];
+      }, 44);
+      return table;
+    }, seed);
+    const longest = (moments, test) => { let most = 0, now = 0; for (const m of moments) { now = test(m) ? now + 1 / 30 : 0; most = Math.max(most, now); } return most; };
+    for (const [name, r] of Object.entries(results)) if (r.fruit !== r.n) fail(`${name}: ${r.fruit} fruit for ${r.n} people, so nothing was measured`);
+    for (const name of ["ends3", "ends4", "keep", "all", "random"]) {
+      const { moments, n } = results[name], two = longest(moments, (m) => m.birds > 1);
+      if (Math.max(...moments.map((m) => m.bridges)) !== n - 1) fail(`${name}: there weren't ${n - 1} bridges`);
+      if (two > LIMITS.rowTwoBirds) fail(`${name}: two ladybirds in one row for ${two.toFixed(1)} s`);
+      if (Math.max(...moments.filter((m) => m.t > 2).map((m) => m.rock)) > 0) fail(`${name}: someone began turning to stone`);
+    }
+    for (const n of [3, 4]) {
+      const { moments, every } = results[`ends${n}`], took = [];
+      for (let turn = 1; turn < 6; turn++) {
+        const caller = turn % 2 ? n - 1 : 0, came = moments.find((m) => m.t > turn * every + 0.3 && m.t < (turn + 1) * every && m.who === caller);
+        took.push(came ? came.t - turn * every : null);
+      }
+      note(`${n} people, the ends calling in turn: from end to end in ${took.map((t) => (t === null ? "never" : t.toFixed(1))).join(", ")} s; ${Math.max(...moments.map((m) => m.family))} crossings`);
+      if (took.some((t) => t === null || t > LIMITS.rowEndToEnd[n])) fail(`${n} people: she doesn't get from end to end in ${LIMITS.rowEndToEnd[n]} s`);
+    }
+    const kept = results.keep.moments.filter((m) => m.t > 9 && m.t < 20);
+    note(`the middle one lifts both arms, nobody else calls: they keep her ${(kept.filter((m) => m.who === 1).length / kept.length * 100).toFixed(0)}% of the time`);
+    if (kept.some((m) => m.who !== 1)) fail("the middle one can't keep her");
+    for (const [name, from] of [["keep", 20], ["all", 3]]) {
+      const { n, moments } = results[name], after = moments.filter((m) => m.t > from), waits = Array.from({ length: n }, (_, i) => longest(after, (m) => m.who !== i));
+      note(`${name === "all" ? "all four hold their arms equally high" : "then the ends call too, less high"}: the longest wait of each ${waits.map((w) => w.toFixed(0)).join(", ")} s`);
+      if (Math.max(...waits) > LIMITS.rowTurn) fail(`${name}: someone waited ${Math.max(...waits).toFixed(0)} s for her`);
+    }
+    const visits = [0, 0, 0, 0], waits = [0, 1, 2, 3].map((i) => longest(results.random.moments.filter((m) => m.t > 4), (m) => m.who !== i));
+    let last = -1;
+    for (const m of results.random.moments) if (m.who >= 0 && m.who !== last) { last = m.who; visits[last]++; }
+    note(`four people lifting at random for a minute: she comes to them ${visits.join(", ")} times; the longest wait of each ${waits.map((w) => w.toFixed(0)).join(", ")} s`);
+    if (Math.min(...visits) < LIMITS.rowVisits) fail(`someone in the row got her only ${Math.min(...visits)} times in a minute`);
+    for (const [name, from, until] of [["change", 22, 52], ["merge", 18, 44]]) {
+      const part = results[name].moments.filter((m) => m.t > from && m.t < until), first = part[0].family, without = longest(part, (m) => !m.birds);
+      const lost = part.find((m, i) => i && m.birds && name === "change" && m.family < first);
+      note(`${name}: ${first} crossings before, ${part.at(-1).family} at the end; at most ${without.toFixed(1)} s without a ladybird`);
+      if (first < 2) fail(`${name}: there was no family to lose, so nothing was measured`);
+      if (lost) fail(`${name}: they lost their little ones at ${lost.t.toFixed(1)} s`);
+      if (without > LIMITS.rowWithout) fail(`${name}: ${without.toFixed(1)} s without a ladybird`);
+    }
+    const joined = results.merge.moments.filter((m) => m.t > 23 && m.t < 31), apart = results.merge.moments.filter((m) => m.t > 37);
+    if (longest(joined, (m) => m.birds !== 1) > LIMITS.rowTwoBirds) fail("merge: two rows became one, but not with one ladybird");
+    if (!apart.every((m) => m.birds === 2)) fail("merge: after they let go again, each pair should have a ladybird");
+    await checkEmpty(page, "after the last row");
+    if (pictures) {
+      // the same four people doing the same things: with one ladybird for the row, and (the old game) with one on each bridge
+      for (const [name, together] of [["true", true], ["false", false]]) {
+        await page.evaluate((together) => {
+          FRUIT_SETTINGS.ladybirdLine = together;
+          fruitField.landscape.weather.nextStormIn = 999; fruitField.crows.ready = false;
+          room.shapes.length = 0; room.step(18);
+          const kinds = ["pear", "carrot", "banana", "apple"]; fruitField.world.pickFruit = () => kinds.shift() || "apple";
+          const began = room.now + 3, now = {};
+          [0, 1, 2, 3].forEach((i) => room.add("person", { x: (i - 1.5) * 1.1, z: 3.4, top: [1.5, 1.25, 1.45, 1.3][i], think: (p, sec) => {
+            const t = room.now - began, caller = t < 4 ? -1 : t < 11 ? 0 : t < 19 ? 3 : 1;
+            const mine = t < 0 ? 0.15 : i === caller ? 2.2 : caller >= 0 && (i === 0 || i === 3) ? 1.05 : 1.57;
+            now[i] = (now[i] ?? 0.15) + Math.max(-2.5 * sec, Math.min(2.5 * sec, mine - (now[i] ?? 0.15)));
+            p.angles = [[now[i], now[i]], [now[i], now[i]]];
+          } }));
+          room.step(5);
+        }, together);
+        const shots = [];
+        for (let n = 0; n < 24; n++) shots.push(await page.evaluate(() => { room.step(0.93); room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/jpeg", 0.92); }));
+        await sheetOf(page, shots, 4, `row-${name}`);
+        const draws = await page.evaluate(() => { const { renderer } = fruitField; renderer.info.autoReset = false; renderer.info.reset(); room.draw = true; room.step(0.034); room.draw = false; return [renderer.info.render.calls, renderer.info.render.triangles]; });
+        note(`${name} row: ${draws[0]} draws, ${draws[1]} triangles`);
+      }
     }
     await finish(page);
   },
