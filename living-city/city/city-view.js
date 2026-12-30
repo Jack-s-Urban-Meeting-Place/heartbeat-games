@@ -284,7 +284,11 @@ class CityView {
       if (calls) spot.loadColour = CityView.truckColour(spot.waiting);
       const drop = 0.24 + Math.sin(this.time * 3) * 0.03, wide = spot.load * 0.62;
       this.put("box", top, -0.45, mast - drop, 0, 0.014, drop, 0.014, "#333333");
-      this.put("box", top, -0.45, mast - drop - 0.14, 0, w * wide * 1.3, 0.14, d * wide * 1.3, spot.loadColour);
+      // (half of it is theirs; the other half is white and keeps swelling and shrinking: somebody's missing)
+      const half = w * wide * 0.72, gap = 0.55 + 0.45 * Math.abs(Math.sin(this.time * 2.5));
+      this.put("box", top, -0.45, mast - drop, 0, half * 2.1, 0.02, 0.03, "#333333");
+      this.put("box", top, -0.45 - half * 0.54, mast - drop - 0.16, 0, half, 0.16, d * wide * 1.3, spot.loadColour);
+      this.put("box", top, -0.45 + half * 0.54, mast - drop - 0.08 - 0.08 * gap, 0, half * gap, 0.16 * gap, d * wide * 1.3 * gap, "#ffffff");
       return;
     }
     this.put("box", top, -0.68, mast - 0.28, 0, 0.012, 0.28, 0.012, "#333333");
@@ -345,7 +349,8 @@ class CityView {
   // What a lot turns into: the same each time. Lower at the front, taller at the back, so the city shows.
   static lotPlan(lot) {
     if (lot.plan) return lot.plan;
-    const r = makeRandom(lot.id * 613 + 11), pick = (list) => list[Math.floor(r() * list.length)], kind = pick(["block", "block", "homes", "homes", "workshop", "park"]);
+    const r = makeRandom(lot.id * 613 + 11), pick = (list) => list[Math.floor(r() * list.length)], any = pick(["block", "block", "homes", "homes", "workshop", "park"]);
+    const kind = Math.abs(lot.x) < 0.5 && lot.z < -4.8 && lot.z > -6 ? "workshop" : any;            // (the drawing has one in the middle)
     const walls = ["#f3e3c3", "#e9c6a0", "#dfe6e6", "#f0d0c4", "#c98f6b", "#b9c7cf"], roofs = ["#b8452f", "#8a4b3a", "#4f6d86", "#77706a", "#5d7a4c"];
     const back = Math.max(0, Math.min(1, (-lot.z - 3) / 4.5)), floors = kind === "workshop" ? 0 : 1 + Math.round(back * 2 + r() * 1.4);
     return (lot.plan = {
