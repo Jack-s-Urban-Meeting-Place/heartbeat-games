@@ -26,7 +26,7 @@ trucks, and a city grows where they stop and return. Drawings: [`storyboards/liv
 
 Open `living-city.html` from a web address, not as a file: at the studio, start `../wild-fruit/depth-bridge/start-depth-helper.bat`, then
 `http://localhost:8793/living-city/living-city.html`. Without the helper, a pretend person plays and the mouse is a person too.
-`?demo=one`, `drive` (storyboard 1: two people who never stop), `settle` (storyboards 2 and 3: two people stop and stay), `race` (four of them), `still`, `leave`, `pair`, `four`, `city` (one person builds it all) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
+`?demo=one`, `drive` (storyboard 1: two people who never stop), `settle` (storyboards 2 and 3: two people stop and stay), `race` (four of them), `still`, `leave`, `pair`, `four`, `city` (one person builds it all), `meet` (two people who stop at the same towers) or `share` (four do) picks a plan; `?mouse` is the mouse alone.
 
 | File | What it does |
 |---|---|
@@ -59,6 +59,10 @@ its roads turn into highways. Nothing stands on a road: when a new one comes, li
 lots nearest to the way: a garden, then a house, then a block, a workshop or a little park. Standing still makes no trips. A spot only makes city
 about 2 m around itself, so a whole city needs many spots. While at least three hotels or factories are awake, each visit also grows them into towers,
 with a crane until they're done. When a spot goes to sleep, the lots nearest to it slowly sink back.
+
+**Meeting at a tower** (run 14). A finished tower keeps its crane. When somebody stops there, a floor in their truck's colour hangs from it, beside a white half that swells and shrinks. When a second person stops at the same
+tower, everyone there gets a floor in their colour, up to five on one tower. To give another you must go away and come back. One person alone never gets one. With nobody about, the floors go first, then the tower sinks.
+`layFloors` in `city-rules.js`; `mostFloors` and `floor...` in `city-settings.js`. Helpers who saw pictures couldn't tell that it takes two.
 
 **Buildings and trees duck** when they'd hide a truck from the big screen's view, just enough to show it, and come back up after it has passed.
 

@@ -34,11 +34,16 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-28 | 11 | 1 | Wild Fruit's ladybird bridge between two people reaching for each other, its test, and this journal |
 | 2026-12-28 | 12 | 2 | Living City's hotel and factory as on storyboard 3, a road only two people can make, their test, and this journal |
 | 2026-12-29 | 13 | 1 | Wild Fruit's one ladybird for a whole row of people, its test, and this journal (the run's only push) |
+| 2026-12-29 | 14 | 2 | Living City's full city as on storyboard 4, tower floors for people who meet, trucks no longer hidden, their test, and this journal (the run's only push) |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **Living City has your fourth storyboard now** (on this branch only): pitched roofs, roofs towards the hills, a workshop with a sign, and cranes that stay. On a laptop: `living-city.html?demo=meet`, and wait about 2 minutes.
+  **New: something only a group can build.** One person still builds the whole city. But when somebody stops at a finished tower, the crane holds up a floor in their colour, and it's only laid when a second person stops there too.
+  Then each of them gets a floor. **Watch for:** does anyone work out that it takes two? Two AI helpers who saw only pictures did *not*. `mostFloors: 0` in `city-settings.js` turns it off.
+- **One crane or five?** Your drawing has one crane and two big buildings with open space between them. We have a crane at every tower, and as many towers as people make. Should only the newest tower keep its crane?
 - **One ladybird for a whole row** (on this branch only). In Wild Fruit, three or four people who hold out their arms to each other now share *one* ladybird. She walks to whoever lifts an arm, flying over the heads in between, with her little ones
   behind her. On a laptop: open `wild-fruit.html?demo`, stand between two pretend people with the mouse and hold A + D. `ladybirdLine: false` in `fruit-settings.js` gives everyone their own again.
   **Watch for:** do people call to each other ("lift your arm!", "let her go!")? Does a third person want to join on? Do the ones in the middle feel part of it?
@@ -100,26 +105,29 @@ Decisions, and things to watch for with real people or the studio hardware.
 
 Best first. A run with no task left takes the top one.
 
-1. (B, after B3) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
+1. (B) A floor hangs from the crane until a second person comes (run 14), but two helpers read it as "each truck delivers a floor". How can the city *ask* for a second person? Perhaps the nearest other truck gets an arrow or a glowing road to the tower, or
+   the crane swings out and points at them. A test needs a way to fail: a helper must say "two", unprompted.
+2. (B) When a truck comes near, the tower ducks almost flat, just as the floor is about to be laid. Both helpers were puzzled ("it looks like demolition"). Could a tower that somebody's stopping at turn see-through, or step aside, instead?
+3. (B, partly answered in run 14) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
    *different* people have used becomes something one person's road never does: a tram, lights, a market? (Run 12: a road now grows by itself between two people who both stay. But it only comes where no road is yet: one in twenty games where people wander. So it's for two
    newcomers, and people who drive about still get nothing extra for being two.)
-2. (A3) The show teaches the rule, but not that *you* can do it. If someone stands alone, could one pretend fruit stay and copy their arms, so they find out
+4. (A3) The show teaches the rule, but not that *you* can do it. If someone stands alone, could one pretend fruit stay and copy their arms, so they find out
    "that's me" and make a first garland, then give up its place when a second person comes? Or would a partner who isn't real take away the reason to ask a real one?
-3. (B4) When everything is city, what happens next? Does running on start the smoky age, and should an age only turn when several people are moving?
-4. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
+5. (B4) When everything is city, what happens next? Does running on start the smoky age, and should an age only turn when several people are moving?
+6. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
    This matters for any game where people do something *together*, Living City too.
-5. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
+7. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
    raised arms lean outwards, or start higher, without looking wrong? (Run 11: arms held out *sideways* show well on all five, so new gestures should go sideways.)
-6. (B3) Four trucks' tracks can't be told apart. Does a little of the truck's colour in the fresh ones fix it, or does it stop looking like the drawing?
-7. (A3) The first shoots are tiny and green on green: every helper said they'd miss them from across a room. Should they be brighter, or bigger, before two people are in time?
-8. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
-9. (B3) Busy players' roads run over many gardens: with four people wandering, a third of the gardens had almost nothing left. Should a garden move to where there's room,
+8. (B3) Four trucks' tracks can't be told apart. Does a little of the truck's colour in the fresh ones fix it, or does it stop looking like the drawing?
+9. (A3) The first shoots are tiny and green on green: every helper said they'd miss them from across a room. Should they be brighter, or bigger, before two people are in time?
+10. (B2, B3) Four people who only wander, stopping now and then, get the whole city in about 80 seconds. If it comes by itself, does anyone notice that they made it?
+11. (B3) Busy players' roads run over many gardens: with four people wandering, a third of the gardens had almost nothing left. Should a garden move to where there's room,
    or should roads bend round it? A garden nobody drives through could be something people look after together.
-10. (A4) A row of people now shares one ladybird (run 13), but nothing happens when she has been to *everyone*. Could the whole row bloom then, so they have a goal together? One judge of the pictures said "no visible goal".
-11. (B3) When the two halves of the road meet, nothing marks the moment. Would a small celebration (lights along it, or the first car hooting) tell two people "we did that"?
-12. (A3, A4) Would the show in the empty meadow teach the ladybird better than the garland? Its rule was read from pictures the first time; the garland's took two tries.
-13. (A4) The little ones hang in the air over someone's head while she rests, "like a separate swarm". Should they land on that person's head? It would also give the middle ones something of their own.
+12. (A4) A row of people now shares one ladybird (run 13), but nothing happens when she has been to *everyone*. Could the whole row bloom then, so they have a goal together? One judge of the pictures said "no visible goal".
+13. (B3) When the two halves of the road meet, nothing marks the moment. Would a small celebration (lights along it, or the first car hooting) tell two people "we did that"?
+14. (A3, A4) Would the show in the empty meadow teach the ladybird better than the garland? Its rule was read from pictures the first time; the garland's took two tries.
+15. (A4) The little ones hang in the air over someone's head while she rests, "like a separate swarm". Should they land on that person's head? It would also give the middle ones something of their own.
 
 ## Finds
 
@@ -149,6 +157,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Living City, storyboard 4 | Run 14: pitched roofs, far roofs, cranes; a tower floor for each person who meets there | Two judges chose it over the old picture. It works, but nobody could read from pictures that it takes two |
 | A row of people in Wild Fruit | Run 13: one ladybird for three or four people | Works with pretend people. A judge of the pictures saw "one game together". Turns still aren't quite fair for people who lift at random |
 | Living City, storyboard 3 | Run 12: highway, parking lots, fields, and a road that grows between two people who both stay | Looks like the drawing; blind helpers see one road joining both. Rare once people drive about |
 | Arm gestures for two, in Wild Fruit | Run 11: reaching for each other makes a bridge, and a ladybird walks to the higher hand | Works with pretend people. A helper read the rule from pictures the first time |
@@ -201,6 +210,39 @@ When the city is finished, nothing more happens, however many people there are.
 - another fresh helper, shown only a series of pictures of two trucks meeting, can't say that it takes two;
 - the trucks in the full city are seen less than 90% of the time, or any check of runs 5 to 12 stops passing;
 - it costs even one more draw, or 3% more triangles.
+
+**What happened:** the city looks much more like the drawing, and the towers do what answer 1 says. But answer 2 was right as well: nobody understood it. That limit was missed twice.
+
+| Check | Result | Limit |
+|---|---|---|
+| Floors for one person alone, or for two who come one after the other | none | none |
+| Two people meet | both floors there after 3.6 s | 5 s |
+| Staying 30 s, or the camera losing one of them for a second | still one floor each | one each |
+| The whole city | 123 s alone, 39 s for four, as before | 5 s longer |
+| A tower with all its floors | **missed at first:** six floors ran out of the picture. With five slightly lower ones it reaches 94% of the way up | in the picture |
+| Two fresh judges, drawing beside old and new picture (in swapped order) | both chose the new one (80% and 88% sure) | the new one |
+| A fresh helper says it takes two | **missed, twice:** "a player delivers a storey in their colour" (70% and 65% sure) | must say two |
+| Trucks seen in the full city | 100%, alone and with four | 90% |
+| Runs 5 to 12's checks for Living City | all pass | all |
+| Cost, full city | no more draws, 0.8% more triangles | none, 3% |
+
+**What changed on the way:**
+- With the cranes, trucks were seen only 87% of the time. Looking for the reason, I found an old mistake: buildings ducked just enough for their *front* edge, but it's the back edge of the roof that hides a truck. With that corrected it's 100%.
+  Looked at for longer, the old version had really been at 89%, just under its limit.
+- After the first helper missed the rule, I made the hanging floor half coloured and half white, swelling and shrinking, for "somebody's missing". The second helper saw "a pink-and-white block" and no more. (Stills can't show the swelling.)
+- The judges missed the zigzag workshop in the middle, so there's one there now, if no road or tower takes its place. It shows in plan `meet` but not in `city`. No judge has seen it.
+
+**Still different from the drawing,** say both judges: it has one crane and two big buildings with a low, open middle. We have five of each, and a road junction. It also has larger, plainer roofs at the front.
+
+**Also weak:** four people who only wander and stop now and then get 15 to 22 floors in 3 minutes by accident. That may be how they find out, or it may make floors worth nothing. When a truck comes near, the tower ducks almost flat, just when it matters most.
+A red floor hardly shows on a red factory. After five floors a tower is full and its crane leaves.
+
+**The test itself:** three new faults put in on purpose (a floor for one person alone, floors without going away, a camera blink that makes you new) are each caught, and so are eight floors on a tower.
+
+**Not checked:** real people, the real camera, real speed. The live page ran without errors, but only for about 3 seconds of game time, so not as far as a finished tower. Wild Fruit wasn't changed, so its tests weren't run again. No summary video, and the bundle wasn't rebuilt.
+Run 13 had already done today's look at what's new.
+
+**Next question, and why:** it's A's turn: open question 12, a goal for the whole row in Wild Fruit. The judges' "no visible goal" there and "one player delivers" here are the same gap: people can't see that they need each other. For Living City after that: open question 1.
 
 ### Run 13, 2026-12-29, `claude/holiday-2026`
 **Question (task A4, open question 10):** when three or four people reach for each other in a row, can *one* ladybird walk the whole line, so that they pass her along, and nobody in the row is just standing there?
