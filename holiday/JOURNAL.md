@@ -176,6 +176,32 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 14, 2026-12-29, `claude/holiday-2026`
+**Question (task B3, storyboard 4, and open question 1):** does the full city look like the designer's fourth drawing? And can the drawing's crane, still at work beside a finished tower, be the thing that takes a *group*: one person builds
+the whole city, but only people who meet at a tower make it grow higher?
+
+**What's different now,** drawing beside pictures (plan `city`, after 140 and 240 seconds): towers, smoke, blocks and hills are there. But the drawing has clusters of pitched roofs at the front and sides, and we have flat blocks nearly
+everywhere. Its crane stands beside a finished tower; ours leaves when the tower's done. Its long workshop with a zigzag roof has a sign; ours are hard to find. And its roofs go on towards the hills, where we have bare meadow.
+When the city is finished, nothing more happens, however many people there are.
+
+**Possible answers** (written before building):
+1. Yes. The crane stays, and holds up a floor in the colour of whoever stops there. It can only lay it when somebody else stops there too. Then everyone there gets a floor in their colour, so the tower shows who met.
+2. It works, but nobody understands the hanging floor: it's just a crane.
+3. The extra floors make the city worse: stripy towers that hide things or run out of the picture.
+4. (Unlikely) The best thing for a group isn't something to build at all. Once everything is city, they'd rather chase each other round it, and stopping spoils that.
+
+**Trying:** answer 1. Also: pitched-roof houses among the blocks, workshops with a sign, and small roofs towards the hills once most of the field is city.
+**It fails if** (limits chosen now):
+- one person alone ever gets a floor, or two people who are never at the same tower at the same time;
+- when a second person stops at a finished tower, the floors aren't there within 5 s of them stopping;
+- someone gets more than one floor without going away and coming back, or a camera blink gives them a second one;
+- one person can no longer build the whole city, or it takes more than 5 s longer than before (123 s alone, 39 s for four);
+- a tower with all its floors runs out of the top of the picture, for a spot 4 m away or more;
+- a fresh helper, given the drawing and both pictures (old and new) without knowing which is which, doesn't choose the new one as closer to it;
+- another fresh helper, shown only a series of pictures of two trucks meeting, can't say that it takes two;
+- the trucks in the full city are seen less than 90% of the time, or any check of runs 5 to 12 stops passing;
+- it costs even one more draw, or 3% more triangles.
+
 ### Run 13, 2026-12-29, `claude/holiday-2026`
 **Question (task A4, open question 10):** when three or four people reach for each other in a row, can *one* ladybird walk the whole line, so that they pass her along, and nobody in the row is just standing there?
 
