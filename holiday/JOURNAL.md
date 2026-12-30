@@ -185,6 +185,26 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 15, 2026-12-30, `claude/holiday-2026`
+**Question (task A5, first half):** can new fruit and vegetables be told apart *at a glance*, small and from far off, as well as the first five? The journal's own next question was a goal for a row of people sharing a ladybird, but two runs have gone
+into her already (the brief's limit), and this is a task of the designer's that nobody has started.
+
+**What it does for people together:** with five kinds, a sixth person is always a copy of somebody. With ten or more, everybody in a group can be someone different, and "who's the pineapple?" is something to say to a stranger.
+
+**Possible answers** (written before building):
+1. Yes, all of them: strawberry, pineapple, watermelon, aubergine, corn, broccoli and pumpkin each have one strong sign (seeds, crown, stripes, cap, kernels, bushy head, ribs).
+2. Only the ones with a sign in their *outline*. Those known by their skin (watermelon, strawberry) turn into coloured balls from far off.
+3. The body works, but the face and the stick arms spoil it: eyes on corn or broccoli make it "a monster".
+4. (Unlikely) Fewer kinds are better. With five, people often meet their twin, and "we're both bananas!" is a stronger reason to play together than being different.
+
+**Trying:** answer 1, with seven, to keep at least five. **It fails if** (limits chosen now):
+- a fresh helper, shown each one small (about 60 dots high) in the meadow in mixed order among the old five, can't name it. One that isn't named is changed once, then dropped;
+- the old five are named less well than the new ones expect: if the helper can't name *those*, the pictures are at fault and the check proves nothing;
+- held-out arms or raised arms can't be seen on a new one (already a weakness of the carrot and the grapes);
+- any of them jumps, bursts or leaves bits showing when it turns to stone, or the rock differs from other fruits' rocks;
+- one is wider than 1.25 times the apple, so neighbours bump;
+- one needs more draws than the carrot, or any of Wild Fruit's tests stops passing.
+
 ### Run 14, 2026-12-29, `claude/holiday-2026`
 **Question (task B3, storyboard 4, and open question 1):** does the full city look like the designer's fourth drawing? And can the drawing's crane, still at work beside a finished tower, be the thing that takes a *group*: one person builds
 the whole city, but only people who meet at a tower make it grow higher?
