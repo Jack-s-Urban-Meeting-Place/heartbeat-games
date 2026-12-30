@@ -77,7 +77,7 @@ class FruitCharacter {
     // ---- face: two eyes with shiny pupils, and a smile ----
     const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 });
     const black = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.25 });
-    const eyeY = kind === "carrot" ? 0.74 : kind === "pear" ? 0.5 : 0.6;     // (the pear's lower, on its fuller part)
+    const eyeY = look.eyes || 0.6;
     // how wide the body is at eye height decides how far apart (and how big) the eyes are
     const eyeSlice = slice(eyeY);
     const eyeHalfWidth = eyeSlice.half;
@@ -123,7 +123,7 @@ class FruitCharacter {
       this.eyes.push(eye);
     }
     const mouthSpot = frontAt(slice(eyeY - 0.13).middle, eyeY - 0.13);
-    this.mouth = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.009, 6, 16, Math.PI), black);
+    this.mouth = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.009, 6, 16, Math.PI), look.darkFace ? new THREE.MeshStandardMaterial({ color: 0xf2cfc4, roughness: 0.6 }) : black);
     this.mouth.rotation.z = Math.PI;
     this.mouth.position.copy(mouthSpot).add(new THREE.Vector3(0, 0, 0.005));
     this.attached.add(this.mouth);
@@ -142,7 +142,7 @@ class FruitCharacter {
     this.grinMouth.scale.setScalar(0.001);
     this.attached.add(this.grinMouth);
     // a singing "O" mouth (both arms up)
-    this.singMouth = new THREE.Mesh(new THREE.CircleGeometry(0.032, 20), new THREE.MeshStandardMaterial({ color: 0x3a1414, roughness: 0.6 }));
+    this.singMouth = new THREE.Mesh(new THREE.CircleGeometry(0.032, 20), new THREE.MeshStandardMaterial({ color: look.darkFace ? 0xc4574c : 0x3a1414, roughness: 0.6 }));
     this.singMouth.position.copy(this.mouth.position).add(new THREE.Vector3(0, 0, 0.008));
     this.singMouth.scale.setScalar(0.001);
     this.attached.add(this.singMouth);
@@ -210,7 +210,9 @@ class FruitCharacter {
     this.attached.add(this.topParts);
     this.topSpot = top.clone();                         // (where crows stand on its head)
     if (look.stem) {
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.14, 6), stemMaterial);
+      if (look.stemColour) stemMaterial.color.set(look.stemColour);
+      const thick = look.thickStem ? 2.4 : 1;
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * thick, 0.018 * thick, 0.14, 6), stemMaterial);
       stem.position.y = 0.04;
       stem.rotation.z = 0.15;
       this.topParts.add(stem);
@@ -223,6 +225,7 @@ class FruitCharacter {
       this.topParts.add(leaf);
       this.leaf = leaf;
     }
+    if (look.leaves) this.topParts.add(new THREE.Mesh(fruitLeaves(THREE, look.leaves), leafMaterial));
     if (look.tops) {                                   // carrot: a fan of feathery green leaves
       for (let i = 0; i < 5; i++) {
         const frond = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.32, 5), leafMaterial);
@@ -240,8 +243,8 @@ class FruitCharacter {
 
     // ---- where the arms and legs join the body: found on the body's own surface (so they're always attached,
     //      whatever the fruit's shape), a little inside the skin. In the body's own units; placed every frame. ----
-    const shoulderSlice = slice(0.45);
-    this.shoulders = [-1, 1].map((side) => ({ x: shoulderSlice.middle + side * shoulderSlice.half * 0.85, y: 0.45, z: 0 }));
+    const shoulderY = look.shoulders || 0.45, shoulderSlice = slice(shoulderY);
+    this.shoulders = [-1, 1].map((side) => ({ x: shoulderSlice.middle + side * shoulderSlice.half * (look.shoulderOut || 0.85), y: shoulderY, z: 0 }));
     // hips: a little above the bottom, where the body is wide enough; legs no wider apart than the body there
     let hipY = 0.06;
     while (hipY < 0.3 && slice(hipY).half < 0.05) hipY += 0.02;

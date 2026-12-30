@@ -47,7 +47,9 @@ window.FRUIT_SETTINGS = {
   avoidCamera: /depth|\bir\b|infrared/i,  // ...and never one of these (the Astra's depth and infrared cameras)
 
   // ---- Fruit characters ----
-  fruits: ["apple", "pear", "banana", "grapes", "carrot"],   // each new person gets one of these at random
+  fruits: ["apple", "pear", "banana", "grapes", "carrot",
+           "strawberry", "pineapple", "watermelon", "aubergine", "corn", "broccoli", "pumpkin"],   // each new person gets one of
+                             // these at random, one that nobody else is while there are any left
   fruitHeightShare: 0.95,    // a fruit (with its legs) stands this tall compared with the person
   minFruitHeight: 0.8,       // ...but never smaller than this (small children) or bigger than this:
   maxFruitHeight: 2.0,

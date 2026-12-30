@@ -230,13 +230,12 @@ function frame(now) {
 requestAnimationFrame(frame);
 
 // ---- the people list and readout ----
-const fruitColours = { apple: "#d8332b", pear: "#b8cc4a", banana: "#f4d23c", grapes: "#6d3a8e", carrot: "#ee7d22" };
 function showPeople() {
   const list = document.getElementById("people-list");
   list.innerHTML = "";
   for (const player of world.players.values()) {
     const li = document.createElement("li");
-    li.style.setProperty("--fruit", fruitColours[player.kind]);
+    li.style.setProperty("--fruit", FRUIT_LOOKS[player.kind].colour);
     let state = player.speed > 0.15 ? "walking" : `still ${player.stillFor.toFixed(1)} s`;
     if (player.rock > 0.02) state = player.rock >= 1 ? "a rock" : `turning to stone ${Math.round(player.rock * 100)}%`;
     const picked = peopleMode === "click" && selected && selected.id === player.id ? " (picked)" : "";

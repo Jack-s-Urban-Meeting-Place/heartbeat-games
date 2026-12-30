@@ -9,12 +9,24 @@
 // goes. Bodies are about 1 unit tall here; the character scales them.
 
 const FRUIT_LOOKS = {
-  // colour: the main colour; spots: a second colour mixed in by the colouring function
+  // colour: the main colour; second: another colour mixed in by the colouring function (fruitColourAt)
+  // Where things go on the body (0 = its bottom, 1 = its top): eyes (default 0.6), shoulders (0.45).
+  // shoulderOut: how far out the arms start (0.85 = a little inside the skin). Arms that start at the edge of a wide or
+  // straight body can still be seen when they're raised.
+  // darkFace: dark skin, so the mouth is drawn in a light colour (a black smile didn't show)
+  // leaves: a bunch of flat leaves made by fruitLeaves(): a pineapple's crown, a strawberry's cap, a corn cob's husk
   apple:  { colour: "#d8332b", second: "#f2c14e", stem: true,  leaf: true },
-  pear:   { colour: "#b8cc4a", second: "#e2d36a", stem: true,  leaf: true },
+  pear:   { colour: "#b8cc4a", second: "#e2d36a", stem: true,  leaf: true, eyes: 0.5 },   // (eyes on its fuller part)
   banana: { colour: "#f4d23c", second: "#6b4a22", stem: false, leaf: false },
   grapes: { colour: "#6d3a8e", second: "#9b62b8", stem: true,  leaf: true },
-  carrot: { colour: "#ee7d22", second: "#c9611a", stem: false, leaf: false, tops: true }
+  carrot: { colour: "#ee7d22", second: "#c9611a", stem: false, leaf: false, tops: true, eyes: 0.74 },
+  strawberry: { colour: "#e02b35", second: "#f3a58c", leaves: "cap", stem: true, eyes: 0.64, shoulders: 0.66, shoulderOut: 0.9 },
+  pineapple:  { colour: "#e0a02c", second: "#9a5f1d", leaves: "crown", shoulders: 0.5, shoulderOut: 1 },
+  watermelon: { colour: "#3f8f3a", second: "#a9cf6a", darkFace: true, stem: true, shoulders: 0.55, shoulderOut: 0.95 },
+  aubergine:  { colour: "#4a1f5c", second: "#7a3f8c", darkFace: true, stem: true, stemColour: "#5f8f3c", thickStem: true, eyes: 0.52 },
+  corn:       { colour: "#f6cf3f", second: "#fbe58a", leaves: "husk", eyes: 0.72, shoulders: 0.5, shoulderOut: 1 },
+  broccoli:   { colour: "#3f8a35", second: "#a9cb7a", darkFace: true, eyes: 0.66, shoulders: 0.62, shoulderOut: 0.95 },
+  pumpkin:    { colour: "#ec7a1c", second: "#c2560f", stem: true, stemColour: "#6f7f3a", thickStem: true, eyes: 0.6, shoulders: 0.55, shoulderOut: 0.95 }
 };
 
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -70,8 +82,100 @@ const FRUIT_SHAPES = {
     const side = Math.sqrt(Math.max(0, 1 - y * y)) || 1e-4;
     const s = thick / Math.max(side, 0.25);               // (keeps the rounded top from bulging)
     return [x * s, y * 0.78, z * s];
+  },
+
+  // A strawberry: broad shoulders, coming to a soft point at the bottom.
+  strawberry: (x, y, z) => turned(x, y, z, (t) => 0.72 * Math.pow(t, 0.62) * Math.pow(1 - t, 0.32)),
+
+  // A pineapple: a barrel (its diamond pattern is in the skin; its crown is made of leaves).
+  pineapple: (x, y, z) => turned(x, y, z, (t) => 0.33 * Math.pow(1 - Math.pow(Math.abs(2 * t - 1), 2.6), 1 / 2.6)),
+
+  // A watermelon, standing on its end.
+  watermelon: (x, y, z) => [x * 0.43, y * 0.5, z * 0.43],
+
+  // An aubergine: a long drop, heavy at the bottom, leaning a little at the top.
+  aubergine(x, y, z) {
+    const [px, py, pz] = turned(x, y, z, (t) => 0.47 * Math.pow(t, 0.42) * Math.pow(1 - t, 0.66) + 0.14 * Math.sqrt(t * (1 - t)));
+    const lean = smooth(0, 0.55, py);
+    return [px + 0.13 * lean * lean, py, pz];
+  },
+
+  // A corn cob: straight sides, narrower at the top.
+  corn: (x, y, z) => turned(x, y, z, (t) => 0.26 * Math.pow(1 - Math.pow(Math.abs(2 * t - 1), 3), 1 / 2.2) * (1 - 0.3 * t * t)),
+
+  // A broccoli: a thick stalk under a big bushy head of little round florets.
+  broccoli(x, y, z) {
+    const [px, py, pz] = turned(x, y, z, (t) => {
+      const u = Math.max(0, (t - 0.37) / 0.63);             // (up through the head)
+      const head = 0.47 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(u * 1.4 - 0.4), 2.2)));
+      const stalk = (0.17 + 0.5 * Math.pow(Math.max(0, 0.2 - t), 1.6)) * Math.min(1, Math.sqrt(t / 0.03));
+      return t < 0.37 ? stalk : Math.max(stalk * (1 - u), head * smooth(0, 0.12, u));
+    });
+    if (py < -0.13) return [px, py, pz];
+    let nearest = 0;                                      // the floret this point is on: each swells out into a little ball
+    for (const [fx, fy, fz] of FLORETS) nearest = Math.max(nearest, x * fx + y * fy + z * fz);
+    const swell = 0.86 + 0.2 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.acos(Math.min(1, nearest)) / 0.36, 2)));
+    return [px * swell, 0.05 + (py - 0.05) * swell, pz * swell];
+  },
+
+  // A pumpkin: wide and squat with deep ribs, dipped at the top and the bottom.
+  pumpkin(x, y, z) {
+    const side = Math.hypot(x, z), a = Math.atan2(z, x);
+    const rib = 1 - 0.13 * Math.pow(Math.abs(Math.cos(a * 5)), 6) * smooth(0, 0.5, side);
+    const dip = 0.2 * Math.exp(-(side * side) / 0.08);
+    return [x * 0.5 * rib, (y - Math.sign(y) * dip) * 0.44, z * 0.5 * rib];
   }
 };
+
+// A shape turned on a lathe: 1 unit tall, as wide as radius(t) at each height t (0 = bottom, 1 = top).
+function turned(x, y, z, radius) {
+  const side = Math.hypot(x, z) || 1e-6, t = Math.min(1, Math.max(0, (y + 1) / 2));
+  const r = radius(t);
+  return [(x / side) * r, y * 0.5, (z / side) * r];
+}
+
+// Where the broccoli's florets are: directions spread evenly over a ball.
+const FLORETS = Array.from({ length: 60 }, (_, i) => {
+  const y = 1 - (2 * i + 1) / 60, side = Math.sqrt(1 - y * y), a = i * 2.39996;
+  return [Math.cos(a) * side, y, Math.sin(a) * side];
+});
+
+// Leaves for the top of a fruit (or round a corn cob), all in one shape so they cost one draw. Each leaf is a pointed
+// strip that starts at [out, up] from the middle, sets off at an angle ("lean": 0 = straight up, 1.57 = flat out) and bends by
+// "curl" along its length. The origin is the fruit's top.
+function fruitLeaves(THREE, style) {
+  const points = [], corners = [];
+  const leaf = ({ around, out = 0, up = 0, length, width, lean, curl }) => {
+    const parts = 7, first = points.length / 3, c = Math.cos(around), s = Math.sin(around);
+    let r = out, y = up;
+    for (let i = 0; i <= parts; i++) {
+      const t = i / parts, half = width / 2 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.22 + 0.78 * t)), 0.8);
+      const angle = lean + curl * t;
+      for (const k of [-1, 0, 1]) {                       // (left edge, middle, right edge; the middle is a little sunk)
+        const back = k ? 0 : -0.18 * half;
+        const pr = r + back * Math.cos(angle), py = y - back * Math.sin(angle);
+        points.push(pr * c - k * half * s, py, pr * s + k * half * c);
+      }
+      if (i < parts) for (const k of [0, 1]) { const a = first + i * 3 + k; corners.push(a, a + 3, a + 1, a + 1, a + 3, a + 4); }
+      r += Math.sin(angle) * length / parts; y += Math.cos(angle) * length / parts;
+    }
+  };
+  if (style === "crown") {
+    [[9, 0.07, 0.34, 0.95, 0.7], [8, 0.05, 0.42, 0.5, 0.5], [5, 0.02, 0.46, 0.15, 0.25]].forEach(([count, out, length, lean, curl], ring) => {
+      for (let i = 0; i < count; i++) leaf({ around: (i + ring * 0.4) / count * 2 * Math.PI, out, up: -0.02, length, width: 0.1, lean, curl });
+    });
+  }
+  if (style === "cap") for (let i = 0; i < 8; i++) leaf({ around: i / 8 * 2 * Math.PI, out: 0.01, up: 0.035, length: 0.36, width: 0.17, lean: 1.35, curl: 0.95 });
+  if (style === "husk") {                                 // (from the bottom of the cob, two at the sides standing well out)
+    for (const [around, lean, length, curl] of [[0.15, 0.5, 0.72, 0.5], [3.0, 0.5, 0.72, 0.5], [1.05, 0.16, 0.42, 0.25], [2.1, 0.16, 0.42, 0.25], [4.2, 0.2, 0.7, 0.3], [5.2, 0.2, 0.7, 0.3]])
+      leaf({ around, out: 0.17, up: -0.97, length, width: 0.3, lean, curl });
+  }
+  const shape = new THREE.BufferGeometry();
+  shape.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+  shape.setIndex(corners);
+  shape.computeVertexNormals();
+  return shape;
+}
 
 // The grapes in a bunch: [x, y, z, radius], wider at the top, pointed at the bottom (made once, the same always).
 const GRAPE_BALLS = (() => {
@@ -121,6 +225,11 @@ function fruitColourAt(kind, x, y, z, THREE) {
   if (kind === "banana") mix = smooth(0.9, 0.99, Math.abs(y));                  // brown tips
   if (kind === "grapes") mix = 0.5 + 0.5 * Math.sin(x * 23 + y * 31 + z * 17);  // grape-to-grape shading
   if (kind === "carrot") mix = 0.5 + 0.5 * Math.sin(y * 70);
+  if (kind === "strawberry") mix = smooth(0.6, 1, y) * 0.8;                     // pale under its cap
+  if (kind === "aubergine") mix = smooth(-0.2, 0.9, x * 0.5 + y * 0.3) * 0.5;
+  if (kind === "corn") mix = smooth(0.5, 1, y);
+  if (kind === "broccoli") mix = 1 - smooth(-0.3, -0.2, y);                    // the pale stalk
+  if (kind === "pumpkin") mix = Math.pow(Math.abs(Math.cos(Math.atan2(z, x) * 5)), 6);   // darker between its ribs
   return main.lerp(second, mix);
 }
 

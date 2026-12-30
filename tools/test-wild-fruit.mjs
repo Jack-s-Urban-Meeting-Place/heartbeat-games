@@ -7,7 +7,7 @@
 // The same seed gives the same people. (tools/try-wild-fruit.mjs is the quick look, in real time, with pictures.)
 //
 //   node tools/test-wild-fruit.mjs                 every test
-//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, reach, row, show
+//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, reach, row, show, kinds
 //
 // Options:
 //   --only NAME    just that test
@@ -18,7 +18,7 @@
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
 //                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps, ladybird-down, any-reach,
-//                  one-each, stops-level, forgets-family, never-restless
+//                  one-each, stops-level, forgets-family, never-restless, hidden-arms
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
@@ -28,6 +28,8 @@
 //   reach      neighbours holding out an arm to each other: the ladybird's bridge (ladybird-bridge.js), and that it leaves crows and garlands alone
 //   row        three or four people in a row: one ladybird for all of them, from end to end, and what happens when someone joins or leaves
 //   show       the pretend pair in an empty meadow (garland-show.js): does it show the right thing, and make room for real people?
+//   kinds      every fruit and vegetable: can its arms be seen, is it too wide or too costly, does it turn into the same stone as the others?
+//              (--pictures also saves a sheet of close-ups and a mixed sheet of small ones, for asking someone to name them)
 //   things     chairs pushed about, flickering tables and a rolling ball, with nobody there
 //   crossing   pairs walk past each other while the camera loses one or both for a moment
 //   arms       known arm movements, with jitter and glitches added: how wrong and how late are the fruit's arms?
@@ -59,7 +61,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // ---- every test: each in its own process, side by side (so all of them take as long as the slowest) ----
 if (!only) {
   const began = Date.now();
-  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "reach", "row", "show"].map((name) => new Promise((done) => {
+  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "reach", "row", "show", "kinds"].map((name) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, "--only", name]);
     let text = "";
     child.stdout.on("data", (d) => { text += d; });
@@ -97,6 +99,9 @@ const LIMITS = {
   rowDraws: 7,           // more draws a row may cost: 5, and 2 for the wings while any of them flies
   rowWithout: 3,         // seconds a row may be without her after somebody joins or leaves
   bridgeDraws: 5,        // more draws a bridge may cost
+  kindWidth: 1.25,       // how many times the apple's width any kind may be
+  kindParts: 5,          // how many more shapes to draw than the plainest kind any may have (the carrot has 5 leaves)
+  kindArms: { up: 0.5, out: 0.75 },  // the share of its arms that must show from the TV, raised or held out (the first five fruit are let off "up")
   showGoneWithin: 6,     // seconds after a real person is found until the pretend pair must be gone
   showMemory: 5,         // MB that 40 more shows may leave behind (about 2.6 comes with the hours passing, show or no show; keeping the fruit is 70)
   showApart: 0.8,        // metres a pretend fruit must keep from real people
@@ -242,6 +247,7 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "never-in-time") { const c = InTime.compare; InTime.compare = (...a) => ({ ...c(...a), match: 0 }); }
     if (fault === "ladybird-down") settings.ladybirdClimbs = -1;
     if (fault === "any-reach") { settings.ladybirdReach = [0.3, 3.1]; settings.ladybirdKeep = [0.2, 3.1]; settings.ladybirdSteady = 99; }
+    if (fault === "hidden-arms") for (const look of Object.values(FRUIT_LOOKS)) look.shoulderOut = 0.3;
     if (fault === "never-restless") settings.ladybirdRestSeconds = 999;
     if (fault === "one-each") settings.ladybirdLine = false;
     if (fault === "stops-level") Reaching.prototype.calling = function (line, i, way) { const q = line.links[i]; return q ? Math.max(0, this.slope(q) * way) : 0; };
@@ -1171,6 +1177,111 @@ const tests = {
     if (pictures) {
       await page.evaluate(() => { [[-1.1, "up"], [0, "out"], [1.1, "one"]].forEach(([x, arms]) => room.add("person", { x, z: 3.2, top: 1.5, arms })); room.step(4); });
       await picture(page, "arms");
+    }
+    await finish(page);
+  },
+
+  async kinds() {
+    console.log("\nKINDS: every fruit and vegetable, 3 m away. How much of its arms shows, how wide it is, what it costs, and does it turn to stone well?");
+    const page = await openRoom();
+    const kinds = await page.evaluate(() => { FRUIT_SETTINGS.stillSeconds = 9999; return FRUIT_SETTINGS.fruits; });   // (nobody turns to stone by standing still)
+    const rows = await page.evaluate((kinds) => {
+      const { world, tv } = fruitField, THREE = world.THREE, rows = [];
+      for (const kind of kinds) {
+        world.pickFruit = () => kind;
+        const s = room.add("person", { x: 0, z: 3, top: 1.4, arms: "up" });
+        const row = { kind };
+        for (const arms of ["up", "out"]) {
+          s.arms = arms; room.step(6);
+          const { character } = world.players.get(s.id), ray = new THREE.Raycaster();
+          character.group.updateMatrixWorld(true);
+          ray.layers.enableAll();
+          let seen = 0, n = 0;
+          for (const arm of character.arms) for (const stick of [arm.userData.upper, arm.userData.fore]) for (let k = 0.05; k < 1; k += 0.1) {
+            const spot = stick.localToWorld(new THREE.Vector3(0, -0.12 * k, 0)), eye = tv.near.position, away = spot.distanceTo(eye);
+            ray.set(eye, spot.sub(eye).normalize()); ray.far = away - 0.01;
+            n++; if (!ray.intersectObjects([character.body, character.topParts], true).length) seen++;
+          }
+          row[arms] = seen / n;
+        }
+        const { character } = world.players.get(s.id), g = character.body.geometry, box = new THREE.Box3().setFromBufferAttribute(g.attributes.position);
+        row.wide = box.max.x - box.min.x;
+        row.parts = 0; character.topParts.traverse((m) => { if (m.isMesh) row.parts++; });
+        row.finite = [g.attributes.position, g.attributes.normal, g.attributes.color].every((a) => a.array.every(Number.isFinite));
+        // the same stone, whatever it was before; and nothing of the fruit left on it
+        const stone = new FruitCharacter(THREE, kind, 5, 99), apple = new FruitCharacter(THREE, "apple", 5, 99);
+        const a = stone.body.geometry.morphAttributes, b = apple.body.geometry.morphAttributes;
+        row.sameStone = a.position[0].array.every((v, i) => v === b.position[0].array[i]) && a.color[0].array.every((v, i) => v === b.color[0].array[i]);
+        stone.update(0.03, { rock: 1 });
+        row.leftOver = Math.max(stone.topParts.scale.x, ...stone.faceParts.map((f) => Math.abs(f.scale.x)));
+        stone.dispose(); apple.dispose();
+        room.shapes.length = 0; room.step(18);
+        rows.push(row);
+      }
+      return rows;
+    }, kinds);
+    const apple = rows.find((r) => r.kind === "apple").wide, percent = (v) => (Math.round(v * 100) + "%").padStart(4);
+    for (const r of rows) {
+      console.log(`  ${r.kind.padEnd(11)} arms seen raised ${percent(r.up)}, held out ${percent(r.out)}; ${(r.wide / apple).toFixed(2)} times the apple's width; ${r.parts} shapes on top`);
+      if (r.wide > apple * LIMITS.kindWidth) fail(`the ${r.kind} is too wide`);
+      if (r.parts > LIMITS.kindParts) fail(`the ${r.kind} has too many shapes on top`);
+      if (r.up < LIMITS.kindArms.up && !["apple", "pear", "banana", "grapes", "carrot"].includes(r.kind)) fail(`the ${r.kind}'s raised arms can't be seen`);
+      if (r.out < LIMITS.kindArms.out) fail(`the ${r.kind}'s held-out arms can't be seen`);
+      if (!r.finite) fail(`the ${r.kind} has points that aren't numbers`);
+      if (!r.sameStone) fail(`the ${r.kind} turns into a different stone`);
+      if (r.leftOver > 0.01) fail(`something of the ${r.kind} is left on its stone`);
+    }
+    if (pictures) {
+      {
+        await page.waitForFunction(() => fruitField.crows.ready, null, { polling: 100 });
+        await page.evaluate(() => { fruitField.crows.ready = false; if (fruitField.landscape.weather) fruitField.landscape.weather.update = () => {}; for (const id of ["help", "message"]) document.getElementById(id).classList.remove("visible"); });
+        // one picture of one fruit: a square of the screen around it, "across" dots wide on the screen, shown "size" dots wide
+        const shoot = (kind, pose, z, across, size, stone = null) => page.evaluate(async ({ kind, pose, z, across, size, stone }) => {
+          const { world, tv, renderer } = fruitField;
+          world.pickFruit = () => kind;
+          if (!room.shapes.length) { room.add("person", { x: 0, z, top: 1.4, arms: pose }); room.step(5); }
+          room.shapes[0].arms = pose; room.step(1.5);
+          const player = world.players.get(room.shapes[0].id);
+          const real = player.character.update;
+          if (stone !== null) player.character.update = function (t, how) { real.call(this, t, { ...how, rock: stone }); };
+          room.draw = true; room.step(0.034); room.draw = false;
+          const all = renderer.domElement, middle = player.character.group.position.clone().setY(player.height * 0.55).project(tv.near);
+          const c = Object.assign(document.createElement("canvas"), { width: size, height: size }), w = across * all.width / innerWidth;
+          c.getContext("2d").drawImage(all, (middle.x + 1) / 2 * all.width - w / 2, (1 - middle.y) / 2 * all.height - w / 2, w, w, 0, 0, size, size);
+          const url = c.toDataURL("image/png");
+          player.character.update = real;
+          return url;
+        }, { kind, pose, z, across, size, stone });
+        const clear = () => page.evaluate(() => { room.shapes.length = 0; room.step(18); });
+        const grid = async (shots, across, size, name, labels) => {
+          const data = await page.evaluate(async ({ shots, across, size, labels }) => {
+            const c = Object.assign(document.createElement("canvas"), { width: size * across, height: size * Math.ceil(shots.length / across) }), ctx = c.getContext("2d");
+            for (const [i, src] of shots.entries()) {
+              const img = new Image(); img.src = src; await img.decode();
+              const x = i % across * size, y = Math.floor(i / across) * size;
+              ctx.drawImage(img, x, y); ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.strokeRect(x, y, size, size);
+              if (labels[i]) { ctx.font = "bold 16px sans-serif"; ctx.fillStyle = "#000"; ctx.fillRect(x + 3, y + 3, ctx.measureText(labels[i]).width + 10, 22); ctx.fillStyle = "#fff"; ctx.fillText(labels[i], x + 8, y + 20); }
+            }
+            return c.toDataURL("image/png");
+          }, { shots, across, size, labels });
+          fs.mkdirSync(outDir, { recursive: true });
+          fs.writeFileSync(path.join(outDir, name + ".png"), Buffer.from(data.split(",")[1], "base64"));
+        };
+        const close = [], labels = [];
+        for (const kind of kinds) {
+          for (const pose of ["down", "out", "up"]) { close.push(await shoot(kind, pose, 3.4, 230, 230)); labels.push(pose === "down" ? kind : ""); }
+          for (const stone of [0.4, 0.7, 1]) { close.push(await shoot(kind, "down", 3.4, 230, 230, stone)); labels.push(""); }
+          await clear();
+        }
+        await grid(close, 6, 230, "kinds-close", labels);
+        // the small ones, in a mixed order (which is printed here, and not on the sheet)
+        let state = 77 + seed;
+        const random = () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
+        const order = kinds.map((k) => [random(), k]).sort((a, b) => a[0] - b[0]).map((e) => e[1]), small = [];
+        for (const kind of order) { small.push(await shoot(kind, "down", 8.5, 84, 200)); await clear(); }
+        await grid(small, 4, 200, "kinds-small", order.map((_, i) => String(i + 1)));
+        note("the small sheet's order: " + order.join(", "));
+      }
     }
     await finish(page);
   }

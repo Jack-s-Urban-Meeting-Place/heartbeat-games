@@ -1,7 +1,7 @@
 // fruit-skin.js — makes the fruit look real: each kind gets its own skin, painted by the graphics card from where
 // each spot is on the fruit (no picture files): an apple's waxy shine, streaks and tiny pale dots, the dark star
 // at its bottom; a pear's brown speckles; a banana's sugar spots; the dusty bloom on grapes; a carrot's rings and
-// little root hairs. A fine bumpy surface catches the light. As the fruit turns to stone (setRock), the skin fades
+// little root hairs; a strawberry's seeds, a pineapple's diamonds, a watermelon's stripes, an aubergine's cap, corn's kernels. A fine bumpy surface catches the light. As the fruit turns to stone (setRock), the skin fades
 // into grainy, speckled rock.
 
 // How shiny and rough each fruit's skin is (rock is always rough and dull).
@@ -10,9 +10,16 @@ const FRUIT_FINISH = {
   pear:   { roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.4, sheen: 0.15 },
   banana: { roughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.5, sheen: 0 },
   grapes: { roughness: 0.6, clearcoat: 0.25, clearcoatRoughness: 0.35, sheen: 0.6 },
-  carrot: { roughness: 0.78, clearcoat: 0, clearcoatRoughness: 0.6, sheen: 0 }
+  carrot: { roughness: 0.78, clearcoat: 0, clearcoatRoughness: 0.6, sheen: 0 },
+  strawberry: { roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0 },
+  pineapple:  { roughness: 0.75, clearcoat: 0, clearcoatRoughness: 0.6, sheen: 0 },
+  watermelon: { roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35, sheen: 0 },
+  aubergine:  { roughness: 0.25, clearcoat: 0.9, clearcoatRoughness: 0.12, sheen: 0 },
+  corn:       { roughness: 0.42, clearcoat: 0.3, clearcoatRoughness: 0.35, sheen: 0 },
+  broccoli:   { roughness: 0.9, clearcoat: 0, clearcoatRoughness: 0.6, sheen: 0 },
+  pumpkin:    { roughness: 0.55, clearcoat: 0.2, clearcoatRoughness: 0.4, sheen: 0 }
 };
-const FRUIT_KIND_NUMBER = { apple: 0, pear: 1, banana: 2, grapes: 3, carrot: 4 };
+const FRUIT_KIND_NUMBER = { apple: 0, pear: 1, banana: 2, grapes: 3, carrot: 4, strawberry: 5, pineapple: 6, watermelon: 7, aubergine: 8, corn: 9, broccoli: 10, pumpkin: 11 };
 
 function makeFruitMaterial(THREE, kind) {
   const finish = FRUIT_FINISH[kind];
@@ -62,6 +69,24 @@ const SKIN_GLSL = `
   }
   float dots(vec3 p, float size, float howMany) { return smoothstep(1.0 - howMany, 1.0 - howMany * 0.4, skinNoise(p * size)); }
 
+  // The patterns of the newer kinds. Each gives how far a spot is from the middle of its seed, diamond or kernel.
+  float aroundFruit(vec3 p) { return atan(p.z, p.x) / 6.28318; }      // (0 to 1 round the fruit; its seam is at the side)
+  vec2 seedCell(vec3 p) {                         // strawberry: rows of seeds, every other row shifted
+    float row = p.y * 9.0, shift = mod(floor(row), 2.0) * 0.5;
+    return vec2(fract(aroundFruit(p) * 16.0 + shift) - 0.5, fract(row) - 0.5);
+  }
+  float seed(vec3 p) { return 1.0 - smoothstep(0.75, 1.0, length(seedCell(p) / vec2(0.15, 0.24))); }
+  float diamond(vec3 p) {                         // pineapple: 1 in the middle of each diamond, 0 in the grooves
+    float a = aroundFruit(p) * 11.0, y = p.y * 6.5;
+    vec2 cell = abs(fract(vec2(a + y, a - y)) - 0.5);
+    return 1.0 - 2.0 * max(cell.x, cell.y);
+  }
+  float kernel(vec3 p) {                          // corn: 1 in the middle of each kernel, 0 between them
+    float column = aroundFruit(p) * 18.0, shift = mod(floor(column), 2.0) * 0.5;
+    vec2 cell = abs(fract(vec2(column, p.y * 15.0 + shift)) - 0.5) * 2.0;
+    return 1.0 - smoothstep(0.55, 1.0, max(cell.x, cell.y));
+  }
+
   vec3 skinColour(vec3 c, vec3 p) {
     vec3 fruit = c;
     float side = length(p.xz);                    // (distance from the fruit's middle line)
@@ -81,6 +106,27 @@ const SKIN_GLSL = `
       fruit *= 0.94 + 0.06 * skinNoise(vec3(p.x * 40.0, p.y * 3.0, p.z * 40.0));
     } else if (uKind < 3.5) {                     // grapes: the dusty white bloom
       fruit = mix(fruit, vec3(0.72, 0.68, 0.82), 0.12 + 0.18 * skinNoise(p * 30.0));
+    } else if (uKind > 4.5) {
+      if (uKind < 5.5) {                          // strawberry: yellow seeds
+        fruit = mix(fruit, vec3(0.95, 0.78, 0.3), seed(p));
+      } else if (uKind < 6.5) {                   // pineapple: golden diamonds with dark grooves and a brown eye in each
+        float d = diamond(p);
+        fruit = mix(vec3(0.24, 0.14, 0.03), fruit, smoothstep(0.02, 0.28, d));
+        fruit = mix(fruit, vec3(0.35, 0.2, 0.05), smoothstep(0.78, 0.92, d) * 0.8);
+      } else if (uKind < 7.5) {                   // watermelon: ragged dark stripes from top to bottom
+        float wobble = (skinNoise(p * 13.0) - 0.5) * 0.45 + (skinNoise(p * 34.0) - 0.5) * 0.22;
+        float stripe = abs(fract(aroundFruit(p) * 9.0 + 0.25 + wobble) - 0.5) * 2.0;
+        fruit = mix(vec3(0.02, 0.1, 0.025), mix(fruit, vec3(0.42, 0.62, 0.2), 0.6), smoothstep(0.42, 0.56, stripe));
+      } else if (uKind < 8.5) {                   // aubergine: a green cap with points
+        float points = 0.8 - 0.09 * cos(aroundFruit(p) * 6.28318 * 5.0);
+        fruit = mix(fruit, vec3(0.2, 0.36, 0.08) * (0.8 + 0.4 * skinNoise(p * 20.0)), smoothstep(points, points + 0.015, p.y));
+      } else if (uKind < 9.5) {                   // corn: rows of kernels
+        fruit *= mix(vec3(0.6, 0.38, 0.12), vec3(1.0), kernel(p));
+      } else if (uKind < 10.5) {                  // broccoli: tiny buds all over its head
+        fruit *= mix(1.0, 0.6 + 0.65 * skinNoise(p * 48.0), smoothstep(0.32, 0.4, p.y));
+      } else {                                    // pumpkin: faint lines down it
+        fruit *= 0.92 + 0.08 * skinNoise(vec3(p.x * 30.0, p.y * 3.0, p.z * 30.0));
+      }
     } else {                                      // carrot: darker rings, little root-hair dots
       fruit *= 0.86 + 0.14 * smoothstep(-0.6, 0.9, sin(p.y * 52.0 + skinNoise(p * 8.0) * 3.0));
       fruit = mix(fruit, fruit * 0.55, dots(p, 60.0, 0.04));
@@ -105,6 +151,14 @@ const SKIN_GLSL = `
     else if (uKind < 1.5) h = skinNoise(p * 60.0) * 0.0006 + dots(p, 70.0, 0.06) * 0.0008;
     else if (uKind < 2.5) h = skinNoise(vec3(p.x * 50.0, p.y * 4.0, p.z * 50.0)) * 0.0005;
     else if (uKind < 3.5) h = skinNoise(p * 35.0) * 0.0004;
+    else if (uKind > 4.5) {
+      if (uKind < 5.5) h = -0.004 * seed(p);
+      else if (uKind < 6.5) h = 0.008 * smoothstep(0.0, 0.5, diamond(p));
+      else if (uKind < 8.5) h = skinNoise(p * 45.0) * 0.00025;
+      else if (uKind < 9.5) h = 0.006 * kernel(p);
+      else if (uKind < 10.5) h = skinNoise(p * 48.0) * 0.006 * smoothstep(0.32, 0.4, p.y);
+      else h = skinNoise(p * 40.0) * 0.0006;
+    }
     else h = sin(p.y * 52.0 + skinNoise(p * 8.0) * 3.0) * 0.003 + dots(p, 60.0, 0.04) * 0.002;
     float rock = skinNoise(p * 25.0) * 0.006 + skinNoise(p * 70.0) * 0.002;
     return mix(h, rock, uRock);
