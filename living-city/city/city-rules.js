@@ -4,6 +4,8 @@
 //   rules.update([{ id, x, z }, ...], seconds);      people on the floor, metres (x right, z towards the camera: away is -z)
 //   rules.people   Map: each person: truck (moving) or at a spot (standing still)
 //   rules.spots    what grows: { x, z, level 0-4, best (its highest level), trees 0-1, wild 0-1, juice, people, roadSide (-1 left, 1 right) }
+//                  floors [{ mark, grown 0-1 }]: extra floors on a finished tower, one for each person who met somebody there; waiting: the
+//                  mark of someone who's there alone, so far (or null). A mark is a person's number for colours: it lasts when the camera blinks
 //   rules.roads    { from (a spot, or null = the edge of the field), to, points, worn: 0 tracks, 1 dirt road, 2 highway }
 //                  (a road between neighbours also has laid: 0-1, how much of it is there; at 1 the two ends have met)
 //   rules.keepClear = (spot) => [{ x, z, r, cost }]     what a road between neighbours should go round (the drawing knows; none without it)
@@ -39,7 +41,7 @@ class CityRules {
     }
     for (const [id, p] of this.people) if (!seen.has(id)) this.leave(id, p);
     this.lost = this.lost.filter((l) => this.time - l.when < this.s.lostSeconds);
-    for (const spot of this.spots) this.growSpot(spot, seconds);
+    for (const spot of this.spots) { this.growSpot(spot, seconds); this.layFloors(spot, seconds); }
     this.spots = this.spots.filter((spot) => spot.level > 0 || spot.trees > 0.05 || spot.people.size);
     this.joinNeighbours(seconds);
     this.wearRoads(seconds);
@@ -49,19 +51,19 @@ class CityRules {
   // ---- people ----
   arrive(f) {
     const p = { id: f.id, x: f.x, z: f.z, firstX: f.x, firstZ: f.z, real: false, heading: 0, speed: 0,
-      stopX: f.x, stopZ: f.z, stillFor: 0, spot: null, lastSpot: null, awayFrom: new Set(), trail: [] };
+      stopX: f.x, stopZ: f.z, stillFor: 0, spot: null, lastSpot: null, awayFrom: new Set(), trail: [], mark: f.id, laid: new Set() };     // (laid: the towers they've had a floor on, until they go away)
     // the camera blinked: carry on as whoever was just lost here
     const i = this.lost.findIndex((l) => Math.hypot(l.x - f.x, l.z - f.z) < this.s.lostDistance);
     if (i >= 0) {
       const l = this.lost.splice(i, 1)[0];
-      p.real = true; p.lastSpot = l.spot; p.awayFrom = l.awayFrom;
+      p.real = true; p.lastSpot = l.spot; p.awayFrom = l.awayFrom; p.mark = l.mark; p.laid = l.laid;
       if (this.spots.includes(l.spot)) this.settle(p, l.spot);
     }
     return p;
   }
 
   leave(id, p) {
-    if (p.spot) { this.lost.push({ x: p.x, z: p.z, spot: p.spot, awayFrom: p.awayFrom, when: this.time }); p.spot.people.delete(id); }
+    if (p.spot) { this.lost.push({ x: p.x, z: p.z, spot: p.spot, awayFrom: p.awayFrom, mark: p.mark, laid: p.laid, when: this.time }); p.spot.people.delete(id); }
     if (p.trail.length > 1) this.trails.push({ points: p.trail });
     this.people.delete(id);
   }
@@ -92,7 +94,7 @@ class CityRules {
     // running through old spots wakes them up
     for (const spot of this.spots) {
       const far = Math.hypot(p.x - spot.x, p.z - spot.z);
-      if (far > s.awayDistance) p.awayFrom.add(spot);
+      if (far > s.awayDistance) { p.awayFrom.add(spot); p.laid.delete(spot); }
       else if (far < s.spotReach && p.awayFrom.has(spot)) this.visit(p, spot);
     }
     if (p.stillFor >= s.stopSeconds) this.settle(p, this.spotFor(p));
@@ -107,7 +109,7 @@ class CityRules {
       const empty = this.spots.filter((spot) => !spot.people.size).sort((a, b) => a.level - b.level);
       if (empty.length) this.spots.splice(this.spots.indexOf(empty[0]), 1);
     }
-    const spot = { id: this.nextSpot++, x: p.x, z: p.z, level: 0, best: 0, trees: 0, wild: 0, juice: 0, visits: 0, emptyFor: 0, people: new Set() };
+    const spot = { id: this.nextSpot++, x: p.x, z: p.z, level: 0, best: 0, trees: 0, wild: 0, juice: 0, visits: 0, emptyFor: 0, people: new Set(), floors: [], waiting: null };
     this.spots.push(spot);
     return spot;
   }
@@ -145,12 +147,32 @@ class CityRules {
       if (spot.level > 0.8) spot.trees = Math.min(1, spot.trees + seconds / s.treeSeconds);
     } else {
       spot.emptyFor += seconds;
-      if (spot.emptyFor > s.restSeconds) {
+      const top = spot.floors[spot.floors.length - 1];
+      if (spot.emptyFor > s.restSeconds && top) {        // (first the extra floors, from the top)
+        top.grown -= seconds / s.floorSinkSeconds;
+        if (top.grown <= 0) spot.floors.pop();
+      } else if (spot.emptyFor > s.restSeconds) {
         const sinking = Math.max(0, Math.min(3, Math.ceil(spot.level) - 1));
         spot.level = Math.max(0, spot.level - seconds / (s.growSeconds[sinking] * s.sinkSlower));
       }
       spot.wild = Math.min(1, spot.wild + seconds / s.wildSeconds);
       if (spot.trees > 0) spot.trees = Math.min(1, spot.trees + seconds / (s.treeSeconds * s.treeAloneSlower));
+    }
+  }
+
+  // Two or more people at one finished tower: a floor for each of them, laid one after the other. Alone, theirs hangs from the crane.
+  // To give another, you have to go away and come back.
+  layFloors(spot, seconds) {
+    const s = this.s, next = spot.floors.find((floor) => floor.grown < 1);
+    spot.waiting = null;
+    if (next && this.isAwake(spot)) next.grown = Math.min(1, next.grown + seconds / s.floorSeconds);
+    if (spot.level < 4 || !spot.people.size) return;
+    for (const id of spot.people) {
+      const p = this.people.get(id);
+      if (!p || p.laid.has(spot) || spot.floors.length >= s.mostFloors) continue;
+      if (spot.people.size < 2) { spot.waiting = p.mark; continue; }
+      p.laid.add(spot);
+      spot.floors.push({ mark: p.mark, grown: 0 });
     }
   }
 

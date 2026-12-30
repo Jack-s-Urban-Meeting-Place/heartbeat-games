@@ -69,7 +69,12 @@ window.CITY_RULES = {
   // ---- The road between neighbours: while two people both stay, their places reach out to each other ----
   neighbourLevel: 2,         // both spots must have grown this far (house, trees and garden)...
   neighbourReach: 3.9,       // ...and be no further apart than this (metres)
-  neighbourSpeed: 0.16       // the road grows this many metres a second from each end, and shrinks back if one of them leaves too soon
+  neighbourSpeed: 0.16,      // the road grows this many metres a second from each end, and shrinks back if one of them leaves too soon
+
+  // ---- Meeting at a tower: when two or more people stop at the same finished tower, the crane lays a floor in each one's colour ----
+  mostFloors: 5,             // extra floors on one tower (more, and the nearest towers run out of the picture; 0 turns this off)
+  floorSeconds: 1.3,         // laying one takes this long
+  floorSinkSeconds: 20       // with nobody about (restSeconds), they go again one by one, each taking this long, before the tower sinks
 };
 
 // The field: Wild Fruit's meadow (../wild-fruit/fruit/fruit-settings.js), with these changes.
@@ -96,6 +101,7 @@ window.CITY_FIELD = {
   mostCrows: 8,              // ...and no more than this many in all, shared out
   crowWingspan: 0.42,        // metres
   truckLength: 0.5,          // metres
+  farRoofs: 70,              // how many small roofs appear towards the hills when most of the field is city (0: none)
   carLength: 0.34,           // the little cars on the roads (metres)
   trackDash: 0.19,           // tracks: how long each dash is (metres)...
   trackGap: 0.15,            // ...the gap after it (much shorter, and the dashes run together far away)...

@@ -45,10 +45,12 @@ class CityView {
   update(rules, seconds) {
     this.time += seconds;
     rules.keepClear = CityView.keepClear;
+    this.mostFloors = rules.s.mostFloors;
     for (const kind of Object.values(this.kinds)) kind.used = 0;
     for (const [id, p] of rules.people) this.truck(id, p, seconds);
     for (const spot of rules.spots) this.spot(spot, seconds, rules);
     for (const lot of rules.lots) this.lot(lot, seconds);
+    this.farCity(rules.cityShare(), seconds);
     for (const road of rules.roads) this.car(road);
     for (const id of this.trucks.keys()) if (!rules.people.has(id)) this.trucks.delete(id);
     for (const { mesh, used } of Object.values(this.kinds)) {
@@ -68,7 +70,7 @@ class CityView {
     t.size += ((p.spot ? 0 : 1) - t.size) * Math.min(1, seconds * 6);     // (it shrinks away as the house springs up)
     if (t.size < 0.02) return;
     const long = this.settings.truckLength * t.size, bump = Math.abs(Math.sin(this.time * 16)) * 0.012 * Math.min(1, p.speed);
-    const base = { x: t.x, z: t.z, turn: -t.heading, y: bump }, colour = CityView.TRUCKS[id % CityView.TRUCKS.length];
+    const base = { x: t.x, z: t.z, turn: -t.heading, y: bump }, colour = CityView.truckColour(p.mark);
     this.put("box", base, 0, long * 0.16, long * 0.14, long * 0.5, long * 0.5, long * 0.7, "#f4efe2");          // the load
     this.put("box", base, 0, long * 0.42, long * 0.14, long * 0.51, long * 0.09, long * 0.71, colour);
     this.put("box", base, 0, long * 0.16, -long * 0.36, long * 0.46, long * 0.36, long * 0.26, colour);         // the cab
@@ -194,7 +196,8 @@ class CityView {
       if (Math.hypot(t.x - x, t.z - z) < half + show * 0.5) room = 0.05;                     // (driving right through it)
       else if (near < far) {
         const k = near / far, aside = Math.abs(t.x * k - x) - half - show * 0.5;              // how far it is from being in the way
-        if (aside < 0.4) room = eye * (1 - k) + Math.max(0, aside) * 5;
+        const back = Math.min(1, (-z + Math.min(half, 0.3)) / far);                            // (the roof's far edge is what hides it: the line of sight is lower there)
+        if (aside < 0.4) room = Math.max(0.05, eye * (1 - back)) + Math.max(0, aside) * 5;
       }
       most = Math.min(most, room);
     }
@@ -216,16 +219,22 @@ class CityView {
       plan.trees.forEach((t) => this.tree(lot.x + t.x, lot.z + t.z, t.tall * Math.min(1, house), 1, t.green, t, seconds));
       return;
     }
-    const tall = block > 0 ? plan.tall : 0.42, w = plan.w, d = plan.d, down = this.duck(lot, tall, lot.x, lot.z, w / 2, seconds);
+    const tall = block > 0 && plan.kind !== "homes" ? plan.tall : 0.42, w = plan.w, d = plan.d, down = this.duck(lot, tall, lot.x, lot.z, w / 2, seconds);
     const at = { x: lot.x, z: lot.z, turn: plan.turn, y: -down };
     if (block < 0.5) this.house(at, 0, 0, 0.42, house * (1 - Math.max(0, block) * 2), plan.wall, plan.roof);
     if (block <= 0) return;
+    if (plan.kind === "homes") {                                                                // a pair of houses with pitched roofs
+      for (const side of [-1, 1]) this.house(at, side * 0.165, side * plan.skew, 0.29, block, side > 0 ? plan.wall : plan.wall2, side > 0 ? plan.roof : plan.roof2);
+      return;
+    }
     const y = (Math.min(1, block) - 1) * tall * 1.1;
     this.put("box", at, 0, y, 0, w, tall, d, plan.wall);
     if (plan.kind === "workshop") {                                                             // a zigzag roof, as on the storyboard
       for (let i = 0; i < 4; i++) this.put("roof", at, (i - 1.5) * w / 4, y + tall, 0, w / 4, 0.1, d, plan.roof);
       this.put("box", at, -w * 0.28, y, d / 2, 0.11, 0.17, 0.02, "#5b4636");
-      this.put("box", at, w * 0.14, y + 0.12, d / 2, w * 0.5, 0.08, 0.02, "#40607a");
+      this.put("box", at, w * 0.14, y + 0.06, d / 2, w * 0.5, 0.08, 0.02, "#40607a");
+      this.put("box", at, w * 0.08, y + tall - 0.15, d / 2 + 0.01, w * 0.72, 0.13, 0.03, "#fff6dc");        // the sign, with "writing"
+      for (let i = 0; i < 5; i++) this.put("box", at, w * (0.08 + (i - 2) * 0.12), y + tall - 0.12, d / 2 + 0.03, w * (i % 2 ? 0.05 : 0.08), i % 3 ? 0.05 : 0.07, 0.01, plan.roof);
       return;
     }
     this.put("box", at, 0, y + tall, 0, w * 1.05, 0.035, d * 1.05, plan.roof);
@@ -236,11 +245,19 @@ class CityView {
   // up 0-1: it rises floor by floor, with a crane beside it until it's done.
   tower(at, up, plan, spot, seconds) {
     const floors = plan.factory ? 7 : 10, step = 0.18, first = plan.factory ? 0.42 : 1.05, w = plan.factory ? 0.78 : 0.66, d = 0.56;
-    const tall = first + (floors * step + 0.2 - first) * up, down = this.duck(spot, tall, spot.x, spot.z, w / 2, seconds);
+    const built = first + (floors * step + 0.2 - first) * up, extra = CityView.FLOOR * spot.floors.reduce((sum, floor) => sum + floor.grown, 0);
+    const tall = built + extra, down = this.duck(spot, tall, spot.x, spot.z, w / 2, seconds);
     const base = { ...at, y: -down }, wall = plan.factory ? "#b0654c" : plan.wall;
-    this.put("box", base, 0, 0, 0, w, tall, d, wall);
+    this.put("box", base, 0, 0, 0, w, built, d, wall);
+    let at0 = built;                                     // (the floors of the people who met here, each in its own colour)
+    for (const floor of spot.floors) {
+      const high = CityView.FLOOR * floor.grown;
+      this.put("box", base, 0, at0, 0, w * 1.04, high, d * 1.04, CityView.truckColour(floor.mark));
+      if (floor.grown >= 1) for (let i = 0; i < 4; i++) this.put("box", base, (i - 1.5) * w * 0.22, at0 + 0.03, d * 0.52, w * 0.14, 0.09, 0.02, "#fff0b8");
+      at0 += high;
+    }
     this.put("box", base, 0, tall, 0, w * 1.05, 0.05, d * 1.05, plan.factory ? "#5b636b" : plan.roof);
-    for (let floor = 0; 0.2 + floor * step + 0.11 < tall; floor++) {
+    for (let floor = 0; 0.2 + floor * step + 0.11 < built; floor++) {
       for (let i = 0; i < 4; i++) this.put("box", base, (i - 1.5) * w * 0.22, 0.2 + floor * step, d / 2, w * 0.14, 0.11, 0.02, "#35506a");
       for (const side of [-1, 1]) this.put("box", base, side * w / 2, 0.2 + floor * step, 0, 0.02, 0.11, d * 0.75, "#35506a");
     }
@@ -251,14 +268,46 @@ class CityView {
         this.put("ball", base, x * w + k * 0.35, tall + 0.3 + k * 0.7, -d * 0.2, puff, puff, puff, "#e9e9ea");
       }
     }
-    if (up < 1) {                                                                              // the crane
-      const swing = Math.sin(this.time * 0.5 + spot.id) * 0.5, mast = tall + 0.45, yellow = "#e2a72a", side = w / 2 + 0.12;
-      this.put("box", base, side, 0, -0.1, 0.05, mast, 0.05, yellow);
-      const c = Math.cos(at.turn), s = Math.sin(at.turn), top = { x: at.x + side * c - 0.1 * s, z: at.z - side * s - 0.1 * c, turn: at.turn + swing, y: base.y };
-      this.put("box", top, -0.28, mast, 0, 0.95, 0.045, 0.045, yellow);
-      this.put("box", top, 0.24, mast - 0.05, 0, 0.13, 0.12, 0.1, "#5b636b");
-      this.put("box", top, -0.68, mast - 0.28, 0, 0.012, 0.28, 0.012, "#333333");
-      this.put("box", top, -0.68, mast - 0.36, 0, 0.12, 0.09, 0.09, "#c9553a");
+    // the crane: it stays by the finished tower, as drawn, until there's no room for another floor
+    const calls = spot.waiting !== null, laying = spot.floors.some((floor) => floor.grown < 1), busy = up < 1 || calls || laying;
+    spot.load = (spot.load || 0) + ((calls ? 1 : 0) - (spot.load || 0)) * Math.min(1, seconds * 4);
+    spot.swung = (spot.swung || 0) + (busy ? seconds : 0);
+    if (up >= 1 && !busy && spot.floors.length >= this.mostFloors) return;
+    const swing = Math.sin(spot.swung * (calls ? 1.6 : 0.5) + spot.id) * (up < 1 ? 0.5 : 0.22), mast = tall + 0.45 + spot.load * 0.3, yellow = "#e2a72a", rung = 0.17;
+    const done = pop(up, 0.9, 1), side = w / 2 + 0.12 - 0.08 * done, back = -0.1 - (d / 2 - 0.02) * done;      // (then it moves to the back corner: beside the tower, five of them hid too many trucks)
+    for (const x of [-0.045, 0.045]) this.put("box", base, side + x, 0, back, 0.022, mast, 0.05, yellow);
+    for (let y = Math.max(0, tall - 1.5), i = 0; y + rung < mast; y += rung, i++) this.put("box", base, side + (i % 2 ? -0.04 : 0.04), y, back, 0.016, rung * 1.1, 0.03, yellow, i % 2 ? -0.45 : 0.45);
+    const c = Math.cos(at.turn), s = Math.sin(at.turn), top = { x: at.x + side * c + back * s, z: at.z - side * s + back * c, turn: at.turn + swing, y: base.y };
+    this.put("box", top, -0.28, mast, 0, 0.95, 0.045, 0.045, yellow);
+    this.put("box", top, 0.24, mast - 0.05, 0, 0.13, 0.12, 0.1, "#5b636b");
+    if (spot.load > 0.05) {                              // (somebody's here alone: their floor hangs over the tower, waiting for a second person)
+      if (calls) spot.loadColour = CityView.truckColour(spot.waiting);
+      const drop = 0.24 + Math.sin(this.time * 3) * 0.03, wide = spot.load * 0.62;
+      this.put("box", top, -0.45, mast - drop, 0, 0.014, drop, 0.014, "#333333");
+      this.put("box", top, -0.45, mast - drop - 0.14, 0, w * wide * 1.3, 0.14, d * wide * 1.3, spot.loadColour);
+      return;
+    }
+    this.put("box", top, -0.68, mast - 0.28, 0, 0.012, 0.28, 0.012, "#333333");
+    this.put("box", top, -0.68, mast - 0.36, 0, 0.12, 0.09, 0.09, "#c9553a");
+  }
+
+  // Small roofs towards the hills, once most of the field is city: "everything is city". Nobody can go there; they cost no extra draws.
+  farCity(share, seconds) {
+    if (!this.far) {
+      const r = makeRandom(4242), pick = (list) => list[Math.floor(r() * list.length)];
+      this.far = Array.from({ length: this.settings.farRoofs }, (_, i) => {
+        const z = -8.5 - Math.pow((i + r()) / this.settings.farRoofs, 1.2) * 5;
+        return { x: (r() * 2 - 1) * 0.74 * -z, z, turn: (r() - 0.5) * 0.7, w: 0.42 + r() * 0.3, tall: 0.2 + r() * 0.28, flat: r() < 0.45, from: 0.6 + 0.18 * ((-z - 8.5) / 5),
+          wall: pick(["#f3e3c3", "#e9c6a0", "#dfe6e6", "#c98f6b"]), roof: pick(["#b8452f", "#8a4b3a", "#4f6d86", "#77706a"]) };
+      });
+    }
+    for (const home of this.far) {
+      const grown = pop(share, home.from, home.from + 0.05);
+      if (grown <= 0) continue;
+      const at = { x: home.x, z: home.z, turn: home.turn, y: (Math.min(1, grown) - 1) * 0.7 - this.duck(home, home.tall + 0.2, home.x, home.z, home.w / 2, seconds) };
+      this.put("box", at, 0, 0, 0, home.w, home.tall, 0.36, home.wall);
+      if (home.flat) this.put("box", at, 0, home.tall, 0, home.w * 1.06, 0.04, 0.38, home.roof);
+      else this.put("roof", at, 0, home.tall, 0, home.w * 1.12, 0.2, 0.42, home.roof);
     }
   }
 
@@ -296,11 +345,12 @@ class CityView {
   // What a lot turns into: the same each time. Lower at the front, taller at the back, so the city shows.
   static lotPlan(lot) {
     if (lot.plan) return lot.plan;
-    const r = makeRandom(lot.id * 613 + 11), pick = (list) => list[Math.floor(r() * list.length)], kind = pick(["block", "block", "block", "workshop", "park"]);
+    const r = makeRandom(lot.id * 613 + 11), pick = (list) => list[Math.floor(r() * list.length)], kind = pick(["block", "block", "homes", "homes", "workshop", "park"]);
+    const walls = ["#f3e3c3", "#e9c6a0", "#dfe6e6", "#f0d0c4", "#c98f6b", "#b9c7cf"], roofs = ["#b8452f", "#8a4b3a", "#4f6d86", "#77706a", "#5d7a4c"];
     const back = Math.max(0, Math.min(1, (-lot.z - 3) / 4.5)), floors = kind === "workshop" ? 0 : 1 + Math.round(back * 2 + r() * 1.4);
     return (lot.plan = {
-      kind, floors, tall: kind === "workshop" ? 0.3 : 0.14 + floors * 0.17, w: 0.46 + r() * 0.1, d: 0.4 + r() * 0.08, turn: (r() - 0.5) * 0.16,
-      wall: pick(["#f3e3c3", "#e9c6a0", "#dfe6e6", "#f0d0c4", "#c98f6b", "#b9c7cf"]), roof: pick(["#b8452f", "#8a4b3a", "#4f6d86", "#77706a", "#5d7a4c"]),
+      kind, floors, tall: kind === "workshop" ? 0.36 : 0.14 + floors * 0.17, w: (kind === "block" ? 0.46 : 0.56) + r() * 0.1, d: 0.4 + r() * 0.08, turn: (r() - 0.5) * 0.16,
+      wall: pick(walls), roof: pick(roofs), wall2: pick(walls), roof2: pick(roofs), skew: (r() - 0.5) * 0.16,
       trees: [[-0.17, -0.1], [0.16, 0.05]].map(([x, z]) => ({ x, z, tall: 0.36 + r() * 0.14, green: pick(["#4f8f35", "#6aa53b", "#3f7d3a"]) }))
     });
   }
@@ -427,9 +477,11 @@ class CityView {
 
   // How far the trees (the first two early) and the hotel or factory have come, 0-1.
   static treeGrown(spot, i) { return Math.max(0, Math.min(1, i < 2 ? spot.trees * 6 - i * 0.4 : spot.trees * 2.2 - (i - 2) * 0.2)); }
+  static truckColour(mark) { return CityView.TRUCKS[mark % CityView.TRUCKS.length]; }
   static bigGrown(spot) { return pop(spot.level, 2.1, 2.7); }
 }
 CityView.BEDS = [{ colour: "#7fbf3f", tall: 0.07 }, { colour: "#e08a2c", tall: 0.06 }, { colour: "#e6cf45", tall: 0.11 }];    // lettuce, pumpkins, corn
+CityView.FLOOR = 0.14;                                   // metres: how high one extra floor on a tower is
 CityView.HALF_ROAD = 0.27;                               // metres from the middle of a highway to its edge (highwayWide in city-settings.js)
 CityView.ROAD_CLEAR = 0.3;                               // metres from the middle of a road to the nearest vegetable
 CityView.CAR_FROM = 0.75;                                // a car comes when a road is this worn

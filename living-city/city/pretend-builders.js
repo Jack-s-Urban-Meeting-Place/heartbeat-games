@@ -4,6 +4,7 @@
 //   ?demo=drive | race      storyboard 1: two people on winding ways, never stopping | four people running about
 //   ?demo=settle            storyboard 2: two people drive in, stop and stay
 //   ?demo=still | leave | pair | four      one standing still | two spots, one of them left alone | two sharing three spots | four, each staying put
+//   ?demo=meet             two people build the five together, then meet at one tower after another (the second one always a little late)
 //   ?demo=city | share      one person: five spots, then running round them | four people sharing the same five
 
 const CITY_FIVE = [[-2.6, -5.4], [-0.9, -4.0], [1.1, -4.5], [2.8, -5.8], [0.1, -6.7]];
@@ -25,6 +26,10 @@ const BUILDER_PLANS = {
   // the same five, shared: two start two each, the others one each, and everyone runs to the others' spots
   share: [[0, 4, 2, 1, 3], [1, 3, 0, 2, 4], [2, 0, 3, 4, 1], [3, 1, 4, 0, 2]].map((way, i) => (
     { speed: 1.6, from: [i % 2 ? 5 : -5, -4 - i * 0.8], loop: 2, stops: way.map((k, n) => [...CITY_FIVE[k], n < 2 ? 5 : 0]) })),
+  // two people, the same five; once the towers are up they stop at the same ones together, one on each side
+  meet: [-0.45, 0.45].map((side, i) => ({ speed: 1.6, from: [i ? 5 : -5, -4.4], loop: 42, stops: [
+    ...(i ? [3, 2, 4] : [0, 1, 4]).map((k) => [...CITY_FIVE[k], 5]), ...Array.from({ length: 39 }, (_, n) => [...CITY_FIVE[(n * (i ? 3 : 2) + i) % 5], i && n === 38 ? 4 : 0]),
+    ...[1, 0, 4, 3, 2].map((k) => [CITY_FIVE[k][0] + side, CITY_FIVE[k][1] + 0.1, 8])] })),
   // starts two, then only ever goes back to the second (what does the first look like, left alone?)
   leave: [{ speed: 1.6, from: [-4.5, -5], loop: 2, stops: [[-1.5, -5, 26], [1.5, -5, 26], [2.6, -6.6, 0], [1.5, -5, 0]] }],
   still: [{ speed: 1.2, from: [-4.5, -5], loop: 0, stops: [[-0.6, -5, 1e9]] }],

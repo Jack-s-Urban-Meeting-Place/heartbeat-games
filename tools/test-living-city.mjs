@@ -10,8 +10,9 @@
 //   --break NAME    put a fault in on purpose, to see the test catch it: no-return, fast-sinking, chairs, slow-start, no-trips, no-duck (with --pictures),
 //                   garden-on-road (gardens don't make way for roads), slow-farm (trees and road as slow as before run 10),
 //                   no-neighbours (no road grows between two people who stay), alone-neighbours (it grows with only one there), no-way (nothing makes way for roads),
+//                   alone-floors (one person alone gets a tower's extra floor), many-floors (a floor again and again without going away), blink-floors (a camera blink makes you new),
 //                   still-trips (standing still counts as a trip), one-spot (one spot makes city everywhere)
-//   --plan NAME     pictures of one plan only: drive, settle, race, one, still, leave, pair, four, city, share (city/pretend-builders.js)
+//   --plan NAME     pictures of one plan only: drive, settle, race, one, still, leave, pair, four, city, meet, share (city/pretend-builders.js)
 //   --out DIR       where pictures go (default test-output/); --size WxH (default 640x360)
 //
 // NOT tested by this: the real camera and helper, real speed, and whether it's fun.
@@ -56,6 +57,15 @@ if (fault === "alone-neighbours") {                      // (every spot counts a
   };
 }
 if (fault === "one-spot") settings.cityReach = 99;
+if (fault === "alone-floors" || fault === "many-floors") {
+  const lay = CityRules.prototype.layFloors;
+  CityRules.prototype.layFloors = function (spot, seconds) {
+    if (fault === "many-floors") for (const p of this.people.values()) p.laid.clear();
+    else if (spot.people.size === 1) { const [id] = spot.people, p = this.people.get(id); if (p && spot.level >= 4 && !p.laid.has(spot) && spot.floors.length < settings.mostFloors) { p.laid.add(spot); spot.floors.push({ mark: 0, grown: 0 }); } }
+    lay.call(this, spot, seconds);
+  };
+}
+if (fault === "blink-floors") { const arrive = CityRules.prototype.arrive; CityRules.prototype.arrive = function (f) { const p = arrive.call(this, f); p.laid = new Set(); return p; }; }
 if (fault === "still-trips") {
   const grow = CityRules.prototype.growSpot;
   CityRules.prototype.growSpot = function (spot, seconds) {
@@ -272,6 +282,54 @@ const joined = (r) => r.roads.filter((road) => road.laid >= 1).length;
   check(houses > 60 && cars > 60 && crops > 500 && !bad.houses && !bad.cars && !bad.crops, `on a road, in twenty random games: ${bad.houses} of ${houses} houses, ${bad.cars} of ${cars} parked cars, ${bad.crops} of ${crops} pieces of field (must be none)`);
   console.log(`note the same games: ${away} houses found no room; ${fields} fields at ${spots} spots; ${roads} roads between neighbours, ${through} of them through a big building`);
 }
+{ // meeting at a finished tower: a floor for each person there, and only when there are two
+  const towers = () => { const r = play(200, plan("city")); r.update([], STEP); r.lost = []; return r; };      // (one person's whole city, and they've gone)
+  const [X, Z] = [-0.9, -4.0];
+  const goOn = (r, seconds, ...who) => { for (let t = 0; t < seconds; t += STEP) r.update(who.flatMap((w) => w(t)), STEP); return r.spots.find((spot) => Math.hypot(spot.x - X, spot.z - Z) < 0.3); };
+  // walks in from the side, stops beside the tower from "from" to "to", and goes off again
+  const stop = (id, side, from, to) => (t) => (t < from - 2 || t > to + 2 ? [] : [{ id, x: X + side * (0.45 + 1.6 * Math.max(0, from - t, t - to)), z: Z }]);
+  const floors = (spot) => spot.floors.filter((floor) => floor.grown >= 1).length;
+  const solo = play(300, plan("city")), stood = towers(), waits = goOn(stood, 20, stop(1, -1, 3, 99));
+  check(solo.spots.every((spot) => !spot.floors.length) && !waits.floors.length && waits.waiting === 1, `extra floors for one person alone: ${solo.spots.reduce((n, spot) => n + spot.floors.length, 0)} running about, ${waits.floors.length} standing there (must be none); their floor hangs from the crane: ${waits.waiting === 1}`);
+  const apart = goOn(towers(), 40, stop(1, -1, 3, 12), stop(2, 1, 14, 24));
+  check(!apart.floors.length, `two people at the same tower, one after the other: ${apart.floors.length} floors (must be none)`);
+  let when = null;
+  const r = towers(), one = stop(1, -1, 3, 99), two = stop(2, 1, 8, 99);
+  let spot = null;
+  for (let t = 0; t < 40; t += STEP) { r.update([...one(t), ...two(t)], STEP); spot = r.spots.find((o) => Math.hypot(o.x - X, o.z - Z) < 0.3); if (when === null && floors(spot) === 2) when = t - 8; }
+  check(when !== null && when <= 5 && spot.floors.length === 2, `two people meet at a tower: both floors ${when === null ? "never" : when.toFixed(1) + " s"} after the second one stops (limit 5 s); after 30 s together, ${spot.floors.length} floors (must be 2)`);
+  // (the camera loses the second one for a second, and finds them again under a new number)
+  const blink = goOn(towers(), 30, stop(1, -1, 3, 99), (t) => (t > 15 && t < 16 ? [] : stop(2, 1, 5, 99)(t).map((p) => ({ ...p, id: t < 16 ? 2 : 9 }))));
+  check(blink.floors.length === 2, `the same, and the camera loses one of them for a second: ${blink.floors.length} floors (must be 2)`);
+  const again = goOn(towers(), 60, stop(1, -1, 3, 99), (t) => [5, 20, 35].flatMap((from) => stop(2, 1, from, from + 6)(t)));
+  check(again.floors.length === 4, `the second one goes away and comes back twice: ${again.floors.length} floors (must be 4: one for whoever stayed, three for the other)`);
+  const crowdRules = towers(), crowd = goOn(crowdRules, 90, stop(1, -1, 3, 99), (t) => [0, 1, 2, 3, 4, 5, 6].flatMap((n) => stop(2, 1, 5 + n * 11, 11 + n * 11)(t)));
+  check(crowd.floors.length === settings.mostFloors, `coming back again and again: ${crowd.floors.length} floors (most: ${settings.mostFloors})`);
+  let gone = 0;
+  for (; crowd.floors.length && gone < 999; gone += STEP) crowdRules.update([], STEP);
+  check(gone > 60 && gone < 300 && crowd.level > 3.9, `everyone leaves: the extra floors are gone after ${gone.toFixed(0)} s, and only then does the tower sink (level ${crowd.level.toFixed(1)})`);
+  // by accident: four people wander round the finished city for 3 minutes, stopping now and then (up to 6 s); ten times
+  const got = [];
+  for (let seed = 1; seed <= 10; seed++) {
+    let n = seed * 6151;
+    const random = () => { n = (n * 1664525 + 1013904223) % 4294967296; return n / 4294967296; }, rules = towers();
+    const walkers = [1, 2, 3, 4].map((id) => ({ id, x: id % 2 ? 5 : -5, z: -5, gx: 0, gz: -5, wait: 0 }));
+    let most = 0;
+    for (let t = 0; t < 180; t += STEP) {
+      rules.update(walkers.map((w) => {
+        const far = Math.hypot(w.gx - w.x, w.gz - w.z), step = 1.5 * STEP;
+        if (far > step) { w.x += (w.gx - w.x) / far * step; w.z += (w.gz - w.z) / far * step; }
+        else if ((w.wait -= STEP) < 0) { w.gz = -3.4 - random() * 4; w.gx = (random() * 2 - 1) * 0.6 * -w.gz; w.wait = random() * 6; }
+        return { id: w.id, x: w.x, z: w.z };
+      }), STEP);
+      most = Math.max(most, rules.spots.reduce((sum, spot) => sum + spot.floors.length, 0));
+    }
+    got.push(most);
+  }
+  console.log(`note four people wandering for 3 minutes in a finished city, ten games: ${got.join(", ")} extra floors by accident`);
+  const meet = play(240, plan("meet"));
+  console.log(`note plan "meet" after 4 minutes: floors ${meet.spots.map((spot) => spot.floors.length).join(", ")}`);
+}
 { // measurements (no rule)
   const kept = play(1800, plan("city"));
   console.log(`note one person running for half an hour: ${Math.round(kept.cityShare() * 100)}% city, levels ${levels(kept)}`);
@@ -327,7 +385,7 @@ if (args.includes("--pictures")) {
   const outDir = opt("out", "test-output"), [width, height] = opt("size", "640x360").split("x").map(Number);
   fs.mkdirSync(outDir, { recursive: true });
   const browser = await playwright.chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  const moments = { drive: [4.4, 9], settle: [16, 24, 30, 60], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [30, 120], city: [40, 80, 140, 240, 242], share: [60, 120] };
+  const moments = { drive: [4.4, 9], settle: [16, 24, 30, 60], race: [6, 12], one: [2.2, 7, 12, 40, 100, 160], still: [120], leave: [54, 90, 150], pair: [90], four: [30, 120], city: [40, 80, 140, 240, 242], meet: [120, 180], share: [60, 120] };
   // (the plans side by side, so all of them take about as long as the longest)
   await Promise.all((opt("plan", null) ? [opt("plan")] : Object.keys(moments)).map(async (name) => {
     const page = await browser.newPage({ viewport: { width, height } }), errors = [];
@@ -345,6 +403,25 @@ if (args.includes("--pictures")) {
       const picture = path.join(outDir, `living-city-${name}-${moment}.png`);
       await page.screenshot({ path: picture });
       console.log(`${name} at ${moment} s`, JSON.stringify(now), picture);
+    }
+    if (name === "meet") {                               // every tower with all its floors: does its top stay in the picture? (spots 4 m away or more)
+      const top = await page.evaluate(async () => {
+        const THREE = await import(new URL("../wild-fruit/vendor/three/three.module.js", document.baseURI).href), { rules, view, skip, camera } = window.livingCity;
+        view.trucks.clear(); rules.update([], 1 / 30);
+        for (const spot of rules.spots) { spot.level = 4; spot.floors = Array.from({ length: rules.s.mostFloors }, (_, i) => ({ mark: i, grown: 1 })); }
+        view.mostTall = () => Infinity;
+        for (let i = 0; i < 90; i++) view.update(rules, 1 / 30);
+        // (the highest corner of any shape standing within 0.3 m of a tower's middle)
+        let top = -9; const m = new THREE.Matrix4(), v = new THREE.Vector3();
+        const { mesh, used } = view.kinds.box;
+        for (let i = 0; i < used; i++) {
+          mesh.getMatrixAt(i, m); v.setFromMatrixPosition(m);
+          if (!rules.spots.some((spot) => Math.hypot(spot.x - v.x, spot.z - v.z) < 0.3)) continue;
+          for (const x of [-0.5, 0.5]) for (const z of [-0.5, 0.5]) top = Math.max(top, v.set(x, 1, z).applyMatrix4(m).project(camera).y);
+        }
+        return top;
+      });
+      check(top > 0.5 && top <= 1, `the highest tower with all its floors reaches ${Math.round((top + 1) * 50)}% of the way up the picture (limit 100%)`);
     }
     if (name === "city" || name === "share") {           // in the full city, how much of the time can each truck be seen?
       const seen = await page.evaluate(async (ducking) => {
