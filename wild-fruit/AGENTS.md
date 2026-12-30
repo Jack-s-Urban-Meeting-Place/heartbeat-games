@@ -69,6 +69,11 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
 - **2.36.7, the mouse person** (the designer's idea, for trying new features on a laptop without the camera or TV, like keyboard
   mode for the other games): see `fruit/mouse-person.js` above. The help box gets a line for it, and plain D is an arm (Shift+D the
   setup view) while it's on.
+- **Seven more kinds** (holidays 2026, run 15; not released yet): strawberry, pineapple, watermelon, aubergine, corn, broccoli, pumpkin. To add
+  another: a line in `FRUIT_LOOKS` (colours, and where the eyes and shoulders go), a shape in `FRUIT_SHAPES` (`turned()` makes one as if on a
+  lathe), a finish, a number and a skin pattern in `fruit-skin.js`, and its name in `fruits` (fruit-settings.js). Leaves come from
+  `fruitLeaves()`, one draw for the whole bunch. Then run `node tools/test-wild-fruit.mjs --only kinds --pictures`: it checks its arms can be
+  seen, its width and its stone, and saves close-ups and a sheet of small ones in mixed order. Dark ones need `darkFace` (a light mouth).
 - Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.7.
 
 ## How Wild Fruit works (from the Detection Games notes)
@@ -82,7 +87,7 @@ helper serves the Heartbeat Games folder and falls back to the Heartbeat Games' 
 Built from the designer's whiteboard drawings, now in `../storyboards/wild-fruit/` (2026-12-16). The camera sits on top of the TV, 79-80"
 up, pointing down a little; people of all heights walk in front of it.
 - **People → fruit.** Each person the depth camera finds (`city3d/depth-people.js`, shared with the city) becomes a
-  random fruit (apple, pear, banana, grapes, carrot; not one already playing if possible), as tall as they are × 0.95
+  random fruit (apple, pear, banana, grapes, carrot, and the seven below; not one already playing if possible), as tall as they are × 0.95
   (0.8-2.0 m). It follows them, its legs swing with their speed (below 0.15 m/s counts as standing), it turns a little
   towards where it walks, blinks, and pops in with a bounce.
 - **Hold still = rock.** After `stillSeconds` (3) within `stillTolerance` (more allowed far away), the fruit hardens

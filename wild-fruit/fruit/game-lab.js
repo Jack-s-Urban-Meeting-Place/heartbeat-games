@@ -52,13 +52,14 @@ resize();
 const lineup = new THREE.Group();
 const lineupFruit = settings.fruits.map((kind, i) => {
   const character = new FruitCharacter(THREE, kind, 900 + i * 11);
-  character.group.position.set((i - (settings.fruits.length - 1) / 2) * 1.1, 0, -4);
+  const inRow = Math.ceil(settings.fruits.length / 2), back = i >= inRow ? 1 : 0;     // (two rows, the back one in the gaps)
+  character.group.position.set((i % inRow - (inRow - 1) / 2 + back * 0.5) * 1.1, 0, -4 - back * 1.8);
   character.group.scale.setScalar(1.25);
   lineup.add(character.group);
   return character;
 });
 const sampleRock = new THREE.Mesh(makeRockGeometry(THREE, 4242), world.rockMaterial());
-sampleRock.position.set(0, 0, -6);
+sampleRock.position.set(0, 0, -7.6);
 sampleRock.scale.set(1.4, 0.75, 1.1);
 sampleRock.castShadow = true;
 lineup.add(sampleRock);
@@ -79,7 +80,7 @@ function setMode(next) {
   document.getElementById("lineup-controls").hidden = mode !== "lineup";
   lineup.visible = mode === "lineup";
   camera = mode === "tv" ? null : flyCamera;
-  if (mode === "lineup") { flyCamera.position.set(0, 1.6, -0.6); controls.target.set(0, 0.7, -4); }
+  if (mode === "lineup") { flyCamera.position.set(0, 2.4, 0.4); controls.target.set(0, 0.6, -4.6); }
   if (mode === "fly") { flyCamera.position.set(4, 3.5, 2.5); controls.target.set(0, 0.6, -4); }
 }
 document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));

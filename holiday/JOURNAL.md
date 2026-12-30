@@ -35,11 +35,16 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-28 | 12 | 2 | Living City's hotel and factory as on storyboard 3, a road only two people can make, their test, and this journal |
 | 2026-12-29 | 13 | 1 | Wild Fruit's one ladybird for a whole row of people, its test, and this journal (the run's only push) |
 | 2026-12-29 | 14 | 2 | Living City's full city as on storyboard 4, tower floors for people who meet, trucks no longer hidden, their test, and this journal (the run's only push) |
+| 2026-12-30 | 15 | 1 | Seven new fruit and vegetables for Wild Fruit, their test, and this journal (the run's only push) |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **Seven new characters in Wild Fruit** (on this branch only): strawberry, pineapple, watermelon, aubergine, corn, broccoli and pumpkin. See them all in `wild-fruit-lab.html`, "Fruit line-up". Up to twelve people can now all be someone
+  different. Any you don't want: take its name out of `fruits` in `fruit-settings.js`. **Watch for:** do people call each other by their fruit? Do they miss being two of a kind? The pumpkin with a face may feel like Halloween. **Which three would you like next?**
+- **Your apple may look like a tomato.** From far off, two AI helpers were only 60% and 35% sure it's an apple. Its stem and leaf are tiny. Bigger ones, or a second leaf as in your drawing, might settle it. I haven't touched it.
+- **Everyone looks sad when their arms hang down.** That's the rule from before (arms down = grumpy), but with twelve in a row a helper called it "gloomy for a children's game". Would a calm face be better at rest, with the grumpy one kept for something else?
 - **Living City has your fourth storyboard now** (on this branch only): pitched roofs, roofs towards the hills, a workshop with a sign, and cranes that stay. On a laptop: `living-city.html?demo=meet`, and wait about 2 minutes.
   **New: something only a group can build.** One person still builds the whole city. But when somebody stops at a finished tower, the crane holds up a floor in their colour, and it's only laid when a second person stops there too.
   Then each of them gets a floor. **Watch for:** does anyone work out that it takes two? Two AI helpers who saw only pictures did *not*. `mostFloors: 0` in `city-settings.js` turns it off.
@@ -129,12 +134,17 @@ Best first. A run with no task left takes the top one.
 14. (A3, A4) Would the show in the empty meadow teach the ladybird better than the garland? Its rule was read from pictures the first time; the garland's took two tries.
 15. (A4) The little ones hang in the air over someone's head while she rests, "like a separate swarm". Should they land on that person's head? It would also give the middle ones something of their own.
 
+16. (A5) With twelve kinds, twins only happen by chance, one time in many. Is being *the same* a stronger pull than being different? One idea: when two people who stand together turn to stone together, they wake up as the same fruit.
+17. (A5) Do kinds that belong together (corn and pumpkin, strawberry and banana) give two people something to do, such as a recipe that only they can make?
+
 ## Finds
 
 New ideas from the daily look online, newest first.
 
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
+| 2026-12-30 | A "Mandala" whole-body game, 2023: 66 children in groups of four moved in time with each other without a grown-up leading. Found through [this study's page](https://researchportal.plymouth.ac.uk/en/publications/mediating-interpersonal-synchronization-in-children-through-a-ful/). Search summary only | A paper: ideas only | A3, A4: groups of *four* round one shared pattern, not only pairs, can work without anyone explaining | No |
+| 2026-12-30 | [Visual regression testing](https://www.augmentcode.com/guides/visual-regression-testing-ai-generated-uis), date not seen: keep pictures from a good version and compare new ones with them. Search summary only | An article: ideas only | How runs work: the new sheet of close-ups (`--only kinds --pictures`) could be compared before and after a change to the fruit | No |
 | 2026-12-29 | [Social Stools](https://arl.human.cornell.edu/research-SocialStools.html), 2023: three rolling stools make sounds and pictures from how strangers move *in relation to each other*. Search summary only | A paper: ideas only | A3, A4: give a group one shared thing that answers to all of them, not one each | In part, run 13 |
 | 2026-12-29 | [Three.js plant instancing benchmark](https://discourse.threejs.org/t/three-js-plant-instancing-benchmark-240-desktop-samples-csv-json-and-a-standalone-harness/95719), October 2026: 240 measured runs of ways to draw many plants. Search summary only; not on built-in graphics | Not checked | The optimization pass (D): how to measure our grass fairly | No |
 | 2026-12-29 | [Verification is not review](https://thenewstack.io/automate-ai-agent-verification/), said to be December 2026: checking that a thing *does what it should* is a different job from checking that it's well made. Search summary only | An article: ideas only | How runs work: the tests do the first job; nobody has done the second for the holiday code yet | No |
@@ -157,6 +167,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| More fruit and vegetables | Run 15: seven new kinds | All named from small pictures, even in black and white. The old apple is now the hardest to tell |
 | Living City, storyboard 4 | Run 14: pitched roofs, far roofs, cranes; a tower floor for each person who meets there | Two judges chose it over the old picture. It works, but nobody could read from pictures that it takes two |
 | A row of people in Wild Fruit | Run 13: one ladybird for three or four people | Works with pretend people. A judge of the pictures saw "one game together". Turns still aren't quite fair for people who lift at random |
 | Living City, storyboard 3 | Run 12: highway, parking lots, fields, and a road that grows between two people who both stay | Looks like the drawing; blind helpers see one road joining both. Rare once people drive about |
@@ -204,6 +215,42 @@ into her already (the brief's limit), and this is a task of the designer's that 
 - any of them jumps, bursts or leaves bits showing when it turns to stone, or the rock differs from other fruits' rocks;
 - one is wider than 1.25 times the apple, so neighbours bump;
 - one needs more draws than the carrot, or any of Wild Fruit's tests stops passing.
+
+**What happened:** answer 1. All seven stay, and no limit was missed in the end.
+
+| Check | Result | Limit |
+|---|---|---|
+| A fresh helper names the seven, each about 60 dots high | 7 of 7, 93 to 98% sure | all, or dropped |
+| Another helper, the same picture in black and white | 7 of 7, 80 to 97% sure, so it isn't only the colour | (added) |
+| The old five | pear, banana, grapes and carrot named by both. **The apple:** "apple or tomato, a coin-flip"; in black and white "tomato" | the helper must name them: nearly met |
+| Arms seen from the TV: held out | 85 to 100% of the arm | 75% |
+| Arms seen: raised | the new ones 70 to 100%; the old apple 35%, the grapes 40% | 50%, new ones only |
+| Turning to stone | exactly the same stone as an apple's, with nothing left over | the same |
+| Width | the pumpkin is the widest: 1.23 apples | 1.25 |
+| Shapes on top | 0 to 2 | 5 (the carrot's) |
+| Time to make one | 9 to 15 ms here; the grapes take 16 | (added) |
+| All of Wild Fruit's tests | pass | all |
+
+**What changed on the way:**
+- The pumpkin was 1.30 apples wide at first. It's slimmer now.
+- Black smiles didn't show on dark skin (aubergine, watermelon, broccoli). Those have a light mouth now.
+- The aubergine was too round and the broccoli's stalk too short. Both were changed before any helper saw them.
+- Arms start at the edge of the body on the new ones, so raised arms show. (That's open question 7's answer for new kinds; the old five are as they were.)
+- The Lab's line-up has two rows now.
+
+**A limit I set after seeing results,** so judge it yourself: how much of a raised arm must show. I began at 40% for everything but the carrot and grapes, and the apple failed at 35%. Now it's 50%, and all five old ones are let off.
+
+**Still weak:** faces get lost in the patterns from far off (corn, strawberry, pineapple, watermelon). Corn's leaves look "like thin spikes or extra arms" to one helper. Small children may not know an aubergine.
+
+**The helpers aren't quite blind.** One said it had read the project's notes, which name the old five. All helpers are given those notes, in earlier runs too. The seven new names aren't in them, so this result stands. But anything a helper is asked to
+guess must stay out of the main `AGENTS.md`.
+
+**The test itself:** a new part, `--only kinds`. With the arms moved inside the bodies on purpose, it fails for every new kind.
+
+**Not checked:** real people, the real camera, real speed (the new skins are painted by the graphics chip, and only the studio computer can say what that costs). Whether more kinds make people talk to each other is a guess. The live page and the Lab ran without errors,
+the page only briefly, with three fruit. Living City wasn't changed, so its tests weren't run again. No summary video, and the bundle wasn't rebuilt. The daily look was four searches; nothing opened, only summaries read.
+
+**Next question, and why:** it's B's turn: open question 1, how can the city *ask* for a second person? Its best feature for groups is there, and nobody can see it. When A comes round: open question 12, a goal for a whole row, or A5's last three.
 
 ### Run 14, 2026-12-29, `claude/holiday-2026`
 **Question (task B3, storyboard 4, and open question 1):** does the full city look like the designer's fourth drawing? And can the drawing's crane, still at work beside a finished tower, be the thing that takes a *group*: one person builds

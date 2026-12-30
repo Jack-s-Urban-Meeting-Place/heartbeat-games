@@ -97,7 +97,8 @@ Order: A1, A2, then B1, then alternate between A and B. C happens along the way.
   teaches it. Both work with pretend people; left open until real people have tried them.)
 - [ ] **A4. Five more arm gestures** (one made, run 11: two people reach for each other, and a ladybird walks between them; run 13: a whole row of people shares her) with different effects: plant, animal, food or farming, or funny faces, hats or
   gloves. Prefer some that take two people. Today: arms out, one arm up, both arms up.
-- [ ] **A5. Ten more fruits or vegetables.** Each must be recognisable at a glance and still turn to stone well.
+- [ ] **A5. Ten more fruits or vegetables.** Each must be recognisable at a glance and still turn to stone well. (Seven made, run 15: strawberry, pineapple, watermelon, aubergine,
+  corn, broccoli, pumpkin. Three to go.)
 - [ ] **A6. Face tracking, as a study first.** Could it help keep track of people in the frame? Face *position* only,
   never recognition. Write up the benefit and the cost in speed before building it in.
 
