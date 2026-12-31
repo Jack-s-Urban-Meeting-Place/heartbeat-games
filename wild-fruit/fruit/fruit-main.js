@@ -170,7 +170,7 @@ const FRUIT_THREE_URL = new URL("vendor/three/three.module.js", document.baseURI
     world.update(people, things, seconds, armsById);
     if (!quality.testing) show.update(world, seconds);
     garlands.update(world, armsById, seconds, show.rules.pairs);
-    bridges.update(world, seconds, garlands);
+    bridges.update(world, seconds, garlands, tv.near);
     crows.update(seconds, world);
     butterflies.update(world.lumps(), world.takePoofs(), seconds);
     landscape.update(seconds, [...world.pushers(), ...show.pushers(), ...crows.pushers()]);

@@ -123,6 +123,9 @@ up, pointing down a little; people of all heights walk in front of it.
   tick "Arms out to the sides" with two people side by side.
 - **One ladybird for a row** (`ladybirdLine`, `ladybirdHopSeconds`, `ladybirdRestSeconds`). Whole bridges hand in hand are one `line` with one ladybird; `line.at` counts along it (0-1 the first bridge, 1-2 over the next person's head, 2-3 the
   second bridge...). Level bridges don't stop her if someone further along is calling. After `ladybirdRestSeconds` with one person she goes to the caller who has waited longest (`restless()`), uphill or not; rows of two are never restless.
+  **Something to finish together** (`ladybirdBuds` ... `ladybirdBloomSeconds`): everybody in a row of three or more has a closed bud above their head (from the grass at their feet if the head is outside the near camera's picture); it opens when she comes to them or flies over them, and when all are open the whole row
+  flowers for 6 s, then starts again. `Reaching.meet()` is the rule, `drawBuds()` the drawing (stalks in the bridges' grass mesh, flowers in the garlands' flower mesh, so `Garlands.update` must run first). An open bud is remembered for
+  `ladybirdBudMemory` seconds when an arm gets tired. Test: `tools/test-wild-fruit.mjs --only goal`.
   `joinUp()` keeps the family when somebody joins or leaves. Test: `tools/test-wild-fruit.mjs --only row`. To see it: in `?demo`, stand between two pretend people and hold A + D.
 - **The garland show** (holiday 2026, not released yet; `garlandShow` ... `garlandShowFruits`, timings in `SHOW` at the top of `garland-show.js`). After 12 s with nobody
   there, two fruit wave in turns (shoots only), then together (flowers), slip out of step (they close), and together again (they open). They use the real `InTime` rules. They

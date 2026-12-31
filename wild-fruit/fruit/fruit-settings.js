@@ -88,7 +88,8 @@ window.FRUIT_SETTINGS = {
   garlandSag: 0.14,          // how far it hangs down in the middle (share of the distance between the hands)
   garlandThick: 0.02,        // metres: half the vine's thickness
   garlandFlowerSize: 0.26,   // metres across
-  garlandColours: { apple: "#ff5a4f", pear: "#f6ffb0", banana: "#ffe03d", grapes: "#c07bff", carrot: "#ff9a2e" },   // (each fruit's flowers)
+  garlandColours: { apple: "#ff5a4f", pear: "#f6ffb0", banana: "#ffe03d", grapes: "#c07bff", carrot: "#ff9a2e",
+                    strawberry: "#ff8fb0", pineapple: "#ffd23d", watermelon: "#ff6f7d", aubergine: "#b98cff", corn: "#fff07a", broccoli: "#ffffff", pumpkin: "#ffb14a" },   // (each fruit's flowers)
 
   // ---- Garland show: while the meadow is empty, two pretend fruit show how a garland is made (garland-show.js) ----
   garlandShow: true,         // false = the empty meadow stays empty
@@ -113,6 +114,13 @@ window.FRUIT_SETTINGS = {
   ladybirdLine: true,        // three or more in a row share one ladybird (false = one on each bridge)
   ladybirdHopSeconds: 0.8,   // how long she takes to fly over someone's head, from one hand to the other
   ladybirdRestSeconds: 4,    // in a row: with the same person this long, she goes to someone else who's calling (99 = they can keep her)
+  ladybirdBuds: true,        // in a row, everybody has a bud above their head that opens when she comes (false = no buds, nothing to finish)
+  ladybirdBudTall: 0.24,     // metres: the stalk above the head
+  ladybirdBudLow: 0.4,       // ...and the stalk from the grass, for somebody whose head is outside the picture
+  ladybirdBudSize: 0.2,      // metres: the closed bud
+  ladybirdBudFlower: 0.4,    // metres across: the open flower
+  ladybirdBudMemory: 5,      // seconds somebody can be out of the row (a tired arm) and still find their flower open
+  ladybirdBloomSeconds: 6,   // when everybody has had her, the whole row is in flower this long; then the buds close again
   ladybirdFamily: 5,         // little ladybirds that can join her, one for each crossing
   ladybirdSize: 0.32,        // metres long (she's the hero: it must read from across the room)
   ladybirdGrass: 0.03,       // metres: half the grass's thickness

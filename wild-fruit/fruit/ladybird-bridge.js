@@ -8,6 +8,8 @@
 //     between. A level bridge doesn't stop her when somebody further along is calling; one that slopes down does.
 //     So the ones in the middle can let her by, or lift both arms and keep her for a while. Not for ever: after a few seconds
 //     she gets restless, and flies off to whoever is calling and has waited longest, uphill or not. Everybody gets a turn.
+//   - A row has something to finish together: everybody in it has a closed bud above their head, which opens when she comes to them.
+//     When the last one opens the whole row bursts into flower; then the buds close, and they can do it again. Two people have no buds.
 // One person alone can't make a bridge. Garlands (garlands.js) are for moving in the SAME way; this is for taking turns.
 //
 // Two parts: Reaching is the rules (no drawing in it, so it can be tested alone) and LadybirdBridges draws them.
@@ -20,6 +22,7 @@ class Reaching {
     this.lines = [];     // whole bridges hand in hand, with one ladybird: { links (pairs, left to right), at, crossings, trail, ... }
     // "at" is where she is along the line: 0 to 1 on the first bridge, 1 to 2 flying over the next person, 2 to 3 on the second bridge...
     this.ended = [];     // lines that stopped since the last frame (their ladybirds fly off)
+    this.met = new Map();    // player → seconds out of a row: who has had her since the last flowering (their bud is open)
     this.arms = new Map();   // player → { "-1": { angle, speed }, "1": ... }: each arm's angle from hanging down, and how fast it's moving
   }
 
@@ -80,9 +83,11 @@ class Reaching {
       if (q.on && reaching) q.lift = right.angle - left.angle;              // (more than 0: the one on the right holds it higher)
     }
     this.joinUp();
+    for (const [p, away] of this.met) if (away > s.ladybirdBudMemory || !here.includes(p)) this.met.delete(p); else this.met.set(p, away + seconds);
     for (const line of this.lines) {
       line.since += seconds;
       if (line.since >= s.ladybirdFlySeconds) this.walk(line, seconds);     // (before that she's still flying in)
+      this.meet(line, seconds);
     }
     this.pairs = this.pairs.filter((q) => q.on || q.whole > 0 || q.charge > 0);
     // (whose hands are in use: they don't turn to stone, and crows keep off that arm: fruit-world.js, crows.js)
@@ -122,7 +127,7 @@ class Reaching {
     }
     this.lines = runs.map((run) => {
       const [line, ...others] = homes.get(run).sort((p, q) => q.crossings - p.crossings || q.since - p.since);
-      if (!line) return { links: run, at: null, over: 0, hand: null, facing: 1, crossings: 0, trail: [], since: 0, cheer: 0, stayed: 0, rest: 0, goal: null, had: new Map() };
+      if (!line) return { links: run, at: null, over: 0, hand: null, facing: 1, crossings: 0, trail: [], since: 0, cheer: 0, stayed: 0, rest: 0, goal: null, had: new Map(), bloom: 0, blooms: 0 };
       // two rows became one: the little ones all follow one ladybird now, and the other flies off
       for (const o of others) { line.crossings += o.crossings; this.ended.push(o); }
       this.moveTo(line, run);
@@ -181,6 +186,24 @@ class Reaching {
     return line.goal ? Math.sign(2 * people.indexOf(line.goal) - 0.5 - line.at) : 0;
   }
 
+  static people(line) { return [line.links[0].a, ...line.links.map((q) => q.b)]; }
+
+  // In a row: who has had her? (At their hand, or flying over their head.) When everybody has, the row flowers for a while.
+  meet(line, seconds) {
+    const people = Reaching.people(line), { met } = this;
+    line.row = this.settings.ladybirdBuds && people.length > 2;
+    if (!line.row) { line.bloom = 0; return; }
+    for (const p of people) if (met.has(p)) met.set(p, 0);
+    if (line.bloom > 0) {
+      line.bloom = Math.max(0, line.bloom - seconds);
+      if (!line.bloom) for (const p of people) met.delete(p);                     // (the buds close, and it starts again)
+      return;
+    }
+    // (as good as at their hand counts: from across the room it looks as if she's there)
+    if (line.at !== null && (line.over || Math.abs(line.at - Math.round(line.at)) < 0.06)) met.set(people[Math.floor(((line.over ? line.at : Math.round(line.at)) + 1) / 2)], 0);
+    if (people.every((p) => met.has(p))) { line.bloom = this.settings.ladybirdBloomSeconds; line.blooms++; line.bloomFrom = line.at; }
+  }
+
   // She walks uphill: the bigger the difference between the two arms, the faster. Nobody calling: she waits.
   walk(line, seconds) {
     const s = this.settings;
@@ -223,6 +246,7 @@ class Reaching {
 class LadybirdBridges {
   static MOST = 4;                 // bridges at once
   static PIECES = 20;              // short pieces of grass in one bridge
+  static STALK = 9;                // short pieces of grass in one bud and its stalk
   static FLYING = 24;              // ladybirds that may be flying off at once
 
   constructor(THREE, scene, settings) {
@@ -231,6 +255,7 @@ class LadybirdBridges {
     this.rules = new Reaching(settings);
     this.random = makeRandom(settings.seed + 404);
     this.time = 0;
+    this.buds = new Map();         // player → { up 0..1 (the stalk), open 0..1 }: the buds above a row's heads
     this.leaving = [];             // ladybirds flying off: { place, way, size, for }
     const list = (geometry, material, most) => {
       const mesh = new THREE.InstancedMesh(geometry, material, most);
@@ -241,7 +266,7 @@ class LadybirdBridges {
       return mesh;
     };
     const birds = LadybirdBridges.MOST * (settings.ladybirdFamily + 1) + LadybirdBridges.FLYING;
-    this.grass = list(new THREE.CylinderGeometry(1, 1, 1.1, 6), new THREE.MeshStandardMaterial({ color: "#c9ea5a", roughness: 0.6 }), LadybirdBridges.MOST * LadybirdBridges.PIECES);
+    this.grass = list(new THREE.CylinderGeometry(1, 1, 1.1, 6), new THREE.MeshStandardMaterial({ color: "#c9ea5a", roughness: 0.6 }), LadybirdBridges.MOST * LadybirdBridges.PIECES + 2 * LadybirdBridges.MOST * LadybirdBridges.STALK);
     this.grass.castShadow = true;
     this.birds = list(this.birdShape(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35 }), birds);
     const wing = new THREE.SphereGeometry(1, 8, 5); wing.scale(0.42, 0.02, 0.2); wing.translate(-0.42, 0, 0);
@@ -279,7 +304,8 @@ class LadybirdBridges {
   }
 
   // Each frame, after the garlands (they reset everyone's smile).
-  update(world, seconds, garlands = null) {
+  // camera: the big screen's view, so a bud can be put where it's seen.
+  update(world, seconds, garlands = null, camera = null) {
     if (this.settings.ladybirds === false) return;
     this.time += seconds;
     const inTime = (a, b) => !!garlands && garlands.rules.pairs.some((p) => ((p.a === a && p.b === b) || (p.a === b && p.b === a)) &&
@@ -296,6 +322,7 @@ class LadybirdBridges {
       this.drawBridge(q);
     }
     for (const line of this.rules.lines) if (line.links.every((q) => shown.includes(q))) this.drawLine(line);
+    this.drawBuds(seconds, garlands, camera);
     for (const l of this.leaving) {
       l.for += seconds;
       l.place.addScaledVector(l.way, seconds); l.way.y += seconds * 1.2;
@@ -382,6 +409,70 @@ class LadybirdBridges {
       }
       draw(trail[k], Math.sign(trail[Math.max(0, k - 1)] - trail[k]) || line.facing, s.ladybirdSize * 0.52, line.walking ? 0.01 * Math.abs(Math.sin(this.time * 18 + i)) : 0);
     }
+  }
+
+  // A bud above everybody in a row, and its flower once she has been to them. The stalks and buds are drawn with the bridges' grass, and
+  // the flowers with the garlands' flowers, so there's nothing new to draw. (Garlands.update has just started its count again.)
+  // Somebody whose head is outside the picture (tall, close, or a camera that points far down) has their bud growing from the grass in front of them.
+  drawBuds(seconds, garlands, camera) {
+    const THREE = this.THREE, s = this.settings, wanted = new Map();
+    for (const line of this.rules.lines) if (line.row) for (const p of Reaching.people(line)) wanted.set(p, line);
+    for (const p of wanted.keys()) if (!this.buds.has(p)) {
+      const top = p.character.group.position.clone();
+      top.y += p.height + s.ladybirdBudTall + 0.15 + s.ladybirdBudFlower / 2;
+      this.buds.set(p, { up: 0, open: 0, low: !!camera && top.project(camera).y > 1 });
+    }
+    if (garlands && this.settings.garlands === false) garlands.flowers.count = 0;
+    const flower = (place, size, turn, player) => {
+      if (!garlands || size < 0.01 || garlands.flowers.count >= Garlands.MOST * Garlands.FLOWERS) return;
+      this.q.setFromEuler(new THREE.Euler(-0.15, 0, turn));
+      garlands.flowers.setColorAt(garlands.flowers.count, garlands.colours[player.kind] || garlands.colours.apple);
+      this.put(garlands.flowers, place, this.q, [size, size, size]);
+    };
+    for (const [p, bud] of this.buds) {
+      const line = wanted.get(p), change = (now, goal, long) => now + Math.max(-seconds / long, Math.min(seconds / long, goal - now));
+      bud.up = change(bud.up, line ? 1 : 0, 0.5);
+      bud.open = change(bud.open, line && this.rules.met.has(p) ? 1 : 0, 0.4);
+      if (!bud.up || p.leaving) { this.buds.delete(p); continue; }
+      if (this.grass.count + LadybirdBridges.STALK > this.grass.instanceMatrix.count) continue;
+      const tall = (bud.low ? s.ladybirdBudLow : s.ladybirdBudTall) * bud.up, foot = p.character.group.position.clone(), sway = 0.04 * Math.sin(this.time * 1.7 + p.x * 3);
+      if (bud.low) foot.z += 0.35; else foot.y += p.height * p.size * 0.97;
+      const spot = (t) => new THREE.Vector3(foot.x + sway * t * t, foot.y + tall * t, foot.z);
+      // the stalk, then the bud: thick in the middle, a point at the top; it shrinks away as the flower opens
+      const thick = [0.6, 0.55, 0.5, 0.5], closed = [1.5, 2.6, 2.7, 1.9, 0.8], size = s.ladybirdBudSize * bud.up * (1 - bud.open);
+      let from = 0;
+      thick.forEach((w, i) => { this.piece(spot(from), spot(from + 0.25), s.ladybirdGrass * w); from += 0.25; });
+      if (size > 0.01) closed.forEach((w, i) => {
+        const low = spot(1), high = spot(1); low.y += size * i / 5; high.y += size * (i + 1) / 5;
+        this.piece(low, high, size * 0.13 * w);
+      });
+      // (the flower: a little pop as it opens, and it dances while the whole row is in flower)
+      const party = line && line.bloom > 0, pop = 1 + 0.4 * Math.sin(bud.open * Math.PI), top = spot(1);
+      top.z += 0.06; top.y += 0.06 + (party ? 0.05 * Math.abs(Math.sin(this.time * 5 + p.x * 2)) : 0);
+      flower(top, s.ladybirdBudFlower * bud.open * pop, (party ? 0.5 : 0.15) * Math.sin(this.time * (party ? 5 : 1.5) + p.x), p);
+    }
+    // everybody has had her: flowers all along the bridges, opening from where she is towards the ends
+    for (const line of this.rules.lines) {
+      if (!line.bloom) continue;
+      const since = s.ladybirdBloomSeconds - line.bloom;
+      line.links.forEach((q, i) => {
+        const each = Math.max(2, Math.min(5, Math.round(q.from.distanceTo(q.to) / 0.22)));      // (short bridges: fewer, so they don't clump)
+        for (let k = 0; k < each; k++) {
+          const t = (k + 0.5) / each, late = Math.abs(2 * i + t - line.bloomFrom) * 0.15;
+          const open = Math.max(0, Math.min(1, (since - late) / 0.4, line.bloom / 0.5)), place = this.spot(q, t);
+          place.y -= 0.06; place.z += 0.06;
+          flower(place, s.garlandFlowerSize * open * (1 + 0.35 * Math.sin(open * Math.PI)), 0.3 * Math.sin(this.time * 3 + k * 2), k % 2 ? q.a : q.b);
+        }
+      });
+    }
+  }
+
+  // One short piece of grass, from here to there.
+  piece(from, to, thick) {
+    const way = to.clone().sub(from), long = way.length();
+    if (long < 1e-5) return;
+    this.q.setFromUnitVectors(this.up, way.divideScalar(long));
+    this.put(this.grass, from.lerp(to, 0.5), this.q, [thick, long, thick]);
   }
 
   drawBird(place, facing, tilt, size, flying) {

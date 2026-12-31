@@ -204,7 +204,7 @@ function frame(now) {
   const armsNow = waving ? new Map(peopleHere.map((p) => [p.id, waving])) : null;
   world.update(peopleHere, things, seconds, armsNow);
   garlands.update(world, armsNow, seconds);
-  bridges.update(world, seconds, garlands);
+  bridges.update(world, seconds, garlands, tv.near);
 
   // the line-up's fruit
   if (changeClock >= 0) {                          // hold still → stone → move again → fruit

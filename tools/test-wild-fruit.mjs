@@ -7,7 +7,7 @@
 // The same seed gives the same people. (tools/try-wild-fruit.mjs is the quick look, in real time, with pictures.)
 //
 //   node tools/test-wild-fruit.mjs                 every test
-//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, reach, row, show, kinds
+//   node tools/test-wild-fruit.mjs --only crowd    one of: crowd, distance, hours, things, crossing, arms, together, reach, row, goal, show, kinds
 //
 // Options:
 //   --only NAME    just that test
@@ -18,7 +18,7 @@
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
 //                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps, ladybird-down, any-reach,
-//                  one-each, stops-level, forgets-family, never-restless, hidden-arms
+//                  one-each, stops-level, forgets-family, never-restless, hidden-arms, blooms-early, keeps-gone, forgets-buds
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
@@ -27,6 +27,7 @@
 //   together   two or more people moving their arms in time, or not, and whether a garland joins them (garlands.js)
 //   reach      neighbours holding out an arm to each other: the ladybird's bridge (ladybird-bridge.js), and that it leaves crows and garlands alone
 //   row        three or four people in a row: one ladybird for all of them, from end to end, and what happens when someone joins or leaves
+//   goal       the buds above a row's heads: does each open when she comes, and does the row flower when, and only when, everybody has had her?
 //   show       the pretend pair in an empty meadow (garland-show.js): does it show the right thing, and make room for real people?
 //   kinds      every fruit and vegetable: can its arms be seen, is it too wide or too costly, does it turn into the same stone as the others?
 //              (--pictures also saves a sheet of close-ups and a mixed sheet of small ones, for asking someone to name them)
@@ -61,7 +62,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // ---- every test: each in its own process, side by side (so all of them take as long as the slowest) ----
 if (!only) {
   const began = Date.now();
-  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "reach", "row", "show", "kinds"].map((name) => new Promise((done) => {
+  const results = await Promise.all(["crowd", "distance", "hours", "things", "crossing", "arms", "together", "reach", "row", "goal", "show", "kinds"].map((name) => new Promise((done) => {
     const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...args, "--only", name]);
     let text = "";
     child.stdout.on("data", (d) => { text += d; });
@@ -98,6 +99,9 @@ const LIMITS = {
   rowTurn: 30,           // seconds anyone in a row who keeps calling may wait for her
   rowDraws: 7,           // more draws a row may cost: 5, and 2 for the wings while any of them flies
   rowWithout: 3,         // seconds a row may be without her after somebody joins or leaves
+  goalLate: 1,           // seconds between the last one getting her and the whole row flowering
+  goalEnds: 17,          // seconds until a row of four flowers, once the two ends begin to take turns
+  goalDraws: { closed: 0, open: 3 },  // more draws for buds, and for flowers (the same flowers as the garlands')
   bridgeDraws: 5,        // more draws a bridge may cost
   kindWidth: 1.25,       // how many times the apple's width any kind may be
   kindParts: 5,          // how many more shapes to draw than the plainest kind any may have (the carrot has 5 leaves)
@@ -248,6 +252,9 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "ladybird-down") settings.ladybirdClimbs = -1;
     if (fault === "any-reach") { settings.ladybirdReach = [0.3, 3.1]; settings.ladybirdKeep = [0.2, 3.1]; settings.ladybirdSteady = 99; }
     if (fault === "hidden-arms") for (const look of Object.values(FRUIT_LOOKS)) look.shoulderOut = 0.3;
+    if (fault === "blooms-early") { const m = Reaching.prototype.meet; Reaching.prototype.meet = function (line, s) { for (const p of Reaching.people(line)) if (line.links.length > 2 && !line.bloom && line.time > 9) this.met.set(p, 0); m.call(this, line, s); }; }
+    if (fault === "keeps-gone") { const p = Reaching.people; Reaching.people = (line) => { const now = p(line); for (const one of now) (line.all = line.all || new Set()).add(one); return now.length > 2 ? [...line.all] : now; }; }
+    if (fault === "forgets-buds") settings.ladybirdBudMemory = 0;
     if (fault === "never-restless") settings.ladybirdRestSeconds = 999;
     if (fault === "one-each") settings.ladybirdLine = false;
     if (fault === "stops-level") Reaching.prototype.calling = function (line, i, way) { const q = line.links[i]; return q ? Math.max(0, this.slope(q) * way) : 0; };
@@ -971,6 +978,170 @@ const tests = {
         note(`${together ? "one ladybird for the row" : "one on each bridge"}: ${extra} draws more than none`);
         if (extra > LIMITS.rowDraws) fail("a row costs too many draws");
       }
+    }
+    await finish(page);
+  },
+
+  async goal() {
+    console.log("\nGOAL: a row's buds: does each open when she comes, and does the row flower when, and only when, everybody has had her?");
+    const page = await openRoom();
+    const play = (part) => page.evaluate(({ seed, part }) => {
+      let state = 3301 + seed * 43;
+      const random = () => { state = (state * 1664525 + 1013904223) % 4294967296; return state / 4294967296; };
+      const between = (a, b) => a + random() * (b - a), jiggle = () => (random() + random() + random() - 1.5) * 2;
+      const down = 0.15, out = 1.57, high = 2.15, low = 1, step = (a, goal, most) => a + Math.sign(goal - a) * Math.min(Math.abs(goal - a), most);
+      const { bridges, world } = fruitField;
+      const run = (n, arms, seconds, gap = n > 3 ? 1.05 : 1.3) => {
+        const began = room.now + 3;
+        const people = Array.from({ length: n }, (_, i) => {
+          const now = [down, down];
+          const s = room.add("person", { x: (i - (n - 1) / 2) * gap, z: 3.3, top: [1.6, 1.2, 1.5, 1.3][i], angles: null, think: (p, sec) => {
+            const want = room.now < began ? [down, down] : arms(room.now - began, i);
+            for (const k of [0, 1]) now[k] = step(now[k], want[k], 2.5 * sec);
+            p.angles = now.map((a) => [a, a]);
+          } });
+          s.spoil = (points) => { for (const k of [13, 14, 15, 16]) { points[k].x += 0.0018 * jiggle(); points[k].y += 0.0032 * jiggle(); } };
+          return s;
+        });
+        room.step(3);
+        const moments = [];
+        for (let i = 0; i < seconds * 30; i++) {
+          room.step(1 / 30);
+          const line = bridges.rules.lines.find((l) => l.at !== null), fruit = people.map((s) => world.players.get(s.id));
+          // (who has her is worked out here, from where the picture shows her: not asked of the rules)
+          const bird = line && line.places && line.places[0].place;
+          const row = line ? new Set(line.links.flatMap((q) => [q.a, q.b])) : new Set();
+          const near = (p, share) => !!bird && row.has(p) && (Math.abs(bird.x - p.x) < 0.12 && bird.y > p.height || line.links.some((q) => {
+            // (at their end of a bridge: when hands nearly touch, being close to one isn't enough, so it's her share of the way across)
+            if (q.a !== p && q.b !== p || line.over) return false;
+            const across = (bird.x - q.from.x) / (q.to.x - q.from.x), near = q.from.distanceTo(bird) + q.to.distanceTo(bird) < q.from.distanceTo(q.to) + 0.15;
+            return near && (q.a === p ? across < share : across > 1 - share);
+          }));
+          moments.push({ t: room.now - began, has: fruit.map((p) => near(p, 0.08)), about: fruit.map((p) => near(p, 0.13)), row: fruit.map((p) => row.has(p)), size: row.size, bloom: line ? line.bloom > 0 : false,
+                         buds: fruit.map((p) => (bridges.buds.has(p) ? bridges.buds.get(p).open : null)), who: line ? line.at : null });
+        }
+        for (const s of people) { s.think = room.wander(); s.leaving = true; s.angles = null; s.spoil = null; }
+        room.step(14);
+        return { n, moments };
+      };
+      const both = (a) => [a, a], table = {};
+      const ends = (n, every) => (t, i) => { const mine = Math.floor(t / every) % 2 ? n - 1 : 0; return both(i === mine ? high : i === 0 || i === n - 1 ? low : out); };
+      if (part === "rules") {
+        table.ends3 = run(3, ends(3, 8), 40); table.ends4 = run(4, ends(4, 8), 40);
+        table.keep = run(3, (t, i) => both(t < 5 ? out : i === 1 ? 2.55 : out), 30);                       // (nobody else calls)
+        table.pair = run(2, (t, i) => both(Math.floor(t / 4) % 2 === i ? high : low), 30);
+        // three in a row; a fourth joins at 12 s; the first one, who hasn't had her yet, leaves at 24 s
+        table.join = run(4, (t, i) => both((i === 3 && t < 12) || (i === 0 && t > 24) ? down : i === (t < 12 ? 1 : 3) ? high : i === 0 ? low : out), 40);
+        // the end one gets her, and lets go for two seconds: their flower must still be open
+        table.tired = run(3, (t, i) => both(i === 0 && t > 9 && t < 11 ? down : i === 0 && t < 8 ? high : i === 2 ? low : i === 1 && t >= 8 ? high : out), 20);
+      } else table["random" + part] = (() => {
+        state = 5501 + part * 97;
+        const moods = Array.from({ length: 4 }, () => { const list = []; for (let t = 4; t < 70; t += between(2, 5)) list.push([t, [high, high, out, low][Math.floor(random() * 4)]]); return list; });
+        return run(4, (t, i) => both((moods[i].filter(([at]) => at <= t).at(-1) || [0, out])[1]), 64);
+      })();
+      return table;
+    }, { seed, part });
+    const results = await play("rules");
+    for (let k = 1; k <= 8; k++) Object.assign(results, await play(k + (seed - 1) * 8));
+    const every = [];
+    for (const [name, { moments }] of Object.entries(results)) {
+      // everybody who has had her since the last flowering, as seen in the picture
+      // (two measures: clearly at their hand, so the row MUST flower; and about there, so it MAY)
+      let had = new Set(), nearly = new Set(), full = null, was = false; const blooms = [];
+      for (const m of moments) {
+        const row = m.row.flatMap((r, i) => (r ? [i] : []));
+        m.about.forEach((h, i) => { if (h && row.length > 2) nearly.add(i); });
+        if (m.bloom && !was) {
+          blooms.push(m.t);
+          const missing = row.filter((i) => !nearly.has(i));
+          if (missing.length) fail(`${name}: the row flowered at ${m.t.toFixed(1)} s, but person ${missing.join(", ")} hadn't had her`);
+        }
+        if (was && !m.bloom) { had = new Set(); nearly = new Set(); }
+        was = m.bloom;
+        m.has.forEach((h, i) => { if (h && row.length > 2) had.add(i); });
+        full = row.length > 2 && !m.bloom && row.every((i) => had.has(i)) ? full ?? m.t : null;
+        if (full !== null && m.t - full > LIMITS.goalLate) { fail(`${name}: everybody had her by ${full.toFixed(1)} s, but the row didn't flower`); full = Infinity; }
+      }
+      every.push([name, blooms]);
+      if (name.startsWith("random") && !blooms.length) fail(`${name}: no flowering in a minute`);
+    }
+    const blooms = Object.fromEntries(every), say = (list) => (list.length ? list.map((t) => t.toFixed(0)).join(", ") + " s" : "never");
+    note(`the two ends take turns: three people flower at ${say(blooms.ends3)}; four at ${say(blooms.ends4)}`);
+    if (!(blooms.ends4[0] <= LIMITS.goalEnds)) fail("four people: the row flowers too late");
+    note(`four people lifting at random, eight games of a minute: ${every.filter(([n]) => n.startsWith("random")).map(([, b]) => b.length).join(", ")} flowerings; the first at ${every.filter(([n, b]) => n.startsWith("random") && b.length).map(([, b]) => b[0].toFixed(0)).join(", ")} s`);
+    note(`one person keeps her: flowers ${say(blooms.keep)}; two people: ${say(blooms.pair)}`);
+    if (blooms.keep.length) fail("one person made the row flower alone");
+    if (blooms.pair.length || results.pair.moments.some((m) => m.buds.some((b) => b !== null))) fail("two people got buds");
+    const at = (r, t) => r.moments.find((m) => m.t >= t);
+    note(`a fourth joins at 12 s, their bud is ${at(results.join, 15).buds[3] === null ? "missing" : "there"}; the first leaves at 24 s; flowers at ${say(blooms.join)}`);
+    if (at(results.join, 15).buds[3] === null) fail("somebody joined and got no bud");
+    if (!blooms.join.some((t) => t > 24)) fail("somebody left, and the others never flowered");
+    const before = at(results.tired, 8.9).buds[0], after = at(results.tired, 14).buds[0];
+    note(`a tired arm: their flower was ${before} open before they let go, and is ${after} when they're back`);
+    if (!(before > 0.9)) fail("tired: they hadn't got her, so nothing was measured");
+    if (!(after > 0.9)) fail("a tired arm cost somebody their flower");
+    await checkEmpty(page, "after the last row");
+    if (pictures) {
+      const start = (look, kinds, tops, z = 3.4) => page.evaluate(({ look, kinds, tops, z }) => {
+        fruitField.landscape.weather.nextStormIn = 999; fruitField.crows.ready = false;
+        FRUIT_SETTINGS.ladybirdBuds = look !== "old";
+        const rules = Reaching.prototype; window.realMeet = window.realMeet || rules.meet;
+        // (the false row: the buds open one by one by the clock, whatever she does)
+        rules.meet = look !== "false" ? window.realMeet : function (line, s) {
+          const people = Reaching.people(line); line.row = people.length > 2; line.clock = (line.clock || 0) + s;
+          const order = [people[2], people[0], people[3], people[1]].filter(Boolean), t = line.clock % 21;
+          order.forEach((p, i) => { if (t > 1 + i * 3.6) this.met.set(p, 0); else this.met.delete(p); });
+          line.bloom = Math.max(0, t > 1 + 3 * 3.6 ? Math.min(6, 18 - t) : 0); line.bloomFrom = line.at ?? 0;
+        };
+        room.shapes.length = 0; room.step(18);
+        const list = [...kinds]; fruitField.world.pickFruit = () => list.shift() || "apple";
+        const began = room.now + 3, now = {};
+        kinds.forEach((_, i) => room.add("person", { x: (i - (kinds.length - 1) / 2) * 1.1, z, top: tops[i], think: (p, sec) => {
+          const t = room.now - began, caller = t < 5 ? 2 : t < 10 ? 0 : t < 26 ? 3 : 0;
+          const mine = t < 0 ? 0.15 : i === caller ? 2.2 : i === 0 || i === 3 ? 1.05 : 1.57;
+          now[i] = (now[i] ?? 0.15) + Math.max(-2.5 * sec, Math.min(2.5 * sec, mine - (now[i] ?? 0.15)));
+          p.angles = [[now[i], now[i]], [now[i], now[i]]];
+        } }));
+        room.step(5);
+      }, { look, kinds, tops, z });
+      for (const look of ["true", "old", "false"]) {
+        await start(look, ["pear", "carrot", "banana", "apple"], [1.5, 1.25, 1.45, 1.3]);
+        const shots = [];
+        for (let n = 0; n < 24; n++) shots.push(await page.evaluate(() => { room.step(0.93); room.draw = true; room.step(0.034); room.draw = false; return fruitField.renderer.domElement.toDataURL("image/jpeg", 0.92); }));
+        await sheetOf(page, shots, 4, `goal-${look}`);
+      }
+      // the other kinds, and a tall grown-up near the screen: are buds and flowers inside the picture? What do they cost?
+      const all = [["strawberry", "pineapple", "watermelon", "aubergine"], ["corn", "broccoli", "pumpkin", "grapes"]], shots = [];
+      for (const kinds of all) {
+        await start("true", kinds, [1.8, 1.2, 1.8, 1.3], 3);
+        const seen = await page.evaluate(() => {
+          const { bridges, renderer, world } = fruitField, shots = [], cost = {}; let highest = -9, lowest = 9, low = 0;
+          const shoot = () => { room.draw = true; room.step(0.034); room.draw = false; return renderer.domElement.toDataURL("image/jpeg", 0.92); };
+          const count = () => { renderer.info.autoReset = false; renderer.info.reset(); room.draw = true; room.step(0.034); room.draw = false; return renderer.info.render.calls; };
+          for (let i = 0; i < 40; i++) {
+            room.step(0.5);
+            for (const [p, bud] of bridges.buds) if (bud.up === 1) {
+              const top = p.character.group.position.clone(); if (bud.low) { low++; top.z += 0.35; } top.y += (bud.low ? FRUIT_SETTINGS.ladybirdBudLow : p.height * 0.97 + FRUIT_SETTINGS.ladybirdBudTall) + (bud.open ? 0.06 + 0.05 + FRUIT_SETTINGS.ladybirdBudFlower * 0.51 : FRUIT_SETTINGS.ladybirdBudSize);
+              const base = p.character.group.position.clone(); if (bud.low) { base.z += 0.35; base.y += FRUIT_SETTINGS.ladybirdBudLow; lowest = Math.min(lowest, base.project(fruitField.tv.near).y); }
+              highest = Math.max(highest, top.project(fruitField.tv.near).y);
+            }
+            const open = [...bridges.buds.values()].filter((b) => b.open === 1).length, blooming = bridges.rules.lines.some((l) => l.bloom && l.bloom < 4 && l.bloom > 1);
+            const name = bridges.buds.size === 4 && !open && [...bridges.buds.values()].every((b) => b.up === 1 && !b.open) ? "closed" : blooming ? "open" : null;
+            if (name && !cost[name]) {
+              shots.push(shoot());
+              const on = count(); FRUIT_SETTINGS.ladybirdBuds = false;
+              const drawn = bridges.drawBuds; bridges.drawBuds = () => {}; const off = count(); bridges.drawBuds = drawn; FRUIT_SETTINGS.ladybirdBuds = true;
+              cost[name] = on - off;
+            }
+          }
+          return { shots, cost, highest, lowest, low };
+        });
+        shots.push(...seen.shots);
+        note(`${kinds.join(", ")}: buds and flowers reach ${((seen.highest + 1) * 50).toFixed(0)}% of the way up the picture${seen.low ? " (some grow from the grass)" : ""}; more draws: closed ${seen.cost.closed}, open ${seen.cost.open}`);
+        if (seen.highest > 1 || seen.lowest < -1) fail("a bud or flower is outside the picture");
+        for (const k of ["closed", "open"]) if (!(seen.cost[k] <= LIMITS.goalDraws[k])) fail(`${k} buds: ${seen.cost[k]} more draws`);
+      }
+      await sheetOf(page, shots, 2, "goal-kinds");
     }
     await finish(page);
   },
