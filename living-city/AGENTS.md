@@ -62,11 +62,15 @@ with a crane until they're done. When a spot goes to sleep, the lots nearest to 
 
 **Meeting at a tower** (run 14). A finished tower keeps its crane. When somebody stops there, a floor in their truck's colour hangs from it, beside a white half that swells and shrinks. When a second person stops at the same
 tower, everyone there gets a floor in their colour, up to five on one tower. To give another you must go away and come back. One person alone never gets one. With nobody about, the floors go first, then the tower sinks.
-`layFloors` in `city-rules.js`; `mostFloors` and `floor...` in `city-settings.js`. Helpers who saw pictures couldn't tell that it takes two.
+`layFloors` in `city-rules.js`; `mostFloors` and `floor...` in `city-settings.js`. 
+
+**Asking for a second person** (run 16). In front of each finished tower are two parking places (more when more people come). Whoever stops there keeps their truck, parked in one, instead of becoming a house. While they're alone the other place
+blinks, and a dotted line in their colour arches from the nearest other person to it; it asks the same person for `callSeconds` before it may turn to another. With somebody parked, the tower doesn't duck for trucks within `CityView.ARRIVING`, but still does for
+those driving behind. Nothing is built or grown on the places. `whoToCall` in `city-rules.js`, `givePlaces` and `call` in `city-view.js`, `places` in `ground-map.js`; `towerCalls: false` turns the line off. Helpers who saw pictures said it takes two.
 
 **Buildings and trees duck** when they'd hide a truck from the big screen's view, just enough to show it, and come back up after it has passed.
 
-Test: `node tools/test-living-city.mjs` (the rules, about 15 seconds), `--pictures` (what it looks like, and whether the trucks can be seen;
+Test: `node tools/test-living-city.mjs` (the rules, about 35 seconds; or `--part 1/4` to `4/4` side by side, about 18), `--pictures` (what it looks like, and whether the trucks can be seen;
 with `--no-rules`, only that),
 `--layouts` (spots in random places).
 

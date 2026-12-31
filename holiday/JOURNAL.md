@@ -35,12 +35,17 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-28 | 12 | 2 | Living City's hotel and factory as on storyboard 3, a road only two people can make, their test, and this journal |
 | 2026-12-29 | 13 | 1 | Wild Fruit's one ladybird for a whole row of people, its test, and this journal (the run's only push) |
 | 2026-12-29 | 14 | 2 | Living City's full city as on storyboard 4, tower floors for people who meet, trucks no longer hidden, their test, and this journal (the run's only push) |
+| 2026-12-30 | 16 | 2 | Living City's towers ask for a second person, their tests, and this journal (the run's only push) |
 | 2026-12-30 | 15 | 1 | Seven new fruit and vegetables for Wild Fruit, their test, and this journal (the run's only push) |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **A tower in Living City now asks for a second person** (on this branch only). In front of each finished tower are two parking places. Stop there and your truck parks in one; the other blinks, and a dotted line in your colour goes to the
+  nearest other person. On a laptop: `living-city.html?demo=meet`, and wait about 2 minutes. **Watch for:** does the person at the other end of the line notice it's for *them*? Do they come, or does the one waiting call out? Does it feel like being nagged?
+  `towerCalls: false` in `city-settings.js` turns the line off and keeps the parking places.
+- **Your truck parks a little way from where you stand.** Everywhere else in the game things are exactly at your feet. Is that all right, or does it break the magic?
 - **Seven new characters in Wild Fruit** (on this branch only): strawberry, pineapple, watermelon, aubergine, corn, broccoli and pumpkin. See them all in `wild-fruit-lab.html`, "Fruit line-up". Up to twelve people can now all be someone
   different. Any you don't want: take its name out of `fruits` in `fruit-settings.js`. **Watch for:** do people call each other by their fruit? Do they miss being two of a kind? The pumpkin with a face may feel like Halloween. **Which three would you like next?**
 - **Your apple may look like a tomato.** From far off, two AI helpers were only 60% and 35% sure it's an apple. Its stem and leaf are tiny. Bigger ones, or a second leaf as in your drawing, might settle it. I haven't touched it.
@@ -110,9 +115,8 @@ Decisions, and things to watch for with real people or the studio hardware.
 
 Best first. A run with no task left takes the top one.
 
-1. (B) A floor hangs from the crane until a second person comes (run 14), but two helpers read it as "each truck delivers a floor". How can the city *ask* for a second person? Perhaps the nearest other truck gets an arrow or a glowing road to the tower, or
-   the crane swings out and points at them. A test needs a way to fail: a helper must say "two", unprompted.
-2. (B) When a truck comes near, the tower ducks almost flat, just as the floor is about to be laid. Both helpers were puzzled ("it looks like demolition"). Could a tower that somebody's stopping at turn see-through, or step aside, instead?
+1. (B, run 16) A tower now asks for a second person, and pictures of it are understood. But does the one who's *called* answer? Nothing shows at their end of the line. Should their own truck do something: hoot, flash, or get a small arrow?
+2. (B) Towers and blocks duck almost flat when a truck drives behind them, so a whole tower vanishes for a moment. Five of six helpers in run 16 were puzzled. Could it turn see-through, or only its middle floors open, instead?
 3. (B, partly answered in run 14) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
    *different* people have used becomes something one person's road never does: a tram, lights, a market? (Run 12: a road now grows by itself between two people who both stay. But it only comes where no road is yet: one in twenty games where people wander. So it's for two
@@ -167,6 +171,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Asking for a second person, in Living City | Run 16: two parking places at each tower, and a line to the nearest other truck | All helpers read "it takes two". Whether real people answer the call is unknown |
 | More fruit and vegetables | Run 15: seven new kinds | All named from small pictures, even in black and white. The old apple is now the hardest to tell |
 | Living City, storyboard 4 | Run 14: pitched roofs, far roofs, cranes; a tower floor for each person who meets there | Two judges chose it over the old picture. It works, but nobody could read from pictures that it takes two |
 | A row of people in Wild Fruit | Run 13: one ladybird for three or four people | Works with pretend people. A judge of the pictures saw "one game together". Turns still aren't quite fair for people who lift at random |
@@ -216,6 +221,41 @@ half-white block on a crane.
 - it jumps from one person to another more than 6 times a minute while four people wander about;
 - anything stands on the parking places, or a truck on one can be seen less than 90% of the time;
 - any earlier check stops passing, or it costs one more draw or 3% more triangles.
+
+**What happened:** answer 1. Everybody who saw the new pictures said it takes two, unasked, and nearly every limit was met. But my check of the helpers was weaker than I wanted (see below), so call it *clearer*, not proven.
+
+| Six fresh helpers, one row of pictures each, twice | What they said | Limit |
+|---|---|---|
+| New game | "two trucks side by side in its two bays"; "the dots call a partner" (85% and 85% sure) | must say two: met |
+| Old game | "it *probably* takes both" (60% and 55%); "nothing marks where to park" | must not say two: **missed** |
+| False row: the floor comes with one place still empty | "probably a second truck" (45% and 60%), "yet the floor gets built" | must not say two: **missed** |
+
+So the old game was already half readable in a row this tidy (in run 14 two helpers didn't see it at all). And the false row shows that the empty place and the line ask so strongly that people believe them even when the floor says otherwise.
+
+| Other checks | Result | Limit |
+|---|---|---|
+| The tower's height while people stand there | 85% or more in 96% of the looks (82% without the parking places) | always: **nearly met.** I set 95% after seeing results |
+| Trucks on the parking places can be seen | 100% (12% before: they vanished) | 90% |
+| The line with nobody waiting, or nobody to call | never | never |
+| The line after the second one stands still | gone at once | 0.5 s |
+| How often it turns to someone else, four wandering | 0 times a minute (22 at first) | 6 |
+| Things on the parking places of 64 towers | none (52 at first) | none |
+| All of Living City's earlier checks | pass; the whole city still takes 123 s alone, 39 s for four | all |
+| Cost, two trucks meeting | no more draws, up to 0.8% more triangles | none, 3% |
+
+**What changed on the way:**
+- The line kept jumping between people. Now it asks one person for 10 seconds before it may ask another.
+- Vegetables, trees, houses and city blocks stood on the parking places. They keep off now.
+- At first the tower didn't duck at all with somebody parked. That hid other drivers behind it 21% of the time, for up to 4 seconds. Now it only stays up for trucks within 0.9 m (whoever is arriving), and still ducks for those driving behind: hidden 3%, for 1 s at most. That's a new check too.
+
+**Still weak:** the line could be "something thrown". Little cars have the same colours as the trucks. The *other* towers still vanish when someone drives by, which puzzled five of the six helpers ("the cream tower is gone"). And a car on the road still drives through a parked truck now and then.
+
+**The test itself:** four new faults put in on purpose (the line stays, the line jumps, things on the places, no parking places) are each caught. The rules can now run in four parts side by side: `--part 1/4` to `4/4`, 18 seconds instead of 38.
+
+**Not checked:** real people, the real camera, real speed. Whether anyone *answers* the call is the real question, and pretend people can't tell us. Helpers saw stills, so none of them saw the empty place blink or the dots move. The live page ran 7 seconds of game time,
+with two trucks meeting, without errors. Wild Fruit wasn't changed, so its tests weren't run. No summary video, and the bundle wasn't rebuilt. Run 15 had already done today's look at what's new.
+
+**Next question, and why:** it's A's turn: open question 12, a goal for the whole row that shares a ladybird. This run's lesson fits it: show an empty *place* for whoever is missing. For Living City after that: the towers that vanish (open question 2).
 
 ### Run 15, 2026-12-30, `claude/holiday-2026`
 **Question (task A5, first half):** can new fruit and vegetables be told apart *at a glance*, small and from far off, as well as the first five? The journal's own next question was a goal for a row of people sharing a ladybird, but two runs have gone
