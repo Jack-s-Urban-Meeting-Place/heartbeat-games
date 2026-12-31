@@ -202,6 +202,29 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 17, 2026-12-31, `claude/holiday-2026`
+**Question (task A4, open question 12):** three or four people in a row share one ladybird. Can they see that there's something to finish *together*: that she should visit everybody?
+
+**What's different now:** she walks to whoever lifts an arm, for ever. When she has been to all of them, nothing happens. A judge of run 13's pictures said "no visible goal".
+
+**Possible answers** (written before building):
+1. Show an empty *place* for whoever is missing (run 16's lesson). Everybody in the row gets a closed bud on a stalk above their head. It opens when she comes to them. When the last one opens, the whole row bursts into flower. Then the buds close and
+   they can do it again.
+2. It works, but it turns into a delivery: she runs from one end to the other, and those in the middle have nothing to do.
+3. The buds are read as hats or as part of the fruit, and nobody connects them with her.
+4. (Unlikely) A goal spoils it. Once it's reached, people let go and leave. Sending her about for no reason kept them longer.
+
+**Trying:** answer 1, for rows of three or more. Two people keep the game they have. **It fails if** (limits chosen now):
+- the row ever flowers while somebody hasn't had her, or more than 1 s after the last one has;
+- one person who keeps her can make it flower alone;
+- with the two ends taking turns to call, four people need more than 15 s from the first call;
+- in eight games of four people lifting at random for a minute, there's one without any flowering;
+- somebody who joins doesn't get a bud of their own, or somebody who leaves holds the others up;
+- anything about two people changes, or one of Wild Fruit's tests stops passing;
+- a bud or flower is outside the picture, for a grown-up (1.8 m) 3 m from the screen;
+- a fresh helper, shown only a row of pictures, doesn't say, unasked, that she must visit everybody. Another gets the old game, and a third a *false* row where the flowers open whatever she does: if they say it too, the check proves nothing;
+- the buds cost even one more draw, or the flowers more than two (they're drawn once more for their shadows).
+
 ### Run 16, 2026-12-30, `claude/holiday-2026`
 **Question (open questions 1 and 2):** can a finished tower in Living City *ask* for a second person, so clearly that somebody who has only seen pictures says "it takes two"?
 
