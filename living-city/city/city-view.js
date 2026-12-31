@@ -47,7 +47,9 @@ class CityView {
     rules.keepClear = CityView.keepClear;
     this.mostFloors = rules.s.mostFloors;
     for (const kind of Object.values(this.kinds)) kind.used = 0;
+    for (const spot of rules.spots) this.givePlaces(spot, rules);
     for (const [id, p] of rules.people) this.truck(id, p, seconds);
+    for (const spot of rules.spots) this.call(spot, seconds);
     for (const spot of rules.spots) this.spot(spot, seconds, rules);
     for (const lot of rules.lots) this.lot(lot, seconds);
     this.farCity(rules.cityShare(), seconds);
@@ -65,9 +67,13 @@ class CityView {
     let t = this.trucks.get(id);
     if (!t) { t = { x: p.x, z: p.z, heading: p.heading, size: 0 }; this.trucks.set(id, t); }
     const ease = Math.min(1, seconds * 10);
-    t.x += (p.x - t.x) * ease; t.z += (p.z - t.z) * ease;
-    t.heading += Math.atan2(Math.sin(p.heading - t.heading), Math.cos(p.heading - t.heading)) * Math.min(1, seconds * 6);
-    t.size += ((p.spot ? 0 : 1) - t.size) * Math.min(1, seconds * 6);     // (it shrinks away as the house springs up)
+    // (at a finished tower it doesn't become a house: it drives into one of the parking places in front)
+    const place = p.spot && p.spot.places ? p.spot.places.indexOf(id) : -1, to = place >= 0 ? CityView.place(p.spot, place) : p, heading = place >= 0 ? to.heading : p.heading;
+    const slow = place >= 0 || t.parked ? Math.min(1, seconds * 5) : ease;
+    if (place >= 0) t.parked = 0.6; else t.parked = Math.max(0, (t.parked || 0) - seconds);
+    t.x += (to.x - t.x) * slow; t.z += (to.z - t.z) * slow;
+    t.heading += Math.atan2(Math.sin(heading - t.heading), Math.cos(heading - t.heading)) * Math.min(1, seconds * 6);
+    t.size += ((p.spot && place < 0 ? 0 : 1) - t.size) * Math.min(1, seconds * 6);     // (it shrinks away as the house springs up)
     if (t.size < 0.02) return;
     const long = this.settings.truckLength * t.size, bump = Math.abs(Math.sin(this.time * 16)) * 0.012 * Math.min(1, p.speed);
     const base = { x: t.x, z: t.z, turn: -t.heading, y: bump }, colour = CityView.truckColour(p.mark);
@@ -76,6 +82,40 @@ class CityView {
     this.put("box", base, 0, long * 0.16, -long * 0.36, long * 0.46, long * 0.36, long * 0.26, colour);         // the cab
     this.put("box", base, 0, long * 0.32, -long * 0.37, long * 0.47, long * 0.13, long * 0.25, "#2f4350");
     for (const side of [-1, 1]) for (const along of [-0.32, 0.3]) this.put("bit", base, side * long * 0.24, 0, along * long, long * 0.1, long * 0.24, long * 0.24, "#22201e");
+  }
+
+  // Who has which parking place in front of a finished tower: the first free one is theirs until they go. spot.places: [id or null, ...]
+  givePlaces(spot, rules) {
+    if (spot.level < 4) { spot.places = null; return; }
+    if (!spot.places) spot.places = [null, null];
+    spot.places = spot.places.map((id) => (spot.people.has(id) ? id : null));
+    for (const id of spot.people) {
+      if (spot.places.includes(id)) continue;
+      const free = spot.places.indexOf(null);
+      if (free >= 0) spot.places[free] = id; else spot.places.push(id);
+    }
+    while (spot.places.length > 2 && spot.places[spot.places.length - 1] === null) spot.places.pop();
+    const p = rules.people.get(spot.calling);
+    spot.callTo = p ? { x: p.x, z: p.z } : null;
+  }
+
+  // Where a parking place is: two side by side in front of the tower, and more outside those.
+  static place(spot, n) {
+    const side = (n % 2 ? 1 : -1) * (0.5 + Math.floor(n / 2)) * CityView.PLACE.apart;
+    return { x: spot.x + side, z: spot.z + CityView.PLACE.front, heading: 0 };
+  }
+
+  // Someone waits here alone: dots in their colour fly from the nearest other truck, over the roofs, to the empty place, growing on the way.
+  call(spot, seconds) {
+    const on = spot.callTo && spot.places ? 1 : 0;
+    spot.callShown = Math.max(0, Math.min(1, (spot.callShown || 0) + (on ? seconds * 2 : -seconds * 4)));
+    if (on) { spot.callFrom = spot.callTo; spot.callColour = CityView.truckColour(spot.waiting); spot.callPlace = spot.places.indexOf(null); }
+    if (!spot.callShown || !spot.callFrom || spot.callPlace < 0) return;
+    const to = CityView.place(spot, spot.callPlace), from = spot.callFrom, far = Math.hypot(to.x - from.x, to.z - from.z), n = Math.max(5, Math.round(far / 0.15)), high = 0.7 + far * 0.22;
+    for (let i = 0; i < n; i++) {
+      const k = (i + (this.time * 3) % 1) / n, dot = (0.05 + 0.07 * k) * spot.callShown * Math.min(1, k * 12, (1 - k) * 12);
+      this.put("bit", { x: from.x + (to.x - from.x) * k, z: from.z + (to.z - from.z) * k, turn: 0 }, 0, 0.3 * (1 - k) + 0.1 * k + Math.sin(k * Math.PI) * high, 0, dot, dot, dot, spot.callColour);
+    }
   }
 
   // A little car on each road, there and back.
@@ -186,11 +226,12 @@ class CityView {
 
   // ---- the whole city (storyboard 4) ----
   // The tallest a building here can be without hiding a truck from the big screen's view (which is where the camera is: x 0, z 0).
-  mostTall(x, z, half) {
+  // except: not counting trucks this close to its middle
+  mostTall(x, z, half, except = 0) {
     let most = Infinity;
     const eye = this.settings.cameraHeight, show = this.settings.truckLength;
     for (const t of this.trucks.values()) {
-      if (t.size < 0.3) continue;
+      if (t.size < 0.3 || Math.hypot(t.x - x, t.z - z) < except) continue;
       const near = Math.max(0.5, -z - half), far = Math.max(0.5, -t.z);
       let room = Infinity;
       if (Math.hypot(t.x - x, t.z - z) < half + show * 0.5) room = 0.05;                     // (driving right through it)
@@ -205,8 +246,8 @@ class CityView {
   }
 
   // Buildings and trees duck out of the way of trucks behind them, and come back up. Returns how far down to push it.
-  duck(thing, tall, x, z, half, seconds) {
-    const wanted = Math.max(0, tall - this.mostTall(x, z, half));
+  duck(thing, tall, x, z, half, seconds, except = 0) {
+    const wanted = Math.max(0, tall - this.mostTall(x, z, half, except));
     thing.duck = (thing.duck || 0) + (wanted - (thing.duck || 0)) * Math.min(1, seconds * (wanted > (thing.duck || 0) ? 12 : 2.5));
     return thing.duck < 0.005 ? 0 : thing.duck;
   }
@@ -246,7 +287,9 @@ class CityView {
   tower(at, up, plan, spot, seconds) {
     const floors = plan.factory ? 7 : 10, step = 0.18, first = plan.factory ? 0.42 : 1.05, w = plan.factory ? 0.78 : 0.66, d = 0.56;
     const built = first + (floors * step + 0.2 - first) * up, extra = CityView.FLOOR * spot.floors.reduce((sum, floor) => sum + floor.grown, 0);
-    const tall = built + extra, down = this.duck(spot, tall, spot.x, spot.z, w / 2, seconds);
+    const tall = built + extra;
+    // (with somebody parked in front it stays up for whoever is just arriving, or it would sink into the ground at the best moment)
+    const parked = spot.places && spot.places.some((id) => id !== null), down = this.duck(spot, tall, spot.x, spot.z, w / 2, seconds, parked ? CityView.ARRIVING : 0);
     const base = { ...at, y: -down }, wall = plan.factory ? "#b0654c" : plan.wall;
     this.put("box", base, 0, 0, 0, w, built, d, wall);
     let at0 = built;                                     // (the floors of the people who met here, each in its own colour)
@@ -378,13 +421,21 @@ class CityView {
 
   // The cars standing in it: { x, z, n, colour } (none on a road)
   static parked(spot, rules) {
-    if (spot.parked && spot.parkedFor === rules.roadsChanged) return spot.parked;
-    spot.parkedFor = rules.roadsChanged;
+    if (spot.parked && spot.parkedFor === CityView.around(spot, rules)) return spot.parked;
+    spot.parkedFor = CityView.around(spot, rules);
     const park = CityView.parking(spot), roads = CityView.roadsNear(spot, rules), c = Math.cos(park.turn), s = Math.sin(park.turn);
     return (spot.parked = [0, 1, 2].map((n) => {
       const u = (n - 1) * park.w * 0.32, v = -park.d * 0.08;
       return { n, x: park.x + u * c + v * s, z: park.z - u * s + v * c, colour: CityView.CARS[(spot.id + n) % CityView.CARS.length] };
-    }).filter((car) => CityView.farFromRoads(car.x, car.z, roads) > CityView.HALF_ROAD + 0.12));
+    }).filter((car) => CityView.farFromRoads(car.x, car.z, roads) > CityView.HALF_ROAD + 0.12 && !CityView.onPlaces(spot, car, 0.1)));
+  }
+
+  // Changes when something new may be in the way at a spot: a road, or the parking places of a finished tower.
+  static around(spot, rules) { return rules.roadsChanged + (spot.level >= 4 ? 0.5 : 0); }
+  // Is this place (with so much room round it) on the parking places in front of a finished tower?
+  static onPlaces(spot, q, room) {
+    const p = CityView.PLACE;
+    return spot.level >= 4 && Math.abs(q.x - spot.x) < p.apart / 2 + p.wide / 2 + room && Math.abs(q.z - spot.z - p.front) < p.long / 2 + room;
   }
 
   static roadsNear(spot, rules, reach = 3) { return rules.roads.filter((road) => road.points.some((q) => Math.hypot(q.x - spot.x, q.z - spot.z) < reach)); }
@@ -396,13 +447,13 @@ class CityView {
   // It also chooses where the fields go, once, when the hotel or factory begins.
   static makeWay(spot, rules, seconds) {
     const plan = CityView.planFor(spot);
-    if (spot.wayFor !== rules.roadsChanged) {
-      spot.wayFor = rules.roadsChanged;
+    if (spot.wayFor !== CityView.around(spot, rules)) {
+      spot.wayFor = CityView.around(spot, rules);
       const roads = CityView.roadsNear(spot, rules), park = CityView.parking(spot), clear = CityView.HALF_ROAD + 0.2;
       const others = rules.spots.filter((o) => o !== spot), taken = [];
       const free = (q) => {
         const x = spot.x + q.x, z = spot.z + q.z;
-        return CityView.farFromRoads(x, z, roads) > clear && Math.hypot(x - park.x, z - park.z) > 0.55 && taken.every((o) => Math.hypot(o.x - q.x, o.z - q.z) > 0.42) &&
+        return CityView.farFromRoads(x, z, roads) > clear && !CityView.onPlaces(spot, { x, z }, 0.15) && Math.hypot(x - park.x, z - park.z) > 0.55 && taken.every((o) => Math.hypot(o.x - q.x, o.z - q.z) > 0.42) &&
           others.every((o) => Math.hypot(o.x - x, o.z - z) > 0.75);
       };
       for (const h of plan.houses) {
@@ -416,7 +467,7 @@ class CityView {
         h.blocked = !to && best === Infinity;
         if (h.blocked) h.to = null; else taken.push(h.to || h);
       }
-      for (const t of plan.trees) t.blocked = CityView.farFromRoads(spot.x + t.x, spot.z + t.z, roads) < CityView.HALF_ROAD + 0.06;
+      for (const t of plan.trees) t.blocked = CityView.farFromRoads(spot.x + t.x, spot.z + t.z, roads) < CityView.HALF_ROAD + 0.06 || CityView.onPlaces(spot, { x: spot.x + t.x, z: spot.z + t.z }, 0.1);
     }
     for (const h of plan.houses) {
       if (h.to && ((h.away || 0) >= 1 || spot.level < 2.1)) { h.x = h.to.x; h.z = h.to.z; h.to = null; }
@@ -443,14 +494,14 @@ class CityView {
   // The rows in the fields, in short pieces, so a road that comes later only takes the pieces it covers: { field, x, z, w, lots }
   static crops(spot, rules) {
     if (!spot.fields) return [];
-    if (spot.crops && spot.cropsFor === rules.roadsChanged) return spot.crops;
-    spot.cropsFor = rules.roadsChanged;
+    if (spot.crops && spot.cropsFor === CityView.around(spot, rules)) return spot.crops;
+    spot.cropsFor = CityView.around(spot, rules);
     const roads = CityView.roadsNear(spot, rules, 4), crops = [];
     for (const field of spot.fields) {
       const c = Math.cos(field.turn), s = Math.sin(field.turn), w = field.w * 0.22;
       for (let row = 0; row < 5; row++) for (let i = 0; i < 4; i++) {
         const u = (i - 1.5) * field.w * 0.25, v = (row - 2) * field.d * 0.2, x = field.x + u * c + v * s, z = field.z - u * s + v * c;
-        if (CityView.farFromRoads(x, z, roads) < CityView.HALF_ROAD + 0.12) continue;
+        if (CityView.farFromRoads(x, z, roads) < CityView.HALF_ROAD + 0.12 || CityView.onPlaces(spot, { x, z }, 0.1)) continue;
         crops.push({ field, x, z, w, lots: rules.lots.filter((lot) => Math.max(Math.abs(lot.x - x), Math.abs(lot.z - z)) < rules.s.lotSize * 0.6) });
       }
     }
@@ -466,14 +517,14 @@ class CityView {
 
   // Where each vegetable stands (worked out again when a road comes or goes: none grow on a road): { x, z, bed, n, lots (that could build over it) }
   static plants(spot, rules) {
-    if (spot.plants && spot.plantsFor === rules.roadsChanged) return spot.plants;
-    spot.plantsFor = rules.roadsChanged;
+    if (spot.plants && spot.plantsFor === CityView.around(spot, rules)) return spot.plants;
+    spot.plantsFor = CityView.around(spot, rules);
     const near = rules.roads.filter((road) => road.points.some((q) => Math.hypot(q.x - spot.x, q.z - spot.z) < 2)), plants = [];
     CityView.gardens(spot).forEach((bed, b) => {
       const c = Math.cos(bed.turn), s = Math.sin(bed.turn);
       for (let row = 0; row < 4; row++) for (let i = 0; i < 3; i++) {
         const u = (i - 1) * bed.w * 0.31, v = (row - 1.5) * bed.d * 0.24, x = bed.x + u * c + v * s, z = bed.z - u * s + v * c;
-        if (near.some((road) => farFromLine(x, z, road.points) < CityView.ROAD_CLEAR)) continue;
+        if (near.some((road) => farFromLine(x, z, road.points) < CityView.ROAD_CLEAR) || CityView.onPlaces(spot, { x, z }, 0.1)) continue;
         plants.push({ x, z, bed: b, n: b * 12 + row * 3 + i, lots: rules.lots.filter((lot) => Math.max(Math.abs(lot.x - x), Math.abs(lot.z - z)) < rules.s.lotSize * 0.53) });
       }
     });
@@ -487,6 +538,8 @@ class CityView {
 }
 CityView.BEDS = [{ colour: "#7fbf3f", tall: 0.07 }, { colour: "#e08a2c", tall: 0.06 }, { colour: "#e6cf45", tall: 0.11 }];    // lettuce, pumpkins, corn
 CityView.FLOOR = 0.14;                                   // metres: how high one extra floor on a tower is
+CityView.PLACE = { front: 0.72, apart: 0.46, wide: 0.4, long: 0.66 };      // metres: the parking places in front of a finished tower
+CityView.ARRIVING = 0.9;                                // metres: this near to a tower where somebody is parked, a truck doesn't make it duck
 CityView.HALF_ROAD = 0.27;                               // metres from the middle of a highway to its edge (highwayWide in city-settings.js)
 CityView.ROAD_CLEAR = 0.3;                               // metres from the middle of a road to the nearest vegetable
 CityView.CAR_FROM = 0.75;                                // a car comes when a road is this worn

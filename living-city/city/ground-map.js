@@ -48,7 +48,23 @@ class GroundMap {
     for (const road of rules.roads) if (road.worn < 1) this.tracks(road.points, () => Math.min(1, 1 + road.worn * 3));
     // (all the edges first, then all the middles, so crossings join up)
     for (const part of ["edge", "middle", "line"]) for (const road of rules.roads) if (road.worn > 0) this.road(road, part);
+    for (const spot of rules.spots) this.places(spot, rules);
     this.texture.needsUpdate = true;
+  }
+
+  // The parking places in front of a finished tower: white outlines on dark ground, the taken ones filled with their truck's colour.
+  // While one person is there, the empty place beside them blinks.
+  places(spot, rules) {
+    if (!spot.places || (spot.floors.length >= rules.s.mostFloors && !spot.people.size)) return;
+    const ctx = this.ctx, metre = this.pixels / this.size, { wide, long } = CityView.PLACE, w = wide * metre, d = long * metre;
+    const blink = spot.people.size === 1 && Math.floor(rules.time * 2.5) % 2;
+    spot.places.forEach((id, n) => {
+      const at = CityView.place(spot, n), x = this.x(at.x) - w / 2, y = this.y(at.z) - d / 2, p = rules.people.get(id);
+      ctx.fillStyle = p ? CityView.truckColour(p.mark) : blink ? "#ffffff" : "#3f4549";
+      ctx.fillRect(x, y, w, d);
+      ctx.lineWidth = 0.05 * metre; ctx.strokeStyle = "#ffffff";
+      ctx.strokeRect(x, y, w, d);
+    });
   }
 
   // Two dashed lines, one for each side's wheels.

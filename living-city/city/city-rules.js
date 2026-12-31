@@ -6,6 +6,7 @@
 //   rules.spots    what grows: { x, z, level 0-4, best (its highest level), trees 0-1, wild 0-1, juice, people, roadSide (-1 left, 1 right) }
 //                  floors [{ mark, grown 0-1 }]: extra floors on a finished tower, one for each person who met somebody there; waiting: the
 //                  mark of someone who's there alone, so far (or null). A mark is a person's number for colours: it lasts when the camera blinks
+//                  calling: the id of the person a tower calls, while somebody waits there alone (or null)
 //   rules.roads    { from (a spot, or null = the edge of the field), to, points, worn: 0 tracks, 1 dirt road, 2 highway }
 //                  (a road between neighbours also has laid: 0-1, how much of it is there; at 1 the two ends have met)
 //   rules.keepClear = (spot) => [{ x, z, r, cost }]     what a road between neighbours should go round (the drawing knows; none without it)
@@ -109,7 +110,7 @@ class CityRules {
       const empty = this.spots.filter((spot) => !spot.people.size).sort((a, b) => a.level - b.level);
       if (empty.length) this.spots.splice(this.spots.indexOf(empty[0]), 1);
     }
-    const spot = { id: this.nextSpot++, x: p.x, z: p.z, level: 0, best: 0, trees: 0, wild: 0, juice: 0, visits: 0, emptyFor: 0, people: new Set(), floors: [], waiting: null };
+    const spot = { id: this.nextSpot++, x: p.x, z: p.z, level: 0, best: 0, trees: 0, wild: 0, juice: 0, visits: 0, emptyFor: 0, people: new Set(), floors: [], waiting: null, calling: null };
     this.spots.push(spot);
     return spot;
   }
@@ -164,7 +165,8 @@ class CityRules {
   // To give another, you have to go away and come back.
   layFloors(spot, seconds) {
     const s = this.s, next = spot.floors.find((floor) => floor.grown < 1);
-    spot.waiting = null;
+    const called = spot.calling;
+    spot.waiting = spot.calling = null;
     if (next && this.isAwake(spot)) next.grown = Math.min(1, next.grown + seconds / s.floorSeconds);
     if (spot.level < 4 || !spot.people.size) return;
     for (const id of spot.people) {
@@ -174,6 +176,22 @@ class CityRules {
       p.laid.add(spot);
       spot.floors.push({ mark: p.mark, grown: 0 });
     }
+    if (spot.waiting !== null && s.towerCalls) spot.calling = this.whoToCall(spot, called);
+  }
+
+  // Someone waits at a tower alone: who should come? The nearest person driving about; if nobody is, the nearest one standing somewhere else.
+  // It keeps asking the same one for a while (callSeconds), so the line doesn't flicker from one to another.
+  whoToCall(spot, before) {
+    const asked = this.people.get(before);
+    if (asked && asked.spot !== spot && this.time - spot.askedAt < this.s.callSeconds) return before;
+    let best = null, least = Infinity;
+    for (const p of this.people.values()) {
+      if (!p.real || p.spot === spot) continue;
+      const price = Math.hypot(p.x - spot.x, p.z - spot.z) + (p.spot ? 20 : 0);
+      if (price < least) { least = price; best = p.id; }
+    }
+    spot.askedAt = this.time;
+    return best;
   }
 
   isAwake(spot) { return spot.people.size > 0 || spot.emptyFor <= this.s.restSeconds; }
@@ -221,6 +239,8 @@ class CityRules {
         let near = null, best = Infinity;
         for (const spot of this.spots) { const far = Math.hypot(spot.x - lot.x, spot.z - lot.z); if (far < best) { best = far; near = spot; } }
         lot.atSpot = best < s.spotClear && near.level > 0.5 ? near : null;
+        // (and nothing is built on the parking places in front of a finished tower)
+        if (!lot.atSpot) lot.atSpot = this.spots.find((spot) => spot.level >= 4 && Math.abs(lot.x - spot.x) < s.placeSide && lot.z > spot.z && lot.z - spot.z < s.placeFront) || null;
         lot.underRoad = underRoad.get(lot) || 0;             // (how worn the road is)
         lot.taken = !!lot.atSpot || lot.underRoad > 0;
         lot.awake = !!near && best < s.cityReach && this.isAwake(near);

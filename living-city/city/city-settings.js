@@ -74,6 +74,10 @@ window.CITY_RULES = {
   // ---- Meeting at a tower: when two or more people stop at the same finished tower, the crane lays a floor in each one's colour ----
   mostFloors: 5,             // extra floors on one tower (more, and the nearest towers run out of the picture; 0 turns this off)
   floorSeconds: 1.3,         // laying one takes this long
+  towerCalls: true,          // while somebody waits there alone, a dotted line goes from the empty parking place to the nearest other person
+  callSeconds: 10,           // it keeps asking the same person this long before it may turn to somebody nearer
+  placeSide: 0.75,           // nothing is built this far to each side...
+  placeFront: 1.35,          // ...and this far in front of a finished tower: the parking places are there (metres)
   floorSinkSeconds: 20       // with nobody about (restSeconds), they go again one by one, each taking this long, before the tower sinks
 };
 
