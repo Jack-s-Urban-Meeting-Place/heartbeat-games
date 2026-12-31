@@ -196,6 +196,27 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 16, 2026-12-30, `claude/holiday-2026`
+**Question (open questions 1 and 2):** can a finished tower in Living City *ask* for a second person, so clearly that somebody who has only seen pictures says "it takes two"?
+
+**What's different now:** when you stop at a tower, your truck vanishes (it always does when you become a house) and the tower ducks almost flat. So at the moment that needs two people, the picture shows *no* people. All that's left is a small
+half-white block on a crane.
+
+**Possible answers** (written before building):
+1. Show two *places*. In front of a finished tower are two parking places. Your truck stays and stands in one; the other is empty and blinks. A dotted line in your colour arches over the roofs from it to the nearest other truck. Since the trucks
+   stand in front, the tower needn't duck.
+2. The places say it all by themselves. The dotted line only adds clutter, or looks like something being thrown.
+3. It reads as a car park: a place to put trucks, nothing to do with the tower growing.
+4. (Unlikely) A picture can't ask. People will only learn it by accident, from the first floor that comes when they happen to meet, and the thing to improve is that moment.
+
+**Trying:** answer 1. The rules for the floors stay exactly as they are. **It fails if** (limits chosen now):
+- a fresh helper, shown only a row of pictures of two trucks meeting, doesn't say, unasked, that it takes two. Two other helpers get the old game's pictures, and a *false* row where the floor comes with one place still empty: if they say "two" as well, the check proves nothing;
+- while people stand at a tower, it stays lower than 85% of its height;
+- the line is there when nobody waits, when there's nobody else to call, or more than 0.5 s after the second person stops;
+- it jumps from one person to another more than 6 times a minute while four people wander about;
+- anything stands on the parking places, or a truck on one can be seen less than 90% of the time;
+- any earlier check stops passing, or it costs one more draw or 3% more triangles.
+
 ### Run 15, 2026-12-30, `claude/holiday-2026`
 **Question (task A5, first half):** can new fruit and vegetables be told apart *at a glance*, small and from far off, as well as the first five? The journal's own next question was a goal for a row of people sharing a ladybird, but two runs have gone
 into her already (the brief's limit), and this is a task of the designer's that nobody has started.
