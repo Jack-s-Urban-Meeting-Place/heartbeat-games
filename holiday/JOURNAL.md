@@ -35,7 +35,8 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-28 | 12 | 2 | Living City's hotel and factory as on storyboard 3, a road only two people can make, their test, and this journal |
 | 2026-12-29 | 13 | 1 | Wild Fruit's one ladybird for a whole row of people, its test, and this journal (the run's only push) |
 | 2026-12-29 | 14 | 2 | Living City's full city as on storyboard 4, tower floors for people who meet, trucks no longer hidden, their test, and this journal (the run's only push) |
-| 2026-12-30 | 16 | 2 | Living City's towers ask for a second person, their tests, and this journal (the run's only push) |
+| 2026-12-30 | 16 | 3 | A wrong count in this journal corrected |
+| 2026-12-30 | 16 | 2 | Living City's towers ask for a second person, their tests, and this journal |
 | 2026-12-30 | 15 | 1 | Seven new fruit and vegetables for Wild Fruit, their test, and this journal (the run's only push) |
 
 ## For the designer
@@ -116,7 +117,7 @@ Decisions, and things to watch for with real people or the studio hardware.
 Best first. A run with no task left takes the top one.
 
 1. (B, run 16) A tower now asks for a second person, and pictures of it are understood. But does the one who's *called* answer? Nothing shows at their end of the line. Should their own truck do something: hoot, flash, or get a small arrow?
-2. (B) Towers and blocks duck almost flat when a truck drives behind them, so a whole tower vanishes for a moment. Five of six helpers in run 16 were puzzled. Could it turn see-through, or only its middle floors open, instead?
+2. (B) Towers and blocks duck almost flat when a truck drives behind them, so a whole tower vanishes for a moment. Four of six helpers in run 16 were puzzled. Could it turn see-through, or only its middle floors open, instead?
 3. (B, partly answered in run 14) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
    *different* people have used becomes something one person's road never does: a tram, lights, a market? (Run 12: a road now grows by itself between two people who both stay. But it only comes where no road is yet: one in twenty games where people wander. So it's for two
@@ -248,7 +249,7 @@ So the old game was already half readable in a row this tidy (in run 14 two help
 - Vegetables, trees, houses and city blocks stood on the parking places. They keep off now.
 - At first the tower didn't duck at all with somebody parked. That hid other drivers behind it 21% of the time, for up to 4 seconds. Now it only stays up for trucks within 0.9 m (whoever is arriving), and still ducks for those driving behind: hidden 3%, for 1 s at most. That's a new check too.
 
-**Still weak:** the line could be "something thrown". Little cars have the same colours as the trucks. The *other* towers still vanish when someone drives by, which puzzled five of the six helpers ("the cream tower is gone"). And a car on the road still drives through a parked truck now and then.
+**Still weak:** the line could be "something thrown". Little cars have the same colours as the trucks. The *other* towers still vanish when someone drives by, which puzzled four of the six helpers ("the cream tower is gone"). And a car on the road still drives through a parked truck now and then.
 
 **The test itself:** four new faults put in on purpose (the line stays, the line jumps, things on the places, no parking places) are each caught. The rules can now run in four parts side by side: `--part 1/4` to `4/4`, 18 seconds instead of 38.
 
