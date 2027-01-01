@@ -13,6 +13,7 @@
 //                   alone-floors (one person alone gets a tower's extra floor), many-floors (a floor again and again without going away), blink-floors (a camera blink makes you new),
 //                   still-trips (standing still counts as a trip), one-spot (one spot makes city everywhere)
 //                   deaf-call (the line stays when the second person is there), jumpy-call (it always turns to whoever is nearest), no-room (things stand on the parking places),
+//                   wrong-parcel (somebody else carries the missing piece), stuck-parcel (it stays on the truck when the call is over), tiny-parcel (all three with --pictures),
 //                   low-tower (people at a tower don't get parking places in front, so it ducks; with --pictures)
 //   --part 1/4      only a quarter of the rules, so four of these can run side by side (then nearly four times as fast)
 //   --plan NAME     pictures of one plan only: drive, settle, race, one, still, leave, pair, four, city, meet, share (city/pretend-builders.js)
@@ -347,7 +348,7 @@ if (mine()) { // meeting at a finished tower: a floor for each person there, and
   const cities = [solo, stood, crowdRules], built = cities.reduce((n, o) => n + o.lots.filter((lot) => lot.fill > 0.3 && !lot.underRoad && o.spots.some((spot) => spot.level >= 4 && Math.abs(lot.x - spot.x) < 0.65 && Math.abs(lot.z - spot.z - CityView.PLACE.front) < 0.55)).length, 0);
   check(!built, `city built on the parking places of finished towers: ${built} lots (must be none)`);
   // by accident: four people wander round the finished city for 3 minutes, stopping now and then (up to 6 s); ten times
-  const got = []; let calling = 0, turns = 0;
+  const got = []; let calling = 0, turns = 0, loaded = 0;
   for (let seed = 1; seed <= 10; seed++) {
     let n = seed * 6151;
     const random = () => { n = (n * 1664525 + 1013904223) % 4294967296; return n / 4294967296; }, rules = towers();
@@ -361,6 +362,7 @@ if (mine()) { // meeting at a finished tower: a floor for each person there, and
         return { id: w.id, x: w.x, z: w.z };
       }), STEP);
       most = Math.max(most, rules.spots.reduce((sum, spot) => sum + spot.floors.length, 0));
+      for (const w of walkers) if (rules.spots.some((spot) => spot.calling === w.id)) loaded += STEP / walkers.length;
       for (const spot of rules.spots) {                  // (how often does a line turn from one person to another?)
         if (spot.calling === null) { was.delete(spot); continue; }
         calling += STEP;
@@ -372,6 +374,8 @@ if (mine()) { // meeting at a finished tower: a floor for each person there, and
   }
   console.log(`note four people wandering for 3 minutes in a finished city, ten games: ${got.join(", ")} extra floors by accident`);
   check(calling > 60 && turns / (calling / 60) <= 6, `the same games: lines for ${Math.round(calling / 30)}% of the time (all towers added up), and in each minute of line they turn to someone else ${(turns / (calling / 60)).toFixed(1)} times (limit 6)`);
+  const share = Math.round(loaded / 18);                 // (ten games of 180 s, in %)
+  check(share <= 40, `the same games: each person is being called, and carries a piece of tower, ${share}% of the time (limit 40%)`);
   const meet = play(240, plan("meet"));
   console.log(`note plan "meet" after 4 minutes: floors ${meet.spots.map((spot) => spot.floors.length).join(", ")}`);
 }
@@ -452,10 +456,49 @@ if (args.includes("--pictures")) {
     if (name === "meet") {                               // while people stand at a tower: is it at its full height, and can their trucks be seen?
       const at = await page.evaluate(async (low) => {
         const THREE = await import(new URL("../wild-fruit/vendor/three/three.module.js", document.baseURI).href), { rules, view, skip, camera } = window.livingCity;
-        if (low) view.givePlaces = () => {};
+        if (low === "low-tower") view.givePlaces = () => {};
         const meshes = Object.values(view.kinds).map((kind) => kind.mesh), eye = camera.getWorldPosition(new THREE.Vector3()), ray = new THREE.Raycaster(), stood = new Map(), high = [];
         ray.layers.enableAll();
         let trucks = 0, seen = 0;
+        // (the piece of tower that somebody who's called carries: who has it, which shapes it's made of, and for how long after the call)
+        const boxes = view.kinds.box, pieces = new Map(), piece = { wrong: 0, late: 0, high: 0, looks: 0, seen: 0, cabs: 0, cabHidden: 0, small: 99 }, lateFor = new Map(), draw = view.parcel, drive = view.truck;
+        if (low === "tiny-parcel") CityView.PARCEL = { wide: 0.12, tall: 0.06, long: 0.1 };
+        view.parcel = function (id, p, t, ...rest) {
+          const before = t.carry || 0, from = boxes.used, called = rules.spots.some((spot) => spot.calling === id);
+          if (low === "stuck-parcel" && before > 0.9) this.called.set(id, rules.spots[0]);
+          if (low === "wrong-parcel") this.called = new Map([...rules.people.keys()].filter((other) => !this.called.has(other)).map((other) => [other, rules.spots[0]]));
+          draw.call(this, id, p, t, ...rest);
+          const mine = p.spot && p.spot.floors.some((floor) => floor.mark === p.mark && floor.grown < 1);
+          if (!called && !mine && t.carry > before) piece.wrong++;
+          lateFor.set(id, t.carry > 0 && !called && !mine ? (lateFor.get(id) || 0) + rest[2] : 0);
+          piece.late = Math.max(piece.late, lateFor.get(id));
+          if (t.carry > 0.9 && boxes.used > from) pieces.set(id, { from, to: boxes.used, truck: t.boxesFrom, riding: !mine }); else pieces.delete(id);
+          if (mine && boxes.used > from) { const m = new THREE.Matrix4(); boxes.mesh.getMatrixAt(from, m); piece.high = Math.max(piece.high, m.elements[13]); }
+        };
+        view.truck = function (id, p, seconds) { const t = this.trucks.get(id); if (t) t.boxesFrom = boxes.used; drive.call(this, id, p, seconds); };
+        // how big some of the boxes are on the screen (width x height of the rectangle round them)
+        const onScreen = (from, to) => {
+          const m = new THREE.Matrix4(), v = new THREE.Vector3(), x = [], y = [];
+          for (let i = from; i < to; i++) { boxes.mesh.getMatrixAt(i, m); for (let c = 0; c < 8; c++) { v.set(c & 1 ? 0.5 : -0.5, c & 2 ? 1 : 0, c & 4 ? 0.5 : -0.5).applyMatrix4(m).project(camera); x.push(v.x); y.push(v.y); } }
+          return { size: (Math.max(...x) - Math.min(...x)) * (Math.max(...y) - Math.min(...y)), inside: Math.max(...x.map(Math.abs), ...y.map(Math.abs)) < 1 };
+        };
+        const lookAtPieces = () => {
+          for (const [id, its] of pieces) {
+            if (!its.riding) continue;
+            const body = onScreen(its.from, its.to), truck = onScreen(its.truck, its.from), m = new THREE.Matrix4(), spot = new THREE.Vector3();
+            if (!body.inside) continue;                  // (half out of the picture: so is the person)
+            piece.looks++;
+            piece.small = Math.min(piece.small, body.size / truck.size);
+            boxes.mesh.getMatrixAt(its.from, m);
+            const hits = (x, y, z) => { spot.set(x, y, z).applyMatrix4(m); ray.set(eye, spot.clone().sub(eye).normalize()); return ray.intersectObjects(meshes, false); };
+            const own = (hit) => hit.object === boxes.mesh && hit.instanceId >= its.from && hit.instanceId < its.to;
+            if ([[0, 0.5], [-0.35, 0.3], [0.35, 0.3], [-0.35, 0.8], [0.35, 0.8]].filter(([x, y]) => { const hit = hits(x, y, 0)[0]; return hit && own(hit); }).length >= 2) piece.seen++;
+            // the cab (the truck's third box): could it be seen if the piece weren't there?
+            boxes.mesh.getMatrixAt(its.truck + 2, m);
+            const cab = hits(0, 0.8, 0), isCab = (hit) => hit && hit.object === boxes.mesh && hit.instanceId >= its.truck + 2 && hit.instanceId < its.truck + 4;
+            if (isCab(cab.find((hit) => !own(hit)))) { piece.cabs++; if (!isCab(cab[0])) piece.cabHidden++; }
+          }
+        };
         const clearOf = (t) => [[0, 0.38], [-0.11, 0.3], [0.11, 0.3], [-0.11, 0.18], [0.11, 0.18]].filter(([x, y]) => {
           const spot = new THREE.Vector3(t.x + x, y, t.z), far = spot.distanceTo(eye);
           ray.set(eye, spot.sub(eye).normalize());
@@ -481,6 +524,7 @@ if (args.includes("--pictures")) {
         const random = () => { n = (n * 1664525 + 1013904223) % 4294967296; return n / 4294967296; }, away = new Map();
         const drivers = [2, 3, 4].map((id) => ({ id, x: id % 2 ? 5 : -5, z: -6, gx: 0, gz: -6 }));
         rules.update([], 1 / 30); rules.lost = [];
+        for (const spot of rules.spots) spot.floors = [];        // (a tower with no room for another floor calls nobody)
         PretendBuilders.prototype.update = (seconds) => {
           t += seconds;
           return [{ id: 1, x: -1.2 - 3 * Math.max(0, 1 - t), z: -3.5 }, ...drivers.map((w) => {
@@ -493,6 +537,7 @@ if (args.includes("--pictures")) {
         for (let i = 0; i < 360; i++) {
           skip(0.25, false);
           for (const mesh of meshes) mesh.boundingSphere = mesh.boundingBox = null;
+          lookAtPieces();
           for (const [id, other] of view.trucks) {
             if (id === 1 || other.size < 0.9) continue;
             drove++;
@@ -501,10 +546,14 @@ if (args.includes("--pictures")) {
             away.set(id, hidden); longest = Math.max(longest, hidden);
           }
         }
-        return { drove, hid: Math.round((hid / drove) * 100), longest, trucks, seen: Math.round((seen / trucks) * 100), low: Math.round(high[0] * 100), enough: Math.round((high.filter((h) => h >= 0.85).length / high.length) * 100) };
-      }, fault === "low-tower");
+        return { piece, drove, hid: Math.round((hid / drove) * 100), longest, trucks, seen: Math.round((seen / trucks) * 100), low: Math.round(high[0] * 100), enough: Math.round((high.filter((h) => h >= 0.85).length / high.length) * 100) };
+      }, fault);
       check(at.trucks > 100 && at.enough >= 95 && at.seen >= 90, `people standing at a tower: it's at 85% of its height or more in ${at.enough}% of ${at.trucks} looks (limit 95%; lowest ${at.low}%), and their trucks can be seen in ${at.seen}% (limit 90%)`);
       check(at.hid <= 10 && at.longest <= 1, `one waits at the front tower while three drive about: the drivers are hidden in ${at.hid}% of ${at.drove} looks, for at most ${at.longest} s at once (limits 10%, 1 s)`);
+      const c = at.piece, seen = Math.round((c.seen / c.looks) * 100), cab = Math.round((c.cabHidden / Math.max(1, c.cabs)) * 100);
+      check(!c.wrong && c.late > 0 && c.late <= 0.5, `whoever is called carries the missing piece: picked up by somebody who isn't called ${c.wrong} times (must be 0), still there ${c.late.toFixed(2)} s after the call (limit 0.5 s)`);
+      check(c.looks > 100 && seen >= 90 && cab <= 10 && c.small >= 1, `the piece can be seen in ${seen}% of ${c.looks} looks (limit 90%), hides its own truck's cab in ${cab}% of ${c.cabs} (limit 10%), and is at least ${c.small.toFixed(1)} times as big as the truck on the screen (limit 1)`);
+      check(c.high > 1.9, `when the two have met, the piece goes up to ${c.high.toFixed(1)} m (the tower's top is at 2 m or more)`);
     }
     if (name === "meet") {                               // every tower with all its floors: does its top stay in the picture? (spots 4 m away or more)
       const top = await page.evaluate(async () => {

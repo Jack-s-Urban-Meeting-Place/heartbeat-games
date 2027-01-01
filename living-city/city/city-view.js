@@ -48,6 +48,8 @@ class CityView {
     this.mostFloors = rules.s.mostFloors;
     for (const kind of Object.values(this.kinds)) kind.used = 0;
     for (const spot of rules.spots) this.givePlaces(spot, rules);
+    this.called = new Map();                             // who is called, and to which tower (two towers can call the same one: the first counts)
+    if (rules.s.calledCarry) for (const spot of rules.spots) if (spot.callTo && !this.called.has(spot.calling)) this.called.set(spot.calling, spot);
     for (const [id, p] of rules.people) this.truck(id, p, seconds);
     for (const spot of rules.spots) this.call(spot, seconds);
     for (const spot of rules.spots) this.spot(spot, seconds, rules);
@@ -68,12 +70,14 @@ class CityView {
     if (!t) { t = { x: p.x, z: p.z, heading: p.heading, size: 0 }; this.trucks.set(id, t); }
     const ease = Math.min(1, seconds * 10);
     // (at a finished tower it doesn't become a house: it drives into one of the parking places in front)
-    const place = p.spot && p.spot.places ? p.spot.places.indexOf(id) : -1, to = place >= 0 ? CityView.place(p.spot, place) : p, heading = place >= 0 ? to.heading : p.heading;
-    const slow = place >= 0 || t.parked ? Math.min(1, seconds * 5) : ease;
-    if (place >= 0) t.parked = 0.6; else t.parked = Math.max(0, (t.parked || 0) - seconds);
+    // (and somebody who's called while they're a house: their truck comes out in front, with the parcel on it)
+    const place = p.spot && p.spot.places ? p.spot.places.indexOf(id) : -1, out = place < 0 && p.spot && this.called.has(id);
+    const stands = place >= 0 || out, to = place >= 0 ? CityView.place(p.spot, place) : out ? CityView.outFront(p.spot) : p, heading = stands ? to.heading : p.heading;
+    const slow = stands || t.parked ? Math.min(1, seconds * 5) : ease;
+    if (stands) t.parked = 0.6; else t.parked = Math.max(0, (t.parked || 0) - seconds);
     t.x += (to.x - t.x) * slow; t.z += (to.z - t.z) * slow;
     t.heading += Math.atan2(Math.sin(heading - t.heading), Math.cos(heading - t.heading)) * Math.min(1, seconds * 6);
-    t.size += ((p.spot && place < 0 ? 0 : 1) - t.size) * Math.min(1, seconds * 6);     // (it shrinks away as the house springs up)
+    t.size += ((p.spot && !stands ? 0 : 1) - t.size) * Math.min(1, seconds * 6);     // (it shrinks away as the house springs up)
     if (t.size < 0.02) return;
     const long = this.settings.truckLength * t.size, bump = Math.abs(Math.sin(this.time * 16)) * 0.012 * Math.min(1, p.speed);
     const base = { x: t.x, z: t.z, turn: -t.heading, y: bump }, colour = CityView.truckColour(p.mark);
@@ -82,6 +86,30 @@ class CityView {
     this.put("box", base, 0, long * 0.16, -long * 0.36, long * 0.46, long * 0.36, long * 0.26, colour);         // the cab
     this.put("box", base, 0, long * 0.32, -long * 0.37, long * 0.47, long * 0.13, long * 0.25, "#2f4350");
     for (const side of [-1, 1]) for (const along of [-0.32, 0.3]) this.put("bit", base, side * long * 0.24, 0, along * long, long * 0.1, long * 0.24, long * 0.24, "#22201e");
+    this.parcel(id, p, t, base, colour, seconds);
+  }
+
+  // Whoever is called to a tower carries the missing piece there: half a floor in their own colour, with lit windows, like the floors up there.
+  // When they're parked and their floor is laid, it rises from the truck to the top of the tower. t.carry: 0-1, how much of it is there.
+  parcel(id, p, t, base, colour, seconds) {
+    const floor = t.carry && p.spot && p.spot.floors.find((f) => f.mark === p.mark && f.grown < 1);
+    const wanted = this.called.has(id) || floor ? 1 : 0;
+    t.carry = Math.max(0, Math.min(1, (t.carry || 0) + (wanted ? seconds * 3 : -seconds * 4)));
+    if (!t.carry) return;
+    const up = floor ? Math.min(1, floor.grown / 0.85) : 0, k = up * up * (3 - 2 * up), P = CityView.PARCEL, tower = p.spot;
+    const grown = t.carry * (1 + P.swell * Math.abs(Math.sin(this.time * 3)) * (1 - k)) * (floor ? Math.min(1, (1 - floor.grown) * 7) : 1);
+    const at = { x: base.x, z: base.z, turn: base.turn, y: base.y + this.settings.truckLength * 0.52 * t.size };
+    if (k > 0) {
+      const top = 2.1 + CityView.FLOOR * tower.floors.length, arc = Math.sin(k * Math.PI) * 0.3;
+      at.x += (tower.x - at.x) * k; at.z += (tower.z - at.z) * k + arc; at.y += (top - at.y) * k;
+    }
+    const w = P.wide * grown, h = P.tall * grown, d = P.long * grown;
+    this.put("box", at, 0, 0, P.back, w, h, d, colour);
+    this.put("box", at, 0, h, P.back, w * 1.08, 0.035 * grown, d * 1.08, "#ffffff");                            // (a white lid, like the white half on the crane)
+    for (const i of [-1, 0, 1]) {
+      this.put("box", at, i * w * 0.3, h * 0.28, P.back, w * 0.19, h * 0.46, d * 1.03, "#fff0b8");              // (windows: one thin box right through does both sides)
+      this.put("box", at, 0, h * 0.28, P.back + i * d * 0.3, w * 1.03, h * 0.46, d * 0.19, "#fff0b8");
+    }
   }
 
   // Who has which parking place in front of a finished tower: the first free one is theirs until they go. spot.places: [id or null, ...]
@@ -104,6 +132,8 @@ class CityView {
     const side = (n % 2 ? 1 : -1) * (0.5 + Math.floor(n / 2)) * CityView.PLACE.apart;
     return { x: spot.x + side, z: spot.z + CityView.PLACE.front, heading: 0 };
   }
+
+  static outFront(spot) { return { x: spot.x, z: spot.z + CityView.PLACE.front, heading: 0 }; }
 
   // Someone waits here alone: dots in their colour fly from the nearest other truck, over the roofs, to the empty place, growing on the way.
   call(spot, seconds) {
@@ -539,6 +569,7 @@ class CityView {
 CityView.BEDS = [{ colour: "#7fbf3f", tall: 0.07 }, { colour: "#e08a2c", tall: 0.06 }, { colour: "#e6cf45", tall: 0.11 }];    // lettuce, pumpkins, corn
 CityView.FLOOR = 0.14;                                   // metres: how high one extra floor on a tower is
 CityView.PLACE = { front: 0.72, apart: 0.46, wide: 0.4, long: 0.66 };      // metres: the parking places in front of a finished tower
+CityView.PARCEL = { wide: 0.46, tall: 0.32, long: 0.34, back: 0.1, swell: 0.12 };     // metres: the piece of tower that someone who is called carries on their truck, how far behind the truck's middle, and how much it swells
 CityView.ARRIVING = 0.9;                                // metres: this near to a tower where somebody is parked, a truck doesn't make it duck
 CityView.HALF_ROAD = 0.27;                               // metres from the middle of a highway to its edge (highwayWide in city-settings.js)
 CityView.ROAD_CLEAR = 0.3;                               // metres from the middle of a road to the nearest vegetable
