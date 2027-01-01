@@ -39,12 +39,16 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-30 | 16 | 2 | Living City's towers ask for a second person, their tests, and this journal |
 | 2026-12-31 | 17 | 1 | Wild Fruit's buds: a row with a ladybird has something to finish together; its test, and this journal (the run's only push) |
 | 2026-12-31 | 18 | 2 | Living City: whoever is called to a tower sees it's them, its tests, and this journal (the run's only push) |
+| 2027-01-01 | 19 | 1 | Both games draw about a quarter less without looking different, a tool that measures it, and this journal (the run's only push) |
 | 2026-12-30 | 15 | 1 | Seven new fruit and vegetables for Wild Fruit, their test, and this journal (the run's only push) |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **Both games now have less to draw, and look the same** (on this branch only). About a quarter fewer triangles, and in Wild Fruit's storm a third fewer separate drawing orders. Most of that waste was there before the holidays, so the studio's own version has it too.
+  **To check at the studio:** open Wild Fruit as it is now, press D and note the quality level (also in `health-log.txt`, with the pictures a second). Then the same with this branch, on the same day. Does it reach a better level, or the same one more steadily, above all in a storm with four people?
+  I can't say how much it helps: there's no graphics chip here. If you want only this part in the released game, ask for the two commits that say "looks exactly the same" and "storm cloud".
 - **In Living City, whoever a tower calls can now see it's them** (on this branch only). When somebody waits alone at a finished tower, the nearest other person is asked to come. The line, the blinking empty place and the missing half on the crane now all have *that person's* colour.
   Their truck also carries a piece of tower with lit windows, which rises to the top when they've parked. On a laptop: `living-city.html?demo=meet`, and wait about 2 minutes. **Watch for:** does the one who's called look up and go? Does the one waiting point at the coloured place and shout?
 - **Keep the piece of tower on the truck?** In pictures, the colours did the work and the piece was hardly needed. It may be fun, or it may make people wonder where their truck went. `calledCarry: false` in `city-settings.js` takes it away and keeps the colours.
@@ -127,7 +131,8 @@ Decisions, and things to watch for with real people or the studio hardware.
 Best first. A run with no task left takes the top one.
 
 1. (B) Towers and blocks duck almost flat when a truck drives behind them, so a whole tower vanishes for a moment. Four of six helpers in run 16 were puzzled, and all five in run 18. Could it turn see-through, or only its middle floors open, instead?
-2. (D, run 18) Seventeen runs have added things to both games. What do they cost together, and could the studio computer still keep up?
+2. (D, answered in run 19 as far as it can be here: the additions cost little, and older waste paid for them. Whether the studio computer keeps up needs the studio.) Living City paints its ground picture again 8 times a second and sends all 4 MB of it. Could it send only the part that changed,
+   or paint only when something did?
 3. (B, partly answered in run 14) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
    *different* people have used becomes something one person's road never does: a tram, lights, a market? (Run 12: a road now grows by itself between two people who both stay. But it only comes where no road is yet: one in twenty games where people wander. So it's for two
@@ -156,6 +161,7 @@ Best first. A run with no task left takes the top one.
 18. (A4) The one in the middle gets their flower just by standing there, because she flies over them. Should she have to *stop* with them, so that the middle ones have to call too? Or is it kind that some flowers come easily?
 19. (B, run 18) When one is called, the third and fourth person get nothing. Could a tower call everybody near, each with their own coloured place? Would it still feel like being asked?
 20. (B, run 18) The crane's block is where the reward is announced, and nobody sees it. Could it hang lower, beside the parking places, out of the smoke?
+21. (D, run 19) The grass is now more than a third of every picture's triangles, and the biggest thing left. Could blades far away be fewer and wider without anyone noticing? It must be judged by eye at the TV's size, not by counting dots.
 
 ## Finds
 
@@ -163,6 +169,8 @@ New ideas from the daily look online, newest first.
 
 | Date | Find and link | Licence | What it could change here | Tried? |
 |---|---|---|---|---|
+| 2027-01-01 | [Are performance tests for AI agents reliable?](https://arxiv.org/abs/2607.01211), July 2026: speed-ups that were counted as real often couldn't be repeated on another computer. Search summary only | A paper: ideas only | How runs work: trust counts (draws, triangles) before times, and always measure a version against itself too | Yes, run 19 |
+| 2027-01-01 | [A touring installation made with families](https://arxiv.org/abs/2607.06754), July 2026: playful changes of who's in charge evened out how much children and grown-ups took part. Search summary only | A paper: ideas only | A3, A4: give the smaller person the special job, such as the ladybird or the call | No |
 | 2026-12-31 | [A study of moving at the same time, or not](https://pearl.plymouth.ac.uk/psy-research/1258), March 2026: children aged 9-10 who moved together did better at the game and felt more that they were sharing it. Search summary only, and I'm not certain this link is that paper | A paper: ideas only | A3: a reason to keep the garlands. Taking turns (the ladybird) may feel less shared than moving at once, so the row's flowering could ask for one movement *all together* | No |
 | 2026-12-31 | [A look at fifty ways to run AI agents in loops](https://arxiv.org/pdf/2607.00038), July 2026 by its number: half check their work with fixed tests, about a fifth with an AI judge. Search summary only | A paper: ideas only | How runs work: we use both. Our fixed tests have been the stricter of the two; the false picture rows show how easily a judge says yes | In use |
 | 2026-12-30 | A "Mandala" whole-body game, 2023: 66 children in groups of four moved in time with each other without a grown-up leading. Found through [this study's page](https://researchportal.plymouth.ac.uk/en/publications/mediating-interpersonal-synchronization-in-children-through-a-ful/). Search summary only | A paper: ideas only | A3, A4: groups of *four* round one shared pattern, not only pairs, can work without anyone explaining | No |
@@ -189,6 +197,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| What a picture costs, both games | Run 19: the old version beside the new, counted and timed | The holiday additions are cheap. Older waste taken out: a quarter of the triangles, a third of a storm's draws. Real speed unknown |
 | Something to finish together, in Wild Fruit | Run 17: a bud above everyone in a row, which opens when the ladybird comes; then the row flowers | A helper read the goal from pictures. Works with pretend people. What comes after it is open |
 | Telling the one who's called, in Living City | Run 18: their colour on the line, the empty place and the gap; a piece of tower on their truck | Helpers name the right truck, even when the signs are moved to another. The colours did it; the piece on the truck is unproven |
 | Asking for a second person, in Living City | Run 16: two parking places at each tower, and a line to the nearest other truck | All helpers read "it takes two". Whether real people answer the call is unknown |
@@ -240,6 +249,55 @@ Copy this for each run:
 - Living City's full city with four people costs more than `main`'s Wild Fruit with four people, in any measure;
 - a saving is smaller than 10% of something measured: then it goes back out, because changed code isn't free;
 - a picture before and after a saving differs anywhere that a person could see (more than 8 steps of 255 in over 0.1% of the dots), or any test stops passing.
+
+**What happened:** the additions are cheap (answer 1), and the biggest waste is older than they are (the "unlikely" answer 4). It's gone now, and nobody could see where it was.
+
+First, what the runs had added, before I changed anything (`main` beside this branch, the same four people):
+
+| | Draws | Triangles | Page's own sums | Drawing time here |
+|---|---|---|---|---|
+| Four wandering | -1% | -7% | 0.3 → 0.4 ms | -4% |
+| Four waving in time (garlands) | +1% | +4% | 0.3 → 0.8 ms | same |
+| A row of four, in flower | same | -3% | 0.7 → 1.0 ms | -3% |
+
+(The minuses are luck: a crow or some butterflies more in one version at that moment.) One limit was missed: the page's own sums grew by more than 25%. But they're half a thousandth of a second, and a picture has about 17.
+
+Then the waste:
+1. **Land nobody can see.** The ground was 180,000 triangles, drawn twice for every picture: 4 in every 10 of the whole picture. Most of it is far to the sides, or behind the mountains. Now that part is left out. The Lab keeps all of it, because its camera flies about.
+2. **Storm clouds.** 16 clouds made of about 140 separate balls, each drawn twice. Now each cloud is one.
+3. **Lists sent for nothing.** Garlands, ladybirds and butterflies were sent to the graphics chip for every picture, even when there were none. Living City sent room for 5,800 shapes when it used about 1,100.
+
+| The finished version beside `main` | Draws | Triangles | Drawing time here |
+|---|---|---|---|
+| Four wandering | -1% | -29% | -11% |
+| The same in a storm | **-34%** | -25% | -11% |
+| A row of four, in flower (it was storming too) | -30% | -22% | -7% |
+| Living City, full, four people (beside itself this morning) | same | -27% | -4% |
+
+| Check | Result | Limit |
+|---|---|---|
+| A version against itself | at most 2% apart | 5% |
+| Wild Fruit at its busiest, beside `main`: triangles, drawing time | less than `main` in both, even before the savings | +15% |
+| ...the page's own sums | **missed:** 0.2 → 0.4 ms | +25% |
+| Living City beside `main`'s Wild Fruit with four: draws, triangles, drawing time | less in all | no more |
+| ...sums, and what's sent | **missed:** 1.2 ms beside 0.1, and 1,900 KB a picture beside 28 | no more |
+| Each saving | 16 to 100% of something | at least 10% |
+| Pictures before and after | not one dot different for 1 and 3, at three camera angles and on a wide and a narrow screen. Clouds: 0.002% of the dots, barely | 0.1% |
+| All of Wild Fruit's tests, Living City's rules and pictures | pass | all |
+
+**What changed on the way:**
+- Comparing pictures caught a mistake of mine: the row's flowers use the garlands' list, so when there were no garlands the flowers weren't sent. All the counts looked fine. It's repaired.
+- Living City's ground is flat, so I first made it two big triangles. That saved more, but 1.6% of the dots changed, all in thin lines round the grass. You can't see it, but it was over my limit, so I took the other way.
+
+**A weak spot in my own limit:** with the land cut too narrowly on purpose, only 0.08% of the dots changed, which would have *passed*. What gives it away is the biggest single difference (112 steps). Look at both numbers; the tool prints both.
+
+**The tool:** `node tools/measure-cost.mjs --against main` (any older version's name works; `--parts` lists the dearest things, `--pictures` compares them). About a minute for three scenes.
+
+**Not checked:** real speed. This computer draws in software, at a ninth of a full HD picture's dots, so it says little about how much the *dots* cost on a real chip, and that may matter more than triangles. Real people and the real camera weren't tried either. Living City in a browser with a real clock wasn't run today, only on the pretend one.
+Fly Together and Climb Together weren't measured. No summary video, and the bundle wasn't rebuilt. The daily look was five searches; nothing was opened, only summaries read. Nothing new found about body tracking or three.js.
+
+**Next question, and why:** it's A's turn: A6, the study of face *position* (never who somebody is), because nobody has started it, and because people who cross still swap fruit (open question 6). A5's last three fruits are the smaller choice. For Living City after that: the towers that vanish (open question 1).
+The designer is back on 4 January, so the last run before then should leave time for the summary.
 
 ### Run 18, 2026-12-31, `claude/holiday-2026`
 **Question (open question 1, from run 16):** when a tower in Living City calls somebody, does the person who's *called* notice that it's about them?

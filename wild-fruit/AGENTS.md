@@ -75,6 +75,9 @@ three.js 0.170 is kept in `vendor/three/`, the body tracker is the Heartbeat Gam
   `fruitLeaves()`, one draw for the whole bunch. Then run `node tools/test-wild-fruit.mjs --only kinds --pictures`: it checks its arms can be
   seen, its width and its stone, and saves close-ups and a sheet of small ones in mixed order. Dark ones need `darkFace` (a light mouth).
 - Details and measurements: the main AGENTS.md's History, 2.36.0-2.36.7.
+- **Cheaper pictures (holiday run 19):** land that the TV's cameras can never see is left out (`leaveOutUnseen()` in `landscape.js`; the Lab sets `wholeLand`, because its camera flies about;
+  a camera that turns sideways, or a screen wider than 21:9, would need more of it), each storm cloud is one draw, and empty lists aren't sent. **The row's flowers use the garlands' flower list:** whoever adds to it must mark it as changed.
+  Compare any change with an older version: `node tools/measure-cost.mjs --against main --pictures` (draws, triangles, time in software, and whether the pictures differ).
 
 ## How Wild Fruit works (from the Detection Games notes)
 

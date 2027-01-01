@@ -127,7 +127,8 @@ in every three runs**, and each kind takes turns.
 
 - [ ] **Optimization pass.** Look for places to clean up code, and make sure the games play smoothly in a browser on a computer
   with the studio's specs (HP Z2 Mini G5, Intel i7-10700, built-in Intel graphics). The cloud computer has no graphics chip, so
-  compare before and after (frame times in software, draw calls, triangles) and list what to confirm at the studio.
+  compare before and after (frame times in software, draw calls, triangles) and list what to confirm at the studio. (First pass: run 19, Wild Fruit and
+  Living City, a quarter fewer triangles; `tools/measure-cost.mjs` does the comparing. Left open for the studio's numbers.)
 - [ ] **Graphics optimization.** See how much detail can go into a scene and still run smoothly.
 - [ ] **Character and asset optimization.** Compare characters and assets with real-life examples, and find ways to make the
   motion, details and texture a better fit. Study reference pictures online, but never copy them into the repo.
