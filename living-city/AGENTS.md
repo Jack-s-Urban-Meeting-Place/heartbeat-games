@@ -65,8 +65,11 @@ tower, everyone there gets a floor in their colour, up to five on one tower. To 
 `layFloors` in `city-rules.js`; `mostFloors` and `floor...` in `city-settings.js`. 
 
 **Asking for a second person** (run 16). In front of each finished tower are two parking places (more when more people come). Whoever stops there keeps their truck, parked in one, instead of becoming a house. While they're alone the other place
-blinks, and a dotted line in their colour arches from the nearest other person to it; it asks the same person for `callSeconds` before it may turn to another. With somebody parked, the tower doesn't duck for trucks within `CityView.ARRIVING`, but still does for
+blinks, and a dotted line arches from the nearest other person to it; it asks the same person for `callSeconds` before it may turn to another. With somebody parked, the tower doesn't duck for trucks within `CityView.ARRIVING`, but still does for
 those driving behind. Nothing is built or grown on the places. `whoToCall` in `city-rules.js`, `givePlaces` and `call` in `city-view.js`, `places` in `ground-map.js`; `towerCalls: false` turns the line off. Helpers who saw pictures said it takes two.
+
+**Whoever is called sees it's them** (run 18). The line, the blinking place and the missing half on the crane have the called person's colour (white when there's nobody to call). Their truck carries a piece of tower (`parcel` in `city-view.js`, `CityView.PARCEL`), which rises to the top once both are parked; if they
+were standing as a house, their truck comes out in front. `calledCarry: false` takes the piece away. In pictures the colours mattered far more than the piece.
 
 **Buildings and trees duck** when they'd hide a truck from the big screen's view, just enough to show it, and come back up after it has passed.
 

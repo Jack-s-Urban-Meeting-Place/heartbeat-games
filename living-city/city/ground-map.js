@@ -53,14 +53,14 @@ class GroundMap {
   }
 
   // The parking places in front of a finished tower: white outlines on dark ground, the taken ones filled with their truck's colour.
-  // While one person is there, the empty place beside them blinks.
+  // While one person is there, the empty place beside them blinks, in the colour of whoever is called (white if there's nobody to call).
   places(spot, rules) {
     if (!spot.places || (spot.floors.length >= rules.s.mostFloors && !spot.people.size)) return;
     const ctx = this.ctx, metre = this.pixels / this.size, { wide, long } = CityView.PLACE, w = wide * metre, d = long * metre;
-    const blink = spot.people.size === 1 && Math.floor(rules.time * 2.5) % 2;
+    const blink = spot.people.size === 1 && Math.floor(rules.time * 2.5) % 2, called = rules.people.get(spot.calling);
     spot.places.forEach((id, n) => {
       const at = CityView.place(spot, n), x = this.x(at.x) - w / 2, y = this.y(at.z) - d / 2, p = rules.people.get(id);
-      ctx.fillStyle = p ? CityView.truckColour(p.mark) : blink ? "#ffffff" : "#3f4549";
+      ctx.fillStyle = p ? CityView.truckColour(p.mark) : blink ? (called ? CityView.truckColour(called.mark) : "#ffffff") : "#3f4549";
       ctx.fillRect(x, y, w, d);
       ctx.lineWidth = 0.05 * metre; ctx.strokeStyle = "#ffffff";
       ctx.strokeRect(x, y, w, d);

@@ -125,6 +125,7 @@ class CityView {
     while (spot.places.length > 2 && spot.places[spot.places.length - 1] === null) spot.places.pop();
     const p = rules.people.get(spot.calling);
     spot.callTo = p ? { x: p.x, z: p.z } : null;
+    spot.calledMark = p ? p.mark : null;                 // (everything that's waiting for them has their colour: the line, the empty place, the gap in the floor)
   }
 
   // Where a parking place is: two side by side in front of the tower, and more outside those.
@@ -135,15 +136,15 @@ class CityView {
 
   static outFront(spot) { return { x: spot.x, z: spot.z + CityView.PLACE.front, heading: 0 }; }
 
-  // Someone waits here alone: dots in their colour fly from the nearest other truck, over the roofs, to the empty place, growing on the way.
+  // Someone waits here alone: dots fly from the nearest other truck, in that truck's colour, over the roofs to the empty place.
   call(spot, seconds) {
     const on = spot.callTo && spot.places ? 1 : 0;
     spot.callShown = Math.max(0, Math.min(1, (spot.callShown || 0) + (on ? seconds * 2 : -seconds * 4)));
-    if (on) { spot.callFrom = spot.callTo; spot.callColour = CityView.truckColour(spot.waiting); spot.callPlace = spot.places.indexOf(null); }
+    if (on) { spot.callFrom = spot.callTo; spot.callColour = CityView.truckColour(spot.calledMark); spot.callPlace = spot.places.indexOf(null); }
     if (!spot.callShown || !spot.callFrom || spot.callPlace < 0) return;
     const to = CityView.place(spot, spot.callPlace), from = spot.callFrom, far = Math.hypot(to.x - from.x, to.z - from.z), n = Math.max(5, Math.round(far / 0.15)), high = 0.7 + far * 0.22;
     for (let i = 0; i < n; i++) {
-      const k = (i + (this.time * 3) % 1) / n, dot = (0.05 + 0.07 * k) * spot.callShown * Math.min(1, k * 12, (1 - k) * 12);
+      const k = (i + (this.time * 3) % 1) / n, dot = (0.085 + 0.045 * k) * spot.callShown * Math.min(1, k * 12, (1 - k) * 12);
       this.put("bit", { x: from.x + (to.x - from.x) * k, z: from.z + (to.z - from.z) * k, turn: 0 }, 0, 0.3 * (1 - k) + 0.1 * k + Math.sin(k * Math.PI) * high, 0, dot, dot, dot, spot.callColour);
     }
   }
@@ -357,11 +358,11 @@ class CityView {
       if (calls) spot.loadColour = CityView.truckColour(spot.waiting);
       const drop = 0.24 + Math.sin(this.time * 3) * 0.03, wide = spot.load * 0.62;
       this.put("box", top, -0.45, mast - drop, 0, 0.014, drop, 0.014, "#333333");
-      // (half of it is theirs; the other half is white and keeps swelling and shrinking: somebody's missing)
+      // (half of it is theirs; the other half keeps swelling and shrinking, in the colour of whoever is called, or white: somebody's missing)
       const half = w * wide * 0.72, gap = 0.55 + 0.45 * Math.abs(Math.sin(this.time * 2.5));
       this.put("box", top, -0.45, mast - drop, 0, half * 2.1, 0.02, 0.03, "#333333");
       this.put("box", top, -0.45 - half * 0.54, mast - drop - 0.16, 0, half, 0.16, d * wide * 1.3, spot.loadColour);
-      this.put("box", top, -0.45 + half * 0.54, mast - drop - 0.08 - 0.08 * gap, 0, half * gap, 0.16 * gap, d * wide * 1.3 * gap, "#ffffff");
+      this.put("box", top, -0.45 + half * 0.54, mast - drop - 0.08 - 0.08 * gap, 0, half * gap, 0.16 * gap, d * wide * 1.3 * gap, spot.callTo ? CityView.truckColour(spot.calledMark) : "#ffffff");
       return;
     }
     this.put("box", top, -0.68, mast - 0.28, 0, 0.012, 0.28, 0.012, "#333333");
