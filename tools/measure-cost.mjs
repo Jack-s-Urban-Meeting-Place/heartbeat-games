@@ -8,7 +8,7 @@
 //   node tools/measure-cost.mjs                         this folder beside itself: how far can the times be trusted?
 //
 // Options:
-//   --only NAME    one scene: empty, wander, wave, row, bloom (Wild Fruit); field, city (Living City)
+//   --only NAME    one scene: empty, wander, wave, rollin, storm, row, bloom (Wild Fruit; a list with commas works too); field, city (Living City)
 //   --frames N     pictures measured in each version (default 20)
 //   --tilt N       how far down the camera points (default 15, as the depth camera measured)
 //   --size WxH     (default 640x360); --quality N: which of the qualityLevels (default 2)
@@ -46,6 +46,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // ---- the scenes: seconds to play before measuring, and where the people are (Wild Fruit) or the plan (Living City) ----
 const SCENES = {
   empty: { game: "fruit", before: 10 }, wander: { game: "fruit", before: 20 }, wave: { game: "fruit", before: 20 },
+  rollin: { game: "fruit", before: 6, storm: true }, storm: { game: "fruit", before: 25, storm: true },
   row: { game: "fruit", before: 9 }, bloom: { game: "fruit", before: 9, until: "bloom" },
   field: { game: "city", plan: "race", before: 20 }, city: { game: "city", plan: "share", before: 100 }
 };
@@ -78,6 +79,7 @@ function meter({ tilt, quality }) {
   const PEOPLE = {
     empty: () => [],
     wander: (t) => [0, 1, 2, 3].map((i) => ({ x: (i - 1.5) * 1.1 + 0.5 * Math.sin(t * 0.6 + i), z: -4 - (i % 2) + 0.5 * Math.sin(t * 0.5 + i * 2), l: 0.15, r: 0.15 })),
+    get rollin() { return this.wander; }, get storm() { return this.wander; },
     wave: (t) => [0, 1, 2, 3].map((i) => ({ x: (i - 1.5) * 1.3, z: -4.5, l: 1.5 + 1.1 * Math.sin(t * 3), r: 1.5 + 1.1 * Math.sin(t * 3) })),
     row: (t) => [0, 1, 2, 3].map((i) => { const up = Math.floor(t / 5) % 2 ? i === 3 : i === 0, a = t < 2 ? 0.15 : up ? 2.1 : 1.3; return { x: (i - 1.5) * 1.3, z: -4.5, l: a, r: a }; })
   };
@@ -167,8 +169,8 @@ async function open(version, name) {
   const where = scene.game === "city" ? `living-city/living-city.html?hold&demo=${scene.plan}` : "wild-fruit/wild-fruit.html?demo=empty";
   await page.goto(`http://127.0.0.1:${version.server.address().port}/${where}`);
   await page.waitForFunction((game) => (game === "city" ? window.livingCity?.ready : window.fruitField), scene.game, { polling: 100 });
-  await page.evaluate(({ game, name, before, until }) => {
-    if (game === "city") { meter.city(); livingCity.skip(before, false); } else { meter.fruit(name); for (let i = 0; i < before * 30; i++) meter.step(false); if (until) meter.until(until); }
+  await page.evaluate(({ game, name, before, until, storm }) => {
+    if (game === "city") { meter.city(); livingCity.skip(before, false); } else { meter.fruit(name); if (storm) { meter.step(false); fruitField.landscape.weather.startStorm(); } for (let i = 0; i < before * 30; i++) meter.step(false); if (until) meter.until(until); }
     meter.measure(3);                                    // (shaders are made the first time something is drawn)
   }, { ...scene, name });
   return page;

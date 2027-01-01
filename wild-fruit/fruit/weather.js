@@ -121,14 +121,18 @@ class Weather {
     const count = this.settings.stormCloudCount ?? 16;
     for (let c = 0; c < count; c++) {
       const cloud = new THREE.Group();
-      const puffs = 7 + Math.floor(random() * 6);
+      const puffs = 7 + Math.floor(random() * 6), places = [];
       for (let p = 0; p < puffs; p++) {
-        const puff = new THREE.Mesh(ball, this.stormCloudMaterial);
         const r = 14 + random() * 16;
-        puff.scale.set(r * 1.3, r * 0.7, r);
-        puff.position.set((p - puffs / 2) * 15 + random() * 8, random() * 10 - r * 0.2, random() * 14);
-        cloud.add(puff);
+        const place = new THREE.Vector3((p - puffs / 2) * 15 + random() * 8, random() * 10 - r * 0.2, random() * 14);
+        places.push({ place, size: new THREE.Vector3(r * 1.3, r * 0.7, r) });
       }
+      // (a whole cloud is drawn in one go; the furthest puffs first, because they're see-through while they roll in)
+      places.sort((a, b) => a.place.z - b.place.z);
+      const bank = new THREE.InstancedMesh(ball, this.stormCloudMaterial, puffs), middle = 7;
+      places.forEach(({ place, size }, p) => bank.setMatrixAt(p, new THREE.Matrix4().compose(place.setZ(place.z - middle), new THREE.Quaternion(), size)));
+      bank.position.z = middle;                                       // (so it's drawn after its curtain of rain, as before)
+      cloud.add(bank);
       // spread across the strip of sky the TV shows (only about 3-8 degrees above the horizon, over the hills):
       // from 300 to 640 m away (in front of the mountains), from left to right
       const distance = 300 + random() * 340;
