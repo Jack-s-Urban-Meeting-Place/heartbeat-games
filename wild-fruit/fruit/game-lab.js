@@ -16,6 +16,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 holder.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const finish = new FinishPass(THREE, renderer, settings);
+settings.wholeLand = true;                             // (the free camera can look everywhere)
 const landscape = new Landscape(THREE, scene, settings);
 const world = new FruitWorld(THREE, scene, settings);
 const crows = new Crows(THREE, scene, settings);

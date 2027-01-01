@@ -181,6 +181,7 @@ class Garlands {
       if (pair.grown > 0.005 && !bridged) this.draw(pair);
     }
     for (const mesh of [this.vine, this.leaves, this.flowers]) {
+      if (!mesh.count) continue;                         // (nothing to draw: nothing to send to the graphics chip)
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }

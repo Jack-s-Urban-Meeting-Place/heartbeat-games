@@ -221,6 +221,7 @@ class Butterflies {
     }
     for (const mesh of [this.rightWings, this.leftWings, this.bodies]) {
       mesh.count = n;
+      if (!n) continue;                                  // (nothing to draw: nothing to send to the graphics chip)
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }

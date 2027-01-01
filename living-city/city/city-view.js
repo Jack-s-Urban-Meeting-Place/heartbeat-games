@@ -59,6 +59,9 @@ class CityView {
     for (const id of this.trucks.keys()) if (!rules.people.has(id)) this.trucks.delete(id);
     for (const { mesh, used } of Object.values(this.kinds)) {
       mesh.count = used;
+      if (!used) continue;
+      // (only the ones in use go to the graphics chip: there's room for thousands more)
+      for (const list of [mesh.instanceMatrix, mesh.instanceColor]) { list.clearUpdateRanges(); list.addUpdateRange(0, used * list.itemSize); }
       mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true;
     }
   }

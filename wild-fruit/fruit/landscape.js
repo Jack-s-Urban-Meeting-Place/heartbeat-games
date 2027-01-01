@@ -122,6 +122,7 @@ class Landscape {
     }
     geometry.setAttribute("color", new THREE.Float32BufferAttribute(colours, 3));
     geometry.computeVertexNormals();
+    if (!s.wholeLand) this.leaveOutUnseen(geometry, s.mountainsAt + 270);
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
     // patchy grass colour on the ground (a slow noise pattern), so the field isn't one flat green
     material.onBeforeCompile = (shader) => {
@@ -137,6 +138,16 @@ class Landscape {
     const ground = new THREE.Mesh(geometry, material);
     ground.receiveShadow = true;
     this.scene.add(ground);
+  }
+
+  // The TV's cameras stand still, so most of the land can never be seen: it's too far to the side, or behind the
+  // mountains. It was 4 in every 10 triangles of the whole picture. (The Lab's camera flies about, so it keeps all of it:
+  // wholeLand.) Kept: about 48 degrees to each side, where the widest screens see about 45.
+  leaveOutUnseen(geometry, farthest) {
+    const { array } = geometry.index, at = geometry.attributes.position, kept = [];
+    const seen = (i) => { const x = Math.abs(at.getX(i)), z = at.getZ(i); return x < 20 - z * 1.1 && Math.hypot(x, z) < farthest; };
+    for (let i = 0; i < array.length; i += 3) if (seen(array[i]) || seen(array[i + 1]) || seen(array[i + 2])) kept.push(array[i], array[i + 1], array[i + 2]);
+    geometry.setIndex(kept);
   }
 
   // Height of the land at (x, z): flat in the play area, rising into soft hills further out.

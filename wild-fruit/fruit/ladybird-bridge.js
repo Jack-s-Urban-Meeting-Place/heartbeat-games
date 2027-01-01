@@ -329,7 +329,9 @@ class LadybirdBridges {
       this.drawBird(l.place, l.way.x < 0 ? -1 : 1, 0.35, l.size, true);
     }
     this.leaving = this.leaving.filter((l) => l.for < 3);
-    for (const mesh of [this.grass, this.birds, this.wings]) mesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of [this.grass, this.birds, this.wings]) if (mesh.count) mesh.instanceMatrix.needsUpdate = true;
+    // (the row's flowers are put in the garlands' list, after the garlands themselves sent it)
+    if (garlands && garlands.flowers.count) garlands.flowers.instanceMatrix.needsUpdate = garlands.flowers.instanceColor.needsUpdate = true;
   }
 
   flyOff(line) {
