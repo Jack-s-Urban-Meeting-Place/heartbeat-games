@@ -213,6 +213,28 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 18, 2026-12-31, `claude/holiday-2026`
+**Question (open question 1, from run 16):** when a tower in Living City calls somebody, does the person who's *called* notice that it's about them?
+
+**What's different now:** the one who waits has a parking place, a crane and a line in their colour. The one who's called has nothing: the line begins at their truck with its *smallest* dots, in somebody else's colour. Everyone watches their own truck most of the
+time, so the call never reaches the only person who can answer it.
+
+**Possible answers** (written before building):
+1. Give them the missing piece to carry. The crane holds half a floor; the other half now rides on *their* truck, big, in their own colour, with lit windows. They don't get an order, they get a parcel, and the line shows where it goes. When they park, it rises to the
+   top of the tower.
+2. It needs an arrow or a flash. A parcel looks like a reward they've already got, so they drive on happily.
+3. It's noticed, and it's a nuisance: with several towers finished, someone is always loaded, and it stops meaning anything.
+4. (Unlikely) The sign belongs at neither truck. People look up at the screen's loudest thing, and the one who waits will simply shout.
+
+**Trying:** answer 1. Who gets called, and the rules for the floors, stay as they are. **It fails if** (limits chosen now):
+- anybody but the one who's called ever carries it, or it's still there 0.5 s after the call ends (unless it's being delivered);
+- while carried, it can be seen less than 90% of the time, or it hides its own truck's cab;
+- it's smaller on the screen than the truck itself;
+- with four people wandering in a finished city, any one of them carries something more than 40% of the time (then it's answer 3);
+- of fresh helpers, each shown one row of pictures with three trucks and asked which truck is singled out and for what: the one with the new game doesn't name the right truck and say it should go to the tower. Two more get the old game, and a *false* row with the parcel on the wrong truck and no
+  line. This time the false row has its own right answer: if that helper names the wrong truck, the parcel is doing the work; if they name the right one, they're guessing from something else;
+- it costs one more draw or 1% more triangles, or any earlier check stops passing.
+
 ### Run 17, 2026-12-31, `claude/holiday-2026`
 **Question (task A4, open question 12):** three or four people in a row share one ladybird. Can they see that there's something to finish *together*: that she should visit everybody?
 
