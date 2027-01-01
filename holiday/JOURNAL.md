@@ -221,6 +221,26 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 19, 2027-01-01, `claude/holiday-2026`
+**Question (open question 2, a free pass from section D):** seventeen runs have added things to both games. What do they cost *together*, and is there waste that can go without anything looking different?
+
+**Why it matters for people together:** the additions (garlands, a shared ladybird, a city built by a crowd) cost most exactly when a group is playing. If the game stutters, or drops to a lower quality, it does so when four people are in it.
+
+**What can be compared:** there's no graphics chip here, so no answer in "pictures a second at the studio". But `main` is the version made for the studio, so it's the yardstick: the same people, the same moment, old version beside new.
+
+**Possible answers** (written before measuring):
+1. The additions are cheap, because each run counted its own draws. Together they're a few percent.
+2. The drawing is cheap but the page's own work (the sums before drawing) has crept up. Nobody has measured that.
+3. Living City is the dear one: it lays out the whole city again for every picture, and sends it all to the graphics chip.
+4. (Unlikely) The biggest waste is older than the holidays, and the additions don't matter beside it.
+
+**Trying:** a measuring tool that plays the same moments in two versions, taking turns, and counts draws, triangles, what's sent to the graphics chip, the page's own work and the drawing time in software. Then take out the biggest waste. **It fails if** (limits chosen now):
+- a version measured against *itself* differs by more than 5% in time: then the times prove nothing, and only the counts may be used;
+- Wild Fruit at its busiest (four in a row, buds, flowers) costs over 15% more than `main` with the same four people, in triangles or drawing time, or over 25% more of the page's own work;
+- Living City's full city with four people costs more than `main`'s Wild Fruit with four people, in any measure;
+- a saving is smaller than 10% of something measured: then it goes back out, because changed code isn't free;
+- a picture before and after a saving differs anywhere that a person could see (more than 8 steps of 255 in over 0.1% of the dots), or any test stops passing.
+
 ### Run 18, 2026-12-31, `claude/holiday-2026`
 **Question (open question 1, from run 16):** when a tower in Living City calls somebody, does the person who's *called* notice that it's about them?
 
