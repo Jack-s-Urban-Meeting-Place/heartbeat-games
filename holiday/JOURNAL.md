@@ -38,12 +38,17 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-30 | 16 | 3 | A wrong count in this journal corrected |
 | 2026-12-30 | 16 | 2 | Living City's towers ask for a second person, their tests, and this journal |
 | 2026-12-31 | 17 | 1 | Wild Fruit's buds: a row with a ladybird has something to finish together; its test, and this journal (the run's only push) |
+| 2026-12-31 | 18 | 2 | Living City: whoever is called to a tower sees it's them, its tests, and this journal (the run's only push) |
 | 2026-12-30 | 15 | 1 | Seven new fruit and vegetables for Wild Fruit, their test, and this journal (the run's only push) |
 
 ## For the designer
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **In Living City, whoever a tower calls can now see it's them** (on this branch only). When somebody waits alone at a finished tower, the nearest other person is asked to come. The line, the blinking empty place and the missing half on the crane now all have *that person's* colour.
+  Their truck also carries a piece of tower with lit windows, which rises to the top when they've parked. On a laptop: `living-city.html?demo=meet`, and wait about 2 minutes. **Watch for:** does the one who's called look up and go? Does the one waiting point at the coloured place and shout?
+- **Keep the piece of tower on the truck?** In pictures, the colours did the work and the piece was hardly needed. It may be fun, or it may make people wonder where their truck went. `calledCarry: false` in `city-settings.js` takes it away and keeps the colours.
+- **What about the third person?** Only one person is called at a time. Two other people at the tower would also get floors, but nothing tells them. Should everybody nearby be invited, or is being *the one* what makes it special?
 - **A row with a ladybird now has something to finish** (on this branch only). When three or four people hold their arms out to each other in Wild Fruit, everybody gets a closed bud above their head (or in the grass at their feet, if their head is outside the picture, as in the demo). It opens when the ladybird comes to them.
   When all are open, the whole row bursts into flower for 6 seconds, and then the buds close and it starts again. On a laptop: open `wild-fruit.html?demo`, stand between two pretend people with the mouse and hold A + D. `ladybirdBuds: false`
   in `fruit-settings.js` turns it off. **Watch for:** does anyone point at the closed bud and call that person's name? Do people let her go for someone who hasn't had her? And after the row has flowered: do they start again, or let go and leave?
@@ -121,8 +126,8 @@ Decisions, and things to watch for with real people or the studio hardware.
 
 Best first. A run with no task left takes the top one.
 
-1. (B, run 16) A tower now asks for a second person, and pictures of it are understood. But does the one who's *called* answer? Nothing shows at their end of the line. Should their own truck do something: hoot, flash, or get a small arrow?
-2. (B) Towers and blocks duck almost flat when a truck drives behind them, so a whole tower vanishes for a moment. Four of six helpers in run 16 were puzzled. Could it turn see-through, or only its middle floors open, instead?
+1. (B) Towers and blocks duck almost flat when a truck drives behind them, so a whole tower vanishes for a moment. Four of six helpers in run 16 were puzzled, and all five in run 18. Could it turn see-through, or only its middle floors open, instead?
+2. (D, run 18) Seventeen runs have added things to both games. What do they cost together, and could the studio computer still keep up?
 3. (B, partly answered in run 14) In Living City, one person alone can build the whole city (the designer's decision). So what do more people add that makes
    them want to build it together? (Run 6: four people build the same city in about a third of the time. Sooner isn't the same as together.) Perhaps a road that two
    *different* people have used becomes something one person's road never does: a tram, lights, a market? (Run 12: a road now grows by itself between two people who both stay. But it only comes where no road is yet: one in twenty games where people wander. So it's for two
@@ -149,6 +154,8 @@ Best first. A run with no task left takes the top one.
 17. (A5) Do kinds that belong together (corn and pumpkin, strawberry and banana) give two people something to do, such as a recipe that only they can make?
 
 18. (A4) The one in the middle gets their flower just by standing there, because she flies over them. Should she have to *stop* with them, so that the middle ones have to call too? Or is it kind that some flowers come easily?
+19. (B, run 18) When one is called, the third and fourth person get nothing. Could a tower call everybody near, each with their own coloured place? Would it still feel like being asked?
+20. (B, run 18) The crane's block is where the reward is announced, and nobody sees it. Could it hang lower, beside the parking places, out of the smoke?
 
 ## Finds
 
@@ -183,6 +190,7 @@ Ideas tried, and areas nobody has looked at yet.
 | Area | Tried | Result |
 |---|---|---|
 | Something to finish together, in Wild Fruit | Run 17: a bud above everyone in a row, which opens when the ladybird comes; then the row flowers | A helper read the goal from pictures. Works with pretend people. What comes after it is open |
+| Telling the one who's called, in Living City | Run 18: their colour on the line, the empty place and the gap; a piece of tower on their truck | Helpers name the right truck, even when the signs are moved to another. The colours did it; the piece on the truck is unproven |
 | Asking for a second person, in Living City | Run 16: two parking places at each tower, and a line to the nearest other truck | All helpers read "it takes two". Whether real people answer the call is unknown |
 | More fruit and vegetables | Run 15: seven new kinds | All named from small pictures, even in black and white. The old apple is now the hardest to tell |
 | Living City, storyboard 4 | Run 14: pitched roofs, far roofs, cranes; a tower floor for each person who meets there | Two judges chose it over the old picture. It works, but nobody could read from pictures that it takes two |
@@ -234,6 +242,49 @@ time, so the call never reaches the only person who can answer it.
 - of fresh helpers, each shown one row of pictures with three trucks and asked which truck is singled out and for what: the one with the new game doesn't name the right truck and say it should go to the tower. Two more get the old game, and a *false* row with the parcel on the wrong truck and no
   line. This time the false row has its own right answer: if that helper names the wrong truck, the parcel is doing the work; if they name the right one, they're guessing from something else;
 - it costs one more draw or 1% more triangles, or any earlier check stops passing.
+
+**A second try, written before building it:** the parcel alone told nobody anything (below). So everything that waits for the called person gets *their* colour too: the line, the blinking empty place, and the gap in the floor on the crane. **It fails if** a fresh helper is less than 80% sure who's asked, or doesn't say they should
+go to the empty place. The false row now has *all* those signs for the other truck, and no line: that helper must name the *other* truck. If not, the signs still don't carry it without the line.
+
+**What happened:** people are told clearly now, but not by the thing I built first. The *colour* did it, not the parcel.
+
+| Fresh helpers, one row of pictures each, three trucks: who is being asked for something? | Answer | Limit |
+|---|---|---|
+| Old game | yellow (right), 55% sure: "the balls are blue, so they read as blue's path" | (to compare) |
+| First try: yellow carries a parcel | yellow, 70%; only 60% sure what for | right truck, and the tower: met, weakly |
+| First false row: *green* carries the parcel, no line | nobody in particular. It saw the load, and thought it "may just be the angle" | should say green: **missed** |
+| Second try: the line, the empty place and the gap also have the called one's colour | **yellow, 85%:** "come and park on the yellow spot beside blue" | 80%: met |
+| Second false row: all of that for *green*, no line | **green, 80%** | should say green: met |
+
+It's the first time a false row was answered *differently* from the true one, so this check means something: the signs themselves say who is called.
+
+| Other checks | Result | Limit |
+|---|---|---|
+| Carried by somebody who isn't called | never | never |
+| Still there after the call | 0.23 s | 0.5 s |
+| The parcel can be seen | 90%: only just | 90% |
+| It hides its own truck's cab | 7% (16% at first) | 10% |
+| Its size on the screen | at least 1.2 trucks (0.8 at first) | 1 |
+| Four people wandering: how much of the time each is called | 18% | 40% |
+| Draws and triangles | no more draws, under 0.5% more triangles | none, 1% |
+| All of Living City's earlier checks | pass | all |
+
+**What changed on the way:**
+- The parcel's shape was changed until it met the limits. The limits weren't changed.
+- Somebody who's called while they stand still as a house: their truck comes out in front of the house with the parcel on it. I looked at one set of pictures of this; no test covers it.
+- Run 16's test of "one waits while three drive about" had no call going on, because every floor was already used up. It does now. Hidden drivers went from 3% to 6% (limit 10%).
+
+**Still weak:**
+- **Is the parcel worth keeping?** No helper needed it, and one thought the changed truck might make someone "wonder if it's still them". I kept it because pictures don't show it arriving, swelling, or rising to the top of the tower. `calledCarry: false` takes it away and keeps the colours.
+- The third person gets nothing: "green has no role at all".
+- Every helper was again distracted by the tower that sinks and rises when a truck passes (open question 1 now).
+- Nobody links the block on the crane to the parking places. It's high up, far away and behind the smoke.
+
+**The test itself:** three new faults put in on purpose (the wrong one carries it, it's never put down, it's tiny) are each caught. Nothing tests the new colours; only the pictures show them.
+
+**Not checked:** real people, the real camera, real speed. Each row was judged by one helper, from stills. Whether a child looks up from their own truck is still the real question. The live page ran for about 10 seconds of game time without errors, with somebody carrying a piece most of it. Wild Fruit wasn't changed, so its tests weren't run. No summary video, and the bundle wasn't rebuilt. Run 17 had already done today's look at what's new.
+
+**Next question, and why:** two runs have gone into this call now, so leave it. It's A's turn: A5's last three fruits, or A6's study of face tracking, which nobody has started. No free pass (D) has been done in 18 runs either. I'd take the optimization pass next: 17 runs have added things, and nobody has looked at what they cost together. For Living City after that: the towers that vanish.
 
 ### Run 17, 2026-12-31, `claude/holiday-2026`
 **Question (task A4, open question 12):** three or four people in a row share one ladybird. Can they see that there's something to finish *together*: that she should visit everybody?
