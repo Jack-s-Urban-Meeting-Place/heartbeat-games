@@ -252,6 +252,13 @@ Copy this for each run:
 - the helper takes more than 1 ms longer for each picture.
 **Faces are worth building only if** the hidden head shows all the time in more than half of the pairs that are still mixed up after that.
 
+**A second try, written before building it.** The painted bodies never swapped numbers in the helper (0 of 189 pairs), so a memory there would repair nothing. What does go wrong: whoever stands *hidden behind a friend* for more than a second or two comes back as a new fruit.
+So instead: if someone disappears while another person stands between them and the camera, they haven't left. Their fruit waits, as long as that person is in the way (at most 6 seconds). The memory of walking direction goes only into the game's page, for when the camera loses both at once. **It fails if:**
+- more than a tenth of those who stop hidden behind somebody and come out again get a new fruit (of those the helper finds at all);
+- a third person who walks up meanwhile gets the hidden one's fruit, ever;
+- somebody who really leaves, with nobody in front of them, leaves their fruit behind longer than now;
+- or any limit above is missed.
+
 ### Run 19, 2027-01-01, `claude/holiday-2026`
 **Question (open question 2, a free pass from section D):** seventeen runs have added things to both games. What do they cost *together*, and is there waste that can go without anything looking different?
 
