@@ -5,7 +5,8 @@
 //   node tools/test-who-is-who.mjs OLD NEW           two of them beside each other
 //   --list    every pair that went wrong.    --rules DIR   the game's rules from another copy of wild-fruit/ (to compare versions)
 //
-// It fails when more than a tenth of those who walk past each other end up with the other's fruit.
+// It fails when more than a tenth of those who walk past or circle each other end up with the other's fruit, or more than a tenth of
+// those who stop hidden behind somebody come out as a new one.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -52,6 +53,7 @@ results.forEach((runs, i) => {
     for (const r of these) count[r.game] = (count[r.game] || 0) + 1;
     console.log(`  ${kind.padEnd(26)} ${Object.entries(count).sort().map(([k, n]) => `${n} ${k}`).join(", ")}  (of ${these.length})`);
     if (i === files.length - 1 && /^walk|^change|^circle/.test(kind) && (count.swapped || 0) > these.length / 10) { failed = true; console.log("    FAIL  more than a tenth swapped"); }
+    if (i === files.length - 1 && /^stop/.test(kind) && ((count.swapped || 0) + (count["a new fruit"] || 0)) > these.length / 10) { failed = true; console.log("    FAIL  more than a tenth have another fruit"); }
   }
   const wrong = runs.filter((r) => r.game !== "kept");
   console.log(`  wrong: ${wrong.length} of ${runs.length}. In ${wrong.filter((r) => r.headSeen > 0.5).length} of those, more than half of the hidden one's head could be seen all the time.`);

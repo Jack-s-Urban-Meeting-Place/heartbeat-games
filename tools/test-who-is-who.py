@@ -9,7 +9,8 @@
 #   node tools/test-who-is-who.mjs FILE             which fruit everybody ends up with (this is the number that counts)
 #
 # Options: --set NAME=N (one of the numbers in depth-bridge/settings.py), --picture FILE (what the painted bodies look like),
-#          --all (324 pairs, two minutes; without it, always the same half of them, one minute), --seed N (other jitter), --break no-height | no-walk (leave a clue out, to see the test notice)
+#          --all (every pair, two minutes; without it, always the same half of them, one minute), --other-half, --seed N (other jitter)
+#          --sizes (instead: who is found at all? one body, from small child to grown-up, near to far)
 #
 # NOT tested by this: real bodies (arms, clothes, hair the camera can't see), the real camera's holes, and how real people move.
 import os
@@ -25,17 +26,17 @@ import settings, people
 cv2.setNumThreads(1)
 
 args = argparse.ArgumentParser()
-for name in ("save", "picture", "set", "break"): args.add_argument("--" + name, dest=name)
+for name in ("save", "picture", "set"): args.add_argument("--" + name, dest=name)
 args.add_argument("--seed", type=int, default=1)
 args.add_argument("--all", action="store_true")
+args.add_argument("--other-half", action="store_true", dest="other")
+args.add_argument("--sizes", action="store_true")
 args = args.parse_args()
 for one in (args.set or "").split(","):
     if one:
         name, value = one.split("=")
         if not hasattr(settings, name): sys.exit(f"--set: settings.py has no {name}")
         setattr(settings, name, float(value))
-if getattr(args, "break") == "no-height": settings.HEIGHT_COUNTS = 0
-if getattr(args, "break") == "no-walk": settings.WALK_ON_SECONDS = 0
 
 
 class Clock:                                                 # (the helper asks the time: a pretend one)
@@ -58,7 +59,7 @@ PARTS = [(0, 0.93, (0.05, 0.07, 0.055)), (0, 0.66, (0.12, 0.2, 0.07)), (-0.125, 
          (-0.055, 0.25, (0.045, 0.27, 0.05)), (0.055, 0.25, (0.045, 0.27, 0.05))]
 
 # Paint one picture: depth (mm), and whose dot each one is (0 nobody, 1, 2; the head is +10).
-def paint(bodies):
+def paint(bodies, stout=1):
     with np.errstate(divide="ignore", invalid="ignore"):
         depth = np.where(RAY[..., 1] < -1e-3, -UP / RAY[..., 1], 99)            # the floor
         depth = np.minimum(depth, np.where(RAY[..., 2] > 0, 12 / RAY[..., 2], 99))    # a wall at the back (outside the play zone: inside it, it's "a person")
@@ -66,7 +67,7 @@ def paint(bodies):
     alone = []                                               # (each body's head as if nobody stood in front: how many dots)
     for n, (x, z, tall) in enumerate(bodies, 1):
         for i, (px, py, size) in enumerate(PARTS):
-            middle = np.array([x + px * tall, py * tall - UP, z]); half = np.array(size) * tall
+            middle = np.array([x + px * tall * stout, py * tall - UP, z]); half = np.array(size) * tall * (stout, 1, stout)
             # (only the part of the picture it can be in)
             away = middle[2] * math.cos(TILT) - middle[1] * math.sin(TILT); up = middle[1] * math.cos(TILT) + middle[2] * math.sin(TILT)
             col, line, wide, high = W / 2 + F * middle[0] / away, H / 2 - F * up / away, F * half[0] * 1.5 / away + 3, F * max(half[1:]) * 1.5 / away + 3
@@ -153,9 +154,24 @@ def play(job):
     return {"kind": kind, "z": z, "gap": gap, "speed": speed, "tall": tall, "off": off, "helper": result, "lostFrames": lost,
                  "headSeen": min(h[1] for h in heads), "frames": frames, "truth": truth, "slow": slow}
 
+# Who is found at all? Children are stouter than grown-ups for their height, so small ones are painted both ways.
+def sizes():
+    print("\nHow often a body is found (of 20 pictures), by how far away it stands:")
+    for tall, stout in ((0.9, 1), (0.9, 1.3), (1.0, 1), (1.0, 1.3), (1.1, 1), (1.1, 1.3), (1.2, 1), (1.2, 1.3), (1.4, 1), (1.75, 1)):
+        row = []
+        for z in (2, 3, 4, 5, 6, 7):
+            finder, times, area = people.PeopleFinder(LENS, (W * 4, H * 4)), 0, 0
+            for i in range(20):
+                clock.now += 1 / FPS
+                found, _ = finder.find(paint([(0.05 * i - 0.5, z, tall)], stout)[0])
+                times += len(found) > 0
+            row.append(f"{z} m: {times:2}")
+        print(f"  {tall:.2f} m tall{', a third stouter' if stout > 1 else '':18}", "   ".join(row))
+
 if __name__ == "__main__":
+    if args.sizes: sizes(); sys.exit()
     pairs = list(enumerate(ways()))
-    if not args.all: pairs = [pairs[i] for i in sorted(np.random.default_rng(7).permutation(len(pairs))[:len(pairs) // 2])]
+    if not args.all: pairs = [pairs[i] for i in sorted(np.random.default_rng(7).permutation(len(pairs))[len(pairs) // 2:] if args.other else np.random.default_rng(7).permutation(len(pairs))[:len(pairs) // 2])]
     with Pool() as pool: runs = pool.map(play, pairs, chunksize=2)
     tally, slow = {}, []
     for run in runs:

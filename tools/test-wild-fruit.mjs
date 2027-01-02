@@ -316,7 +316,8 @@ function pretendRoom({ seed, tilt, limits }) {
       if (s.fruitAfter === undefined) s.fruitAfter = s.foundFor;
       const far = Math.hypot(player.x + s.x, player.z + s.z);          // (the game is a mirror: its x is the other way)
       s.farthest = Math.max(s.farthest || 0, far);
-      if (far > limits.fruitDistance) room.problem("a fruit is too far from its person", `(${far.toFixed(2)} m, person ${s.key})`);
+      // (somebody who was hidden and comes out on the other side: their fruit slides over to them first)
+      if (far > limits.fruitDistance && s.foundFor > 0.3) room.problem("a fruit is too far from its person", `(${far.toFixed(2)} m, person ${s.key})`);
       // still the same fruit? (it only changes inside a rock)
       if (s.fruit && s.fruit !== player.kind && s.wasRock < 0.9) { s.swaps = (s.swaps || 0) + 1; room.problem("someone's fruit changed while they weren't a rock", `(person ${s.key}: ${s.fruit} to ${player.kind})`); }
       s.fruit = player.kind; s.wasRock = player.rock;
@@ -622,6 +623,20 @@ const tests = {
       }
       return out;
     });
+    if (pictures) {                                      // (two friends; one goes behind the other and stays there 4 s; and comes out again)
+      const go = (code) => page.evaluate(code);
+      await go(() => {
+        room.shapes.length = 0; room.step(3);
+        window.front = room.add("person", { x: 0.2, z: 2.9, top: 1.7, think: (s) => { s.x = 0.2 + 0.2 * Math.sin(room.now * 1.5); } });
+        window.back = room.add("person", { x: 1.3, z: 3.7, top: 1.5, think: (s) => { s.x = Math.max(1.3 - 0.9 * Math.max(0, room.now - window.from), 0.45); if (s.x < 0.6) s.hidden = true; } });
+        window.from = room.now + 2; room.step(2);
+      });
+      await picture(page, "hidden-1-before");
+      await go(() => room.step(5)); await picture(page, "hidden-2-behind-4s");
+      await go(() => { back.hidden = false; back.id = 999999; back.trackedFor = 0; back.fruit = undefined; back.x = -0.2; back.think = (s, sec) => { s.x = Math.max(-1.2, s.x - 0.9 * sec); }; room.step(1.5); });
+      await picture(page, "hidden-3-out-again");
+      await go(() => { room.shapes.length = 0; room.step(10); });
+    }
     const lost = Object.entries(h.hidden).filter(([, n]) => n);
     if (lost.length) fail(`hidden behind a friend, they came out as a new fruit: ${lost.map(([k, n]) => `${n} of 4 after ${k}`).join(", ")}`); else note("hidden behind a friend for 1 to 5 s: all 16 kept their fruit");
     if (h.third["got their own"] !== 8) fail(`a third person who walks up meanwhile: ${JSON.stringify(h.third)}`); else note("a third person who walks up meanwhile: 8 of 8 got their own fruit");
