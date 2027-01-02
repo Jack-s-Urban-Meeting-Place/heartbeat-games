@@ -49,18 +49,45 @@ class FruitWorld {
   }
 
   // The depth camera sometimes loses someone for a moment and finds them again under a new id. If a new id turns
-  // up right where a player just went missing, it's the same person: they keep their fruit.
+  // up right where a player just went missing, or next to the person they were hidden behind, it's the same person: they
+  // keep their fruit. (Guessing where they'd have walked to by now was tried, and taken out: it kept people right who
+  // pass each other, and mixed up those who meet and turn back.)
   adoptPlayer(person) {
+    let best = null, nearest = 0.9;
     for (const [oldId, player] of this.players) {
-      if (player.missingFor > 0 && player.missingFor < 2 && !player.leaving &&
-          Math.hypot(player.x - person.x, player.z - person.z) < 0.9) {
-        this.players.delete(oldId);
-        player.id = person.id;
-        this.players.set(person.id, player);
-        return player;
-      }
+      if (!(player.missingFor > 0 && player.missingFor < 2) || player.leaving) continue;
+      let d = Math.hypot(player.x - person.x, player.z - person.z);
+      if (!player.hiddenFor) d = d < 0.9 ? 0 : 9;       // (lost in the open: the first one who was about here)
+      else if (this.behind(player.hider, person)) d = Math.min(d, 0.8);
+      if (d < nearest) { nearest = d; best = oldId; }
     }
-    return null;
+    if (best === null) return null;
+    const player = this.players.get(best);
+    this.players.delete(best);
+    player.id = person.id;
+    this.players.set(person.id, player);
+    return player;
+  }
+
+  // Is this spot behind somebody, as the depth camera sees it (it stands at 0, 0)? Or so close beside them that the camera
+  // takes the two for one.
+  behind(front, spot) {
+    const away = Math.hypot(front.x, front.z) || 1, x = front.x / away, z = front.z / away;        // (the line from the camera to them)
+    const past = spot.x * x + spot.z * z - away, aside = Math.abs(spot.x * z - spot.z * x);
+    return past > -0.3 && past < 2 && aside < 0.6 * (1 + Math.max(0, past) / away);
+  }
+
+  // Somebody has disappeared while another person stands between them and the camera: they haven't left, they're hidden.
+  // Their fruit waits for them, as long as that person is in the way (at most hiddenSeconds).
+  waitIfHidden(player, seconds) {
+    const s = this.settings;
+    if (player.leaving || player.missingFor > 1.5) return;
+    let hider = null;
+    for (const other of this.players.values()) if (other !== player && !other.missingFor && this.behind(other, player)) hider = other;
+    if (!hider) return;
+    player.hider = hider;                              // (remembered, as they often come out just after that person has walked on)
+    player.hiddenFor = (player.hiddenFor || 0) + seconds;
+    if (player.hiddenFor < s.hiddenSeconds) player.missingFor = Math.min(player.missingFor, 1);
   }
 
   // Did this player's arms move clearly since they were last measured? (arms: { "-1": {upper, fore}, "1": ... })
@@ -101,6 +128,7 @@ class FruitWorld {
         this.lumpBecameFruit(person, player);
       }
       player.missingFor = 0;
+      player.hiddenFor = 0;
       player.leaving = false;
       player.gesture = player.character.gesture;         // (from its arms: "armsOut", "oneUp", "bothUp" or null)
       player.gestureFor = player.character.gestureFor;
@@ -128,8 +156,9 @@ class FruitWorld {
       }
     }
 
+    for (const [id, player] of this.players) if (!seen.has(id)) player.missingFor += seconds;
     for (const [id, player] of this.players) {
-      if (!seen.has(id)) player.missingFor += seconds;
+      if (!seen.has(id)) this.waitIfHidden(player, seconds);      // (only somebody who's seen right now can hide them)
       const gone = player.missingFor > 1.5;
       // a rock stays in the meadow a while after its person has gone; a fruit just shrinks away
       if (gone && player.rock < 0.9) player.leaving = true;

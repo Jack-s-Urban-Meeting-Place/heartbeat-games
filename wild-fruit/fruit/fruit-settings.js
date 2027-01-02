@@ -162,6 +162,9 @@ window.FRUIT_SETTINGS = {
   // (fruit/mouse-person.js, where its own numbers are). false = pretend people only.
   mousePerson: true,
 
+  // ---- When the depth camera loses somebody (usually because a friend walks in front of them) ----
+  hiddenSeconds: 6,          // their fruit waits this long while somebody stands between them and the camera (0 = it goes after 1.5 s)
+
   // ---- Rocks for the room's tables and chairs ----
   thingRocks: true,          // the depth camera's still things (tables, chairs) appear as rocks
   rockColor: "#8f8a80",

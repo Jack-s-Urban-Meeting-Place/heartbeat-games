@@ -18,7 +18,8 @@
 //   --pictures     save a picture or two from each test (default folder test-output/, or --out DIR)
 //   --break NAME   put a fault in on purpose, to see the test catch it: fruit-from-things, never-leave, lag, keep-notes,
 //                  no-arm-filter, slow-arms, any-movement, never-in-time, show-stays, show-counts, show-keeps, ladybird-down, any-reach,
-//                  one-each, stops-level, forgets-family, never-restless, hidden-arms, blooms-early, keeps-gone, forgets-buds
+//                  one-each, stops-level, forgets-family, never-restless, hidden-arms, blooms-early, keeps-gone, forgets-buds,
+//                  no-waiting, anyone
 //
 // The tests:
 //   crowd      1 to 10 people walk in, wander and stop, stand still together, and leave
@@ -32,7 +33,8 @@
 //   kinds      every fruit and vegetable: can its arms be seen, is it too wide or too costly, does it turn into the same stone as the others?
 //              (--pictures also saves a sheet of close-ups and a mixed sheet of small ones, for asking someone to name them)
 //   things     chairs pushed about, flickering tables and a rolling ball, with nobody there
-//   crossing   pairs walk past each other while the camera loses one or both for a moment
+//   crossing   pairs walk past each other (or turn back) while the camera loses one or both for a moment; somebody hidden behind a friend;
+//              somebody who leaves. (What the real depth helper does with two people: tools/test-who-is-who.py)
 //   arms       known arm movements, with jitter and glitches added: how wrong and how late are the fruit's arms?
 //
 // Rules it checks are marked FAIL when broken, and end the run with an error. Lines marked "note" are measurements.
@@ -78,6 +80,8 @@ if (!only) {
 const LIMITS = {
   fruitWithin: 3,        // seconds from being found by the depth camera to being a fruit, when there's room in the tracker
   fruitDistance: 0.5,    // metres a fruit may be from its person
+  crossedWrong: 0.1,     // the share of crossing pairs who may come out with another fruit than they had
+  fruitGone: 3.5,        // seconds a fruit may stay when its person has left for good
   emptyAfter: 30,        // seconds after everyone has left until nothing of them may be left
   memoryGrowth: 2,       // MB the page may grow from the third busy spell to the last (the first two are warming up: it levels off after)
   armExtraDelay: 40,     // ms later a real arm movement may reach the fruit because of the arm filter
@@ -249,6 +253,8 @@ function pretendRoom({ seed, tilt, limits }) {
     if (fault === "slow-arms") { const u = SkeletonArms.prototype.update; SkeletonArms.prototype.update = function (...a) { const now = u.apply(this, a); if (!settings.armFilter) return now; (this.old = this.old || []).push(now); return this.old.length > 3 ? this.old.shift() : now; }; }
     if (fault === "any-movement") { const c = InTime.compare; InTime.compare = (...a) => { const r = c(...a); return { ...r, match: r.both ? 1 : 0 }; }; }
     if (fault === "never-in-time") { const c = InTime.compare; InTime.compare = (...a) => ({ ...c(...a), match: 0 }); }
+    if (fault === "no-waiting") settings.hiddenSeconds = 0;
+    if (fault === "anyone") FruitWorld.prototype.behind = () => true;
     if (fault === "ladybird-down") settings.ladybirdClimbs = -1;
     if (fault === "any-reach") { settings.ladybirdReach = [0.3, 3.1]; settings.ladybirdKeep = [0.2, 3.1]; settings.ladybirdSteady = 99; }
     if (fault === "hidden-arms") for (const look of Object.values(FRUIT_LOOKS)) look.shoulderOut = 0.3;
@@ -545,29 +551,86 @@ const tests = {
     const r = await page.evaluate(() => {
       const tally = {};
       for (let i = 0; i < 60; i++) {
-        const gap = [0.3, 0.5, 0.8][i % 3], both = i % 2 === 0, nearer = i % 4 < 2 ? 1 : -1, diagonal = i % 8 < 4;        // (nearer: which of the two is in front)
+        const gap = [0.3, 0.5, 0.8][i % 3], both = i % 2 === 0, nearer = i % 4 < 2 ? 1 : -1, diagonal = i % 8 < 4, back = i % 5 === 4;        // (back: they turn round while lost. nearer: which of the two is in front)
         const pair = [-1, 1].map((side) => room.add("person", { x: side * 2, z: 3.5 + side * nearer * gap / 2, top: 1.5, think: (s, seconds) => {
-          if (Math.abs(s.x) < 2.6) s.x -= side * 0.8 * seconds;
+          if (s.back) s.x += side * 0.8 * seconds; else if (Math.abs(s.x) < 2.6) s.x -= side * 0.8 * seconds;
           if (diagonal) s.z = 3.5 + side * nearer * gap / 2 * Math.max(-1, Math.min(1, 1 - side * s.x));      // (the one behind comes to the front as they meet)
         } }));
         room.step(2.2);
         const before = pair.map((s) => s.fruit);
         // lost as they meet, found again 0.7 s later under new numbers (as the helper does when it loses someone)
         for (const s of both ? pair : [pair[0]]) { s.hidden = true; }
+        if (back) for (const s of pair) s.back = true;
         room.step(0.7);
         for (const s of pair) if (s.hidden) { s.hidden = false; const old = s.id; s.id = 100000 + old; s.trackedFor = 0; s.fruit = undefined; }
         room.step(2);
         const after = pair.map((s) => { const p = fruitField.world.players.get(s.id); return p ? p.kind : "none"; });
         const result = after.join() === before.join() ? "kept" : after.join() === [...before].reverse().join() ? "swapped" : "someone got a new fruit";
-        const name = `${both ? "both" : "one"} lost, ${diagonal ? "changing who's in front" : "straight past"}`;
+        const name = `${both ? "both" : "one"} lost, ${diagonal ? "changing who's in front" : "straight past"}${back ? ", and turning back" : ""}`;
         (tally[name] = tally[name] || {})[result] = (tally[name][result] || 0) + 1;
         for (const s of pair) room.shapes.splice(room.shapes.indexOf(s), 1);
         room.step(12);
       }
       return tally;
     });
-    for (const [name, t] of Object.entries(r)) note(`${name}: ${Object.entries(t).map(([k, n]) => `${n} ${k}`).join(", ")}`);
+    for (const [name, t] of Object.entries(r)) {
+      const all = Object.values(t).reduce((a, b) => a + b, 0), wrong = all - (t.kept || 0), line = `${name}: ${Object.entries(t).map(([k, n]) => `${n} ${k}`).join(", ")}`;
+      // (both lost at once is only reported: nothing tells two people who walk on from two who turn back. The real helper keeps the nearer one in view.)
+      if (name.startsWith("one") && wrong > all * LIMITS.crossedWrong) fail(line); else note(line);
+    }
     await checkEmpty(page, "after the last pair");
+
+    // Somebody stands hidden behind a friend; meanwhile a third person walks up. And somebody who really leaves.
+    const h = await page.evaluate(() => {
+      const kindOf = (s) => { const p = fruitField.world.players.get(s.id); return p ? p.character : null; };
+      const clear = () => { room.shapes.length = 0; room.step(20); };
+      const found = (s) => { s.hidden = false; s.id = 200000 + s.id; s.trackedFor = s.foundFor = 0; s.fruit = undefined; };
+      const out = { hidden: {}, third: {}, left: [], behindLeft: [] };
+      const add = (to, k) => { to[k] = (to[k] || 0) + 1; };
+      for (let i = 0; i < 16; i++) {
+        const way = i % 2 ? 1 : -1, long = [1, 2, 3.5, 5][i % 4], third = i % 8 >= 4;
+        const sway = (s) => { s.x = s.home + 0.25 * Math.sin(room.now * 1.5 + i); };           // (nobody stands like a post: that's a rock)
+        const front = room.add("person", { x: 0, home: 0, z: 2.8, top: 1.6, think: sway }), back = room.add("person", { x: way * 1.2, home: way * 1.2, z: 3.5, top: 1.5, think: sway });
+        room.step(1.5);
+        back.think = (s, sec) => { s.x -= Math.sign(s.x) * Math.min(Math.abs(s.x), 0.9 * sec); if (Math.abs(s.x) < 0.3) s.hidden = true; };
+        room.step(1.5);
+        const mine = kindOf(front), theirs = [...fruitField.world.players.values()].find((p) => p.character !== mine);
+        back.think = null;
+        const other = third ? room.add("person", { x: way * 2.6, z: 3.1, top: 1.6, think: (s, sec) => { if (Math.abs(s.x) > 0.9) s.x -= way * 1.2 * sec; else s.x = way * (0.9 - 0.15 * (1 + Math.sin(room.now * 1.5))); } }) : null;
+        room.step(long);
+        back.x = -way * 0.35; found(back);
+        back.think = (s, sec) => { if (Math.abs(s.x) < 1.3) s.x -= way * 0.9 * sec; };
+        room.step(1.5);
+        add(out.hidden, `${long} s`, 0);
+        const got = fruitField.world.players.get(back.id) === theirs;
+        out.hidden[`${long} s`] -= got ? 1 : 0;
+        if (other) add(out.third, fruitField.world.players.get(other.id) === theirs ? "got the hidden one's fruit" : fruitField.world.players.get(other.id) ? "got their own" : "got none");
+        clear();
+      }
+      // gone for good: how long does a fruit stay, with nobody in front, and with somebody standing in front who then walks off?
+      for (const friend of [false, true]) {
+        const s = room.add("person", { x: 1.4, z: 3.5, top: 1.5, think: (q) => { q.x = Math.max(0.1, q.x - 0.8 / 30); } });
+        const f = friend ? room.add("person", { x: 0, z: 2.6, top: 1.6, think: (q) => { q.x += q.off ? 1 / 30 : 0; } }) : null;
+        room.step(1.9);
+        const p = fruitField.world.players.get(s.id);
+        room.shapes.splice(room.shapes.indexOf(s), 1);
+        if (!p) throw new Error("nobody became a fruit");
+        if (f) { room.step(2); if (!fruitField.world.players.has(p.id)) out.tooSoon = true; f.off = true; }
+        let t = 0; while ([...fruitField.world.players.values()].includes(p) && t < 20) { room.step(0.1); t += 0.1; }
+        out[friend ? "behindLeft" : "left"].push(t);
+        clear();
+      }
+      return out;
+    });
+    const lost = Object.entries(h.hidden).filter(([, n]) => n);
+    if (lost.length) fail(`hidden behind a friend, they came out as a new fruit: ${lost.map(([k, n]) => `${n} of 4 after ${k}`).join(", ")}`); else note("hidden behind a friend for 1 to 5 s: all 16 kept their fruit");
+    if (h.third["got their own"] !== 8) fail(`a third person who walks up meanwhile: ${JSON.stringify(h.third)}`); else note("a third person who walks up meanwhile: 8 of 8 got their own fruit");
+    for (const [name, list] of [["with nobody in front of them", h.left], ["behind a friend, who then walks off", h.behindLeft]]) {
+      const line = `somebody leaves for good, ${name}: their fruit is gone ${list[0].toFixed(1)} s later`;
+      if (list[0] > LIMITS.fruitGone) fail(line); else note(line);
+    }
+    if (h.tooSoon) fail("a hidden person's fruit didn't wait 2 s");
+    await checkEmpty(page, "after somebody hidden has left");
     await finish(page);
   },
 

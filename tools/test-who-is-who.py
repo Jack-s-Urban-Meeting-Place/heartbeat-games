@@ -89,7 +89,7 @@ def ways():
         for z in (2.5, 3.5, 5.0):
             for gap in (0.35, 0.5, 0.8):
                 for speed in (0.8, 1.3):
-                    for tall in ((1.7, 1.7), (1.75, 1.2), (1.2, 1.75)):          # (the nearer one first)
+                    for tall in ((1.7, 1.7), (1.75, 1.35), (1.35, 1.75)):          # (the nearer one first)
                         for off in (0.0, 0.25):                                   # (how far from exactly behind each other they stop)
                             if off and not kind.startswith("stop"): continue
                             yield kind, z, gap, speed, tall, off
