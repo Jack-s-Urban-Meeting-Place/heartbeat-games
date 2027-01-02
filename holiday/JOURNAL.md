@@ -39,6 +39,7 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 | 2026-12-30 | 16 | 2 | Living City's towers ask for a second person, their tests, and this journal |
 | 2026-12-31 | 17 | 1 | Wild Fruit's buds: a row with a ladybird has something to finish together; its test, and this journal (the run's only push) |
 | 2026-12-31 | 18 | 2 | Living City: whoever is called to a tower sees it's them, its tests, and this journal (the run's only push) |
+| 2027-01-01 | 20 | 2 | Wild Fruit: whoever is hidden behind a friend keeps their fruit; the study of face position; a test for the depth helper's real code, and this journal (the run's only push) |
 | 2027-01-01 | 19 | 1 | Both games draw about a quarter less without looking different, a tool that measures it, and this journal (the run's only push) |
 | 2026-12-30 | 15 | 1 | Seven new fruit and vegetables for Wild Fruit, their test, and this journal (the run's only push) |
 
@@ -46,6 +47,13 @@ At most 5 a day, 2 for each run. Add a line **before** each push, so it's counte
 
 Decisions, and things to watch for with real people or the studio hardware. 
 
+- **Small children may be invisible to Wild Fruit and Living City. Please check this one first.** In painted test pictures, the depth helper never finds a child of 90 cm, and one of 1 m only sometimes, because they're below its smallest size (`MIN_PERSON_AREA = 0.12` in
+  `wild-fruit/depth-bridge/settings.py`). Real children are shaped differently from my painted eggs, so it may be fine. **To check:** let a child of about a metre walk in alone, at 2, 3 and 5 m. Do they get butterflies, and a fruit? If not, try 0.08 (restart the helper): in the painted pictures
+  that finds nearly all of them. It may also find more bags and chairs, which become rocks. I haven't changed it. It was there before the holidays, and the other games' helper has a smallest size too.
+- **Hide behind a friend and you're still yourself** (on this branch only). In Wild Fruit, standing behind somebody for more than a second or so used to give you a *new* fruit when you came out. Now yours waits, peeking out from behind, for up to 6 seconds (`hiddenSeconds` in `fruit-settings.js`; 0 turns it off).
+  **Watch for:** do children find out they can hide and pop out again? It could be a small game for two.
+- **Faces: I'd leave them.** The body tracker already tells us where everyone's nose, eyes and ears are, so a separate face finder would add work and hardly anything else. What those points *could* give is which way somebody's head is turned, so two fruit could light up when their people look at *each other*.
+  It needs no pictures and no idea of who anyone is. But it's a step further than "where is the face", so it's yours to decide.
 - **Both games now have less to draw, and look the same** (on this branch only). About a quarter fewer triangles, and in Wild Fruit's storm a third fewer separate drawing orders. Most of that waste was there before the holidays, so the studio's own version has it too.
   **To check at the studio:** open Wild Fruit as it is now, press D and note the quality level (also in `health-log.txt`, with the pictures a second). Then the same with this branch, on the same day. Does it reach a better level, or the same one more steadily, above all in a storm with four people?
   I can't say how much it helps: there's no graphics chip here. If you want only this part in the released game, ask for the two commits that say "looks exactly the same" and "storm cloud".
@@ -140,8 +148,8 @@ Best first. A run with no task left takes the top one.
 4. (A3) The show teaches the rule, but not that *you* can do it. If someone stands alone, could one pretend fruit stay and copy their arms, so they find out
    "that's me" and make a first garland, then give up its place when a second person comes? Or would a partner who isn't real take away the reason to ask a real one?
 5. (B4) When everything is city, what happens next? Does running on start the smoky age, and should an age only turn when several people are moving?
-6. When two people cross and the camera loses both, they swap fruit. Would remembering which way each was walking keep them right?
-   This matters for any game where people do something *together*, Living City too.
+6. (Answered in run 20 for Wild Fruit. Remembering the way they walked helps those who pass and harms those who turn back.) Living City has the same weakness: a truck hidden behind a friend comes back in another colour. Would waiting, as the fruit now do, repair it there?
+   It matters most at the towers, where people are called by their colour.
 7. (A4) Raised arms can't be seen on the carrot and the grapes. If you can't see your own arms go up, would you know the singing was you? Could
    raised arms lean outwards, or start higher, without looking wrong? (Run 11: arms held out *sideways* show well on all five, so new gestures should go sideways.)
 8. (B3) Four trucks' tracks can't be told apart. Does a little of the truck's colour in the fresh ones fix it, or does it stop looking like the drawing?
@@ -162,6 +170,9 @@ Best first. A run with no task left takes the top one.
 19. (B, run 18) When one is called, the third and fourth person get nothing. Could a tower call everybody near, each with their own coloured place? Would it still feel like being asked?
 20. (B, run 18) The crane's block is where the reward is announced, and nobody sees it. Could it hang lower, beside the parking places, out of the smoke?
 21. (D, run 19) The grass is now more than a third of every picture's triangles, and the biggest thing left. Could blades far away be fewer and wider without anyone noticing? It must be judged by eye at the TV's size, not by counting dots.
+
+22. (A, run 20) Hiding is now safe. Could it be a *game*: a fruit that peeks out over its friend's shoulder, and something nice when it pops out, for both?
+23. (A, run 20) Two people side by side at the same distance, holding hands or hugging, are one shape to the depth helper. What happens to their fruit? The painted test can ask it.
 
 ## Finds
 
@@ -197,6 +208,7 @@ Ideas tried, and areas nobody has looked at yet.
 
 | Area | Tried | Result |
 |---|---|---|
+| Who's who when people get close, in Wild Fruit | Run 20: painted bodies through the depth helper's real code; faces, walking direction, waiting | Waiting for hidden people repairs nearly all of it. Direction harms as much as it helps. Faces add almost nothing. Small children may not be found |
 | What a picture costs, both games | Run 19: the old version beside the new, counted and timed | The holiday additions are cheap. Older waste taken out: a quarter of the triangles, a third of a storm's draws. Real speed unknown |
 | Something to finish together, in Wild Fruit | Run 17: a bud above everyone in a row, which opens when the ladybird comes; then the row flowers | A helper read the goal from pictures. Works with pretend people. What comes after it is open |
 | Telling the one who's called, in Living City | Run 18: their colour on the line, the empty place and the gap; a piece of tower on their truck | Helpers name the right truck, even when the signs are moved to another. The colours did it; the piece on the truck is unproven |
@@ -258,6 +270,53 @@ So instead: if someone disappears while another person stands between them and t
 - a third person who walks up meanwhile gets the hidden one's fruit, ever;
 - somebody who really leaves, with nobody in front of them, leaves their fruit behind longer than now;
 - or any limit above is missed.
+
+**What happened:** none of the four answers was quite right. People don't swap when they pass. They're *forgotten* when they hide. That's repaired, and it needed no faces.
+
+What the helper's real code and the game's real rules do together, with 378 painted pairs (half of them I only looked at when everything was finished):
+
+| Whoever ends up with another fruit than they had | Before | Now | Limit |
+|---|---|---|---|
+| Walk past, change who's in front, or circle each other | 2 of 162 | 2 of 162 | a tenth |
+| Stop hidden behind somebody for 1.5 s, then walk on or turn back | **66 of 216** | **0 of 216** | a tenth |
+| (Not found by the helper at the end, a small one 5 m away) | 3 | 3 | |
+
+| Other checks | Result | Limit |
+|---|---|---|
+| Hidden for 1 to 5 s in the live game's test | 16 of 16 keep their fruit (4 of 16 without it) | 9 in 10 |
+| A third person walks up meanwhile | 8 of 8 get their own fruit | always |
+| Somebody really leaves, nobody in front | their fruit is gone after 2.4 s, by the same rule as before | no longer than now |
+| ...who was hidden, and the friend walks off | gone 1.8 s later | 3.5 s |
+| One lost for a moment (run 3's test) | 30 of 30 kept | as now |
+| Both lost at the same moment, changing places | **still swapped, 14 of 14: missed** | a tenth |
+| The helper's time for each picture | the same: it wasn't changed | 1 ms more |
+| All of Wild Fruit's tests, and Living City's | pass | all |
+
+**The memory of walking direction was built, and taken out again.** With both people lost at once, it kept all 24 pairs who walked on, and then got all 6 wrong who turned back; today those 6 are right. That's answer 3, and one of my ways to fail. People who play together turn back a lot.
+So two people lost in the same moment still swap if they changed places. But in the painted pictures the nearer one never disappears, so it should only happen when the camera itself blinks. (A blink of under a second is settled inside the helper, by who's nearest; I didn't test that.)
+
+**The study of faces (A6):**
+- *What it could give:* somebody's place while their body is hidden. Of the 71 pairs that went wrong before, the hidden head showed all the time in only 3: a head hides along with its body, except when a tall person stands behind a small one.
+- After the repair 5 pairs are left, and 3 of them show the head. By the letter of my limit ("more than half") that says build it. I say don't: it's 3 of 378 pairs.
+- *What it costs:* nothing for position, because the body tracker already gives nose, eyes, ears and mouth, for the four people it follows. A separate finder takes about 3 ms a picture on a phone, says [Google's page](https://developers.google.com/edge/mediapipe/solutions/vision/face_detector), but that's the one for selfies;
+  for people across a room there's another, and I found no time for it. Nothing was measured here.
+
+**What I found by accident:** the painted small children were never found at all (see "For the designer"). Of 20 pictures each at 3 m: 90 cm, none; 1 m, none, or 20 if a third stouter; 1.20 m, all. With the smallest size at 0.08: none to 10, 13 to 20, and 20 (the higher numbers are the stouter ones).
+
+**Three of my tests were wrong first,** each caught because a number looked odd: the painted wall stood inside the play zone and counted as a person; two bodies walked *through* each other, and "swapped" every time; and two people lost together were each taken to be hiding the other, which looked like a cure for swapping.
+The test also caught a real crash in my new code, when the friend walks off just before the hidden one comes out.
+
+**A check I loosened after seeing results,** so judge it yourself: a fruit may be more than 0.5 m from its person for the first 0.3 s after they're found again. Somebody who comes out on the other side of a friend has their fruit slide over to them in under a tenth of a second.
+
+**Still weak:** the fruit waits where its person disappeared, so it may stand half a metre from them. Its arms and eyes carry on as if it were alone. It waits only behind somebody who is a fruit: not behind a fifth person without one, or a pillar.
+
+**New tools:** `tools/test-who-is-who.py` (paints bodies for the helper's real code; it needs Python with numpy and OpenCV) and `tools/test-who-is-who.mjs` (what the game makes of it). About a minute.
+
+**Not checked:** real people, the real camera, real speed. The painted bodies are eggs without clothes or hair, and the camera's unreadable dots are a guess. The live page ran for about 20 seconds with four people and no errors, but there nobody hid. I looked at one row of pictures of the old rule and one of the new: a pineapple comes back as broccoli, a strawberry stays a strawberry.
+No helpers judged anything. No summary video, and the bundle wasn't rebuilt. Run 19 had already done today's look at what's new.
+
+**Next question, and why:** open question 6 again, for Living City: a hidden truck loses its colour, and there the colour is how people are called. It's B's turn, and the rule is ready to borrow. After that, open question 23 (two people who hug).
+The designer is back on 4 January, and the run on that day writes `holiday/SUMMARY.md`; it will go quicker if the runs before it keep "For the designer" short.
 
 ### Run 19, 2027-01-01, `claude/holiday-2026`
 **Question (open question 2, a free pass from section D):** seventeen runs have added things to both games. What do they cost *together*, and is there waste that can go without anything looking different?

@@ -99,7 +99,7 @@ Order: A1, A2, then B1, then alternate between A and B. C happens along the way.
   gloves. Prefer some that take two people. Today: arms out, one arm up, both arms up.
 - [ ] **A5. Ten more fruits or vegetables.** Each must be recognisable at a glance and still turn to stone well. (Seven made, run 15: strawberry, pineapple, watermelon, aubergine,
   corn, broccoli, pumpkin. Three to go.)
-- [ ] **A6. Face tracking, as a study first.** Could it help keep track of people in the frame? Face *position* only,
+- [x] **A6. Face tracking, as a study first** (run 20: not worth building. The body tracker already gives every face's position, and waiting for people who are hidden repaired what it was for). Could it help keep track of people in the frame? Face *position* only,
   never recognition. Write up the benefit and the cost in speed before building it in.
 
 ### B. Living City (`living-city/`, game 4)

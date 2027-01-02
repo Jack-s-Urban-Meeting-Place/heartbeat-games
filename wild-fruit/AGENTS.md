@@ -112,6 +112,9 @@ up, pointing down a little; people of all heights walk in front of it.
   and -180 degrees, so every difference between arm angles goes through `turnTo()` (the short way round); before that, a hand
   swaying overhead spun the fruit's arm right round. `ArmFilter` leaves out arms too long for the body, and holds a jump of over 90
   degrees for one answer in case it goes straight back. Tested with pretend mistakes only: `tools/test-wild-fruit.mjs --only arms`.
+- **Hidden behind a friend** (holidays, run 20). Somebody who disappears while another person stands between them and the camera hasn't left: their fruit waits behind that person (`waitIfHidden`, `behind`
+  and `adoptPlayer` in fruit-world.js; `hiddenSeconds`), and they get it back on either side. Walking direction isn't used to guess who's who: it was tried, and mixed up people who meet and turn back.
+  Tests: `tools/test-wild-fruit.mjs --only crossing` (`--pictures`), and `tools/test-who-is-who.py` with `tools/test-who-is-who.mjs`, which give painted bodies to the depth helper's real code. `--sizes` there shows how small a child it finds.
 - **Garlands: something only two people can make** (holiday 2026, not released yet; `garlands` … `garlandColours`). Ten times a second `InTime` notes
   where each person's hands are (height, and sideways for raised hands, so a walker's swinging arms don't count). It compares each two people
   within `garlandReach` over the last `garlandWindow` seconds: how alike the movement is (1 = the same), as it is and in a mirror, with one up to `garlandLag` behind the
