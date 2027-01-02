@@ -230,6 +230,28 @@ Copy this for each run:
 > **Not checked:**
 > **Next question, and why:**
 
+### Run 20, 2027-01-01, `claude/holiday-2026`
+**Question (task A6, and open question 6):** would knowing where people's *faces* are keep two people from swapping fruit when they pass each other? Or is there something cheaper that does it?
+
+**Why it matters for people together:** people who play together get close and change places. That's exactly when the game mixes them up, and then your garland, your ladybird or your tower belongs to someone else.
+
+**What we know already:** the body tracker we use already gives nose, eyes, ears and mouth for everyone it finds, so the *position* of a face costs nothing extra. Only a separate face finder would cost something. And run 3 only tested the game's page. Who's who is decided earlier, in the depth helper, and that has never been tested.
+
+**Possible answers** (written before building):
+1. Remembering which way each was walking is enough. Faces add nothing.
+2. Faces help in the cases that matter: when one person hides another, the hidden one's head often still shows, so nobody is ever lost.
+3. Neither. People who meet don't walk on, they stop, or turn round together. A memory of their direction then makes it *worse*. Their height is the better clue.
+4. (Unlikely) The swaps we test for hardly happen, because the helper makes a different mistake first: two people close together become one shape.
+
+**Trying:** paint depth pictures of two simple bodies, and give them to the helper's *real* code. They pass each other, stop and go on, or meet and turn back; at different distances, gaps and heights. Count who keeps their number, as it is now and with a memory of walking direction (and height). And measure, from the same pictures, how often the hidden one's head still shows.
+**It fails if** (limits chosen now):
+- with the memory, more than 10% of the pairs who walk past each other still swap;
+- pairs who meet and turn back swap more often than they do now;
+- anything that's kept today (run 3's "one lost" and "straight past") is no longer kept, or any of Wild Fruit's tests stops passing;
+- someone new who walks in where another just left gets their fruit more often than now;
+- the helper takes more than 1 ms longer for each picture.
+**Faces are worth building only if** the hidden head shows all the time in more than half of the pairs that are still mixed up after that.
+
 ### Run 19, 2027-01-01, `claude/holiday-2026`
 **Question (open question 2, a free pass from section D):** seventeen runs have added things to both games. What do they cost *together*, and is there waste that can go without anything looking different?
 
